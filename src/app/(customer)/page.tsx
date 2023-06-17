@@ -1,18 +1,10 @@
+import Link from 'next/link'
 import styles from './page.module.scss'
 
-export default function Home() {
+const Page = () => {
   return (
-    <>
-      <section>
-        <div className={styles.useOnlyCamelCase}>
-          <div>test</div>
-          {/* .nestedClass will be applied only for element inside the parent .useOnlyCamelCase*/}
-          <div className={styles.nestedClass}>test</div>
-        </div>
-      </section>
-
-      <section>
-      </section>
-    </>
+    <div>Development in progress. Check the staging pages <Link href={'/staging'}>here</Link></div>
   )
 }
+
+export default Page
