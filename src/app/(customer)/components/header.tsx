@@ -1,6 +1,10 @@
 import React from 'react'
 
-const Header = () => {
+interface IProps {
+  authenticated?: boolean
+}
+
+const Header = ({ authenticated }: IProps) => {
   return (
     <div>Header</div>
   )

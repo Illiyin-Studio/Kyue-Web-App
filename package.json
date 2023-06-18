@@ -24,6 +24,7 @@
     "react-bootstrap": "^2.7.4",
     "react-dom": "18.2.0",
     "react-hook-form": "^7.44.3",
+    "react-loading-skeleton": "^3.3.1",
     "react-svg": "^16.1.16",
     "sass": "^1.63.4",
     "swr": "^2.1.5",

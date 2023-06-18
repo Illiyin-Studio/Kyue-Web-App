@@ -28,9 +28,7 @@ type CallAPIReturn = {
   error: string | null
 }
 
-export const callAPI = async (url: string, method: string, data?: any, authorized?: boolean): Promise<CallAPIReturn | null> => {
-  if (!url || !method) return null
-
+export const callAPI = async (url: string, method: string, data?: any, authorized?: boolean): Promise<CallAPIReturn> => {
   const authorization = authorized && await getSession()
 
   return await axios({
