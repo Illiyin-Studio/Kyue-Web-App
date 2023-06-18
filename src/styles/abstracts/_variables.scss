@@ -57,6 +57,11 @@ $dark-20: #E0E3EB;
 $dark-10: #F3F5F8;
 // scss-docs-end base-color-variables
 
+// scss-docs-start global-color-variables
+$white: #FFFFFF;
+$bg: #F8F9FB;
+// scss-docs-end global-color-variables
+
 // scss-docs-start theme-color-variables
 $primary: $babyblue;
 $secondary: $dark;
@@ -179,7 +184,7 @@ $container-padding-x: toRem(40);
 // Body
 
 // scss-docs-start body-elements
-$body-bg: $light;
+$body-bg: $bg;
 $body-color: $dark-50;
 // scss-docs-end body-elements
 
@@ -398,10 +403,10 @@ $form-check-radio-border-radius: 50%;
 $form-check-input-focus-border: $input-focus-border-color;
 $form-check-input-focus-box-shadow: unset;
 
-$form-check-input-checked-color: $light;
+$form-check-input-checked-color: $bg;
 $form-check-input-checked-bg-color: $babyblue;
 $form-check-input-checked-border-color: $babyblue;
-$form-check-radio-checked-bg-image: url("data:image/svg+xml,<svg width='14' height='10' viewBox='0 0 14 10' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M12.3346 1.66663L5.0013 8.99996L1.66797 5.66663' stroke='#{$light}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") !default;
+$form-check-radio-checked-bg-image: url("data:image/svg+xml,<svg width='14' height='10' viewBox='0 0 14 10' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M12.3346 1.66663L5.0013 8.99996L1.66797 5.66663' stroke='#{$white}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") !default;
 // scss-docs-end form-check-variables
 
 // Modals
@@ -411,7 +416,7 @@ $modal-inner-padding: toRem(24);
 
 $modal-dialog-margin-y-sm-up: toRem(64);
 
-$modal-content-bg: $light;
+$modal-content-bg: $white;
 $modal-content-border-radius: $border-radius-lg;
 
 $modal-backdrop-bg: $dark;
