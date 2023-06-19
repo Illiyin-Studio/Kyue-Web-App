@@ -1,12 +1,24 @@
-.useOnlyCamelCase {
-  color: $primary;
-  @include flex(row, center);
-
-  @include media-breakpoint-down(sm) {
-    color: $danger;
+.header{
+  .headerContainer{
+    padding: toRem(24) 0;
+    .headerImageCol{
+      .headerImageWrapper{
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+    }
+    .headerButtonCol{
+      .headerButtonWrapper{
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      }
+    }
   }
+  // @include flex(row, center);
 
-  .nestedClass {
-    color: $secondary;
-  }
+  // @include media-breakpoint-down(sm) {
+  //   color: $danger;
+  // }
 }

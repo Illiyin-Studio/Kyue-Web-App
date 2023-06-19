@@ -68,3 +68,19 @@ h6 {
     $h6-line-height,
     $h6-mobile-line-height );
 }
+
+.btn{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: toRem(14) toRem(32);
+  gap: toRem(8);
+}
+
+.btn-link{
+  color: $dark;
+  &:hover{
+    color: rgba($dark, .8);
+  }
+}
