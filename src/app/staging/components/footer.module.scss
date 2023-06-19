@@ -1,0 +1,72 @@
+.footer{
+  margin-top: toRem(64);
+  padding-top: toRem(58);
+  border-top: 1px solid $dark-20;
+  .footerContainer{
+    .footerRow{
+      .footerMainCol{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: toRem(32);
+        padding-bottom: toRem(48);
+        .footerDownloadApp{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+
+          .DownloadAppTitle{
+            font-style: normal;
+            font-weight: 500;
+            font-size: toRem(20);
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: $black;
+          }
+          .DownloadAppWrapper{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(16);
+          }
+        }
+        .footerSocialMedia{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: center;
+          gap: toRem(24);
+          .socmedItem{
+            &:hover{
+              opacity: .8;
+            }
+          }
+        }
+      }
+      .footerFootCol{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: toRem(24) 0;
+        border-top: 1px solid rgba($black, 0.1);
+        .footerFootLink{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: center;
+          gap: toRem(40);
+          .footLinkItem{
+            color: $dark-50;
+            &:hover{
+              color: $dark-40;
+            }
+          }
+        }
+      }
+    }
+  }
+}
