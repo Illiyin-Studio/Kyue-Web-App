@@ -222,7 +222,7 @@ $border-radius-2xl: 20px;
 // Typography
 
 // scss-docs-start font-variables
-$font-family-base: "Outfit", sans-serif;
+// $font-family-base: var(--font-outfit), sans-serif;
 
 $font-size-xs: toRem(12);
 $font-size-sm: toRem(14);
