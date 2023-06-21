@@ -1,3 +1,4 @@
+//hero section
 .hero{
   position: relative;
   z-index: 1;
@@ -217,6 +218,263 @@
             line-height: 1.22;
             letter-spacing: -0.02em;
             color: $dark;
+          }
+        }
+      }
+    }
+  }
+}
+//popular section
+.popular{
+  padding: toRem(72) 0;
+  .popularHeader{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .popularViewAll{
+    font-style: normal;
+    font-weight: 500;
+    font-size: toRem(20);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .popularSlideWrapper{
+    margin-top: toRem(26);
+    .popularSlideItem{
+      width: toRem(296);
+      min-height: toRem(366);
+
+      display: flex !important;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: toRem(20);
+      gap: toRem(16);
+      
+      background: $white;
+      border-radius: toRem(12);
+      img{
+        border-radius: toRem(12);
+        object-fit: cover;
+      }
+      .slideItemContent{
+        p{
+          font-style: normal;
+          font-weight: 400;
+          font-size: toRem(16);
+          line-height: 1.5;
+          letter-spacing: -0.02em;
+          color: $dark-50;
+        }
+      }
+      .slideItemRatingLocation{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: toRem(8);
+        .slideItemRating,
+        .slideItemLocation{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(4);
+          p{
+            font-style: normal;
+            font-weight: 400;
+            font-size: toRem(16);
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            color: $dark-50;
+          }
+        }
+        span{
+          display: block;
+          position: relative;
+          border-radius: 100%;
+          background-color: $dark-50;
+          width: toRem(4);
+          height: toRem(4);
+        }
+      }
+      &:hover{
+        .slideItemContent{
+          h4{
+            color: $babyblue;
+          }
+        }
+      }
+    }
+  }
+  .slickArrow{
+    top: toRem(133);
+    bottom: unset;
+    margin: 0;
+  }
+}
+//topRated section
+.topRated{
+  padding: 0 0 toRem(72);
+  .topRatedHeader{
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: space-between;
+  }
+  .topRatedViewAll{
+    font-style: normal;
+    font-weight: 500;
+    font-size: toRem(20);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .topRatedSlideWrapper{
+    margin-top: toRem(26);
+    .topRatedSlideItem{
+      width: toRem(405.33) !important;
+      min-height: toRem(140);
+
+      display: flex !important;
+      flex-direction: row;
+      align-items: flex-start;
+      padding: toRem(20);
+      gap: toRem(12);
+      
+      background: $white;
+      border-radius: toRem(12);
+      .slideItemWrapper{
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: toRem(16);
+      }
+      img{
+        border-radius: toRem(12);
+        object-fit: cover;
+      }
+      .slideItemContent{
+        p{
+          font-style: normal;
+          font-weight: 400;
+          font-size: toRem(16);
+          line-height: 1.5;
+          letter-spacing: -0.02em;
+          color: $dark-50;
+        }
+      }
+      .slideItemRatingLocation{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: toRem(8);
+        .slideItemRating,
+        .slideItemLocation{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(4);
+          p{
+            font-style: normal;
+            font-weight: 400;
+            font-size: toRem(16);
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            color: $dark-50;
+          }
+        }
+        span{
+          display: block;
+          position: relative;
+          border-radius: 100%;
+          background-color: $dark-50;
+          width: toRem(4);
+          height: toRem(4);
+        }
+      }
+      &:hover{
+        .slideItemContent{
+          h4{
+            color: $babyblue;
+          }
+        }
+      }
+    }
+  }
+}
+//Recent View section
+.recentView{
+  padding: 0 0 toRem(64);
+  .recentViewHeader{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .recentViewWrapper{
+    margin-top: toRem(26);
+    display: grid;
+    grid-template-columns: repeat(4,minmax(296px,1fr));
+    grid-column-gap: toRem(32);
+
+    .recentViewItem{
+      width: 100%;
+      min-height: toRem(366);
+
+      display: flex !important;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: toRem(20);
+      gap: toRem(16);
+      
+      background: $white;
+      border-radius: toRem(12);
+      img{
+        border-radius: toRem(12);
+        object-fit: cover;
+      }
+      .ItemContent{
+        p{
+          font-style: normal;
+          font-weight: 400;
+          font-size: toRem(16);
+          line-height: 1.5;
+          letter-spacing: -0.02em;
+          color: $dark-50;
+        }
+      }
+      .ItemRatingLocation{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: toRem(8);
+        .ItemRating,
+        .ItemLocation{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(4);
+          p{
+            font-style: normal;
+            font-weight: 400;
+            font-size: toRem(16);
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            color: $dark-50;
+          }
+        }
+        span{
+          display: block;
+          position: relative;
+          border-radius: 100%;
+          background-color: $dark-50;
+          width: toRem(4);
+          height: toRem(4);
+        }
+      }
+      &:hover{
+        .ItemContent{
+          h4{
+            color: $babyblue;
           }
         }
       }
