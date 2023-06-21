@@ -1,4 +1,6 @@
 .header{
+  position: relative;
+  z-index: 100;
   .headerContainer{
     padding: toRem(24) 0;
     .headerImageCol{
@@ -6,6 +8,9 @@
         display: flex;
         align-items: center;
         justify-content: flex-start;
+        &:hover{
+          opacity: .8;
+        }
       }
     }
     .headerButtonCol{

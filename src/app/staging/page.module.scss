@@ -1,12 +1,225 @@
-.useOnlyCamelCase {
-  color: $primary;
-  @include flex(row, center);
-
-  @include media-breakpoint-down(sm) {
-    color: $danger;
+.hero{
+  position: relative;
+  z-index: 1;
+  min-height: toRem(672);
+  .heroBackground{
+    position: absolute;
+    top: toRem(-98);
+    left: 0;right: 0;bottom: 0;
+    height: calc( 100% - toRem(98) );
+    min-height: 672px;
+    width: 100%;
+    background-color: $babyblue-20;
+    z-index: -1;
   }
+  .heroPattern{
+    position: absolute;
+    top: toRem(-98);
+    left: 0;right: 0;
+    min-height: 672px;
+    width: 100%;
+    max-width: toRem(1440);
+    margin: 0 auto;
+    z-index: -1;
+    .heroPatternSrc{
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+  }
+  .heroIllustration{
+    position: absolute;
+    top: toRem(-98);
+    left: 0;right: 0;
+    min-height: 672px;
+    width: 100%;
+    max-width: toRem(1440);
+    margin: 0 auto;
+    z-index: -1;
+    .heroIllustrationSrc{
+      position: absolute;
+      right: toRem(142.68);
+      top: toRem(20.58);
+    }
+  }
+  .heroContainer{
+    position: relative;
+    z-index: 2;
+    .heroRow{
+      position: relative;
+      .heroContentCol{
+        padding: toRem(32) toRem(40) toRem(164);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
 
-  .nestedClass {
-    color: $secondary;
+        .heroTitle{
+          position: relative;
+          font-style: normal;
+          font-weight: 600;
+          font-size: toRem(72);
+          line-height: 1.111;
+          max-width: toRem(561);
+
+          display: flex;
+          flex-direction: column;
+          letter-spacing: -0.04em;
+          font-feature-settings: 'case' on;
+          color: $dark;
+          span{
+            position: relative;
+            color: $babyblue;
+          }
+          .heroTitlePattern{
+            position: absolute;
+            bottom: toRem(-18);
+            left: toRem(-2);
+            pointer-events: none;
+          }
+        }
+        .heroDesc{
+          position: relative;
+          margin-top: toRem(56);
+          font-style: normal;
+          font-weight: 400;
+          font-size: toRem(20);
+          line-height: 1.3;
+          letter-spacing: -0.02em;
+          color: $dark-50;
+          max-width: toRem(375);
+        }
+        .heroForm{
+          position: relative;
+          margin-top: toRem(48);
+          
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+          padding: toRem(20) toRem(24);
+          gap: toRem(16);
+          width: toRem(500);
+          background: $white;
+          border-radius: toRem(12);
+          .heroTextWrapper,
+          .heroSelectWrapper{
+            position: relative;
+          }
+          .heroFormText{
+            border: none;
+            outline: none;
+            box-shadow: none;
+            padding: unset;
+            padding-left: toRem(28);         
+            width: 100%;   
+            
+            font-style: normal;
+            font-weight: 400;
+            font-size: toRem(16);
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            color: $dark;
+            &::placeholder{
+              color: $dark-50;
+            }
+          }
+          .heroTextIcon{
+            position: absolute;
+            top: 0;bottom: 0;left: 0;
+            margin: auto 0;
+            height: toRem(20);
+            width: toRem(20);
+          }
+          svg{
+            pointer-events: none;
+          }
+          span{
+            pointer-events: none;
+            width: 1px;
+            height: 100%;
+            background: $dark-30;
+            display: block;
+          }
+          .heroFormSelect{
+            max-width: toRem(157);
+            border: none;
+            outline: none;
+            box-shadow: none;
+            padding: unset;
+            background: none;
+            padding-left: toRem(28);
+            padding-right: toRem(20);
+            
+            font-style: normal;
+            font-weight: 400;
+            font-size: toRem(16);
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            color: $dark;
+          }
+          .heroSelectIcon{
+            position: absolute;
+            top: 0;bottom: 0;left: 0;
+            margin: auto 0;
+            height: toRem(20);
+            width: toRem(20);
+          }
+          .heroSelectIconDown{
+            position: absolute;
+            top: 0;bottom: 0;right: 0;
+            margin: auto 0;
+            height: toRem(12);
+            width: toRem(12);
+          }
+        }
+      }
+      .heroFeatureCol{
+        position: absolute;
+        bottom: toRem(-92);
+        left: 0;right: 0;
+
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: toRem(40);
+        gap: toRem(56);        
+        background: $white;        
+        box-shadow: toRem(2) toRem(3) toRem(32) rgba(209, 211, 227, 0.32);
+        border-radius: toRem(12);
+        width: 100%;
+        min-height: toRem(190);
+        .featureItem{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: toRem(8);
+          &:hover{
+            opacity: .8;
+          }
+          .featureItemIcon{
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            padding: toRem(8) toRem(16);
+            background: $babyblue-10;
+            border-radius: toRem(12);
+            width: toRem(80);
+            height: toRem(80);
+          }
+          p{
+            font-style: normal;
+            font-weight: 500;
+            font-size: toRem(18);
+            line-height: 1.22;
+            letter-spacing: -0.02em;
+            color: $dark;
+          }
+        }
+      }
+    }
   }
 }

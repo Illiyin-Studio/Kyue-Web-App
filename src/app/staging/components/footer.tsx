@@ -21,7 +21,7 @@ const Footer = () => {
         <Row className={styles.footerRow}>
           <Col xs={12} className={styles.footerMainCol}>
             <Link href="/staging" className={styles.footerImageWrapper}>
-              <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={166} height={72}/>              
+              <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' width={166} height={72}/>              
             </Link>
             <div className={styles.footerDownloadApp}>
               <p className={styles.DownloadAppTitle}>Get the app on :</p>

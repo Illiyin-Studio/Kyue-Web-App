@@ -10,9 +10,9 @@ const Layout = ({ children }: IProps) => {
   return (
     <>
       <Header />
-      <main>
-        {children}
-      </main>
+        <main>
+          {children}
+        </main>
       <Footer />
     </>
   )
