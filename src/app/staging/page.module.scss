@@ -26,6 +26,9 @@
       position: absolute;
       right: 0;
       top: 0;
+      @include media-breakpoint-down(xxl) {
+        right: toRem(-104);
+      }
     }
   }
   .heroIllustration{
@@ -41,6 +44,9 @@
       position: absolute;
       right: toRem(142.68);
       top: toRem(20.58);
+      @include media-breakpoint-down(xxl) {
+        right: toRem(40);
+      }
     }
   }
   .heroContainer{
@@ -185,7 +191,7 @@
         justify-content: space-between;
         align-items: flex-start;
         padding: toRem(40);
-        gap: toRem(56);        
+        gap: toRem(16);        
         background: $white;        
         box-shadow: toRem(2) toRem(3) toRem(32) rgba(209, 211, 227, 0.32);
         border-radius: toRem(12);
@@ -227,6 +233,7 @@
 //popular section
 .popular{
   padding: toRem(72) 0;
+  overflow-x: hidden;
   .popularHeader{
     display: flex;
     flex-direction: row;
@@ -242,19 +249,25 @@
   }
   .popularSlideWrapper{
     margin-top: toRem(26);
+    box-sizing: border-box;
     .popularSlideItem{
-      width: toRem(296);
+      box-sizing: border-box;
+      width: 100% !important;
       min-height: toRem(366);
-
+      height: 100%;
       display: flex !important;
       flex-direction: column;
       align-items: flex-start;
       padding: toRem(20);
       gap: toRem(16);
-      
       background: $white;
       border-radius: toRem(12);
-      img{
+
+      @include media-breakpoint-down(xxl) {
+        width: calc( ((map-get($container-max-widths, "xl") - 40px) / 4)  - 24px ) !important;
+      }
+      .popularSlideItemImg{
+        width: 100%;
         border-radius: toRem(12);
         object-fit: cover;
       }
@@ -331,22 +344,27 @@
   .topRatedSlideWrapper{
     margin-top: toRem(26);
     .topRatedSlideItem{
-      width: toRem(405.33) !important;
+      width: 100% !important;
       min-height: toRem(140);
-
+      height: 100%;
       display: flex !important;
       flex-direction: row;
       align-items: flex-start;
       padding: toRem(20);
       gap: toRem(12);
-      
       background: $white;
       border-radius: toRem(12);
+
+      @include media-breakpoint-down(xxl) {
+        width: calc( ((map-get($container-max-widths, "xl") - 40px) / 3)  - 24px ) !important;
+      }
       .slideItemWrapper{
         display: flex !important;
         flex-direction: column;
         align-items: flex-start;
         gap: toRem(16);
+        justify-content: space-between;
+        height: 100%;
       }
       img{
         border-radius: toRem(12);
@@ -413,7 +431,7 @@
   .recentViewWrapper{
     margin-top: toRem(26);
     display: grid;
-    grid-template-columns: repeat(4,minmax(296px,1fr));
+    grid-template-columns: repeat(4,1fr);
     grid-column-gap: toRem(32);
 
     .recentViewItem{
@@ -428,9 +446,10 @@
       
       background: $white;
       border-radius: toRem(12);
-      img{
+      .recentViewItemImg{
         border-radius: toRem(12);
         object-fit: cover;
+        width: 100%;
       }
       .ItemContent{
         p{
@@ -443,6 +462,7 @@
         }
       }
       .ItemRatingLocation{
+        margin-top: auto;
         display: flex;
         flex-direction: row;
         align-items: center;
