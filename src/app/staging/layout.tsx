@@ -1,5 +1,6 @@
 import React, { Component } from 'react'
 import Header from './components/header'
+import HeaderLoggedIn from './components/headerLoggedIn'
 import Footer from './components/footer'
 
 interface IProps {
@@ -9,7 +10,7 @@ interface IProps {
 const Layout = ({ children }: IProps) => {
   return (
     <>
-      <Header />
+      <HeaderLoggedIn />
         <main>
           {children}
         </main>
