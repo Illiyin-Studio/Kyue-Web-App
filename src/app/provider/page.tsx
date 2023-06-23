@@ -2,7 +2,7 @@ import React from 'react'
 
 const Page = () => {
   return (
-    <div>Service Provider Page</div>
+    <div>Provider / Booking Home Page</div>
   )
 }
 

@@ -1,4 +1,6 @@
-import { Metadata, ResolvingMetadata } from "next"
+import { Metadata, ResolvingMetadata } from 'next'
+import React from 'react'
+import styles from './page.module.scss'
 
 interface IProps {
   params: { slug: string }
@@ -40,8 +42,12 @@ async function getData() {
   return res.json()
 }
 
-export default async function Page({ params, searchParams }: IProps) {
+const Page = async ({ params, searchParams }: IProps) => {
   const data = await getData()
 
-  return <main></main>
+  return (
+    <div>Salon Details</div>
+  )
 }
+
+export default Page
