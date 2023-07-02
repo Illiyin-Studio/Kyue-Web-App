@@ -146,7 +146,7 @@
           span{
             pointer-events: none;
             width: 1px;
-            height: 100%;
+            height: toRem(20);
             background: $dark-30;
             display: block;
           }

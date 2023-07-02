@@ -1,0 +1,267 @@
+//main section
+.main{
+  position: relative;
+  overflow-x: hidden;
+  min-height: toRem(870);
+  .mainContainer{
+    position: relative;
+    // width: 100%;
+    // max-width: 100%;
+    // padding-left: 80px;
+    // padding-right: 0;
+    .mainRow{
+      position: relative;
+      .mainContentCol{
+        position: relative;
+        display: grid;
+        grid-template-columns: toRem(562) 1fr;
+        gap: toRem(40);
+      }
+    }
+  }
+}
+//maps section
+.maps{
+  position: absolute;
+  right: 0;left: 0;top: 0;bottom: toRem(24);
+  margin: auto;
+  min-height: toRem(850);
+  width: 100%;
+  max-width: (map-get($grid-breakpoints, "xxl"));
+  overflow: hidden !important;
+  .mapsIframe{
+    display: block;
+    height: 100%;
+    overflow: hidden !important;
+    margin-left: auto;
+    width: calc(100% - ( (map-get($container-max-widths, "xl-3")) - toRem(562) ));
+    border: 1px solid $dark-20 !important;
+    box-shadow: 2px 3px 32px 0px rgba(209, 211, 227, 0.32) !important;
+    @include media-breakpoint-down(xxl) {
+      width: calc(100% - ( (map-get($container-max-widths, "xl-3")) - toRem(562) - toRem(40)));
+    }
+    @include media-breakpoint-down(xl-3) {
+      width: calc(100% - ( 1230px - 562px + 8px ));
+    }
+    @include media-breakpoint-down(xl-2) {
+      width: calc(100% - ( 1180px - 562px + 24px));
+    }
+  }
+}
+
+//search section
+.search{
+  position: relative;
+  padding: toRem(64) 0;
+  z-index: 1;
+  width: toRem(562);
+  .searchForm{
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: toRem(20) toRem(24);
+    gap: toRem(16);
+    width: 100%;
+    max-width: toRem(624);
+    background: $white;
+    border-radius: toRem(12);
+    .searchTextWrapper,
+    .searchSelectWrapper{
+      position: relative;
+      width: 100%;
+    }
+    .searchSelectWrapper{
+      max-width: toRem(160);
+      overflow: hidden;
+    }
+    .searchFormText{
+      border: none;
+      outline: none;
+      box-shadow: none;
+      padding: unset;
+      padding-left: toRem(28);         
+      width: 100%;   
+      
+      font-style: normal;
+      font-weight: 400;
+      font-size: toRem(16);
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: $dark;
+      &::placeholder{
+        color: $dark-50;
+      }
+    }
+    .searchTextIcon{
+      position: absolute;
+      top: 0;bottom: 0;left: 0;
+      margin: auto 0;
+      height: toRem(20);
+      width: toRem(20);
+    }
+    svg{
+      pointer-events: none;
+    }
+    span{
+      pointer-events: none;
+      width: 1px;
+      height: toRem(20);
+      background: $dark-30;
+      display: block;
+    }
+    .searchFormSelect{
+      max-width: toRem(157);
+      border: none;
+      outline: none;
+      box-shadow: none;
+      padding: unset;
+      background: none;
+      padding-left: toRem(28);
+      padding-right: toRem(20);
+      
+      font-style: normal;
+      font-weight: 400;
+      font-size: toRem(16);
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: $dark;
+    }
+    .searchSelectIcon{
+      position: absolute;
+      top: 0;bottom: 0;left: 0;
+      margin: auto 0;
+      height: toRem(20);
+      width: toRem(20);
+    }
+    .searchSelectIconDown{
+      position: absolute;
+      top: 0;bottom: 0;right: 0;
+      margin: auto 0;
+      height: toRem(12);
+      width: toRem(12);
+    }
+  }
+  .searchUtilities{
+    margin: toRem(24) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    .searchResult{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(4);
+    }
+    .searchUtilitiesWrapper{
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: toRem(12);
+      .searchUtilitiesButton{
+        display: flex;
+        padding: toRem(6) toRem(12);
+        justify-content: center;
+        align-items: center;
+        gap: toRem(8);
+        border-radius: toRem(12);
+        background: $white;
+        color: $black;
+      }
+    }
+  }
+  .searchMain{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    max-height: toRem(602);
+    overflow-y: auto;
+    
+    .searchItem{
+      width: 100% !important;
+      min-height: toRem(150);
+      height: 100%;
+      display: flex !important;
+      flex-direction: row;
+      align-items: flex-start;
+      padding: toRem(20);
+      gap: toRem(24);
+      background: $white;
+      border-radius: toRem(8);
+      .searchItemWrapper{
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: toRem(16);
+        justify-content: space-between;
+        height: 100%;
+      }
+      img{
+        border-radius: toRem(8);
+        object-fit: cover;
+      }
+      .searchItemContent{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(8);
+        p{
+          font-style: normal;
+          font-weight: 400;
+          font-size: toRem(16);
+          line-height: 1.5;
+          letter-spacing: -0.02em;
+          color: $dark-50;
+        }
+      }
+      .searchItemRatingLocation{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: toRem(8);
+        .searchItemRating,
+        .searchItemLocation{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(4);
+          p{
+            font-style: normal;
+            font-weight: 400;
+            font-size: toRem(16);
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            color: $dark-50;
+          }
+        }
+        span{
+          display: block;
+          position: relative;
+          border-radius: 100%;
+          background-color: $dark-50;
+          width: toRem(4);
+          height: toRem(4);
+        }
+      }
+      .searchItemLinks{
+        display: flex;
+        gap: toRem(8);
+        align-items: center;
+        color: $black;
+        font-weight: 500;
+      }
+      &:hover{
+        .searchItemContent{
+          h4{
+            color: $babyblue;
+          }
+        }
+        .searchItemLinks{
+          color: $babyblue;
+          .searchItemPathIcon{
+            stroke: $babyblue !important;
+          }
+        }
+      }
+    }
+  }
+}

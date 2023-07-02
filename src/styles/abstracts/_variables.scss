@@ -161,6 +161,8 @@ $grid-breakpoints: (
   md: 768px,
   lg: 992px,
   xl: 1200px,
+  xl-2: 1300px,
+  xl-3: 1400px,
   xxl: 1440px,
 );
 // scss-docs-end grid-breakpoints
@@ -175,6 +177,8 @@ $container-max-widths: (
   md: 760px,
   lg: 1000px,
   xl: 1180px,
+  xl-2: 1230px,
+  xl-3: 1280px,
   xxl: 1320px,
 );
 // scss-docs-end container-max-widths
