@@ -5,16 +5,13 @@
   min-height: toRem(870);
   .mainContainer{
     position: relative;
-    // width: 100%;
-    // max-width: 100%;
-    // padding-left: 80px;
-    // padding-right: 0;
     .mainRow{
       position: relative;
       .mainContentCol{
         position: relative;
         display: grid;
-        grid-template-columns: toRem(562) 1fr;
+        grid-template-columns: 1fr;
+        max-width: toRem(562);
         gap: toRem(40);
       }
     }
@@ -26,25 +23,24 @@
   right: 0;left: 0;top: 0;bottom: toRem(24);
   margin: auto;
   min-height: toRem(850);
-  width: 100%;
-  max-width: (map-get($grid-breakpoints, "xxl"));
+  width: 100vw;
   overflow: hidden !important;
   .mapsIframe{
     display: block;
     height: 100%;
+    width: calc( ( (100vw - ( map-get($container-max-widths, "xxl") - 40px )  ) / 2 ) + ( ( map-get($container-max-widths, "xxl") - 40px ) - 562px - 40px ) );
+    //( (100vw - ( map-get($container-max-widths, "xxl") - 40px )  ) / 2 )  === calculate margin right auto
+    // 100vw = example 1440px, 1440px - 1320px - 40px / 2 = margin right auto
+    // ditambah dengan ( ( map-get($container-max-widths, "xxl") - 40px ) - 562px - 40px ) ) === calculate sisa dari grid search list
+    // 1320px << container , 1320px - 40px - 562px - 40px = sisa dari grid didalam container
+
     overflow: hidden !important;
     margin-left: auto;
-    width: calc(100% - ( (map-get($container-max-widths, "xl-3")) - toRem(562) ));
     border: 1px solid $dark-20 !important;
     box-shadow: 2px 3px 32px 0px rgba(209, 211, 227, 0.32) !important;
+
     @include media-breakpoint-down(xxl) {
-      width: calc(100% - ( (map-get($container-max-widths, "xl-3")) - toRem(562) - toRem(40)));
-    }
-    @include media-breakpoint-down(xl-3) {
-      width: calc(100% - ( 1230px - 562px + 8px ));
-    }
-    @include media-breakpoint-down(xl-2) {
-      width: calc(100% - ( 1180px - 562px + 24px));
+      width: calc( ( (100vw - ( map-get($container-max-widths, "xl") - 40px )  ) / 2 ) + ( ( map-get($container-max-widths, "xl") - 40px ) - 562px - 40px ) );
     }
   }
 }

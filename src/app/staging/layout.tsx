@@ -11,11 +11,11 @@ interface IProps {
 const Layout = ({ children }: IProps) => {
   return (
     <>
-      <HeaderAdminBeforeLogin />
+      <Header />
         <main>
           {children}
         </main>
-      {/* <Footer /> */}
+      <Footer />
     </>
   )
 }

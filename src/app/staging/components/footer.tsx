@@ -50,7 +50,7 @@ const Footer = () => {
             </div>
           </Col>
           <Col xs={12} className={styles.footerFootCol}>
-            <p className={styles.footerCopyright}>Copyright © 2023 Kyue. All Rights Reserved</p>
+            <p className={styles.footerCopyright}>© 2023 Kyue. All Rights Reserved</p>
             <div className={styles.footerFootLink}>
               <Link href="#" className={styles.footLinkItem}>Privacy Policy</Link>
               <Link href="#" className={styles.footLinkItem}>Terms and Conditions</Link>
