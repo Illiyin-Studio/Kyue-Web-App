@@ -1,10 +1,11 @@
 'use client'
+import InnerLayout from './components/layout'
 import { Button, Container, Row, Col, Form } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
 
 import Slider from "react-slick";
-import "slick-carousel/slick/slick.css"; 
+import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import styles from './page.module.scss'
@@ -29,9 +30,9 @@ import salonFour from '@/assets/images/illustration/salon-4.png'
 import salonFive from '@/assets/images/illustration/salon-5.png'
 import salonSix from '@/assets/images/illustration/salon-6.png'
 
-function NextArrow(props:{
-  className?:string
-  onClick?:()=>void
+function NextArrow(props: {
+  className?: string
+  onClick?: () => void
 }) {
   const { className, onClick } = props;
   return (
@@ -43,16 +44,16 @@ function NextArrow(props:{
   );
 }
 
-function PrevArrow(props:{
-  className?:string
-  onClick?:()=>void
+function PrevArrow(props: {
+  className?: string
+  onClick?: () => void
 }) {
   const { className, onClick } = props;
   return (
     <div className={`${className} ${styles.slickArrow}`} onClick={onClick}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M15 19.5L7.5 12L15 4.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
-      </svg>    
+      </svg>
     </div>
   );
 }
@@ -81,33 +82,33 @@ const Page = () => {
     adaptiveHeight: true
   };
   return (
-    <>
+    <InnerLayout isAdmin={false} isLoggedIn={true}>
       {/* -- Start Of : Section Hero  -- */}
       <section className={styles.hero}>
         <div className={styles.heroBackground}>
         </div>
         <div className={styles.heroPattern}>
-          <Image className={styles.heroPatternSrc} src={heroPattern} priority={false} placeholder='empty' alt='' width={714.78} height={529}/>               
+          <Image className={styles.heroPatternSrc} src={heroPattern} priority={false} placeholder='empty' alt='' width={714.78} height={529} />
         </div>
         <div className={styles.heroIllustration}>
-          <Image className={styles.heroIllustrationSrc} src={heroIllustration} priority={false} placeholder='empty' alt='Hero Illustration' width={548.61} height={623.42}/>               
+          <Image className={styles.heroIllustrationSrc} src={heroIllustration} priority={false} placeholder='empty' alt='Hero Illustration' width={548.61} height={623.42} />
         </div>
         <Container className={styles.heroContainer}>
           <Row className={styles.heroRow}>
             <Col xs={12} className={styles.heroContentCol}>
               <h1 className={styles.heroTitle}>The Complete <span>booking solution</span>
-              <Image className={styles.heroTitlePattern} src={titlePattern} priority={false} placeholder='empty' alt='' width={488} height={14.97}/>               
+                <Image className={styles.heroTitlePattern} src={titlePattern} priority={false} placeholder='empty' alt='' width={488} height={14.97} />
               </h1>
               <p className={styles.heroDesc}>Find and book appointments for beauty, wellness & freelance services.</p>
               <form className={styles.heroForm}>
-                
+
                 <div className={styles.heroTextWrapper}>
                   <svg className={styles.heroTextIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M13.7031 13.7031L17.5 17.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                    <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M13.7031 13.7031L17.5 17.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
 
-                  <input className={styles.heroFormText} type="text" name="place" id="place" placeholder='What are you looking for?'/>
+                  <input className={styles.heroFormText} type="text" name="place" id="place" placeholder='What are you looking for?' />
                 </div>
                 <span></span>
                 <div className={styles.heroSelectWrapper}>
@@ -131,55 +132,55 @@ const Page = () => {
             <Col xs={12} className={styles.heroFeatureCol}>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <Image className={styles.featureItemIconSrc} src={iconHaircut} priority={false} placeholder='empty' alt='Icon' width={40} height={40}/>  
+                  <Image className={styles.featureItemIconSrc} src={iconHaircut} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
                 </div>
                 <p>Hair Cut</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <Image className={styles.featureItemIconSrc} src={iconNails} priority={false} placeholder='empty' alt='Icon' width={40} height={40}/>  
+                  <Image className={styles.featureItemIconSrc} src={iconNails} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
                 </div>
                 <p>Nails</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <Image className={styles.featureItemIconSrc} src={iconWaxing} priority={false} placeholder='empty' alt='Icon' width={40} height={40}/>  
+                  <Image className={styles.featureItemIconSrc} src={iconWaxing} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
                 </div>
                 <p>Waxing</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <Image className={styles.featureItemIconSrc} src={iconBeauty} priority={false} placeholder='empty' alt='Icon' width={40} height={40}/>  
+                  <Image className={styles.featureItemIconSrc} src={iconBeauty} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
                 </div>
                 <p>Beauty</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <Image className={styles.featureItemIconSrc} src={iconBarbershop} priority={false} placeholder='empty' alt='Icon' width={40} height={40}/>  
+                  <Image className={styles.featureItemIconSrc} src={iconBarbershop} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
                 </div>
                 <p>Barbershop</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <Image className={styles.featureItemIconSrc} src={iconEyebrows} priority={false} placeholder='empty' alt='Icon' width={40} height={40}/>  
+                  <Image className={styles.featureItemIconSrc} src={iconEyebrows} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
                 </div>
                 <p>Eyebrows</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <Image className={styles.featureItemIconSrc} src={iconMassage} priority={false} placeholder='empty' alt='Icon' width={40} height={40}/>  
+                  <Image className={styles.featureItemIconSrc} src={iconMassage} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
                 </div>
                 <p>Massage</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <Image className={styles.featureItemIconSrc} src={iconGym} priority={false} placeholder='empty' alt='Icon' width={40} height={40}/>  
+                  <Image className={styles.featureItemIconSrc} src={iconGym} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
                 </div>
                 <p>Gym</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <Image className={styles.featureItemIconSrc} src={iconMore} priority={false} placeholder='empty' alt='Icon' width={40} height={40}/>  
+                  <Image className={styles.featureItemIconSrc} src={iconMore} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
                 </div>
                 <p>More</p>
               </Link>
@@ -201,148 +202,148 @@ const Page = () => {
               <div className={styles.popularSlideWrapper}>
                 <Slider {...sliderPopular}>
                   <Link href="#" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210}/>       
+                    <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Nihala Beauty Salon</h4>
                       <p>16 Newgate Street, United Kingdom</p>
-                    </div>       
+                    </div>
                     <div className={styles.slideItemRatingLocation}>
                       <div className={styles.slideItemRating}>
-                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                        <p>5.0</p>          
+                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>5.0</p>
                       </div>
-                      <span></span> 
+                      <span></span>
                       <div className={styles.slideItemLocation}>
-                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                        <p>2.5 miles</p>                            
+                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>2.5 miles</p>
                       </div>
-                    </div>       
+                    </div>
                   </Link>
                   <Link href="#" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonTwo} priority={true} alt='' width={256} height={210}/>       
+                    <Image className={styles.popularSlideItemImg} src={salonTwo} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Buzzy Salon</h4>
                       <p>16 Newgate Street, United Kingdom</p>
-                    </div>       
+                    </div>
                     <div className={styles.slideItemRatingLocation}>
                       <div className={styles.slideItemRating}>
-                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                        <p>5.0</p>          
+                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>5.0</p>
                       </div>
-                      <span></span> 
+                      <span></span>
                       <div className={styles.slideItemLocation}>
-                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                        <p>2.5 miles</p>                            
+                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>2.5 miles</p>
                       </div>
-                    </div>       
+                    </div>
                   </Link>
                   <Link href="#" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonThree} priority={true} alt='' width={256} height={210}/>       
+                    <Image className={styles.popularSlideItemImg} src={salonThree} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Nails Art NYC</h4>
                       <p>16 Newgate Street, United Kingdom</p>
-                    </div>       
+                    </div>
                     <div className={styles.slideItemRatingLocation}>
                       <div className={styles.slideItemRating}>
-                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                        <p>5.0</p>          
+                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>5.0</p>
                       </div>
-                      <span></span> 
+                      <span></span>
                       <div className={styles.slideItemLocation}>
-                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                        <p>2.5 miles</p>                            
+                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>2.5 miles</p>
                       </div>
-                    </div>       
+                    </div>
                   </Link>
                   <Link href="#" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonFour} priority={true} alt='' width={256} height={210}/>       
+                    <Image className={styles.popularSlideItemImg} src={salonFour} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Gergous SPA</h4>
                       <p>16 Newgate Street, United Kingdom</p>
-                    </div>       
+                    </div>
                     <div className={styles.slideItemRatingLocation}>
                       <div className={styles.slideItemRating}>
-                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                        <p>5.0</p>          
+                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>5.0</p>
                       </div>
-                      <span></span> 
+                      <span></span>
                       <div className={styles.slideItemLocation}>
-                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                        <p>2.5 miles</p>                            
+                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>2.5 miles</p>
                       </div>
-                    </div>       
+                    </div>
                   </Link>
                   <Link href="#" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210}/>       
+                    <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Nihala Beauty Salon</h4>
                       <p>16 Newgate Street, United Kingdom</p>
-                    </div>       
+                    </div>
                     <div className={styles.slideItemRatingLocation}>
                       <div className={styles.slideItemRating}>
-                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                        <p>5.0</p>          
+                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>5.0</p>
                       </div>
-                      <span></span> 
+                      <span></span>
                       <div className={styles.slideItemLocation}>
-                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                        <p>2.5 miles</p>                            
+                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>2.5 miles</p>
                       </div>
-                    </div>       
+                    </div>
                   </Link>
                   <Link href="#" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonTwo} priority={true} alt='' width={256} height={210}/>       
+                    <Image className={styles.popularSlideItemImg} src={salonTwo} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Buzzy Salon</h4>
                       <p>16 Newgate Street, United Kingdom</p>
-                    </div>       
+                    </div>
                     <div className={styles.slideItemRatingLocation}>
                       <div className={styles.slideItemRating}>
-                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                        <p>5.0</p>          
+                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>5.0</p>
                       </div>
-                      <span></span> 
+                      <span></span>
                       <div className={styles.slideItemLocation}>
-                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                        <p>2.5 miles</p>                            
+                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>2.5 miles</p>
                       </div>
-                    </div>       
+                    </div>
                   </Link>
                   <Link href="#" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonThree} priority={true} alt='' width={256} height={210}/>       
+                    <Image className={styles.popularSlideItemImg} src={salonThree} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Nails Art NYC</h4>
                       <p>16 Newgate Street, United Kingdom</p>
-                    </div>       
+                    </div>
                     <div className={styles.slideItemRatingLocation}>
                       <div className={styles.slideItemRating}>
-                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                        <p>5.0</p>          
+                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>5.0</p>
                       </div>
-                      <span></span> 
+                      <span></span>
                       <div className={styles.slideItemLocation}>
-                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                        <p>2.5 miles</p>                            
+                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>2.5 miles</p>
                       </div>
-                    </div>       
+                    </div>
                   </Link>
                   <Link href="#" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonFour} priority={true} alt='' width={256} height={210}/>       
+                    <Image className={styles.popularSlideItemImg} src={salonFour} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Gergous SPA</h4>
                       <p>16 Newgate Street, United Kingdom</p>
-                    </div>       
+                    </div>
                     <div className={styles.slideItemRatingLocation}>
                       <div className={styles.slideItemRating}>
-                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                        <p>5.0</p>          
+                        <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>5.0</p>
                       </div>
-                      <span></span> 
+                      <span></span>
                       <div className={styles.slideItemLocation}>
-                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                        <p>2.5 miles</p>                            
+                        <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <p>2.5 miles</p>
                       </div>
-                    </div>       
+                    </div>
                   </Link>
                 </Slider>
               </div>
@@ -364,124 +365,124 @@ const Page = () => {
               <div className={styles.topRatedSlideWrapper}>
                 <Slider {...sliderTopRated}>
                   <Link href="#" className={styles.topRatedSlideItem}>
-                    <Image src={salonFive} priority={true} alt='' width={100} height={100}/> 
-                    <div className={styles.slideItemWrapper}>      
+                    <Image src={salonFive} priority={true} alt='' width={100} height={100} />
+                    <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
                         <h4>Nihala Beauty Salon</h4>
                         <p>16 Newgate Street, United Kingdom</p>
-                      </div>       
+                      </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                          <p>5.0</p>          
+                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>5.0</p>
                         </div>
-                        <span></span> 
+                        <span></span>
                         <div className={styles.slideItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                          <p>2.5 miles</p>                            
+                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>2.5 miles</p>
                         </div>
-                      </div>     
-                    </div>        
+                      </div>
+                    </div>
                   </Link>
                   <Link href="#" className={styles.topRatedSlideItem}>
-                    <Image src={salonOne} priority={true} alt='' width={100} height={100}/>   
-                    <div className={styles.slideItemWrapper}>     
+                    <Image src={salonOne} priority={true} alt='' width={100} height={100} />
+                    <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
                         <h4>Buzzy Salon</h4>
                         <p>16 Newgate Street, United Kingdom</p>
-                      </div>       
+                      </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                          <p>5.0</p>          
+                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>5.0</p>
                         </div>
-                        <span></span> 
+                        <span></span>
                         <div className={styles.slideItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                          <p>2.5 miles</p>                            
+                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>2.5 miles</p>
                         </div>
-                      </div>      
-                    </div>       
+                      </div>
+                    </div>
                   </Link>
                   <Link href="#" className={styles.topRatedSlideItem}>
-                    <Image src={salonSix} priority={true} alt='' width={100} height={100}/>       
-                    <div className={styles.slideItemWrapper}>     
+                    <Image src={salonSix} priority={true} alt='' width={100} height={100} />
+                    <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
                         <h4>Nails Art NYC</h4>
                         <p>16 Newgate Street, United Kingdom</p>
-                      </div>       
+                      </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                          <p>5.0</p>          
+                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>5.0</p>
                         </div>
-                        <span></span> 
+                        <span></span>
                         <div className={styles.slideItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                          <p>2.5 miles</p>                            
+                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>2.5 miles</p>
                         </div>
-                      </div>   
-                    </div>      
+                      </div>
+                    </div>
                   </Link>
                   <Link href="#" className={styles.topRatedSlideItem}>
-                    <Image src={salonFive} priority={true} alt='' width={100} height={100}/> 
-                    <div className={styles.slideItemWrapper}>      
+                    <Image src={salonFive} priority={true} alt='' width={100} height={100} />
+                    <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
                         <h4>Nihala Beauty Salon</h4>
                         <p>16 Newgate Street, United Kingdom</p>
-                      </div>       
+                      </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                          <p>5.0</p>          
+                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>5.0</p>
                         </div>
-                        <span></span> 
+                        <span></span>
                         <div className={styles.slideItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                          <p>2.5 miles</p>                            
+                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>2.5 miles</p>
                         </div>
-                      </div>     
-                    </div>        
+                      </div>
+                    </div>
                   </Link>
                   <Link href="#" className={styles.topRatedSlideItem}>
-                    <Image src={salonOne} priority={true} alt='' width={100} height={100}/>   
-                    <div className={styles.slideItemWrapper}>     
+                    <Image src={salonOne} priority={true} alt='' width={100} height={100} />
+                    <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
                         <h4>Buzzy Salon</h4>
                         <p>16 Newgate Street, United Kingdom</p>
-                      </div>       
+                      </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                          <p>5.0</p>          
+                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>5.0</p>
                         </div>
-                        <span></span> 
+                        <span></span>
                         <div className={styles.slideItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                          <p>2.5 miles</p>                            
+                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>2.5 miles</p>
                         </div>
-                      </div>      
-                    </div>       
+                      </div>
+                    </div>
                   </Link>
                   <Link href="#" className={styles.topRatedSlideItem}>
-                    <Image src={salonSix} priority={true} alt='' width={100} height={100}/>       
-                    <div className={styles.slideItemWrapper}>     
+                    <Image src={salonSix} priority={true} alt='' width={100} height={100} />
+                    <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
                         <h4>Nails Art NYC</h4>
                         <p>16 Newgate Street, United Kingdom</p>
-                      </div>       
+                      </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                          <p>5.0</p>          
+                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>5.0</p>
                         </div>
-                        <span></span> 
+                        <span></span>
                         <div className={styles.slideItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                          <p>2.5 miles</p>                            
+                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <p>2.5 miles</p>
                         </div>
-                      </div>   
-                    </div>      
+                      </div>
+                    </div>
                   </Link>
                 </Slider>
               </div>
@@ -501,76 +502,76 @@ const Page = () => {
               </div>
               <div className={styles.recentViewWrapper}>
                 <Link href="#" className={styles.recentViewItem}>
-                  <Image className={styles.recentViewItemImg} src={salonOne} priority={true} alt='' width={256} height={210}/>       
+                  <Image className={styles.recentViewItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
                   <div className={styles.ItemContent}>
                     <h4>Nihala Beauty Salon</h4>
                     <p>16 Newgate Street, United Kingdom</p>
-                  </div>       
+                  </div>
                   <div className={styles.ItemRatingLocation}>
                     <div className={styles.ItemRating}>
-                      <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                      <p>5.0</p>          
+                      <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <p>5.0</p>
                     </div>
-                    <span></span> 
+                    <span></span>
                     <div className={styles.ItemLocation}>
-                      <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                      <p>2.5 miles</p>                            
+                      <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <p>2.5 miles</p>
                     </div>
-                  </div>       
+                  </div>
                 </Link>
                 <Link href="#" className={styles.recentViewItem}>
-                  <Image className={styles.recentViewItemImg} src={salonTwo} priority={true} alt='' width={256} height={210}/>       
+                  <Image className={styles.recentViewItemImg} src={salonTwo} priority={true} alt='' width={256} height={210} />
                   <div className={styles.ItemContent}>
                     <h4>Buzzy Salon</h4>
                     <p>16 Newgate Street, United Kingdom</p>
-                  </div>       
+                  </div>
                   <div className={styles.ItemRatingLocation}>
                     <div className={styles.ItemRating}>
-                      <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                      <p>5.0</p>          
+                      <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <p>5.0</p>
                     </div>
-                    <span></span> 
+                    <span></span>
                     <div className={styles.ItemLocation}>
-                      <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                      <p>2.5 miles</p>                            
+                      <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <p>2.5 miles</p>
                     </div>
-                  </div>       
+                  </div>
                 </Link>
                 <Link href="#" className={styles.recentViewItem}>
-                  <Image className={styles.recentViewItemImg} src={salonThree} priority={true} alt='' width={256} height={210}/>       
+                  <Image className={styles.recentViewItemImg} src={salonThree} priority={true} alt='' width={256} height={210} />
                   <div className={styles.ItemContent}>
                     <h4>Nails Art NYC</h4>
                     <p>16 Newgate Street, United Kingdom</p>
-                  </div>       
+                  </div>
                   <div className={styles.ItemRatingLocation}>
                     <div className={styles.ItemRating}>
-                      <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                      <p>5.0</p>          
+                      <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <p>5.0</p>
                     </div>
-                    <span></span> 
+                    <span></span>
                     <div className={styles.ItemLocation}>
-                      <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                      <p>2.5 miles</p>                            
+                      <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <p>2.5 miles</p>
                     </div>
-                  </div>       
+                  </div>
                 </Link>
                 <Link href="#" className={styles.recentViewItem}>
-                  <Image className={styles.recentViewItemImg} src={salonFour} priority={true} alt='' width={256} height={210}/>       
+                  <Image className={styles.recentViewItemImg} src={salonFour} priority={true} alt='' width={256} height={210} />
                   <div className={styles.ItemContent}>
                     <h4>Gergous SPA</h4>
                     <p>16 Newgate Street, United Kingdom</p>
-                  </div>       
+                  </div>
                   <div className={styles.ItemRatingLocation}>
                     <div className={styles.ItemRating}>
-                      <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                      <p>5.0</p>          
+                      <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <p>5.0</p>
                     </div>
-                    <span></span> 
+                    <span></span>
                     <div className={styles.ItemLocation}>
-                      <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                      <p>2.5 miles</p>                            
+                      <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <p>2.5 miles</p>
                     </div>
-                  </div>       
+                  </div>
                 </Link>
               </div>
             </Col>
@@ -578,7 +579,7 @@ const Page = () => {
         </Container>
       </section>
       {/* -- End Of : Section RecentView  -- */}
-    </>
+    </InnerLayout>
   )
 }
 

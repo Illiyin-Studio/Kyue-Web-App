@@ -1,46 +1,59 @@
-.header{
+.header {
   position: relative;
   z-index: 100;
-  &.headerAdmin{
+
+  &.headerAdmin {
     background: $white;
   }
-  .headerContainer{
+
+  .headerContainer {
     padding-top: toRem(24);
     padding-bottom: toRem(24);
-    .headerImageCol{
-      .headerImageWrapper{
+
+    .headerRow {
+      align-items: center;
+    }
+
+    .headerImageCol {
+      .headerImageWrapper {
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        &:hover{
+
+        &:hover {
           opacity: .8;
         }
       }
     }
-    .headerButtonCol{
-      .headerButtonWrapper{
+
+    .headerButtonCol {
+      .headerButtonWrapper {
         display: flex;
         align-items: center;
         justify-content: flex-end;
         gap: toRem(16);
       }
     }
-    .headerMenuCol{
-      .headerMenuWrapper{
+
+    .headerMenuCol {
+      .headerMenuWrapper {
         display: flex;
         align-items: center;
         justify-content: flex-end;
         gap: toRem(32);
-        .headerMenuItem{
+
+        .headerMenuItem {
           display: flex;
           flex-direction: row;
           align-items: flex-start;
           gap: toRem(8);
           color: $dark;
-          &:hover{
+
+          &:hover {
             opacity: .8;
           }
-          span{          
+
+          span {
             font-weight: 500;
             font-size: toRem(18);
             line-height: 1.222;

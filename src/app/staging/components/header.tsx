@@ -6,23 +6,72 @@ import Link from 'next/link'
 
 import styles from './header.module.scss'
 import logoKyue from '@/assets/images/logo-kyue-small.png'
+import iconDate from '@/assets/images/icons/icon-date.svg'
+import iconSaved from '@/assets/images/icons/icon-saved.svg'
+import iconMessage from '@/assets/images/icons/icon-message.svg'
+import iconAccount from '@/assets/images/icons/icon-account.svg'
 
-const Header = () => {
+interface HeaderProps {
+  isAdmin?: boolean
+  isLoggedIn?: boolean
+}
+
+const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${isAdmin && styles.headerAdmin}`}>
       <Container className={styles.headerContainer}>
         <Row className={styles.headerRow}>
           <Col xs={6} className={styles.headerImageCol}>
             <Link href="/staging" className={styles.headerImageWrapper}>
-              <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48}/>              
+              <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
           </Col>
-          <Col xs={6} className={styles.headerButtonCol}>
-            <div className={styles.headerButtonWrapper}>
-              <Button variant="link" className={styles.buttonLink}>Login</Button>
-              <Button variant="dark" className={styles.buttonDark}>Create Account</Button>
-            </div>
-          </Col>
+          {isLoggedIn ? (
+            <>
+              {isAdmin ? (
+                <>
+                  {/* TODO: This for loggedin admin. Add nav menu here. */}
+                </>
+              ) : (
+                <Col xs={6} className={styles.headerMenuCol}>
+                  <div className={styles.headerMenuWrapper}>
+                    <Link href="/#" className={styles.headerMenuItem}>
+                      <Image src={iconDate} placeholder='empty' alt='' width={24} height={24} />
+                      <span>My Bookings</span>
+                    </Link>
+                    <Link href="/#" className={styles.headerMenuItem}>
+                      <Image src={iconSaved} placeholder='empty' alt='' width={24} height={24} />
+                      <span>Saved</span>
+                    </Link>
+                    <Link href="/#" className={styles.headerMenuItem}>
+                      <Image src={iconMessage} placeholder='empty' alt='' width={24} height={24} />
+                      <span>Messages</span>
+                    </Link>
+                    <Link href="/#" className={styles.headerMenuItem}>
+                      <Image src={iconAccount} placeholder='empty' alt='' width={24} height={24} />
+                      <span>Account</span>
+                    </Link>
+                  </div>
+                </Col>
+              )}
+            </>
+          ) : (
+            <Col xs={6} className={styles.headerButtonCol}>
+              <div className={styles.headerButtonWrapper}>
+                {isAdmin ? (
+                  <>
+                    <Button variant="link" className={styles.buttonLink}>Sign In</Button>
+                    <Button variant="dark" className={styles.buttonDark}>Sign Up</Button>
+                  </>
+                ) : (
+                  <>
+                    <Button variant="link" className={styles.buttonLink}>Login</Button>
+                    <Button variant="dark" className={styles.buttonDark}>Create Account</Button>
+                  </>
+                )}
+              </div>
+            </Col>
+          )}
         </Row>
       </Container>
     </header>
