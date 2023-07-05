@@ -1,23 +1,11 @@
-import React, { Component } from 'react'
-import Header from './components/header'
-import HeaderLoggedIn from './components/headerLoggedIn'
-import HeaderAdminBeforeLogin from './components/headerAdminBeforeLogin'
-import Footer from './components/footer'
+import React from 'react'
 
 interface IProps {
   children: React.ReactNode
 }
 
 const Layout = ({ children }: IProps) => {
-  return (
-    <>
-      <Header />
-        <main>
-          {children}
-        </main>
-      <Footer />
-    </>
-  )
+  return children
 }
 
 export default Layout

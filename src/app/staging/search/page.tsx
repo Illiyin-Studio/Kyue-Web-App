@@ -15,7 +15,7 @@ import salonSix from '@/assets/images/illustration/salon-6.png'
 
 const Page = () => {
   return (
-    <>
+    <InnerLayout isAdmin={false} isLoggedIn={true}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
         <Container className={styles.mainContainer}>
@@ -164,7 +164,7 @@ const Page = () => {
 
       </section>
       {/* -- End Of : Section Main  -- */}
-    </>
+    </InnerLayout>
   )
 }
 
