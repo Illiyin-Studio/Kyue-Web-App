@@ -7,6 +7,26 @@
   color: $headings-color;
 }
 
+html,
+body{
+  scrollbar-color: $babyblue $white;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+  &::-webkit-scrollbar {
+    width: 6px;
+    background-color: $white;
+  }
+  &::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px $white;
+    background-color: #F5F5F5;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: $babyblue;
+    border: 2px solid $white;
+  }
+}
+
 body {
   letter-spacing: -0.02em;
 }
@@ -83,4 +103,15 @@ h6 {
   &:hover{
     color: rgba($dark, .8);
   }
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+input[type=number] {
+    -moz-appearance:textfield; /* Firefox */
 }
