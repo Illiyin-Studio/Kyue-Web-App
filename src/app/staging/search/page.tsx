@@ -313,7 +313,7 @@ const Page = () => {
                   </div>
                 </div>
                 <div className={`${styles.searchMain} ${isMapVisible ? styles.mapsView : styles.listView}`}>
-                  <Link href="#" className={styles.searchItem}>
+                  <div className={styles.searchItem}>
                       <Image className={styles.searchItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150}/> 
                       <div className={styles.searchItemWrapper}>      
                         <div className={styles.searchItemContent}>
@@ -339,8 +339,8 @@ const Page = () => {
                           </svg>
                         </Link>
                       </div>        
-                  </Link>
-                  <Link href="#" className={styles.searchItem}>
+                  </div>
+                  <div className={styles.searchItem}>
                     <Image className={styles.searchItemThumbnails} src={salonOne} priority={true} alt='' width={150} height={150}/>   
                     <div className={styles.searchItemWrapper}>     
                       <div className={styles.searchItemContent}>
@@ -366,8 +366,8 @@ const Page = () => {
                         </svg>
                       </Link>
                     </div>       
-                  </Link>
-                  <Link href="#" className={styles.searchItem}>
+                  </div>
+                  <div className={styles.searchItem}>
                     <Image className={styles.searchItemThumbnails} src={salonSix} priority={true} alt='' width={150} height={150}/>       
                     <div className={styles.searchItemWrapper}>     
                       <div className={styles.searchItemContent}>
@@ -393,8 +393,8 @@ const Page = () => {
                         </svg>
                       </Link>
                     </div>      
-                  </Link>
-                  <Link href="#" className={styles.searchItem}>
+                  </div>
+                  <div className={styles.searchItem}>
                     <Image className={styles.searchItemThumbnails} src={salonFour} priority={true} alt='' width={150} height={150}/>       
                     <div className={styles.searchItemWrapper}>     
                       <div className={styles.searchItemContent}>
@@ -420,8 +420,8 @@ const Page = () => {
                         </svg>
                       </Link>
                     </div>      
-                  </Link>
-                  <Link href="#" className={styles.searchItem}>
+                  </div>
+                  <div className={styles.searchItem}>
                       <Image className={styles.searchItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150}/> 
                       <div className={styles.searchItemWrapper}>      
                         <div className={styles.searchItemContent}>
@@ -447,8 +447,8 @@ const Page = () => {
                           </svg>
                         </Link>
                       </div>        
-                  </Link>
-                  <Link href="#" className={styles.searchItem}>
+                  </div>
+                  <div className={styles.searchItem}>
                     <Image className={styles.searchItemThumbnails} src={salonOne} priority={true} alt='' width={150} height={150}/>   
                     <div className={styles.searchItemWrapper}>     
                       <div className={styles.searchItemContent}>
@@ -474,8 +474,8 @@ const Page = () => {
                         </svg>
                       </Link>
                     </div>       
-                  </Link>
-                  <Link href="#" className={styles.searchItem}>
+                  </div>
+                  <div className={styles.searchItem}>
                     <Image className={styles.searchItemThumbnails} src={salonSix} priority={true} alt='' width={150} height={150}/>       
                     <div className={styles.searchItemWrapper}>     
                       <div className={styles.searchItemContent}>
@@ -501,8 +501,8 @@ const Page = () => {
                         </svg>
                       </Link>
                     </div>      
-                  </Link>
-                  <Link href="#" className={styles.searchItem}>
+                  </div>
+                  <div className={styles.searchItem}>
                     <Image className={styles.searchItemThumbnails} src={salonFour} priority={true} alt='' width={150} height={150}/>       
                     <div className={styles.searchItemWrapper}>     
                       <div className={styles.searchItemContent}>
@@ -528,7 +528,7 @@ const Page = () => {
                         </svg>
                       </Link>
                     </div>      
-                  </Link>
+                  </div>
                 </div>
               </div>
               {/* -- End Of : Section Search  -- */}

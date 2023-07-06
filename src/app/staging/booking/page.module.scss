@@ -1,0 +1,36 @@
+//main section
+.main{
+  position: relative;
+  padding: toRem(32) 0 toRem(64);
+  overflow-x: hidden;
+  .mainContainer{
+    position: relative;
+    .mainRow{
+      position: relative;
+      .mainContentCol{
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(32);
+      }
+    }
+  }
+}
+
+//Featured Image Section
+.featuredImage{
+  display: grid;
+  grid-template-columns: 1fr toRem(405);
+  grid-auto-rows: toRem(244);
+  gap: toRem(32);
+  .featuredImageSrc{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: toRem(12);
+  }
+  .featuredImageMain{
+    grid-column: 1/2;
+    grid-row: 1/3;
+  }
+}

@@ -572,6 +572,7 @@
       gap: toRem(24);
       background: $white;
       border-radius: toRem(8);
+      cursor: pointer;
       .searchItemWrapper{
         display: flex !important;
         flex-direction: column;

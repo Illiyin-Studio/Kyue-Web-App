@@ -25,6 +25,8 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
             <Link href="/staging" className={styles.headerImageWrapper}>
               <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
+            <span className={styles.divider}></span>
+            <Button href="#" variant="outline-warning" className={`${styles.btnListBusiness} ${styles.buttonWarning}`}>List Your Business</Button>
           </Col>
           {isLoggedIn ? (
             <>
@@ -60,13 +62,13 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
               <div className={styles.headerButtonWrapper}>
                 {isAdmin ? (
                   <>
-                    <Button variant="link" className={styles.buttonLink}>Sign In</Button>
-                    <Button variant="dark" className={styles.buttonDark}>Sign Up</Button>
+                    <Button href="#" variant="link" className={styles.buttonLink}>Sign In</Button>
+                    <Button href="#" variant="dark" className={styles.buttonDark}>Sign Up</Button>
                   </>
                 ) : (
                   <>
-                    <Button variant="link" className={styles.buttonLink}>Login</Button>
-                    <Button variant="dark" className={styles.buttonDark}>Create Account</Button>
+                    <Button href="#" variant="link" className={styles.buttonLink}>Login</Button>
+                    <Button href="#" variant="dark" className={styles.buttonDark}>Create Account</Button>
                   </>
                 )}
               </div>
