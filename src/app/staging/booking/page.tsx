@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import InnerLayout from '../components/layout'
-import { Button, Container, Row, Col, Form, InputGroup } from 'react-bootstrap'
+import { Button, Container, Row, Col, Tab, Tabs } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -150,8 +150,48 @@ const Page = () => {
                 </div>
                 <div className={styles.bookingServices}>
                   <p className={styles.bookingServicesTitle}>Our Service</p>
-                  <div className={styles.bookingServicesGroup}>
-
+                  <div className={`${styles.bookingServicesTabsWrapper} ${'kyueNavTab'}`}>
+                    <Tabs defaultActiveKey="all" id="ourServices" className={styles.bookingServicesTabs}>
+                      <Tab eventKey="all" title="All">
+                        <div className={styles.bookingServicesTabsItem}>
+                          <div className={styles.bookingServicesLeft}>
+                            <p className={styles.bookingServicesName}>Blow Dry</p>
+                            <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
+                          </div>
+                          <div className={styles.bookingServicesRight}>
+                            <div className={styles.bookingServicesPriceWrapper}>
+                              <p className={styles.bookingServicesPrice}>£45.00</p>
+                            </div>
+                            <Button href="#" className={styles.bookingServicesSelectBtn}>Select</Button>
+                          </div>
+                        </div>
+                        <div className={styles.bookingServicesTabsItem}>
+                          <div className={styles.bookingServicesLeft}>
+                            <p className={styles.bookingServicesName}>Hair cut</p>
+                            <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
+                          </div>
+                          <div className={styles.bookingServicesRight}>
+                            <div className={styles.bookingServicesPriceWrapper}>
+                              <p className={styles.bookingServicesPrice}>£45.00</p>
+                              <p className={styles.bookingServicesDiscount}>-£12.00</p>
+                            </div>
+                            <Button href="#" className={styles.bookingServicesSelectBtn}>Select</Button>
+                          </div>
+                        </div>
+                      </Tab>
+                      <Tab eventKey="haircut" title="Haircut">
+                        Tab content for Haircut
+                      </Tab>
+                      <Tab eventKey="facial" title="Facial">
+                        Tab content for Facial
+                      </Tab>
+                      <Tab eventKey="nail" title="Nail">
+                        Tab content for Nail
+                      </Tab>
+                      <Tab eventKey="cosmetologist" title="Cosmetologist">
+                        Tab content for Cosmetologist
+                      </Tab>
+                    </Tabs>
                   </div>
                 </div>
               </div>

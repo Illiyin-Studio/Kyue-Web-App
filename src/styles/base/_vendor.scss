@@ -1,3 +1,4 @@
+//SLICK SLICK SLICK SLICK SLICK SLICK SLICK SLICK SLICK 
 .slick-slider{
   /* the slides */
   box-sizing: border-box;
@@ -69,4 +70,32 @@
     }
   }
 
+}
+
+//Bootstrap Tabs
+.kyueNavTab{
+  .nav{
+    .nav-item{
+      .nav-link{
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $dark;
+        line-height: $line-height-125;
+        &.active{
+          background-color: $babyblue;
+          color: $white;
+        }
+      }
+    }
+  }
+  .tab-content{
+    width: 100%;
+    .tab-pane{
+      &.active{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(24);
+      }
+    }
+  }
 }
