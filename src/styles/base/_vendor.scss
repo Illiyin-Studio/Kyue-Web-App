@@ -99,3 +99,22 @@
     }
   }
 }
+
+//Icons
+.iconStar{
+  &--orange{
+    path{
+      fill: $orange !important;
+    }
+  }
+  &--dark-20{
+    path{
+      fill: $dark-20 !important;
+    }
+  }
+  &--dark-50{
+    path{
+      fill: $dark-50 !important;
+    }
+  }
+}

@@ -16,10 +16,20 @@ import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png'
 import bookingStaffTwo from '@/assets/images/illustration/booking-staff-2.png'
 import bookingStaffThree from '@/assets/images/illustration/booking-staff-3.png'
 import bookingStaffFour from '@/assets/images/illustration/booking-staff-4.png'
+import bookingReviewOne from '@/assets/images/illustration/booking-review-1.png'
+import bookingReviewTwo from '@/assets/images/illustration/booking-review-2.png'
+import bookingReviewThree from '@/assets/images/illustration/booking-review-3.png'
 
 const Page = () => {
+
+  const [readMore, setReadMore] = React.useState(false);
+  const toggleReadMore = () => {
+    setReadMore(!readMore);
+  };
+
+
   return (
-    <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
+    <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={false}>
     {/* -- Start Of : Section Main  -- */}
     <section className={styles.main}>
       <Container className={styles.mainContainer}>
@@ -36,6 +46,7 @@ const Page = () => {
               <Link className={styles.featuredImageSub} href="#">
                 <Image className={styles.featuredImageSrc} src={featuredImageThree} alt=''/>   
               </Link>
+              <span className={styles.featuredImageCount}>1/14</span>
             </div>
             {/* -- End Of : Section Featured Image  -- */}
             {/* -- Start Of : Section Content  -- */}
@@ -194,10 +205,161 @@ const Page = () => {
                     </Tabs>
                   </div>
                 </div>
+                <div className={styles.bookingReview}>
+                  <p className={styles.bookingReviewTitle}>Reviews</p>
+                  <div className={styles.bookingReviewGroup}>      
+                    <div className={styles.bookingReviewItem}>
+                      <div className={styles.reviewProfile}>
+                        <Image className={styles.reviewProfileSrc} src={bookingReviewOne} alt=''/>  
+                      </div>
+                      <div className={styles.reviewContent}>
+                        <div className={styles.reviewHeader}>
+                          <div className={styles.reviewNameRating}>
+                            <p className={styles.reviewName}>Jennie Whang</p>
+                            <div className={styles.reviewRating}>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--dark-20" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+
+                            </div>
+                          </div>
+                          <div className={styles.reviewDates}>
+                            <p className={styles.reviewDatesText}>2 days ago</p>
+                          </div>
+                        </div>
+                        <div className={styles.reviewDetail}>
+                          <p className={styles.reviewDetailText}>The place was clean, great serivce, stall are friendly. I will certainly recommend to my friends and visit again! ;)</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className={styles.divider}></div>    
+                    <div className={styles.bookingReviewItem}>
+                      <div className={styles.reviewProfile}>
+                        <Image className={styles.reviewProfileSrc} src={bookingReviewTwo} alt=''/>  
+                      </div>
+                      <div className={styles.reviewContent}>
+                        <div className={styles.reviewHeader}>
+                          <div className={styles.reviewNameRating}>
+                            <p className={styles.reviewName}>Mandy Pierce</p>
+                            <div className={styles.reviewRating}>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--dark-20" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+
+                            </div>
+                          </div>
+                          <div className={styles.reviewDates}>
+                            <p className={styles.reviewDatesText}>2 days ago</p>
+                          </div>
+                        </div>
+                        <div className={styles.reviewDetail}>
+                          <p className={styles.reviewDetailText}>The price seemed decent. I paid 488 for 1 year package of lash lift and semi permanent mascara.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className={styles.divider}></div> 
+                    <div className={styles.bookingReviewItem}>
+                      <div className={styles.reviewProfile}>
+                        <Image className={styles.reviewProfileSrc} src={bookingReviewThree} alt=''/>  
+                      </div>
+                      <div className={styles.reviewContent}>
+                        <div className={styles.reviewHeader}>
+                          <div className={styles.reviewNameRating}>
+                            <p className={styles.reviewName}>Clayton Bridges</p>
+                            <div className={styles.reviewRating}>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--orange" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+                              <svg className="iconStar iconStar--dark-50" xmlns="http://www.w3.org/2000/svg" width={12} height={12} viewBox="0 0 12 12" fill="none">
+                                <path d="M8.95944 7.16C8.82994 7.2855 8.77044 7.467 8.79994 7.645L9.24444 10.105C9.28194 10.3135 9.19394 10.5245 9.01944 10.645C8.84844 10.77 8.62094 10.785 8.43444 10.685L6.21994 9.53C6.14294 9.489 6.05744 9.467 5.96994 9.4645H5.83444C5.78744 9.4715 5.74144 9.4865 5.69944 9.5095L3.48444 10.67C3.37494 10.725 3.25094 10.7445 3.12944 10.725C2.83344 10.669 2.63594 10.387 2.68444 10.0895L3.12944 7.6295C3.15894 7.45 3.09944 7.2675 2.96994 7.14L1.16444 5.39C1.01344 5.2435 0.960938 5.0235 1.02994 4.825C1.09694 4.627 1.26794 4.4825 1.47444 4.45L3.95944 4.0895C4.14844 4.07 4.31444 3.955 4.39944 3.785L5.49444 1.54C5.52044 1.49 5.55394 1.444 5.59444 1.405L5.63944 1.37C5.66294 1.344 5.68994 1.3225 5.71994 1.305L5.77444 1.285L5.85944 1.25H6.06994C6.25794 1.2695 6.42344 1.382 6.50994 1.55L7.61944 3.785C7.69944 3.9485 7.85494 4.062 8.03444 4.0895L10.5194 4.45C10.7294 4.48 10.9049 4.625 10.9744 4.825C11.0399 5.0255 10.9834 5.2455 10.8294 5.39L8.95944 7.16Z"/>
+                              </svg>
+
+                            </div>
+                          </div>
+                          <div className={styles.reviewDates}>
+                            <p className={styles.reviewDatesText}>2 days ago</p>
+                          </div>
+                        </div>
+                        <div className={styles.reviewDetail}>
+                          <p className={`${styles.reviewDetailText}`}>I made my appointment on the day but was late due to work. But Kylie accommodated to me and was very courteous{readMore ? '' : '...'}  {readMore && <span> Additional text goes here Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum congue tempus massa, tempor suscipit mi laoreet id. Suspendisse mi arcu, ultricies ac tempor a, maximus nec enim. In facilisis ullamcorper ligula dapibus lobortis. Aliquam erat volutpat. Suspendisse tortor arcu, sagittis ut tellus vel, pharetra pellentesque tellus.</span>} <span onClick={toggleReadMore} className={styles.reviewDetailReadMore}>{readMore ? 'Read Less' : 'Read More'} </span></p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className={styles.divider}></div>
+                    <Link href="#" className={styles.showMore}>Show More</Link>
+                  </div>
+                </div>
               </div>
               <div className={styles.bookingSubs}>
                 <div className={styles.bookingHours}>
-                  <p className={styles.bookingHoursTitle}>Opening Hours</p>
+                  <div className={styles.bookingHoursContent}>
+                    <p className={styles.bookingHoursTitle}>Opening Hours</p>
+                    <div className={styles.bookingHoursGroup}>
+                      <div className={`${styles.bookingHoursItem}`}>
+                        <div className={styles.bookingHoursItemName}>Mon</div>
+                        <div className={styles.bookingHoursItemValue}>12.00 - 16.00</div>
+                      </div>
+                      <div className={`${styles.bookingHoursItem}`}>
+                        <div className={styles.bookingHoursItemName}>Tue</div>
+                        <div className={styles.bookingHoursItemValue}>12.00 - 16.00</div>
+                      </div>
+                      <div className={`${styles.bookingHoursItem}`}>
+                        <div className={styles.bookingHoursItemName}>Wed</div>
+                        <div className={styles.bookingHoursItemValue}>12.00 - 16.00</div>
+                      </div>
+                      <div className={`${styles.bookingHoursItem}`}>
+                        <div className={styles.bookingHoursItemName}>Thu</div>
+                        <div className={styles.bookingHoursItemValue}>12.00 - 16.00</div>
+                      </div>
+                      <div className={`${styles.bookingHoursItem}`}>
+                        <div className={styles.bookingHoursItemName}>Fri</div>
+                        <div className={styles.bookingHoursItemValue}>12.00 - 16.00</div>
+                      </div>
+                      <div className={`${styles.bookingHoursItem} ${styles.offDay}`}>
+                        <div className={styles.bookingHoursItemName}>Sat</div>
+                        <div className={styles.bookingHoursItemValue}>Closed</div>
+                      </div>
+                      <div className={`${styles.bookingHoursItem} ${styles.offDay}`}>
+                        <div className={styles.bookingHoursItemName}>Sun</div>
+                        <div className={styles.bookingHoursItemValue}>Closed</div>
+                      </div>
+                    </div>
+                    <div className={styles.divider}></div>
+                    <Button href="#" variant="primary" className={`${styles.bookingHoursSubmit} ${styles.disabled}`}>Book Now</Button>
+                  </div>
                 </div>
               </div>
             </div>
