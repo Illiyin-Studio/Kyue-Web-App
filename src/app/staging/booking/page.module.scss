@@ -562,5 +562,21 @@
         line-height: $line-height-125;
       }
     }
+    .modalSliderClose{
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      margin-left: auto;
+      display: flex;
+      &:hover{
+        svg{
+          path{
+            stroke: $red;
+          }
+        }
+      }
+    }
   }
 }

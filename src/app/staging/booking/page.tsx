@@ -26,18 +26,37 @@ import bookingReviewThree from '@/assets/images/illustration/booking-review-3.pn
 
 const Page = () => {
 
+  //for readmore state
   const [readMore, setReadMore] = React.useState(false);
   const toggleReadMore = () => {
     setReadMore(!readMore);
   };
 
+  //for modal and image state
   const [modalOpen, setModalOpen] = useState(false);
   const [clickedImageIndex, setClickedImageIndex] = useState(0);
 
+  //for slider 
   const sliderRef = useRef(null);
   const [sliderInitialized, setSliderInitialized] = useState(false);
   const navSliderRef = useRef(null);
+  
+  //set value for current slide in the featured image pop up
+  const [activeSlide, setActiveSlide] = useState(0);
+  const handleSlideChange = (currentSlide, nextSlide) => {
+    setActiveSlide(nextSlide);
+  };
 
+  //set value for total slide in the featured image pop up
+  const [totalSlides, setTotalSlides] = useState(0);
+  const sliderChildren = sliderRef.current && sliderRef.current.props.children;
+
+  useEffect(() => {
+    const slideCount = sliderChildren && sliderChildren.length;
+    setTotalSlides(slideCount || totalSlides);
+  }, [sliderChildren]);
+
+  //for open and close modal
   const openModal = (index) => {
     setModalOpen(true);
     setClickedImageIndex(index);
@@ -46,6 +65,7 @@ const Page = () => {
     setModalOpen(false);
   };
 
+  //for close the modal when click outside wrapper
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (!event.target.closest(`.${styles.modalSliderWrapper}`)) {
@@ -62,6 +82,7 @@ const Page = () => {
     };
   }, [modalOpen]);
 
+  //function for open the slide based on clicked images
   useEffect(() => {
     if (modalOpen && !sliderInitialized) {
       setSliderInitialized(true);
@@ -72,6 +93,7 @@ const Page = () => {
     }
   }, [modalOpen, sliderInitialized]);
 
+  //settings for main slider
   const modalSliderSettings = {
     infinite: true,
     slidesToShow: 1,
@@ -80,7 +102,8 @@ const Page = () => {
     fade: true,
     asNavFor: navSliderRef.current,
   };
-
+  
+  //settings for nav slider
   const navSliderSettings = {
     slidesToShow: 3,
     slidesToScroll: 1,
@@ -101,11 +124,14 @@ const Page = () => {
       {modalOpen && sliderInitialized && (
         <div className={`${styles.modalSliderImage} ${"sliderPopup"}`}>
           <div className={`${styles.modalSliderWrapper}`}>
-            <button className="close-button" onClick={closeModal}>
-              Close
+            <button className={styles.modalSliderClose} onClick={closeModal}>
+            <svg xmlns="http://www.w3.org/2000/svg" width={24} height={25} viewBox="0 0 24 25" fill="none">
+              <path d="M18.75 5.75L5.25 19.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M18.75 19.25L5.25 5.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             </button>
             <div className={`${styles.modalSliderMain} ${"sliderPopupMain"}`}>
-              <Slider className={styles.MainSlider} ref={sliderRef} {...modalSliderSettings}>
+              <Slider className={styles.MainSlider} ref={sliderRef} {...modalSliderSettings} beforeChange={handleSlideChange}>
                 <div>
                   <Image src={featuredImageOne} alt=''/>
                 </div>
@@ -117,7 +143,7 @@ const Page = () => {
                 </div>
                 {/* Add more images here */}
               </Slider>
-              <span className={styles.modalSliderMainCount}>1/3</span>
+              <span className={styles.modalSliderMainCount}>{activeSlide + 1}/{totalSlides}</span>
             </div>
             <div className={`${styles.modalSliderNav} ${"sliderPopupNav"}`}>
               <Slider className={styles.NavSlider} ref={navSliderRef} {...navSliderSettings}>
@@ -151,7 +177,7 @@ const Page = () => {
               <Link className={styles.featuredImageSub} href="#">
                 <Image className={styles.featuredImageSrc} src={featuredImageThree} onClick={() => openModal(2)} alt=''/>   
               </Link>
-              <span className={styles.featuredImageCount}>1/14</span>
+              <span className={styles.featuredImageCount}>{activeSlide + 1}/{totalSlides}</span>
             </div>
             {/* -- End Of : Section Featured Image  -- */}
             {/* -- Start Of : Section Content  -- */}
