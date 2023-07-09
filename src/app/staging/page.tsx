@@ -84,6 +84,7 @@ const Page = () => {
   const sliderPopular = {
     arrows: true,
     infinite: true,
+    lazyLoad: true,
     speed: 500,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
@@ -106,6 +107,7 @@ const Page = () => {
   const sliderTopRated = {
     arrows: true,
     infinite: true,
+    lazyLoad: true,
     speed: 500,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
@@ -373,7 +375,7 @@ const Page = () => {
                 <h3 className={styles.popularTitle}>Popular Near You</h3>
                 <Link href="/staging" className={styles.popularViewAll}>View All</Link>
               </div>
-              <div className={styles.popularSlideWrapper}>
+              <div className={`${"slickHomepage"} ${styles.popularSlideWrapper}`}>
                 <Slider {...sliderPopular}>
                   <Link href="#" className={styles.popularSlideItem}>
                     <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
@@ -536,7 +538,7 @@ const Page = () => {
                 <h3 className={styles.topRatedTitle}>Top Rated</h3>
                 <Link href="/staging" className={styles.topRatedViewAll}>View All</Link>
               </div>
-              <div className={styles.topRatedSlideWrapper}>
+              <div className={`${"slickHomepage"} ${styles.topRatedSlideWrapper}`}>
                 <Slider {...sliderTopRated}>
                   <Link href="#" className={styles.topRatedSlideItem}>
                     <Image src={salonFive} priority={true} alt='' width={100} height={100} />

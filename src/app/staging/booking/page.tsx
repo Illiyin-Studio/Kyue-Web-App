@@ -1,10 +1,14 @@
 'use client'
 
-import React, { useState } from "react"
+import React, { useState, useEffect, useRef } from "react"
 import InnerLayout from '../components/layout'
 import { Button, Container, Row, Col, Tab, Tabs } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
+
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 import styles from './page.module.scss'
 import featuredImageOne from '@/assets/images/illustration/booking-featured-image-1.png'
@@ -27,24 +31,125 @@ const Page = () => {
     setReadMore(!readMore);
   };
 
+  const [modalOpen, setModalOpen] = useState(false);
+  const [clickedImageIndex, setClickedImageIndex] = useState(0);
+
+  const sliderRef = useRef(null);
+  const [sliderInitialized, setSliderInitialized] = useState(false);
+  const navSliderRef = useRef(null);
+
+  const openModal = (index) => {
+    setModalOpen(true);
+    setClickedImageIndex(index);
+  };
+  const closeModal = () => {
+    setModalOpen(false);
+  };
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (!event.target.closest(`.${styles.modalSliderWrapper}`)) {
+        closeModal();
+      }
+    };
+  
+    if (modalOpen) {
+      document.addEventListener('click', handleOutsideClick);
+    }
+  
+    return () => {
+      document.removeEventListener('click', handleOutsideClick);
+    };
+  }, [modalOpen]);
+
+  useEffect(() => {
+    if (modalOpen && !sliderInitialized) {
+      setSliderInitialized(true);
+      setTimeout(() => {
+        sliderRef.current.slickGoTo(clickedImageIndex);
+        sliderRef.current.slickPlay();
+      }, 0);
+    }
+  }, [modalOpen, sliderInitialized]);
+
+  const modalSliderSettings = {
+    infinite: true,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: false,
+    fade: true,
+    asNavFor: navSliderRef.current,
+  };
+
+  const navSliderSettings = {
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    asNavFor: sliderRef.current,
+    focusOnSelect: true,
+    swipeToSlide: true,
+    variableWidth: true,
+    centerMode: true,
+    nextArrow: <button className="slick-next" />,
+    prevArrow: <button className="slick-prev" />,
+  };
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={false}>
     {/* -- Start Of : Section Main  -- */}
     <section className={styles.main}>
+
+      {modalOpen && sliderInitialized && (
+        <div className={`${styles.modalSliderImage} ${"sliderPopup"}`}>
+          <div className={`${styles.modalSliderWrapper}`}>
+            <button className="close-button" onClick={closeModal}>
+              Close
+            </button>
+            <div className={`${styles.modalSliderMain} ${"sliderPopupMain"}`}>
+              <Slider className={styles.MainSlider} ref={sliderRef} {...modalSliderSettings}>
+                <div>
+                  <Image src={featuredImageOne} alt=''/>
+                </div>
+                <div>
+                  <Image src={featuredImageTwo} alt=''/>
+                </div>
+                <div>
+                  <Image src={featuredImageThree} alt=''/>
+                </div>
+                {/* Add more images here */}
+              </Slider>
+              <span className={styles.modalSliderMainCount}>1/3</span>
+            </div>
+            <div className={`${styles.modalSliderNav} ${"sliderPopupNav"}`}>
+              <Slider className={styles.NavSlider} ref={navSliderRef} {...navSliderSettings}>
+                <div>
+                  <Image src={featuredImageOne} alt=''/>
+                </div>
+                <div>
+                  <Image src={featuredImageTwo} alt=''/>
+                </div>
+                <div>
+                  <Image src={featuredImageThree} alt=''/>
+                </div>
+                {/* Add more images here */}
+              </Slider>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Container className={styles.mainContainer}>
         <Row className={styles.mainRow}>
           <Col xs={12} className={styles.mainContentCol}>
             {/* -- Start Of : Section Featured Image  -- */}
             <div className={styles.featuredImage}>
               <Link className={styles.featuredImageMain} href="#">
-                <Image className={styles.featuredImageSrc} src={featuredImageOne} alt=''/>   
+                <Image className={styles.featuredImageSrc} src={featuredImageOne} onClick={() => openModal(0)} alt=''/>   
               </Link>
               <Link className={styles.featuredImageSub} href="#">
-                <Image className={styles.featuredImageSrc} src={featuredImageTwo} alt=''/>   
+                <Image className={styles.featuredImageSrc} src={featuredImageTwo} onClick={() => openModal(1)} alt=''/>   
               </Link>
               <Link className={styles.featuredImageSub} href="#">
-                <Image className={styles.featuredImageSrc} src={featuredImageThree} alt=''/>   
+                <Image className={styles.featuredImageSrc} src={featuredImageThree} onClick={() => openModal(2)} alt=''/>   
               </Link>
               <span className={styles.featuredImageCount}>1/14</span>
             </div>
