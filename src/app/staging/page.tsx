@@ -5,7 +5,7 @@ import { Button, Container, Row, Col, Form } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import Slider from "react-slick";
+import Slider, { Settings } from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -63,28 +63,28 @@ function PrevArrow(props: {
 }
 
 const Page = () => {
-  
+
   const [isVisible, setIsVisible] = useState(false);
   const [isLocationVisible, setIsLocationVisible] = useState(false);
 
-  const handleFormFocus = function(){
+  const handleFormFocus = function () {
     setIsVisible(true);
   };
-  const handleFormBlur = function(){
+  const handleFormBlur = function () {
     setIsVisible(false);
   };
-  
-  const handleFormLocationFocus = function(){
+
+  const handleFormLocationFocus = function () {
     setIsLocationVisible(true);
   };
-  const handleFormLocationBlur = function(){
+  const handleFormLocationBlur = function () {
     setIsLocationVisible(false);
   };
 
-  const sliderPopular = {
+  const sliderPopular: Settings = {
     arrows: true,
     infinite: true,
-    lazyLoad: true,
+    lazyLoad: "ondemand",
     speed: 500,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
@@ -94,7 +94,7 @@ const Page = () => {
     responsive: [
       {
         breakpoint: 1440,
-        settings: { 
+        settings: {
           arrows: true,
           infinite: true,
           slidesToShow: 4,
@@ -104,10 +104,10 @@ const Page = () => {
       }
     ]
   };
-  const sliderTopRated = {
+  const sliderTopRated: Settings = {
     arrows: true,
     infinite: true,
-    lazyLoad: true,
+    lazyLoad: "ondemand",
     speed: 500,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
@@ -117,7 +117,7 @@ const Page = () => {
     responsive: [
       {
         breakpoint: 1440,
-        settings: { 
+        settings: {
           arrows: true,
           infinite: true,
           slidesToShow: 3,
@@ -208,21 +208,21 @@ const Page = () => {
                     <p className={styles.venueTitle}>Venue</p>
                     <div className={styles.venueGroups}>
                       <Link href="#" className={styles.venueItems}>
-                        <Image className={styles.venueItemsImages} src={venueOne} priority={false} placeholder='empty' alt='' width={42} height={42}/>           
+                        <Image className={styles.venueItemsImages} src={venueOne} priority={false} placeholder='empty' alt='' width={42} height={42} />
                         <div className={styles.venueItemsContent}>
                           <p className={styles.venueNames}>Kay Dream venue</p>
                           <p className={styles.venueLoct}>1-2, Brownroyd Park, 3 Duncombe St</p>
                         </div>
                       </Link>
                       <Link href="#" className={styles.venueItems}>
-                        <Image className={styles.venueItemsImages} src={venueTwo} priority={false} placeholder='empty' alt='' width={42} height={42}/>           
+                        <Image className={styles.venueItemsImages} src={venueTwo} priority={false} placeholder='empty' alt='' width={42} height={42} />
                         <div className={styles.venueItemsContent}>
                           <p className={styles.venueNames}>Tennisha’s Beauty</p>
                           <p className={styles.venueLoct}>Greyhound Dr, Bradford BD7 1NQ</p>
                         </div>
                       </Link>
                       <Link href="#" className={styles.venueItems}>
-                        <Image className={styles.venueItemsImages} src={venueThird} priority={false} placeholder='empty' alt='' width={42} height={42}/>           
+                        <Image className={styles.venueItemsImages} src={venueThird} priority={false} placeholder='empty' alt='' width={42} height={42} />
                         <div className={styles.venueItemsContent}>
                           <p className={styles.venueNames}>The Glam Room</p>
                           <p className={styles.venueLoct}>Washington St, Bradford BD8 9QW</p>

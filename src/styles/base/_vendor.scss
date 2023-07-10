@@ -1,9 +1,9 @@
-//SLICK SLICK SLICK SLICK SLICK SLICK SLICK SLICK SLICK 
-.slickHomepage{
-  .slick-slider{
+//SLICK SLICK SLICK SLICK SLICK SLICK SLICK SLICK SLICK
+.slickHomepage {
+  .slick-slider {
     /* the slides */
     box-sizing: border-box;
-    .slick-track{
+    .slick-track {
       display: flex !important;
     }
     .slick-slide {
@@ -12,16 +12,16 @@
       height: inherit !important;
       display: grid !important;
       grid-template-columns: 1fr;
-      & > div{
+      & > div {
         height: inherit !important;
       }
-      opacity:0;
+      opacity: 0;
       transition-delay: 0s;
       transition-duration: 0.2s;
       transition-property: opacity;
-      transition-timing-function: ease-out;;
-      &.slick-active{
-        opacity:1;
+      transition-timing-function: ease-out;
+      &.slick-active {
+        opacity: 1;
         transition-delay: 0.3s;
         transition-duration: 0.2s;
         transition-property: opacity;
@@ -33,7 +33,7 @@
       box-sizing: border-box;
       // margin: 0 toRem(-16);
     }
-    .slick-arrow{
+    .slick-arrow {
       width: toRem(40);
       height: toRem(40);
       padding: toRem(8);
@@ -48,23 +48,23 @@
       box-shadow: toRem(2) toRem(3) toRem(32) rgba(209, 211, 227, 0.32);
       border-radius: toRem(12);
       z-index: 10;
-      &:hover{
+      &:hover {
         background-color: $babyblue-10;
       }
-      &::before{
+      &::before {
         display: none;
       }
-      & > svg{
+      & > svg {
         position: relative;
       }
     }
-    .slick-arrow.slick-prev{
+    .slick-arrow.slick-prev {
       left: toRem(-8);
       @include media-breakpoint-down(xxl) {
         left: toRem(-20);
       }
     }
-    .slick-arrow.slick-next{
+    .slick-arrow.slick-next {
       right: toRem(-8);
       @include media-breakpoint-down(xxl) {
         right: toRem(-20);
@@ -73,20 +73,22 @@
   }
 }
 
-.sliderPopup{
-  .sliderPopupMain{
-    .slick-slider{
+.sliderPopup {
+  .sliderPopupMain {
+    .slick-slider {
       width: 100%;
       height: 100%;
-      .slick-list{
+      .slick-list {
         width: 100%;
         height: 100%;
-        .slick-slide{
+        .slick-slide {
           width: 100%;
-          height: toRem(580);
-          img{
+          height: 100%;
+          max-height: calc( 100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181) );
+          img {
             width: 100%;
-            height: toRem(580);
+            height: 100%;
+            max-height: calc( 100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181) );
             object-fit: cover;
             border-radius: toRem(12);
           }
@@ -94,25 +96,25 @@
       }
     }
   }
-  .sliderPopupNav{
-    .slick-slider{
+  .sliderPopupNav {
+    .slick-slider {
       width: 100%;
       height: 100%;
-      .slick-list{
+      .slick-list {
         width: 100%;
         height: 100%;
         margin: 0 toRem(-8);
-        .slick-track{
+        .slick-track {
           margin: 0;
         }
-        .slick-slide{
+        .slick-slide {
           margin: 0 toRem(8);
           cursor: pointer;
           width: toRem(70);
           height: toRem(70);
           object-fit: cover;
           border-radius: toRem(6);
-          img{
+          img {
             width: toRem(70);
             height: toRem(70);
             object-fit: cover;
@@ -125,25 +127,25 @@
 }
 
 //Bootstrap Tabs
-.kyueNavTab{
-  .nav{
-    .nav-item{
-      .nav-link{
+.kyueNavTab {
+  .nav {
+    .nav-item {
+      .nav-link {
         font-size: $font-size-base;
         font-weight: $font-weight-semibold;
         color: $dark;
         line-height: $line-height-125;
-        &.active{
+        &.active {
           background-color: $babyblue;
           color: $white;
         }
       }
     }
   }
-  .tab-content{
+  .tab-content {
     width: 100%;
-    .tab-pane{
-      &.active{
+    .tab-pane {
+      &.active {
         display: flex;
         flex-direction: column;
         gap: toRem(24);
@@ -153,19 +155,19 @@
 }
 
 //Icons
-.iconStar{
-  &--orange{
-    path{
+.iconStar {
+  &--orange {
+    path {
       fill: $orange !important;
     }
   }
-  &--dark-20{
-    path{
+  &--dark-20 {
+    path {
       fill: $dark-20 !important;
     }
   }
-  &--dark-50{
-    path{
+  &--dark-50 {
+    path {
       fill: $dark-50 !important;
     }
   }
