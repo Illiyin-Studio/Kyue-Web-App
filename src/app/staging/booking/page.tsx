@@ -14,7 +14,7 @@ import styles from './page.module.scss'
 import featuredImageOne from '@/assets/images/illustration/booking-featured-image-1.png'
 import featuredImageTwo from '@/assets/images/illustration/booking-featured-image-2.png'
 import featuredImageThree from '@/assets/images/illustration/booking-featured-image-3.png'
-import iconStar from '@/assets/images/icons/icon-star.svg'
+import iconStar from '@/assets/images/icons/icon-star.svg'  
 import iconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
 import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png'
 import bookingStaffTwo from '@/assets/images/illustration/booking-staff-2.png'
@@ -49,12 +49,20 @@ const Page = () => {
   };
 
   //for open and close modal
-  const openModal = (index: any) => {
-    setModalOpen(true);
+  const openModal = (index: number) => {
     setClickedImageIndex(index);
+    setModalOpen(true);
+
+    setTimeout(() => {
+      setModalOpen(true);
+    }, 100);
   };
   const closeModal = () => {
+    setClickedImageIndex(0);
     setModalOpen(false);
+    setSliderInitialized(false);
+    sliderRef.current?.slickGoTo(0);
+    sliderRef.current?.slickPlay();
   };
 
   //for close the modal when click outside wrapper
@@ -74,9 +82,10 @@ const Page = () => {
     };
   }, [modalOpen]);
 
-  //function for open the slide based on clicked images
+  // function for open the slide based on clicked images
   useEffect(() => {
     if (modalOpen && !sliderInitialized) {
+      // Update the modalSliderSettings and navSliderSettings with the new settings
       setSliderInitialized(true);
       setTimeout(() => {
         sliderRef.current?.slickGoTo(clickedImageIndex);
@@ -140,9 +149,7 @@ const Page = () => {
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={false}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
-
-        {modalOpen && sliderInitialized && (
-          <div className={`${styles.modalSliderImage} ${"sliderPopup"}`}>
+          <div className={`${styles.modalSliderImage} ${styles.modalOpenAnimation} ${"sliderPopup"} ${modalOpen && sliderInitialized ? styles.modalOpen : ''} `}>
             <div className={`${styles.modalSliderWrapper}`}>
               <button className={styles.modalSliderClose} onClick={closeModal}>
                 <svg xmlns="http://www.w3.org/2000/svg" width={24} height={25} viewBox="0 0 24 25" fill="none">
@@ -151,7 +158,6 @@ const Page = () => {
                 </svg>
               </button>
               <div className={`${styles.modalSliderMain} ${"sliderPopupMain"}`}>
-                {/* <Slider className={styles.MainSlider} ref={sliderRef} {...modalSliderSettings} beforeChange={handleSlideChange}> */}
                 <Slider className={styles.MainSlider} {...modalSliderSettings} ref={sliderRef} beforeChange={handleSlideChange}>
                   {dummyItems.map(({ url }, index) => (
                     <div key={index}>
@@ -173,7 +179,6 @@ const Page = () => {
               </div>
             </div>
           </div>
-        )}
 
         <Container className={styles.mainContainer}>
           <Row className={styles.mainRow}>
@@ -181,8 +186,8 @@ const Page = () => {
               {/* -- Start Of : Section Featured Image  -- */}
               <div className={styles.featuredImage}>
                 {dummyItems.filter((_, index) => index < 3).map(({ url }, index) => (
-                  <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href="#">
-                    <Image className={styles.featuredImageSrc} src={url} onClick={() => openModal(0)} alt='' />
+                  <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href="#" onClick={() => openModal(index)} >
+                    <Image className={styles.featuredImageSrc} src={url} alt='' />
                   </Link>
                 ))}
                 <span className={styles.featuredImageCount}>{activeSlide + 1}/{dummyItems.length}</span>

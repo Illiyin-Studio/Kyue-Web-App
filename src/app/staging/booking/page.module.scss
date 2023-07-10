@@ -583,12 +583,24 @@
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 9999;
-  background-color: rgba(0, 0, 0, 0.5);
+  z-index: -9999;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
+  &.modalOpenAnimation {
+    background-color: rgba(0, 0, 0, 0);
+    transition: all 0.2s ease-in-out;
+    opacity: 0;
+    z-index: -9999;
+    &.modalOpen {
+      background-color: rgba(0, 0, 0, 0.5);
+      opacity: 1;
+      z-index: 9999;
+    }
+  }
+
   .modalSliderWrapper {
     position: absolute;
     left: 0;
