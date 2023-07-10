@@ -116,6 +116,34 @@ const Page = () => {
     prevArrow: <button className="slick-prev" />,
   };
 
+  //Selected State and function
+  const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  const [isActiveSelected, setisActiveSelected] = useState(false);
+
+  const handleSelectButtonClick = (itemName: string) => {
+    const updatedItems = [...selectedItems];
+    const itemIndex = updatedItems.indexOf(itemName);
+
+    if (itemIndex !== -1) {
+      updatedItems.splice(itemIndex, 1);
+    } else {
+      updatedItems.push(itemName);
+    }
+
+    setSelectedItems(updatedItems);
+
+    if (updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
+      setisActiveSelected(false);
+    } else {
+      setisActiveSelected(true);
+    }
+  };
+
+  const resetState = () => {
+    setSelectedItems([]);
+    setisActiveSelected(false);
+  };
+
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={false}>
     {/* -- Start Of : Section Main  -- */}
@@ -295,7 +323,7 @@ const Page = () => {
                   <div className={`${styles.bookingServicesTabsWrapper} ${'kyueNavTab'}`}>
                     <Tabs defaultActiveKey="all" id="ourServices" className={styles.bookingServicesTabs}>
                       <Tab eventKey="all" title="All">
-                        <div className={styles.bookingServicesTabsItem}>
+                        <div className={`${styles.bookingServicesTabsItem} ${setisActiveSelected ? styles.active : ''}`}>
                           <div className={styles.bookingServicesLeft}>
                             <p className={styles.bookingServicesName}>Blow Dry</p>
                             <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
@@ -304,10 +332,11 @@ const Page = () => {
                             <div className={styles.bookingServicesPriceWrapper}>
                               <p className={styles.bookingServicesPrice}>£45.00</p>
                             </div>
-                            <Button href="#" className={styles.bookingServicesSelectBtn}>Select</Button>
+                            <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('blow-dry') ? styles.active : '' }`} onClick={(e) => {e.preventDefault(); handleSelectButtonClick('blow-dry');}}
+                            >{selectedItems.includes('blow-dry') ? 'Selected' : 'Select'}</Button>
                           </div>
                         </div>
-                        <div className={styles.bookingServicesTabsItem}>
+                        <div className={`${styles.bookingServicesTabsItem} ${setisActiveSelected ? styles.active : ''}`}>
                           <div className={styles.bookingServicesLeft}>
                             <p className={styles.bookingServicesName}>Hair cut</p>
                             <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
@@ -317,12 +346,26 @@ const Page = () => {
                               <p className={styles.bookingServicesPrice}>£45.00</p>
                               <p className={styles.bookingServicesDiscount}>-£12.00</p>
                             </div>
-                            <Button href="#" className={styles.bookingServicesSelectBtn}>Select</Button>
+                            <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('hair-cut') ? styles.active : '' }`} onClick={(e) => {e.preventDefault(); handleSelectButtonClick('hair-cut');}}
+                            >{selectedItems.includes('hair-cut') ? 'Selected' : 'Select'}</Button>
                           </div>
                         </div>
                       </Tab>
                       <Tab eventKey="haircut" title="Haircut">
-                        Tab content for Haircut
+                        <div className={`${styles.bookingServicesTabsItem} ${setisActiveSelected ? styles.active : ''}`}>
+                          <div className={styles.bookingServicesLeft}>
+                            <p className={styles.bookingServicesName}>Hair cut</p>
+                            <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
+                          </div>
+                          <div className={styles.bookingServicesRight}>
+                            <div className={styles.bookingServicesPriceWrapper}>
+                              <p className={styles.bookingServicesPrice}>£45.00</p>
+                              <p className={styles.bookingServicesDiscount}>-£12.00</p>
+                            </div>
+                            <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('hair-cut') ? styles.active : '' }`} onClick={(e) => {e.preventDefault(); handleSelectButtonClick('hair-cut');}}
+                            >{selectedItems.includes('hair-cut') ? 'Selected' : 'Select'}</Button>
+                          </div>
+                        </div>
                       </Tab>
                       <Tab eventKey="facial" title="Facial">
                         Tab content for Facial
