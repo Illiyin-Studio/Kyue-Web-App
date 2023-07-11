@@ -28,6 +28,15 @@ const Page = () => {
   function goBack() {
     window.history.back();
   }
+  
+  const [text, setText] = useState('');
+  const [count, setCount] = useState(0);
+  
+  const handleChange = (event : any) => {
+    const { value } = event.target;
+    setText(value);
+    setCount(value.length);
+  };
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
@@ -36,7 +45,7 @@ const Page = () => {
         <Container className={styles.mainContainer}>
           <Row className={styles.mainRow}>
             <Col xs={12} className={styles.mainContentCol}>
-              {/* -- Start Of : Section Featured Image  -- */}
+              {/* -- Start Of : Section Booking  -- */}
               <div className={styles.booking}>
                 <div className={styles.bookingHeader}>
                   <div onClick={goBack} className={styles.bookingHeaderBack}>
@@ -159,12 +168,48 @@ const Page = () => {
                     <Button href="#" variant="link" className={styles.bookingServicesAddLink}>+ Add Service</Button>
                   </div>
                 </div>
+                <div className={styles.bookingDate}>
+                  <p className={styles.bookingDateTitle}>Select Date and Time</p>
+                  <Link href="#" className={styles.bookingDateInput}>
+                    <div className={styles.bookingDateInputContent}>
+                      <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                        <path d="M16.25 3.125H3.75C3.40482 3.125 3.125 3.40482 3.125 3.75V16.25C3.125 16.5952 3.40482 16.875 3.75 16.875H16.25C16.5952 16.875 16.875 16.5952 16.875 16.25V3.75C16.875 3.40482 16.5952 3.125 16.25 3.125Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M13.75 1.875V4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M6.25 1.875V4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M3.125 6.875H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <p className={styles.bookingDateInputValue}>Date and Time</p>
+                    </div>
+                    <div className={styles.bookingDateInputIcon}>
+                      <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                        <path d="M16.25 7.5L10 13.75L3.75 7.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                  </Link>
+                </div>
+                <div className={styles.bookingComment}>
+                  <p className={styles.bookingCommentTitle}>Leave a comment <span>(Optional)</span></p>
+                  <div className={styles.bookingCommentInput}>
+                    <textarea className={styles.bookingCommentInputTextarea} value={text} onChange={handleChange} maxLength={250}/>
+                    <p className={styles.bookingCommentInputCount}>{count}/250</p>
+                  </div>
+                </div>
               </div>
-              {/* -- End Of : Section Featured Image  -- */}
+              {/* -- End Of : Section Booking  -- */}
             </Col>
           </Row>
         </Container>
-
+        {/* -- Start Of : Section Booking Confrim  -- */}
+        <div className={styles.bookingConfrim}>
+          <Container className={styles.bookingConfrimContainer}>
+            <Row className={styles.bookingConfrimRow}>
+              <Col xs={12} className={styles.bookingConfrimContentCol}>
+                  <Button href="#" variant="dark" className={`${styles.bookingConfrimButton} ${styles.disabled}`}>Process to confirmation</Button>
+              </Col>
+            </Row>
+          </Container>
+        </div>
+        {/* -- End Of : Section Booking Confrim  -- */}
       </section>
       {/* -- End Of : Section Main  -- */}
     </InnerLayout>

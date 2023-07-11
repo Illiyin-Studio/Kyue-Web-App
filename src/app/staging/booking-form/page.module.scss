@@ -1,7 +1,7 @@
 //main section
 .main {
   position: relative;
-  padding: toRem(32) 0 toRem(8);
+  padding: 0;
   overflow-x: hidden;
   .mainContainer {
     position: relative;
@@ -11,7 +11,19 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: toRem(32);
+        gap: toRem(0);
+      }
+    }
+  }
+  .bookingConfrimContainer {
+    position: relative;
+    .bookingConfrimRow {
+      position: relative;
+      .bookingConfrimContentCol {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(0);
       }
     }
   }
@@ -324,6 +336,94 @@
           color: $babyblue-70;
         }
       }
+    }
+  }
+  .bookingDate{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(24);
+    width: 100%;
+    margin-bottom: toRem(24);
+    .bookingDateTitle{
+      font-size: $font-size-xl;
+      font-weight: $font-weight-semibold;
+      color: $dark;
+      line-height: $line-height-120;
+    }
+    .bookingDateInput{
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: toRem(12) toRem(16);
+      border-radius: toRem(12);
+      background-color: $white;
+      .bookingDateInputContent{
+        display: flex;
+        align-items: center;
+        gap: toRem(8);
+      }
+      .bookingDateInputValue{
+        font-size: $font-size-sm;
+        font-weight: $font-weight-normal;
+        line-height: $line-height-157;
+        color: $dark-50;
+      }
+    }
+  }
+  .bookingComment{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: toRem(24);
+    width: 100%;
+    margin-bottom: toRem(24);
+    .bookingCommentTitle{
+      font-size: $font-size-xl;
+      font-weight: $font-weight-semibold;
+      color: $dark;
+      line-height: $line-height-120;
+      span{
+        font-weight: $font-weight-normal;
+        color: $dark-50;
+      }
+    }
+    .bookingCommentInput{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      .bookingCommentInputTextarea{
+        width: 100%;
+        height: toRem(124);
+        padding: toRem(12) toRem(16);
+        border-radius: toRem(12);
+        border: none !important;
+        outline: none !important;
+        resize: none;
+      }
+      .bookingCommentInputCount{
+        position: absolute;
+        right: toRem(16);
+        bottom: toRem(12);
+      }
+    }
+  }
+}
+.bookingConfrim{
+  display: flex;
+  background-color: $white;
+  padding: toRem(24) 0;
+  width: 100%;
+  .bookingConfrimButton{
+    width: max-content;
+    margin-left: auto;
+    &.disabled{
+      background-color: $dark-20;
+      border-color: $dark-20;
+      color: $white;
+      cursor: not-allowed;
     }
   }
 }
