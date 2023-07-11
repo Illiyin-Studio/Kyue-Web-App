@@ -27,6 +27,7 @@
     "react-loading-skeleton": "^3.3.1",
     "react-slick": "^0.29.0",
     "react-svg": "^16.1.16",
+    "react-swipeable": "^7.0.1",
     "sass": "^1.63.4",
     "slick-carousel": "^1.8.1",
     "swr": "^2.1.5",

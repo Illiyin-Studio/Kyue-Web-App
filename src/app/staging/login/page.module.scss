@@ -1,0 +1,15 @@
+//main section
+.main{
+  position: relative;
+  overflow-x: hidden;
+  min-height: toRem(870);
+  .mainContainer{
+    position: relative;
+    .mainRow{
+      position: relative;
+      .mainContentCol{
+        position: relative;
+      }
+    }
+  }
+}

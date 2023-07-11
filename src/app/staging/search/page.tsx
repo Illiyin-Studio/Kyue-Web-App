@@ -314,31 +314,31 @@ const Page = () => {
                 </div>
                 <div className={`${styles.searchMain} ${isMapVisible ? styles.mapsView : styles.listView}`}>
                   <div className={styles.searchItem}>
-                      <Image className={styles.searchItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150}/> 
-                      <div className={styles.searchItemWrapper}>      
-                        <div className={styles.searchItemContent}>
-                          <h4>Nihala Beauty Salon</h4>
-                          <p>16 Newgate Street, United Kingdom</p>
-                        </div>       
-                        <div className={styles.searchItemRatingLocation}>
-                          <div className={styles.searchItemRating}>
-                            <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
-                            <p>5.0</p>          
-                          </div>
-                          <span></span> 
-                          <div className={styles.searchItemLocation}>
-                            <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
-                            <p>2.5 miles</p>                            
-                          </div>
-                        </div>     
-                        <Link href="#" className={styles.searchItemLinks}>  
-                          View Details
-                          <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path className={styles.searchItemPathIcon} d="M11.25 4.375L16.875 10L11.25 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </Link>
-                      </div>        
+                    <Image className={styles.searchItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150}/> 
+                    <div className={styles.searchItemWrapper}>      
+                      <div className={styles.searchItemContent}>
+                        <h4>Nihala Beauty Salon</h4>
+                        <p>16 Newgate Street, United Kingdom</p>
+                      </div>       
+                      <div className={styles.searchItemRatingLocation}>
+                        <div className={styles.searchItemRating}>
+                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                          <p>5.0</p>          
+                        </div>
+                        <span></span> 
+                        <div className={styles.searchItemLocation}>
+                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                          <p>2.5 miles</p>                            
+                        </div>
+                      </div>     
+                      <Link href="#" className={styles.searchItemLinks}>  
+                        View Details
+                        <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          <path className={styles.searchItemPathIcon} d="M11.25 4.375L16.875 10L11.25 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </Link>
+                    </div>        
                   </div>
                   <div className={styles.searchItem}>
                     <Image className={styles.searchItemThumbnails} src={salonOne} priority={true} alt='' width={150} height={150}/>   

@@ -28,7 +28,7 @@ const Page = () => {
   const dummyItems: { url: string | StaticImageData }[] = [{ url: featuredImageOne }, { url: featuredImageTwo }, { url: featuredImageThree }, { url: featuredImageOne }]
 
   //for readmore state
-  const [readMore, setReadMore] = React.useState(false);
+  const [readMore, setReadMore] = useState(false);
   const toggleReadMore = () => {
     setReadMore(!readMore);
   };
@@ -149,36 +149,36 @@ const Page = () => {
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={false}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
-          <div className={`${styles.modalSliderImage} ${styles.modalOpenAnimation} ${"sliderPopup"} ${modalOpen && sliderInitialized ? styles.modalOpen : ''} `}>
-            <div className={`${styles.modalSliderWrapper}`}>
-              <button className={styles.modalSliderClose} onClick={closeModal}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={24} height={25} viewBox="0 0 24 25" fill="none">
-                  <path d="M18.75 5.75L5.25 19.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M18.75 19.25L5.25 5.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              <div className={`${styles.modalSliderMain} ${"sliderPopupMain"}`}>
-                <Slider className={styles.MainSlider} {...modalSliderSettings} ref={sliderRef} beforeChange={handleSlideChange}>
-                  {dummyItems.map(({ url }, index) => (
-                    <div key={index}>
-                      <Image src={url} alt='' />
-                    </div>
-                  ))}
-                  {/* Add more images here */}
-                </Slider>
-                <span className={styles.modalSliderMainCount}>{activeSlide + 1}/{dummyItems.length}</span>
-              </div>
-              <div className={`${styles.modalSliderNav} ${"sliderPopupNav"}`}>
-                <Slider className={styles.NavSlider} ref={navSliderRef} {...navSliderSettings}>
-                  {dummyItems.map(({ url }, index) => (
-                    <div key={index}>
-                      <Image src={url} alt='' />
-                    </div>
-                  ))}
-                </Slider>
-              </div>
+        <div className={`${styles.modalSliderImage} ${styles.modalOpenAnimation} ${"sliderPopup"} ${modalOpen && sliderInitialized ? styles.modalOpen : ''} `}>
+          <div className={`${styles.modalSliderWrapper}`}>
+            <button className={styles.modalSliderClose} onClick={closeModal}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={25} viewBox="0 0 24 25" fill="none">
+                <path d="M18.75 5.75L5.25 19.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M18.75 19.25L5.25 5.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <div className={`${styles.modalSliderMain} ${"sliderPopupMain"}`}>
+              <Slider className={styles.MainSlider} {...modalSliderSettings} ref={sliderRef} beforeChange={handleSlideChange}>
+                {dummyItems.map(({ url }, index) => (
+                  <div key={index}>
+                    <Image src={url} alt='' />
+                  </div>
+                ))}
+                {/* Add more images here */}
+              </Slider>
+              <span className={styles.modalSliderMainCount}>{activeSlide + 1}/{dummyItems.length}</span>
+            </div>
+            <div className={`${styles.modalSliderNav} ${"sliderPopupNav"}`}>
+              <Slider className={styles.NavSlider} ref={navSliderRef} {...navSliderSettings}>
+                {dummyItems.map(({ url }, index) => (
+                  <div key={index}>
+                    <Image src={url} alt='' />
+                  </div>
+                ))}
+              </Slider>
             </div>
           </div>
+        </div>
 
         <Container className={styles.mainContainer}>
           <Row className={styles.mainRow}>

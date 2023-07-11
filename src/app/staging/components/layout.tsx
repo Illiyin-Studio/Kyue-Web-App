@@ -7,12 +7,13 @@ interface IProps {
   isAdmin?: boolean
   isLoggedIn?: boolean
   hideFooter?: boolean
+  hideHeader?: boolean
 }
 
-const InnerLayout = ({ children, isAdmin, isLoggedIn, hideFooter }: IProps) => {
+const InnerLayout = ({ children, isAdmin, isLoggedIn, hideFooter, hideHeader }: IProps) => {
   return (
     <>
-      <Header isAdmin={isAdmin} isLoggedIn={isLoggedIn} />
+      {!hideHeader && <Header isAdmin={isAdmin} isLoggedIn={isLoggedIn} />}
       <main>
         {children}
       </main>
