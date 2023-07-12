@@ -268,7 +268,7 @@ const Page = () => {
                             <div className={styles.filterContentSort}>
                               <p className={styles.filterContentTitle}>Sort By</p>
                               <div className={styles.filterSortRadio}>
-                                <input type="radio" id="recomended" name="sortBy" value="recomended" className={styles.filterSortRadioInput} checked/><label htmlFor="recomended" className={styles.filterSortRadioLabel}>Recommend</label>
+                                <input type="radio" id="recomended" name="sortBy" value="recomended" className={styles.filterSortRadioInput}/><label htmlFor="recomended" className={styles.filterSortRadioLabel}>Recommend</label>
                               </div>
                               <div className={styles.filterSortRadio}>
                                 <input type="radio" id="topRate" name="sortBy" value="topRate" className={styles.filterSortRadioInput}/><label htmlFor="topRate" className={styles.filterSortRadioLabel}>Top Rate</label>

@@ -96,6 +96,7 @@ const Page = () => {
 
   //settings for main slider
   const modalSliderSettings: Settings = {
+    autoplay: false,
     infinite: true,
     slidesToShow: 1,
     slidesToScroll: 1,
@@ -106,6 +107,7 @@ const Page = () => {
 
   //settings for nav slider
   const navSliderSettings: Settings = {
+    autoplay: false,
     slidesToShow: dummyItems.length,
     slidesToScroll: 1,
     asNavFor: sliderRef.current,
