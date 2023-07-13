@@ -504,7 +504,7 @@
     bottom: 0;
     margin: auto;
     max-height: calc(100vh - (toRem(24) * 2));
-    max-width: toRem(842);
+    max-width: toRem(406);
     background: $white;
     overflow: hidden;
     border-radius: toRem(12);
@@ -566,6 +566,139 @@
         justify-content: center;
         .modalContentSubmitButton{
           width: 100%;
+        }
+      }
+    }
+  }
+  &.modalPaymentMethod{
+    .modalPaymentMethodWrapper{
+      max-height: calc(100vh - (toRem(24) * 2));
+      @media only screen and (min-height: 850px) {
+        max-height: max-content;
+      }
+    }
+    .modalContentPaymentMethod{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+      .modalContentPaymentMethodItem{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+        .modalContentPaymentMethodItemTitle{
+          font-size: $font-size-lg;
+          font-weight: $font-weight-bold;
+          color: $dark;
+        }
+        .modalBookingInformationGroups{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(16);
+          width: 100%;
+        }
+        .modalBookingInformationItem{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: toRem(12);
+          width: 100%;
+          .modalBookingInformationItemInput{
+            width: 100%;
+            padding: toRem(14) toRem(16);
+            border: 1px solid $dark-20;
+            border-radius: toRem(12);
+          }
+          .modalBookingInformationItemLabel{
+            width: 100%;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-129;
+            color: $dark;
+          }
+        }
+        .modalSelectPaymentGroups{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+          .modalSelectPaymentItem{
+            input[type="radio"]{
+              display: none;
+            }
+            .modalSelectPaymentItemLabel{
+              cursor: pointer;
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              gap: toRem(16);
+              padding: toRem(12);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;
+              width: 100%;
+              background-color: $white;
+              .modalSelectPaymentItemIcon{
+                display: flex;
+                width: toRem(40);
+                height: toRem(40);
+                justify-content: center;
+                align-items: center;
+                border-radius: 12px;
+                background: $babyblue-10;
+                overflow: hidden;
+                .modalSelectPaymentItemIconSrc{
+                  width: auto;
+                  height: auto;
+                }
+              }
+              .modalSelectPaymentItemDetailTitle{
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+              .modalSelectPaymentItemRadio{
+                position: relative;
+                margin-left: auto;
+                width: toRem(20);
+                display: block;
+                height: toRem(20);
+                border: 2px solid $dark;
+                border-radius: 100%;
+                &::after{
+                  content: "";
+                  position: absolute;
+                  top: 0;left: 0;right: 0;bottom: 0;
+                  width: toRem(10);
+                  height: toRem(10);
+                  opacity: 0;
+                  margin: auto;
+                  background: $dark;
+                  border-radius: 100%;
+                }
+              }
+            }
+            
+            input[type="radio"]:checked + .modalSelectPaymentItemLabel{
+              .modalSelectPaymentItemRadio{
+                &::after{
+                  opacity: 1;
+                }
+              }
+            }
+
+            .modalSelectPaymentItemLabelLink{
+              .modalSelectPaymentItemIconLink{
+                margin-left: auto;
+              }
+              &:hover{
+                .modalSelectPaymentItemIconLink{
+                  path{
+                    stroke: $babyblue;
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

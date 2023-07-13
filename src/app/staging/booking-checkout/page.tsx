@@ -15,12 +15,44 @@ import IconApplePay from '@/assets/images/icons/icon-apple-pay.svg'
 import IconCreditCard from '@/assets/images/icons/icon-credit-card.svg'
 import IconMoney from '@/assets/images/icons/icon-money.svg'
 import IconCheck from '@/assets/images/icons/check.svg'
+import IconCaretRight from '@/assets/images/icons/icon-caret-right.svg'
 
 const Page = () => {
   // go back to previous page
   function goBack() {
     window.history.back();
   }
+
+  //for modal pop up 
+  const [modalOpen, setModalOpen] = useState({
+    modalPaymentMethod: false,
+    modalCreditCard: false,
+    modalSuccess: false,
+    // Add more modal states as needed
+  });
+  const modalWrapperRef: any = useRef(null);
+
+  //for open and close modal
+  const openModal = (modalName :any) => {
+    setModalOpen((prevModalOpen) => ({
+      ...prevModalOpen,
+      [modalName]: true,
+    }));
+
+    setTimeout(() => {
+      setModalOpen((prevModalOpen) => ({
+        ...prevModalOpen,
+        [modalName]: true,
+      }));
+    }, 100);
+  };
+  
+  const closeModal = (modalName :any) => {
+    setModalOpen((prevModalOpen) => ({
+      ...prevModalOpen,
+      [modalName]: false,
+    }));
+  };
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
@@ -101,7 +133,7 @@ const Page = () => {
                         </div>
                       </div>
                     </div>
-                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`}>
+                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) =>{e.preventDefault(); openModal('modalPaymentMethod');}}>
                       <div className={styles.paymentMethodHeader}>
                         <p className={styles.paymentMethodHeaderTitle}>Payment Method</p>
                         <IconArrowRight className={`svgr-icon ${styles.IconArrowRight}`} />
@@ -154,6 +186,89 @@ const Page = () => {
         {/* -- End Of : Section Booking Confrim  -- */}
       </section>
       {/* -- End Of : Section Main  -- */}
+
+      {/* Start Of : Modal Confrim  */}
+      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalPaymentMethod} ${modalOpen.modalPaymentMethod && styles.modalOpen} `}>
+        <div className={`${styles.modalWrapper} ${styles.modalPaymentMethodWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Payment Method</h4>
+            <button className={styles.modalClose} onClick={() =>{closeModal('modalPaymentMethod');}}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
+                <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentPaymentMethod}`}>
+              <div className={`${styles.modalContentPaymentMethodItem} ${styles.modalBookingInformation}`}>
+                <p className={styles.modalContentPaymentMethodItemTitle}>Booking Information</p>
+                <div className={styles.modalBookingInformationGroups}>
+                  <div className={styles.modalBookingInformationItem}>
+                    <label className={styles.modalBookingInformationItemLabel} htmlFor="FirstName">First Name</label>
+                    <input className={styles.modalBookingInformationItemInput} type="text" id="FirstName" name="FirstName" placeholder="First Name" autoComplete="off" />
+                  </div>
+                  <div className={styles.modalBookingInformationItem}>
+                    <label className={styles.modalBookingInformationItemLabel} htmlFor="LastName">Last Name</label>
+                    <input className={styles.modalBookingInformationItemInput} type="text" id="LastName" name="LastName" placeholder="Last Name" autoComplete="off" />
+                  </div>
+                </div>
+                <div className={styles.modalBookingInformationItem}>
+                  <label className={styles.modalBookingInformationItemLabel} htmlFor="PhoneNumber">Phone Number</label>
+                  <input className={styles.modalBookingInformationItemInput} type="text" id="PhoneNumber" name="PhoneNumber" placeholder="Phone Number" autoComplete="off" />
+                </div>
+                <div className={styles.modalBookingInformationItem}>
+                  <label className={styles.modalBookingInformationItemLabel} htmlFor="EmailAddress">Email Address</label>
+                  <input className={styles.modalBookingInformationItemInput} type="text" id="EmailAddress" name="EmailAddress" placeholder="Email Address" autoComplete="off" />
+                </div>
+              </div>
+              <div className={`${styles.modalContentPaymentMethodItem} ${styles.modalSelectPayment}`}>
+                <p className={styles.modalContentPaymentMethodItemTitle}>Select Payment</p>
+                <div className={styles.modalSelectPaymentGroups}>
+                  <div className={styles.modalSelectPaymentItem}>
+                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`}>
+                      <div className={styles.modalSelectPaymentItemIcon}>
+                        <IconCreditCard className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconCreditCard}`} />
+                      </div>
+                      <div className={styles.modalSelectPaymentItemDetail}>
+                        <p className={styles.modalSelectPaymentItemDetailTitle}>Credit Card / Debit</p>
+                      </div>
+                      <IconCaretRight className={`svgr-icon ${styles.modalSelectPaymentItemIconLink} ${styles.IconCaretRight}`} />
+                    </Link>
+                  </div>
+                  <div className={styles.modalSelectPaymentItem}>
+                    <input type="radio" id="ApplePay" name="selectPayment" value="ApplePay" />
+                    <label className={styles.modalSelectPaymentItemLabel} htmlFor="ApplePay">
+                      <div className={styles.modalSelectPaymentItemIcon}>
+                        <IconApplePay className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconApplePay}`} />
+                      </div>
+                      <div className={styles.modalSelectPaymentItemDetail}>
+                        <p className={styles.modalSelectPaymentItemDetailTitle}>Apple Pay</p>
+                      </div>
+                      <div className={styles.modalSelectPaymentItemRadio}>
+                      </div>
+                    </label>
+                  </div>
+                  <div className={styles.modalSelectPaymentItem}>
+                    <input type="radio" id="IconMoney" name="selectPayment" value="IconMoney" />
+                    <label className={styles.modalSelectPaymentItemLabel} htmlFor="IconMoney">
+                      <div className={styles.modalSelectPaymentItemIcon}>
+                        <IconMoney className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconMoney}`} />
+                      </div>
+                      <div className={styles.modalSelectPaymentItemDetail}>
+                        <p className={styles.modalSelectPaymentItemDetailTitle}>Apple Pay</p>
+                      </div>
+                      <div className={styles.modalSelectPaymentItemRadio}>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* End Of : Modal Services  */}
     </InnerLayout>
   )
 }

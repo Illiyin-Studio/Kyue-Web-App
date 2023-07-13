@@ -250,6 +250,9 @@
     .rdrMonths,.rdrMonth{
       width: 100%;
     }
+    .rdrMonth{
+      padding-bottom: 0;
+    }
     .rdrMonthPicker,.rdrYearPicker,
     .rdrWeekDay{
       font-size: $font-size-base !important;
