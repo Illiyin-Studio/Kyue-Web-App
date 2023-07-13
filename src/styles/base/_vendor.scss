@@ -127,6 +127,7 @@
 }
 
 //Bootstrap Tabs
+//Booking
 .kyueNavTab {
   .nav {
     .nav-item {
@@ -154,6 +155,61 @@
   }
 }
 
+//Booking Modal Dates
+.modalContentDate{
+  .nav{
+    border: 1px solid $dark-20;
+    border-radius: toRem(12);
+    overflow: hidden;
+    .nav-item{
+      .nav-link{
+        padding: toRem(8) 0;
+        border-radius: 0;
+        border: none;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(8);
+        border-left: 1px solid rgba($dark-20,.3);
+        border-right: 1px solid rgba($dark-20,.3);
+  
+        font-size: $font-size-sm;
+        font-weight: 300;
+        line-height: $line-height-142;
+        color: $dark;
+        &.active{
+          color: $white;
+          svg{
+            path{
+              stroke: $white;
+            }
+          }
+        }
+      }
+      &:first-of-type{
+        .nav-link{
+          border-left: none;
+        }
+      }
+      &:last-of-type{
+        .nav-link{
+          border-right: none;
+        }
+      }
+    }
+  }
+  .tab-content{
+    .tab-pane{
+      display: none !important;
+      &.active{
+        display: grid !important;
+      }
+    }
+  }
+}
+
+
 //Icons
 .iconStar {
   &--orange {
@@ -169,6 +225,108 @@
   &--dark-50 {
     path {
       fill: $dark-50 !important;
+    }
+  }
+}
+
+
+//DatePicker
+.modalContentDate{
+  .rdrCalendarWrapper{
+    .rdrDateDisplay{
+      display: none;
+    }
+    .rdrMonthAndYearWrapper{
+      padding: 0;
+      .rdrMonthAndYearPickers{
+        .rdrMonthPicker,.rdrYearPicker{
+          select{
+            padding: 0;
+            background: none;
+          }
+        }
+      }
+    }
+    .rdrMonths,.rdrMonth{
+      width: 100%;
+    }
+    .rdrMonthPicker,.rdrYearPicker,
+    .rdrWeekDay{
+      font-size: $font-size-base !important;
+      font-weight: $font-weight-normal !important;
+      line-height: $line-height-150 !important;
+      color: $dark;
+    }    
+    .rdrDay{
+      background: transparent !important;
+      font-size: $font-size-base !important;
+      font-weight: $font-weight-normal !important;
+      line-height: $line-height-150 !important;
+      border: none !important;
+      outline: none !important;
+      .rdrSelected{
+        top: 0;bottom: 0;left: 0;right: 0;
+        background: $babyblue !important;
+        border-radius: toRem(12);
+        width: 100%;
+        height: 100%;
+        color: $white !important;
+      }
+      .rdrDayNumber{
+        position: relative;
+        font-size: $font-size-base !important;
+        font-weight: $font-weight-normal !important;
+        line-height: $line-height-150 !important;
+        color: $dark;
+        width: 100%;
+        height: 100%;
+
+        top: 0;bottom: 0;left: 0;right: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:after{
+          display: none !important;
+        }
+
+        span{
+          font-size: $font-size-base !important;
+          font-weight: $font-weight-normal !important;
+          line-height: $line-height-150 !important;        
+          &::after{
+            display: none;
+          }  
+        }
+      }
+      .rdrStartEdge.rdrEndEdge{
+        background-color: $babyblue;
+        border-radius: toRem(12);
+        width: 100%;
+        height: 100%;
+        color: $white !important;
+
+        top: 0;bottom: 0;left: 0;right: 0;
+      }
+      &.rdrDayPassive span {
+        color: $dark-30;
+      }
+      &:hover{
+        .rdrDayNumber{
+          background-color: $babyblue-40;
+          border-radius: toRem(12);
+          width: 100%;
+          height: 100%;
+          color: $dark;
+          span{
+            color: $dark;
+          }
+        }
+      }
+    }
+    .rdrDayStartPreview,.rdrDayEndPreview{
+      display: none !important;
     }
   }
 }
