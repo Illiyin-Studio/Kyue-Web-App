@@ -18,14 +18,14 @@ import 'react-date-range/dist/theme/default.css'; // theme css file
 
 import styles from './page.module.scss'
 import salonFive from '@/assets/images/illustration/salon-5.png'
-import iconStar from '@/assets/images/icons/icon-star.svg'
-import iconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
+import IconStar from '@/assets/images/icons/icon-star.svg'
+import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
 import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png'
 import bookingStaffTwo from '@/assets/images/illustration/booking-staff-2.png'
 import bookingStaffThree from '@/assets/images/illustration/booking-staff-3.png'
 import bookingStaffFour from '@/assets/images/illustration/booking-staff-4.png'
 import iconMorning from '@/assets/images/icons/icon-morning.svg'
-import iconCheck from '@/assets/images/icons/icon-check-circle.svg'
+import IconCheck from '@/assets/images/icons/icon-check-circle.svg'
 
 const Page = () => {
   // go back to previous page
@@ -85,6 +85,18 @@ const Page = () => {
     const selectedTime = event.currentTarget.value.slice(-5);
     setSelectedTime(selectedTime);
   };
+  //convert date
+  const formatDate = (date: Date): string => {
+    const options: Intl.DateTimeFormatOptions = {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    };
+    const formattedDate = date.toLocaleDateString(undefined, options);
+    const [month, day, year] = formattedDate.split(' ');
+    return `${day} ${month} ${year}`;
+  };
+  
 
   //for selected services and function
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -132,7 +144,7 @@ const Page = () => {
   };
 
   return (
-    <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
+    <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true} hideHeader={false}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
         <Container className={styles.mainContainer}>
@@ -158,12 +170,12 @@ const Page = () => {
                       </div>       
                       <div className={styles.bookingPlaceRatingLocation}>
                         <div className={styles.bookingPlaceRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                          <IconStar className={`svgr-icon ${styles.IconStar}`} />                
                           <p>5.0</p>          
                         </div>
                         <span></span> 
                         <div className={styles.bookingPlaceLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                          <IconMapPin className={`svgr-icon ${styles.IconMapPin}`} />              
                           <p>2.5 miles</p>                            
                         </div>
                       </div>     
@@ -175,7 +187,7 @@ const Page = () => {
                     <div className={styles.bookingStaffGroup}>
                       <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Jane' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Jane')} data-selected={selectedStaff === 'Jane' ? 'active' : ''} >
                         {selectedStaff === 'Jane' && (
-                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                          <IconCheck className={`svgr-icon ${styles.IconCheck}`}/>
                         )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffOne} alt='' />
@@ -183,14 +195,14 @@ const Page = () => {
                         <div className={styles.staffDetail}>
                           <p className={styles.staffName}>Jane</p>
                           <div className={styles.staffRating}>
-                            <Image src={iconStar} priority={true} placeholder='empty' alt='' width={16} height={16} />
+                            <IconStar className={`svgr-icon ${styles.IconStar}`} /> 
                             <p className={styles.staffRatingValue}>5.0</p>
                           </div>
                         </div>
                       </div>
                       <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Ruby' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Ruby')} data-selected={selectedStaff === 'Ruby' ? 'active' : ''} >
                         {selectedStaff === 'Ruby' && (
-                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                          <IconCheck className={`svgr-icon ${styles.IconCheck}`}/>
                         )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffTwo} alt='' />
@@ -198,14 +210,14 @@ const Page = () => {
                         <div className={styles.staffDetail}>
                           <p className={styles.staffName}>Ruby</p>
                           <div className={styles.staffRating}>
-                            <Image src={iconStar} priority={true} placeholder='empty' alt='' width={16} height={16} />
+                            <IconStar className={`svgr-icon ${styles.IconStar}`} /> 
                             <p className={styles.staffRatingValue}>5.0</p>
                           </div>
                         </div>
                       </div>
                       <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Alexa' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Alexa')} data-selected={selectedStaff === 'Alexa' ? 'active' : ''} >
                         {selectedStaff === 'Alexa' && (
-                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                          <IconCheck className={`svgr-icon ${styles.IconCheck}`}/>
                         )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffThree} alt='' />
@@ -213,14 +225,14 @@ const Page = () => {
                         <div className={styles.staffDetail}>
                           <p className={styles.staffName}>Alexa</p>
                           <div className={styles.staffRating}>
-                            <Image src={iconStar} priority={true} placeholder='empty' alt='' width={16} height={16} />
+                            <IconStar className={`svgr-icon ${styles.IconStar}`} /> 
                             <p className={styles.staffRatingValue}>5.0</p>
                           </div>
                         </div>
                       </div>
                       <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Lizz' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Lizz')} data-selected={selectedStaff === 'Lizz' ? 'active' : ''} >
                         {selectedStaff === 'Lizz' && (
-                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                          <IconCheck className={`svgr-icon ${styles.IconCheck}`}/>
                         )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffFour} alt='' />
@@ -228,14 +240,14 @@ const Page = () => {
                         <div className={styles.staffDetail}>
                           <p className={styles.staffName}>Lizz</p>
                           <div className={styles.staffRating}>
-                            <Image src={iconStar} priority={true} placeholder='empty' alt='' width={16} height={16} />
+                            <IconStar className={`svgr-icon ${styles.IconStar}`} /> 
                             <p className={styles.staffRatingValue}>5.0</p>
                           </div>
                         </div>
                       </div>
                       <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Alexi' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Alexi')} data-selected={selectedStaff === 'Alexi' ? 'active' : ''} >
                         {selectedStaff === 'Alexi' && (
-                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                          <IconCheck className={`svgr-icon ${styles.IconCheck}`}/>
                         )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffThree} alt='' />
@@ -243,7 +255,7 @@ const Page = () => {
                         <div className={styles.staffDetail}>
                           <p className={styles.staffName}>Alexi</p>
                           <div className={styles.staffRating}>
-                            <Image src={iconStar} priority={true} placeholder='empty' alt='' width={16} height={16} />
+                            <IconStar className={`svgr-icon ${styles.IconStar}`} /> 
                             <p className={styles.staffRatingValue}>5.0</p>
                           </div>
                         </div>
@@ -287,8 +299,8 @@ const Page = () => {
                         <path d="M3.125 6.875H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <p className={`${styles.bookingDateInputValue} ${selectedDate || selectedTime ? styles.filled : ''}`}>
-                        {selectedDate ? selectedDate.toLocaleDateString() : 'Date'}
-                        {selectedTime ? ` ${selectedTime}` : 'and Time'}
+                        {selectedDate ? formatDate(selectedDate) : 'Date'}
+                        {selectedTime ? ` ${selectedTime}` : ' and Time'}
                       </p>
                     </div>
                     <div className={styles.bookingDateInputIcon}>
