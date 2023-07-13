@@ -12,7 +12,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 //DatePicker
-import { DateRange, Range, RangeKeyDict } from 'react-date-range';
+import { Calendar } from 'react-date-range';
 import 'react-date-range/dist/styles.css'; // main style file
 import 'react-date-range/dist/theme/default.css'; // theme css file
 
@@ -25,63 +25,110 @@ import bookingStaffTwo from '@/assets/images/illustration/booking-staff-2.png'
 import bookingStaffThree from '@/assets/images/illustration/booking-staff-3.png'
 import bookingStaffFour from '@/assets/images/illustration/booking-staff-4.png'
 import iconMorning from '@/assets/images/icons/icon-morning.svg'
+import iconCheck from '@/assets/images/icons/icon-check-circle.svg'
 
 const Page = () => {
+  // go back to previous page
   function goBack() {
     window.history.back();
   }
   
+  //text area count char
   const [text, setText] = useState('');
-  const [count, setCount] = useState(0);
-  
+  const [count, setCount] = useState(0);  
   const handleChange = (event : any) => {
     const { value } = event.target;
     setText(value);
     setCount(value.length);
   };
 
-  //for modal and image state
-  const [modalOpen, setModalOpen] = useState(false);
+  //for modal pop up 
+  const [modalOpen, setModalOpen] = useState({
+    modalDate: false,
+    modalServices: false,
+    modalConfrim: false,
+    // Add more modal states as needed
+  });
   const modalWrapperRef: any = useRef(null);
 
   //for open and close modal
-  const openModal = () => {
-    setModalOpen(true);
+  const openModal = (modalName :any) => {
+    setModalOpen((prevModalOpen) => ({
+      ...prevModalOpen,
+      [modalName]: true,
+    }));
 
     setTimeout(() => {
-      setModalOpen(true);
+      setModalOpen((prevModalOpen) => ({
+        ...prevModalOpen,
+        [modalName]: true,
+      }));
     }, 100);
   };
-  const closeModal = () => {
-    setModalOpen(false);
+  
+  const closeModal = (modalName :any) => {
+    setModalOpen((prevModalOpen) => ({
+      ...prevModalOpen,
+      [modalName]: false,
+    }));
+  };
+  
+  //for date picker and time pick
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
+  const [selectedTime, setSelectedTime] = useState('');
+
+  const handleDateChange = (item: Date) => {
+    setSelectedDate(item);
   };
 
-  //for close the modal when click outside wrapper
-  useEffect(() => {
-    const handleOutsideClick = (event: any) => {
-      if (!event.target.closest(`.${styles.modalWrapper}`)) {
-        closeModal();
-        setModalOpen(false);
-      }
-    };
-    if (modalOpen) {
-      document.addEventListener('click', handleOutsideClick);
-    }
-    return () => {
-      document.removeEventListener('click', handleOutsideClick);
-    };
-  }, [modalOpen]);
-  
-  const [selectedDate, setSelectedDate] = useState<Range[]>([
-    {
-      startDate: new Date(),
-      endDate: new Date(),
-      key: 'selectedDate',
-    },
-  ]);
+  const handleTimeChange = (event: React.MouseEvent<HTMLInputElement, MouseEvent>) => {
+    const selectedTime = event.currentTarget.value.slice(-5);
+    setSelectedTime(selectedTime);
+  };
 
-  const handleSelect = (ranges: RangeKeyDict) => {
-    setSelectedDate([ranges['selection']]);
+  //for selected services and function
+  const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  const [isActiveSelected, setisActiveSelected] = useState(false);
+
+  const handleSelectButtonClick = (itemName: string) => {
+    const updatedItems = [...selectedItems];
+    const itemIndex = updatedItems.indexOf(itemName);
+
+    if (itemIndex !== -1) {
+      updatedItems.splice(itemIndex, 1);
+    } else {
+      updatedItems.push(itemName);
+    }
+
+    setSelectedItems(updatedItems);
+
+    if (updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
+      setisActiveSelected(false);
+    } else {
+      setisActiveSelected(true);
+    }
+  };
+
+  const resetState = () => {
+    setSelectedItems([]);
+    setisActiveSelected(false);
+  };
+  
+  useEffect(() => {
+    if (selectedItems.includes('blow-dry')) {
+      setisActiveSelected(true);
+    }
+  }, []);
+
+  //for choose staff / professional
+  const [selectedStaff, setSelectedStaff] = useState('');
+
+  const handleStaffItemClick = (staffName : any) => {
+    if (selectedStaff === staffName) {
+      setSelectedStaff('');
+    } else {
+      setSelectedStaff(staffName);
+    }
   };
 
   return (
@@ -126,7 +173,10 @@ const Page = () => {
                   <p className={styles.bookingStaffTitle}>Choose a Professtional</p>
                   <div id="bookingStaffWrapper" className={styles.bookingStaffWrapper}>
                     <div className={styles.bookingStaffGroup}>
-                      <div className={styles.bookingStaffItem}>
+                      <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Jane' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Jane')} data-selected={selectedStaff === 'Jane' ? 'active' : ''} >
+                        {selectedStaff === 'Jane' && (
+                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                        )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffOne} alt='' />
                         </div>
@@ -138,7 +188,10 @@ const Page = () => {
                           </div>
                         </div>
                       </div>
-                      <div className={styles.bookingStaffItem}>
+                      <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Ruby' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Ruby')} data-selected={selectedStaff === 'Ruby' ? 'active' : ''} >
+                        {selectedStaff === 'Ruby' && (
+                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                        )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffTwo} alt='' />
                         </div>
@@ -150,7 +203,10 @@ const Page = () => {
                           </div>
                         </div>
                       </div>
-                      <div className={styles.bookingStaffItem}>
+                      <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Alexa' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Alexa')} data-selected={selectedStaff === 'Alexa' ? 'active' : ''} >
+                        {selectedStaff === 'Alexa' && (
+                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                        )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffThree} alt='' />
                         </div>
@@ -162,7 +218,10 @@ const Page = () => {
                           </div>
                         </div>
                       </div>
-                      <div className={styles.bookingStaffItem}>
+                      <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Lizz' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Lizz')} data-selected={selectedStaff === 'Lizz' ? 'active' : ''} >
+                        {selectedStaff === 'Lizz' && (
+                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                        )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffFour} alt='' />
                         </div>
@@ -174,7 +233,10 @@ const Page = () => {
                           </div>
                         </div>
                       </div>
-                      <div className={styles.bookingStaffItem}>
+                      <div className={`${styles.bookingStaffItem} ${selectedStaff === 'Alexi' ? styles.active : ''}`} onClick={() => handleStaffItemClick('Alexi')} data-selected={selectedStaff === 'Alexi' ? 'active' : ''} >
+                        {selectedStaff === 'Alexi' && (
+                          <Image src={iconCheck} className={styles.iconCheck} alt='V' />
+                        )}
                         <div className={styles.staffProfile}>
                           <Image className={styles.staffProfileSrc} src={bookingStaffThree} alt='' />
                         </div>
@@ -211,12 +273,12 @@ const Page = () => {
                     </div>
                   </div>
                   <div className={styles.bookingServicesAdd}>
-                    <Button href="#" variant="link" className={styles.bookingServicesAddLink}>+ Add Service</Button>
+                    <Button href="#" variant="link" onClick={(e) =>{e.preventDefault(); openModal('modalServices');}} className={styles.bookingServicesAddLink}>+ Add Service</Button>
                   </div>
                 </div>
                 <div className={styles.bookingDate}>
                   <p className={styles.bookingDateTitle}>Select Date and Time</p>
-                  <Link href="#" className={styles.bookingDateInput} onClick={(e) =>{e.preventDefault(); openModal();}}>
+                  <Link href="#" className={styles.bookingDateInput} onClick={(e) =>{e.preventDefault(); openModal('modalDate');}}>
                     <div className={styles.bookingDateInputContent}>
                       <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
                         <path d="M16.25 3.125H3.75C3.40482 3.125 3.125 3.40482 3.125 3.75V16.25C3.125 16.5952 3.40482 16.875 3.75 16.875H16.25C16.5952 16.875 16.875 16.5952 16.875 16.25V3.75C16.875 3.40482 16.5952 3.125 16.25 3.125Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -224,7 +286,10 @@ const Page = () => {
                         <path d="M6.25 1.875V4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         <path d="M3.125 6.875H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      <p className={styles.bookingDateInputValue}>Date and Time</p>
+                      <p className={`${styles.bookingDateInputValue} ${selectedDate || selectedTime ? styles.filled : ''}`}>
+                        {selectedDate ? selectedDate.toLocaleDateString() : 'Date'}
+                        {selectedTime ? ` ${selectedTime}` : 'and Time'}
+                      </p>
                     </div>
                     <div className={styles.bookingDateInputIcon}>
                       <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
@@ -250,7 +315,7 @@ const Page = () => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                  <Button href="#" variant="dark" className={`${styles.bookingConfrimButton} ${styles.disabled}`}>Process to confirmation</Button>
+                  <Button variant="dark" className={`${styles.bookingConfrimButton} ${!(selectedDate && selectedTime && selectedStaff) ? styles.disabled : ''}`} onClick={(e) =>{e.preventDefault(); openModal('modalConfrim');}}>Process to confirmation</Button>
               </Col>
             </Row>
           </Container>
@@ -259,11 +324,11 @@ const Page = () => {
       </section>
       {/* -- End Of : Section Main  -- */}
       {/* Start Of : Modal Dates  */}
-      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalDate} ${modalOpen && styles.modalOpen} `}>
+      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalDate} ${modalOpen.modalDate && styles.modalOpen} `}>
         <div className={`${styles.modalWrapper} ${styles.modalDateWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Select Time and Date</h4>
-            <button className={styles.modalClose} onClick={closeModal}>
+            <button className={styles.modalClose} onClick={() =>{closeModal('modalDate');}}>
               <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
                 <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -272,7 +337,9 @@ const Page = () => {
           </div>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentDate} ${"modalContentDate"}`}>
-              <DateRange ranges={selectedDate} onChange={handleSelect} />
+              {/* <DateRange ranges={selectedDate} onChange={handleSelect} /> */}
+              <Calendar onChange={handleDateChange} date={selectedDate} />
+
               <div className={styles.divider}></div>
               <Tab.Container id="bookingTimes" defaultActiveKey="morning">
                 <Row>
@@ -316,62 +383,62 @@ const Page = () => {
                     <Tab.Content className={styles.bookingTimesTabContent}>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="morning">
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="morning-09:30" name="bookingTimesRadio" value="morning-09:30" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-09:30" className={styles.bookingTimesRadioLabel}>09:30</label>
+                          <input type="radio" onClick={handleTimeChange} id="morning-09:30" name="bookingTimesRadio" value="morning-09:30" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-09:30" className={styles.bookingTimesRadioLabel}>09:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="morning-09:45" name="bookingTimesRadio" value="morning-09:45" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-09:45" className={styles.bookingTimesRadioLabel}>09:45</label>
+                          <input type="radio" onClick={handleTimeChange} id="morning-09:45" name="bookingTimesRadio" value="morning-09:45" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-09:45" className={styles.bookingTimesRadioLabel}>09:45</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="morning-10:00" name="bookingTimesRadio" value="morning-10:00" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-10:00" className={styles.bookingTimesRadioLabel}>10:00</label>
+                          <input type="radio" onClick={handleTimeChange} id="morning-10:00" name="bookingTimesRadio" value="morning-10:00" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-10:00" className={styles.bookingTimesRadioLabel}>10:00</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="morning-10:30" name="bookingTimesRadio" value="morning-10:30" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-10:30" className={styles.bookingTimesRadioLabel}>10:30</label>
+                          <input type="radio" onClick={handleTimeChange} id="morning-10:30" name="bookingTimesRadio" value="morning-10:30" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-10:30" className={styles.bookingTimesRadioLabel}>10:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="morning-10:45" name="bookingTimesRadio" value="morning-10:45" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-10:45" className={styles.bookingTimesRadioLabel}>10:45</label>
+                          <input type="radio" onClick={handleTimeChange} id="morning-10:45" name="bookingTimesRadio" value="morning-10:45" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-10:45" className={styles.bookingTimesRadioLabel}>10:45</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="morning-11:00" name="bookingTimesRadio" value="morning-11:00" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-11:00" className={styles.bookingTimesRadioLabel}>11:00</label>
+                          <input type="radio" onClick={handleTimeChange} id="morning-11:00" name="bookingTimesRadio" value="morning-11:00" className={styles.bookingTimesRadioInput}/><label htmlFor="morning-11:00" className={styles.bookingTimesRadioLabel}>11:00</label>
                         </div>
                       </Tab.Pane>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="afternoon">
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="afternoon-12:45" name="bookingTimesRadio" value="afternoon-12:45" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-12:45" className={styles.bookingTimesRadioLabel}>12:45</label>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-12:45" name="bookingTimesRadio" value="afternoon-12:45" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-12:45" className={styles.bookingTimesRadioLabel}>12:45</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="afternoon-13:15" name="bookingTimesRadio" value="afternoon-13:15" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-13:15" className={styles.bookingTimesRadioLabel}>13:15</label>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-13:15" name="bookingTimesRadio" value="afternoon-13:15" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-13:15" className={styles.bookingTimesRadioLabel}>13:15</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="afternoon-13:30" name="bookingTimesRadio" value="afternoon-13:30" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-13:30" className={styles.bookingTimesRadioLabel}>13:30</label>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-13:30" name="bookingTimesRadio" value="afternoon-13:30" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-13:30" className={styles.bookingTimesRadioLabel}>13:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="afternoon-14:00" name="bookingTimesRadio" value="afternoon-14:00" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-14:00" className={styles.bookingTimesRadioLabel}>14:00</label>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-14:00" name="bookingTimesRadio" value="afternoon-14:00" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-14:00" className={styles.bookingTimesRadioLabel}>14:00</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="afternoon-14:15" name="bookingTimesRadio" value="afternoon-14:15" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-14:15" className={styles.bookingTimesRadioLabel}>14:15</label>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-14:15" name="bookingTimesRadio" value="afternoon-14:15" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-14:15" className={styles.bookingTimesRadioLabel}>14:15</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="afternoon-14:30" name="bookingTimesRadio" value="afternoon-14:30" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-14:30" className={styles.bookingTimesRadioLabel}>14:30</label>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-14:30" name="bookingTimesRadio" value="afternoon-14:30" className={styles.bookingTimesRadioInput}/><label htmlFor="afternoon-14:30" className={styles.bookingTimesRadioLabel}>14:30</label>
                         </div>                        
                       </Tab.Pane>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="evening">
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="evening-16:30" name="bookingTimesRadio" value="evening-16:30" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-16:30" className={styles.bookingTimesRadioLabel}>16:30</label>
+                          <input type="radio" onClick={handleTimeChange} id="evening-16:30" name="bookingTimesRadio" value="evening-16:30" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-16:30" className={styles.bookingTimesRadioLabel}>16:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="evening-16:50" name="bookingTimesRadio" value="evening-16:50" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-16:50" className={styles.bookingTimesRadioLabel}>16:50</label>
+                          <input type="radio" onClick={handleTimeChange} id="evening-16:50" name="bookingTimesRadio" value="evening-16:50" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-16:50" className={styles.bookingTimesRadioLabel}>16:50</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="evening-17:30" name="bookingTimesRadio" value="evening-17:30" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-17:30" className={styles.bookingTimesRadioLabel}>17:30</label>
+                          <input type="radio" onClick={handleTimeChange} id="evening-17:30" name="bookingTimesRadio" value="evening-17:30" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-17:30" className={styles.bookingTimesRadioLabel}>17:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="evening-17:55" name="bookingTimesRadio" value="evening-17:55" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-17:55" className={styles.bookingTimesRadioLabel}>17:55</label>
+                          <input type="radio" onClick={handleTimeChange} id="evening-17:55" name="bookingTimesRadio" value="evening-17:55" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-17:55" className={styles.bookingTimesRadioLabel}>17:55</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="evening-18:25" name="bookingTimesRadio" value="evening-18:25" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-18:25" className={styles.bookingTimesRadioLabel}>18:25</label>
+                          <input type="radio" onClick={handleTimeChange} id="evening-18:25" name="bookingTimesRadio" value="evening-18:25" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-18:25" className={styles.bookingTimesRadioLabel}>18:25</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" id="evening-18:45" name="bookingTimesRadio" value="evening-18:45" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-18:45" className={styles.bookingTimesRadioLabel}>18:45</label>
+                          <input type="radio" onClick={handleTimeChange} id="evening-18:45" name="bookingTimesRadio" value="evening-18:45" className={styles.bookingTimesRadioInput}/><label htmlFor="evening-18:45" className={styles.bookingTimesRadioLabel}>18:45</label>
                         </div>                                                
                       </Tab.Pane>
                     </Tab.Content>
@@ -379,13 +446,86 @@ const Page = () => {
                 </Row>
               </Tab.Container>
             </div>
-            <div className={styles.modalContentDateSubmit}>
-              <Button href="#" variant="dark" className={`${styles.modalContentDateSubmitButton}`}>Save Change</Button>
+            <div className={styles.modalContentSubmit}>
+              <Button onClick={() =>{closeModal('modalDate');}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
             </div>
           </div>
         </div>
       </div>
       {/* End Of : Modal Dates  */}
+      {/* Start Of : Modal Services  */}
+      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalServices} ${modalOpen.modalServices && styles.modalOpen} `}>
+        <div className={`${styles.modalWrapper} ${styles.modalServicesWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Add Services</h4>
+            <button className={styles.modalClose} onClick={() =>{closeModal('modalServices');}}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
+                <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentServices}`}>
+              <div className={`${styles.modalContentServicesItem} ${selectedItems.includes('blow-dry') && styles.active}`}>
+                <div className={styles.bookingServicesLeft}>
+                  <p className={styles.bookingServicesName}>Blow Dry</p>
+                  <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
+                </div>
+                <div className={styles.bookingServicesRight}>
+                  <div className={styles.bookingServicesPriceWrapper}>
+                    <p className={styles.bookingServicesPrice}>£45.00</p>
+                  </div>
+                  <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('blow-dry') ? styles.active : '' }`} onClick={(e) =>{ e.preventDefault(); handleSelectButtonClick('blow-dry')}}
+                  > {selectedItems.includes('blow-dry') ? 'Selected' : 'Select'} </Button>
+                </div>
+              </div>
+              <div className={`${styles.modalContentServicesItem} ${selectedItems.includes('hair-cut') && styles.active}`}>
+                <div className={styles.bookingServicesLeft}>
+                  <p className={styles.bookingServicesName}>Hair cut</p>
+                  <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
+                </div>
+                <div className={styles.bookingServicesRight}>
+                  <div className={styles.bookingServicesPriceWrapper}>
+                    <p className={styles.bookingServicesPrice}>£45.00</p>
+                    <p className={styles.bookingServicesDiscount}>-£12.00</p>
+                  </div>
+                  <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('hair-cut') ? styles.active : '' }`} onClick={(e) =>{ e.preventDefault(); handleSelectButtonClick('hair-cut')}}
+                  > {selectedItems.includes('hair-cut') ? 'Selected' : 'Select'} </Button>
+                </div>
+              </div>
+            </div>
+            <div className={styles.modalContentSubmit}>
+              <Button onClick={() =>{closeModal('modalServices');}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* End Of : Modal Services  */}
+      {/* Start Of : Modal Confrim  */}
+      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalConfrim} ${modalOpen.modalConfrim && styles.modalOpen} `}>
+        <div className={`${styles.modalWrapper} ${styles.modalConfrimWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4></h4>
+            <button className={styles.modalClose} onClick={() =>{closeModal('modalConfrim');}}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
+                <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentConfrim}`}>
+              <h4>Create your account to continue the booking process</h4>
+              <div className={`${styles.modalContentConfrimButtonWrapper}`}>
+                <Button href="#" variant="dark" className={`${styles.modalContentConfrimButtonCreate}`}>Create Account</Button>
+                <Button href="#" variant="link" className={`${styles.modalContentConfrimButtonLogin}`}>Login</Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* End Of : Modal Services  */}
     </InnerLayout>
   )
 }

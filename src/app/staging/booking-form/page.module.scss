@@ -186,11 +186,33 @@
       flex-wrap: wrap;
       gap: toRem(24);
       .bookingStaffItem {
+        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: toRem(6);
+        cursor: pointer;
+        &.active{
+          &::after{
+            content: '';
+            position: absolute;
+            left: 0;top: 0;
+            right: 0;bottom: 0;
+            background-color: rgba($babyblue, .2);
+            border-radius: toRem(12);
+            border: 2px solid $babyblue;
+          }
+        }
+        .iconCheck{
+          position: absolute;
+          left: 0;top: 0;
+          right: 0;bottom: 0;
+          margin: auto;
+          width: toRem(20);
+          height: toRem(20);
+          pointer-events: none;
+        }
         .staffProfile {
           width: toRem(100);
           height: toRem(100);
@@ -369,6 +391,10 @@
         font-weight: $font-weight-normal;
         line-height: $line-height-157;
         color: $dark-50;
+        &.filled{
+          color: $dark;
+          font-weight: $font-weight-semibold;
+        }
       }
     }
   }
@@ -459,12 +485,12 @@
     top: 0;
     bottom: 0;
     margin: auto;
-    height: calc(100vh - (toRem(100) * 2));
+    max-height: calc(100vh - (toRem(24) * 2));
     max-width: toRem(842);
     background: $white;
     overflow: hidden;
     border-radius: toRem(12);
-    padding: toRem(16) toRem(24);
+    padding: toRem(32) toRem(24);
 
     display: flex;
     flex-direction: column;
@@ -494,6 +520,36 @@
       display: flex;
       flex-direction: column;
       gap: toRem(24);
+      overflow-y: auto;
+      overflow-x: hidden;
+      
+    
+      scrollbar-color: $babyblue $white;
+      scrollbar-width: thin;
+      scroll-behavior: smooth;
+      &::-webkit-scrollbar {
+        width: 6px;
+        background-color: $white;
+      }
+      &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px $white;
+        background-color: $white;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: $babyblue;
+        border: 1px solid $white;
+      }
+
+      .modalContentSubmit{
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        .modalContentSubmitButton{
+          width: 100%;
+        }
+      }
     }
   }
   &.modalDate{
@@ -501,6 +557,7 @@
       max-width: toRem(406);
       gap: toRem(32);
       min-height: toRem(652);
+      max-height: max-content;
       .modalContentDate{
         display: flex;
         flex-direction: column;
@@ -550,6 +607,124 @@
             }
           }
         }        
+      }
+    }
+  }
+  
+  &.modalServices{
+    .modalServicesWrapper{
+      max-width: toRem(375);
+      gap: toRem(32);
+      min-height: max-content;
+      height: max-content;
+      .modalContentServices{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+      }
+      .modalContentServicesItem {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: toRem(12);
+        border-radius: toRem(12);
+        border: 1px solid $white;
+        width: 100%;
+        background-color: $white;
+        .bookingServicesLeft {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+          gap: toRem(4);
+          .bookingServicesName {
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            color: $dark;
+            line-height: $line-height-125;
+          }
+          .bookingServicesDuration {
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            color: $dark-50;
+            line-height: $line-height-157;
+          }
+        }
+        .bookingServicesRight {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(8);
+          .bookingServicesPriceWrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: toRem(4);
+          }
+          .bookingServicesPrice {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            color: $babyblue;
+            line-height: $line-height-122;
+          }
+          .bookingServicesDiscount {
+            font-size: $font-size-xs;
+            font-weight: $font-weight-normal;
+            color: $dark-50;
+            line-height: $line-height-150;
+          }
+          .bookingServicesSelectBtn {
+            font-size: $font-size-xs;
+            font-weight: $font-weight-bold;
+            color: $dark;
+            line-height: $line-height-133;
+
+            padding: toRem(8) toRem(16);
+            background-color: $dark-10;
+            border-color: $dark-10;
+            &:hover {
+              background-color: $dark;
+              border-color: $dark;
+              color: $white;
+            }
+          }
+        }
+        &.active{
+          background-color: rgba($babyblue, .2);
+          border: 1px solid $babyblue;
+          .bookingServicesSelectBtn{
+            color: $white;
+            background-color: $babyblue;
+            border-color: $babyblue;
+            &:hover{
+              color: $white;
+              background-color: $babyblue;
+              border-color: $babyblue;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  &.modalConfrim{
+    .modalConfrimWrapper{
+      max-width: toRem(406);
+      gap: toRem(32);
+      min-height: max-content;
+      height: max-content;
+      .modalContentConfrim{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: toRem(24);
+        .modalContentConfrimButtonWrapper{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+          align-items: stretch;
+        }
       }
     }
   }
