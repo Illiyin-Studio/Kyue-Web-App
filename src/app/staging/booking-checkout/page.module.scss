@@ -789,4 +789,272 @@
       }
     }
   }
+  &.modalSuccess{
+    .modalSuccessWrapper{
+      max-height: calc(100vh - (toRem(24) * 2));
+      padding: toRem(20);
+      padding-bottom: toRem(42);
+      overflow: unset;
+      @media only screen and (min-height: toRem(840)) {
+        max-height: max-content;
+        min-height: toRem(762);
+      }
+    }
+    .modalContent{
+      overflow: unset;
+    }
+    .modalContentSuccess{
+      display: flex;
+      flex-direction: column;
+      .modalContentSuccessHeader{
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: toRem(16);
+        padding-bottom: toRem(24);
+        margin-bottom: toRem(24);
+        border-bottom: 1px dashed $dark-20;
+        &::before,
+        &::after{
+          content: "";
+          position: absolute;
+          bottom: toRem(-12);
+          width: toRem(24);
+          height: toRem(24);
+          border-radius: 100%;
+          background-color: $white;
+          filter: brightness(0.5);
+        }
+        &::before{
+          left: toRem(-32);
+        }
+        &::after{
+          right: toRem(-32);
+        }
+
+        .modalContentSuccessHeaderContent{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(4);
+        }
+      }
+      .modalContentSuccessContentWrapper{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+        max-height: calc(100vh - (toRem(24) * 2) - toRem(248) - toRem(20) );
+        width: calc( 100% + 6px );
+        overflow: auto;
+        @media only screen and (min-height: toRem(820)) {
+          max-height: max-content;
+          width: 100%;
+        }
+      }
+      .modalContentSuccessContent{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+        padding: toRem(20) toRem(16);
+        border-radius: 12px;
+        background: $dark-10;
+        margin-bottom: toRem(16);
+        .modalContentSuccessContentHeader{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(8);
+          .modalContentSuccessContentHeaderTitle{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-122;
+            color: $dark;
+          }
+          .modalContentSuccessContentHeaderBookingRef{
+            display: flex;
+            flex-direction: row;
+            gap: toRem(8);
+            align-items: center;
+            .modalContentSuccessContentHeaderText{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-base;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+            .modalContentSuccessContentHeaderValue{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-129;
+              color: $dark;
+            }
+          }
+        }
+        .divider{
+          width: 100%;
+          display: block;
+          height: 1px;
+          background-color: $dark-20;
+        }
+        .modalContentSuccessContentDetail{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(12);
+          .modalContentSuccessContentDetailHeader{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            .modalContentSuccessContentDetailHeaderPlace{
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              gap: toRem(8);
+              .modalContentSuccessContentDetailHeaderPlaceSrc{
+                width: toRem(20);
+                height: toRem(20);
+                border-radius: toRem(8);
+                object-fit: cover;
+              }
+              .modalContentSuccessContentDetailHeaderPlaceName{
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+            }
+            .modalContentSuccessContentDetailHeaderBadge{
+              .modalContentSuccessContentDetailHeaderBadgeValue{
+                padding: toRem(4) toRem(8);
+                border-radius: toRem(64);
+                
+                font-size: $font-size-xs;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-133;
+                &.primary{
+                  background-color: $babyblue;
+                  color: $white;
+                }
+              }
+            }
+          }
+          .modalContentSuccessContentDetailGroups{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            .modalContentSuccessContentDetailItem{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(4);
+              .modalContentSuccessContentDetailItemTitle{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-base;
+                line-height: $line-height-157;
+                color: $dark-50;
+              }
+              .modalContentSuccessContentDetailItemValue{
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-129;
+                color: $dark;
+              }
+            }
+          }
+        }
+        .modalContentSuccessContentServices{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+          .modalContentSuccessContentServicesItem{
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: space-between;
+            .modalContentSuccessContentServicesItemName{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(4);
+              .modalContentSuccessContentServicesItemTitle{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-129;
+                color: $dark;
+              }
+              .modalContentSuccessContentServicesItemDuration{
+                display: flex;
+                align-items: center;
+                gap: toRem(8);
+
+                font-size: $font-size-sm;
+                font-weight: $font-weight-base;
+                line-height: $line-height-157;
+                color: $dark-50;
+                .divider{
+                  display: block;
+                  width: toRem(4);
+                  height: toRem(4);
+                  background-color: $dark-50;
+                  border-radius: 100%;
+                }
+              }
+            }
+            .modalContentSuccessContentServicesItemPrice{
+              .modalContentSuccessContentServicesItemPriceValue{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-129;
+                color: $dark;
+              }
+            }
+          }
+        }
+        .modalContentSuccessContentNotes{
+          padding: toRem(12) toRem(16);
+          border-radius: toRem(12);
+          border: 1px solid $dark-20;
+          background-color: $white;
+          .modalContentSuccessContentNotesDetail{
+            font-size: $font-size-sm;
+            font-weight: $font-weight-base;
+            line-height: $line-height-157;
+            color: $dark;
+          }
+        }
+        .modalContentSuccessContentTotal{
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          .modalContentSuccessContentTotalName{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-122;
+            color: $dark;
+          }
+          .modalContentSuccessContentTotalValue{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-122;
+            color: $babyblue;
+          }
+        }
+      }
+      .modalContentSuccessDownloadInvoice{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(4);
+        color: $dark;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        line-height: $line-height-129;
+        &:hover{
+          color: $babyblue;
+          .modalContentSuccessDownloadInvoiceIcon{
+            path{
+              stroke: $babyblue;
+            }
+          }
+        }
+      }
+    }
+  }
 }

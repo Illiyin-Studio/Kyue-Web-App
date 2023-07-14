@@ -7,6 +7,7 @@ import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 
 import styles from './page.module.scss'
+import salonOne from '@/assets/images/illustration/salon-1.png'
 import salonFive from '@/assets/images/illustration/salon-5.png'
 import IconNotePencil from '@/assets/images/icons/icon-note-pencil.svg'
 import IconDiscount from '@/assets/images/icons/icon-discount.svg'
@@ -19,6 +20,8 @@ import IconCheck from '@/assets/images/icons/check.svg'
 import IconCaretRight from '@/assets/images/icons/icon-caret-right.svg'
 import IconVisa from '@/assets/images/icons/icon-visa.svg'
 import IconMasterCard from '@/assets/images/icons/icon-mastercard.svg'
+import IconCheckoutSuccess from '@/assets/images/icons/icon-date-success.svg'
+import IconDownloadSimple from '@/assets/images/icons/icon-download-simple.svg'
 
 const Page = () => {
   // go back to previous page
@@ -51,6 +54,7 @@ const Page = () => {
       ...prevModalOpen,
       [modalName]: true,
     }));
+
   
     setTimeout(() => {
       setModalOpen((prevModalOpen) => ({
@@ -60,13 +64,30 @@ const Page = () => {
     }, 100);
   };
   
-  
-  const closeModal = (modalName :any) => {
+  const closeModal = () => {
     setModalOpen((prevModalOpen) => ({
       ...prevModalOpen,
-      [modalName]: false,
+      modalPaymentMethod: false,
+      modalCreditCard: false,
+      modalSuccess: false,
+      // Add more modal states as needed
     }));
   };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (modalWrapperRef.current && !modalWrapperRef.current.contains(event.target as Node)) {
+        closeModal();
+      }
+    };
+
+    document.addEventListener('click', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, []);
+
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
@@ -189,7 +210,7 @@ const Page = () => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                  <Button variant="dark" className={`${styles.bookingConfrimButton}`}>Process to confirmation</Button>
+                  <Button variant="dark" className={`${styles.bookingConfrimButton}`} onClick={(e) =>{e.preventDefault(); openModal('modalSuccess');}}>Process to confirmation</Button>
               </Col>
             </Row>
           </Container>
@@ -199,11 +220,11 @@ const Page = () => {
       {/* -- End Of : Section Main  -- */}
 
       {/* Start Of : Modal Payment Method  */}
-      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalPaymentMethod} ${modalOpen.modalPaymentMethod && styles.modalOpen} `}>
-        <div className={`${styles.modalWrapper} ${styles.modalPaymentMethodWrapper}`}>
+      <div className={`${styles.modal} ${styles.modalPaymentMethod} ${modalOpen.modalPaymentMethod && styles.modalOpen} `}>
+        <div ref={modalWrapperRef} className={`${styles.modalWrapper} ${styles.modalPaymentMethodWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Payment Method</h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal('modalPaymentMethod');}}>
+            <button className={styles.modalClose} onClick={() =>{closeModal();}}>
               <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
                 <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -282,11 +303,11 @@ const Page = () => {
       {/* End Of : Modal Payment Method  */}
 
       {/* Start Of : Modal Credit Card  */}
-      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalCreditCard} ${modalOpen.modalCreditCard && styles.modalOpen} `}>
-        <div className={`${styles.modalWrapper} ${styles.modalCreditCardWrapper}`}>
+      <div className={`${styles.modal} ${styles.modalCreditCard} ${modalOpen.modalCreditCard && styles.modalOpen} `}>
+        <div ref={modalWrapperRef} className={`${styles.modalWrapper} ${styles.modalCreditCardWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Payment Method</h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal('modalCreditCard');}}>
+            <button className={styles.modalClose} onClick={() =>{closeModal();}}>
               <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
                 <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -332,6 +353,82 @@ const Page = () => {
         </div>
       </div>
       {/* End Of : Modal Credit Card  */}
+
+      {/* Start Of : Modal Success Checkout  */}
+      <div className={`${styles.modal} ${styles.modalSuccess} ${modalOpen.modalSuccess && styles.modalOpen} `}>
+        <div ref={modalWrapperRef} className={`${styles.modalWrapper} ${styles.modalSuccessWrapper}`}>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentSuccess}`}>
+              <div className={`${styles.modalContentSuccessHeader}`}>
+                <IconCheckoutSuccess className={`svgr-icon ${styles.IconCheckoutSuccess}`} />  
+                <div className={styles.modalContentSuccessHeaderContent}>
+                  <h4 className={styles.modalContentSuccessHeaderTitle}>Success!</h4>
+                  <p className={styles.modalContentSuccessHeaderSubtitle}>You have finished booking</p>
+                </div>
+              </div>
+              <div className={`${styles.modalContentSuccessContentWrapper}`}>
+                <div className={`${styles.modalContentSuccessContent}`}>
+                  <div className={`${styles.modalContentSuccessContentHeader}`}>
+                    <p className={styles.modalContentSuccessContentHeaderTitle}>Today, 18 Jan 2023 at 10:00</p>
+                    <div className={styles.modalContentSuccessContentHeaderBookingRef}>
+                      <p className={styles.modalContentSuccessContentHeaderText}>Booking ref:</p>
+                      <p className={styles.modalContentSuccessContentHeaderValue}>#1212451</p>
+                    </div>
+                  </div>
+                  <div className={`${styles.divider}`}></div>
+                  <div className={`${styles.modalContentSuccessContentDetail}`}>
+                    <div className={`${styles.modalContentSuccessContentDetailHeader}`}>
+                      <div className={styles.modalContentSuccessContentDetailHeaderPlace}>
+                        <Image src={salonOne} alt="salon" className={styles.modalContentSuccessContentDetailHeaderPlaceSrc}/>
+                        <p className={styles.modalContentSuccessContentDetailHeaderPlaceName}>Nihala Beauty Salon</p>
+                      </div>
+                      <div className={styles.modalContentSuccessContentDetailHeaderBadge}>
+                        <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.primary}`}>Confirmed</p>
+                      </div>
+                    </div>
+                    <div className={`${styles.modalContentSuccessContentDetailGroups}`}>
+                      <div className={`${styles.modalContentSuccessContentDetailItem}`}>
+                        <p className={styles.modalContentSuccessContentDetailItemTitle}>Specialist</p>
+                        <p className={styles.modalContentSuccessContentDetailItemValue}>Jane</p>
+                      </div>
+                      <div className={`${styles.modalContentSuccessContentDetailItem}`}>
+                        <p className={styles.modalContentSuccessContentDetailItemTitle}>Total Duration</p>
+                        <p className={styles.modalContentSuccessContentDetailItemValue}>1h 30m</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={`${styles.divider}`}></div>
+                  <div className={`${styles.modalContentSuccessContentServices}`}>
+                    <div className={`${styles.modalContentSuccessContentServicesItem}`}>
+                      <div className={`${styles.modalContentSuccessContentServicesItemName}`}>
+                        <p className={styles.modalContentSuccessContentServicesItemTitle}>Blow Dry</p>
+                        <p className={styles.modalContentSuccessContentServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                      </div>
+                      <div className={`${styles.modalContentSuccessContentServicesItemPrice}`}>
+                        <p className={styles.modalContentSuccessContentServicesItemPriceValue}>£45.00</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={`${styles.modalContentSuccessContentNotes}`}>
+                    <p className={styles.modalContentSuccessContentNotesDetail}>Hello! I’d like to have a classic bridal makeup.</p>
+                  </div>
+                  <div className={`${styles.divider}`}></div>
+                  <div className={`${styles.modalContentSuccessContentTotal}`}>
+                    <p className={`${styles.modalContentSuccessContentTotalName}`}>Total</p>
+                    <p className={`${styles.modalContentSuccessContentTotalValue}`}>£45.00</p>
+                  </div>
+                </div>
+                <Button variant="dark" className={`${styles.modalContentSuccessButton} ${styles.modalContentSuccessButtonViewBookings}`}>View my Bookings</Button>
+                <Link href="#" className={`${styles.modalContentSuccessDownloadInvoice}`}>
+                  <IconDownloadSimple className={`svgr-icon ${styles.modalContentSuccessDownloadInvoiceIcon} ${styles.IconDownloadSimple}`} />
+                  Get PDF Invoice
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* End Of : Modal Success Checkout  */}
     </InnerLayout>
   )
 }

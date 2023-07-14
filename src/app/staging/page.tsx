@@ -23,7 +23,9 @@ import IconMassage from '@/assets/images/icons/icon-massage.svg'
 import IconGym from '@/assets/images/icons/icon-gym.svg'
 import IconMore from '@/assets/images/icons/icon-more.svg'
 import IconStar from '@/assets/images/icons/icon-star.svg'
+import IconStar16 from '@/assets/images/icons/icon-star-16.svg'  
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
+import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg'
 import salonOne from '@/assets/images/illustration/salon-1.png'
 import salonTwo from '@/assets/images/illustration/salon-2.png'
 import salonThree from '@/assets/images/illustration/salon-3.png'
@@ -549,12 +551,12 @@ const Page = () => {
                       </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>                          
-                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -569,12 +571,12 @@ const Page = () => {
                       </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>                          
-                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -589,12 +591,12 @@ const Page = () => {
                       </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>                          
-                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -609,12 +611,12 @@ const Page = () => {
                       </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>                          
-                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -629,12 +631,12 @@ const Page = () => {
                       </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>                          
-                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -649,12 +651,12 @@ const Page = () => {
                       </div>
                       <div className={styles.slideItemRatingLocation}>
                         <div className={styles.slideItemRating}>                          
-                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
