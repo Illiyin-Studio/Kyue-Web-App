@@ -15,18 +15,18 @@
       & > div {
         height: inherit !important;
       }
-      opacity: 0;
-      transition-delay: 0s;
-      transition-duration: 0.2s;
-      transition-property: opacity;
-      transition-timing-function: ease-out;
-      &.slick-active {
-        opacity: 1;
-        transition-delay: 0.3s;
-        transition-duration: 0.2s;
-        transition-property: opacity;
-        transition-timing-function: ease-in;
-      }
+      // opacity: 0;
+      // // transition-delay: 0s;
+      // // transition-duration: 0.2s;
+      // // transition-property: opacity;
+      // // transition-timing-function: ease-out;
+      // &.slick-active {
+        // opacity: 1;
+        // transition-delay: 0.3s;
+        // transition-duration: 0.2s;
+        // transition-property: opacity;
+        // transition-timing-function: ease-in;
+      // }
     }
     /* the parent */
     .slick-list {

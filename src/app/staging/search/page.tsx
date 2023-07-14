@@ -7,12 +7,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import styles from './page.module.scss'
-import iconRows from '@/assets/images/icons/icon-rows.svg'
-import iconArrowRight from '@/assets/images/icons/icon-arrow-right.svg'
-import iconFilter from '@/assets/images/icons/icon-filter.svg'
-import iconMapTrifold from '@/assets/images/icons/MapTrifold.svg'
-import iconStar from '@/assets/images/icons/icon-star.svg'
-import iconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
+import IconRows from '@/assets/images/icons/icon-rows.svg'
+import IconArrowRight from '@/assets/images/icons/icon-arrow-right.svg'
+import IconFilter from '@/assets/images/icons/icon-filter.svg'
+import IconMapTrifold from '@/assets/images/icons/MapTrifold.svg'
+import IconStar from '@/assets/images/icons/icon-star.svg'
+import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
 import salonOne from '@/assets/images/illustration/salon-1.png'
 import salonFour from '@/assets/images/illustration/salon-4.png'
 import salonFive from '@/assets/images/illustration/salon-5.png'
@@ -245,15 +245,15 @@ const Page = () => {
                     </div>
                     <div className={styles.searchUtilitiesWrapper}>
                       <Link href="#" onClick={handleMapHide} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesList} ${isMapVisible ? "d-flex" : "d-none"}`}>
-                        <Image className={styles.searchUtilitiesIcon} src={iconRows} priority={false} placeholder='empty' alt='Icon' width={24} height={24}/>  
+                        <IconRows className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconRows}`} />
                         List
                       </Link>
                       <Link href="#" onClick={handleMapShow} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesList} ${isMapVisible ? "d-none" : "d-flex"}`}>
-                        <Image className={styles.searchUtilitiesIcon} src={iconMapTrifold} priority={false} placeholder='empty' alt='Icon' width={24} height={24}/>  
+                        <IconMapTrifold className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconMapTrifold}`} />
                         Maps
                       </Link>
                       <Link href="#" onClick={toggleFilterClass} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesFilter}`}>
-                        <Image className={styles.searchUtilitiesIcon} src={iconFilter} priority={false} placeholder='empty' alt='Icon' width={24} height={24}/>  
+                        <IconFilter className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconFilter}`} /> 
                         Filter
                       </Link>
                       <div className={`${styles.dropdownFilter} ${isFilterActive ? styles.active : styles.hidden}`}>
@@ -322,12 +322,12 @@ const Page = () => {
                       </div>       
                       <div className={styles.searchItemRatingLocation}>
                         <div className={styles.searchItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                          <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />                   
                           <p>5.0</p>          
                         </div>
                         <span></span> 
                         <div className={styles.searchItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />              
                           <p>2.5 miles</p>                            
                         </div>
                       </div>     
@@ -349,12 +349,12 @@ const Page = () => {
                       </div>       
                       <div className={styles.searchItemRatingLocation}>
                         <div className={styles.searchItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                          <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />                   
                           <p>5.0</p>          
                         </div>
                         <span></span> 
                         <div className={styles.searchItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />              
                           <p>2.5 miles</p>                            
                         </div>
                       </div>         
@@ -376,12 +376,12 @@ const Page = () => {
                       </div>       
                       <div className={styles.searchItemRatingLocation}>
                         <div className={styles.searchItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                          <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />                   
                           <p>5.0</p>          
                         </div>
                         <span></span> 
                         <div className={styles.searchItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />              
                           <p>2.5 miles</p>                            
                         </div>
                       </div>      
@@ -403,12 +403,12 @@ const Page = () => {
                       </div>       
                       <div className={styles.searchItemRatingLocation}>
                         <div className={styles.searchItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                          <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />                   
                           <p>5.0</p>          
                         </div>
                         <span></span> 
                         <div className={styles.searchItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />              
                           <p>2.5 miles</p>                            
                         </div>
                       </div>      
@@ -430,12 +430,12 @@ const Page = () => {
                         </div>       
                         <div className={styles.searchItemRatingLocation}>
                           <div className={styles.searchItemRating}>
-                            <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                            <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />                   
                             <p>5.0</p>          
                           </div>
                           <span></span> 
                           <div className={styles.searchItemLocation}>
-                            <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                            <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />              
                             <p>2.5 miles</p>                            
                           </div>
                         </div>     
@@ -457,12 +457,12 @@ const Page = () => {
                       </div>       
                       <div className={styles.searchItemRatingLocation}>
                         <div className={styles.searchItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                          <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />                   
                           <p>5.0</p>          
                         </div>
                         <span></span> 
                         <div className={styles.searchItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />              
                           <p>2.5 miles</p>                            
                         </div>
                       </div>         
@@ -484,12 +484,12 @@ const Page = () => {
                       </div>       
                       <div className={styles.searchItemRatingLocation}>
                         <div className={styles.searchItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                          <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />                   
                           <p>5.0</p>          
                         </div>
                         <span></span> 
                         <div className={styles.searchItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />              
                           <p>2.5 miles</p>                            
                         </div>
                       </div>      
@@ -511,12 +511,12 @@ const Page = () => {
                       </div>       
                       <div className={styles.searchItemRatingLocation}>
                         <div className={styles.searchItemRating}>
-                          <Image src={iconStar} priority={true} placeholder='empty' alt='' width={24} height={24}/>                   
+                          <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />                   
                           <p>5.0</p>          
                         </div>
                         <span></span> 
                         <div className={styles.searchItemLocation}>
-                          <Image src={iconMapPin} priority={true} placeholder='empty' alt='' width={24} height={24}/>              
+                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />              
                           <p>2.5 miles</p>                            
                         </div>
                       </div>      

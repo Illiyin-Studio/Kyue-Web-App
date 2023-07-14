@@ -54,11 +54,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      .IconArrowLeft{
+        width: toRem(24);
+        height: toRem(24);
+      }
       &:hover{
         background-color: $dark;
-        svg{
+        .IconArrowLeft{
           path{
-            stroke: white;
+            stroke: $white;
           }
         }
       }
@@ -698,6 +702,88 @@
                 }
               }
             }
+          }
+        }
+      }
+    }
+  }
+  &.modalCreditCard{
+    .modalCreditCardWrapper{
+      max-height: calc(100vh - (toRem(24) * 2));
+      @media only screen and (min-height: toRem(620)) {
+        max-height: max-content;
+      }
+    }
+    .modalContentCreditCard{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+      .modalContentCreditCardHeader{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: toRem(16);
+        .bookingHeaderBack{
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: toRem(40);
+          height: toRem(40);
+          border-radius: toRem(8);
+          background: rgba($white, 0.20);
+          backdrop-filter: blur(2px);
+        }
+        .modalContentCreditCardHeaderTitle{
+          font-size: $font-size-lg;
+          font-weight: $font-weight-bold;
+          line-height: $line-height-122;
+          color: $dark;
+        }
+      }
+      .modalContentCreditCardContent{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+        .modalContentCreditCardContentTitle{
+          font-size: $font-size-base;
+          font-weight: $font-weight-bold;
+          color: $dark;
+        }
+        .modalContentCreditCardGroups{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+        }
+        .modalContentCreditCardItem{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(12);
+          .modalContentCreditCardItemLabel{
+            font-size: $font-size-sm;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-129;
+            color: $dark;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            .modalContentCreditCardItemLabelIcon{
+              display: flex;
+              align-items: center;
+              gap: toRem(10);
+            }
+          }
+          .modalContentCreditCardItemInput{
+            width: 100%;
+            padding: toRem(14) toRem(16);
+            border: 1px solid $dark-20;
+            border-radius: toRem(12);
+          }
+          .modalContentCreditCardItemMonthCVC{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: toRem(8);
           }
         }
       }

@@ -6,10 +6,10 @@ import Link from 'next/link'
 
 import styles from './header.module.scss'
 import logoKyue from '@/assets/images/logo-kyue-small.png'
-import iconDate from '@/assets/images/icons/icon-date.svg'
-import iconSaved from '@/assets/images/icons/icon-saved.svg'
-import iconMessage from '@/assets/images/icons/icon-message.svg'
-import iconAccount from '@/assets/images/icons/icon-account.svg'
+import IconDate from '@/assets/images/icons/icon-date.svg'
+import IconSaved from '@/assets/images/icons/icon-saved.svg'
+import IconMessage from '@/assets/images/icons/icon-message.svg'
+import IconAccount from '@/assets/images/icons/icon-account.svg'
 
 interface HeaderProps {
   isAdmin?: boolean
@@ -38,19 +38,19 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
                 <Col xs={6} className={styles.headerMenuCol}>
                   <div className={styles.headerMenuWrapper}>
                     <Link href="/#" className={styles.headerMenuItem}>
-                      <Image src={iconDate} placeholder='empty' alt='' width={24} height={24} />
+                      <IconDate className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconDate}`} />            
                       <span>My Bookings</span>
                     </Link>
                     <Link href="/#" className={styles.headerMenuItem}>
-                      <Image src={iconSaved} placeholder='empty' alt='' width={24} height={24} />
+                      <IconSaved className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconSaved}`} />      
                       <span>Saved</span>
                     </Link>
                     <Link href="/#" className={styles.headerMenuItem}>
-                      <Image src={iconMessage} placeholder='empty' alt='' width={24} height={24} />
+                      <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />      
                       <span>Messages</span>
                     </Link>
                     <Link href="/#" className={styles.headerMenuItem}>
-                      <Image src={iconAccount} placeholder='empty' alt='' width={24} height={24} />
+                      <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />   
                       <span>Account</span>
                     </Link>
                   </div>

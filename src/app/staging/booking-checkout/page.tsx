@@ -10,19 +10,22 @@ import styles from './page.module.scss'
 import salonFive from '@/assets/images/illustration/salon-5.png'
 import IconNotePencil from '@/assets/images/icons/icon-note-pencil.svg'
 import IconDiscount from '@/assets/images/icons/icon-discount.svg'
+import IconArrowLeft from '@/assets/images/icons/icon-arrow-left.svg'
 import IconArrowRight from '@/assets/images/icons/icon-arrow-right.svg'
 import IconApplePay from '@/assets/images/icons/icon-apple-pay.svg'
 import IconCreditCard from '@/assets/images/icons/icon-credit-card.svg'
 import IconMoney from '@/assets/images/icons/icon-money.svg'
 import IconCheck from '@/assets/images/icons/check.svg'
 import IconCaretRight from '@/assets/images/icons/icon-caret-right.svg'
+import IconVisa from '@/assets/images/icons/icon-visa.svg'
+import IconMasterCard from '@/assets/images/icons/icon-mastercard.svg'
 
 const Page = () => {
   // go back to previous page
   function goBack() {
     window.history.back();
   }
-
+  //fix this when open a modal then close other modal
   //for modal pop up 
   const [modalOpen, setModalOpen] = useState({
     modalPaymentMethod: false,
@@ -33,12 +36,22 @@ const Page = () => {
   const modalWrapperRef: any = useRef(null);
 
   //for open and close modal
-  const openModal = (modalName :any) => {
+  const openModal = (modalName: any) => {
+    // Close all modal states
+    setModalOpen((prevModalOpen) => ({
+      ...prevModalOpen,
+      modalPaymentMethod: false,
+      modalCreditCard: false,
+      modalSuccess: false,
+      // Add more modal states as needed
+    }));
+  
+    // Open the desired modal
     setModalOpen((prevModalOpen) => ({
       ...prevModalOpen,
       [modalName]: true,
     }));
-
+  
     setTimeout(() => {
       setModalOpen((prevModalOpen) => ({
         ...prevModalOpen,
@@ -46,6 +59,7 @@ const Page = () => {
       }));
     }, 100);
   };
+  
   
   const closeModal = (modalName :any) => {
     setModalOpen((prevModalOpen) => ({
@@ -65,10 +79,7 @@ const Page = () => {
               <div className={styles.booking}>
                 <div className={styles.bookingHeader}>
                   <div onClick={goBack} className={styles.bookingHeaderBack}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
-                      <path d="M20.25 12H3.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M10.5 5.25L3.75 12L10.5 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />  
                   </div>
                   <h2>Confirm Booking</h2>
                 </div>
@@ -187,7 +198,7 @@ const Page = () => {
       </section>
       {/* -- End Of : Section Main  -- */}
 
-      {/* Start Of : Modal Confrim  */}
+      {/* Start Of : Modal Payment Method  */}
       <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalPaymentMethod} ${modalOpen.modalPaymentMethod && styles.modalOpen} `}>
         <div className={`${styles.modalWrapper} ${styles.modalPaymentMethodWrapper}`}>
           <div className={styles.modalHeader}>
@@ -226,7 +237,7 @@ const Page = () => {
                 <p className={styles.modalContentPaymentMethodItemTitle}>Select Payment</p>
                 <div className={styles.modalSelectPaymentGroups}>
                   <div className={styles.modalSelectPaymentItem}>
-                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`}>
+                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`}  onClick={(e) =>{e.preventDefault(); openModal('modalCreditCard');}}>
                       <div className={styles.modalSelectPaymentItemIcon}>
                         <IconCreditCard className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconCreditCard}`} />
                       </div>
@@ -268,7 +279,59 @@ const Page = () => {
           </div>
         </div>
       </div>
-      {/* End Of : Modal Services  */}
+      {/* End Of : Modal Payment Method  */}
+
+      {/* Start Of : Modal Credit Card  */}
+      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalCreditCard} ${modalOpen.modalCreditCard && styles.modalOpen} `}>
+        <div className={`${styles.modalWrapper} ${styles.modalCreditCardWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Payment Method</h4>
+            <button className={styles.modalClose} onClick={() =>{closeModal('modalCreditCard');}}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
+                <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentCreditCard}`}>
+              <div className={`${styles.modalContentCreditCardHeader}`}>
+                  <Link href="#" onClick={(e) =>{e.preventDefault(); openModal('modalPaymentMethod');}} className={styles.bookingHeaderBack}>
+                    <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />  
+                  </Link>
+                <p className={styles.modalContentCreditCardHeaderTitle}>Credit Card / Debit</p>
+              </div>
+              <div className={`${styles.modalContentCreditCardContent}`}>
+                <p className={styles.modalContentCreditCardContentTitle}>Card Information</p>              
+                <div className={`${styles.modalContentCreditCardGroups}`}>
+                  <div className={`${styles.modalContentCreditCardItem}`}>
+                    <label className={styles.modalContentCreditCardItemLabel} htmlFor="NameCard">Name on Card</label>
+                    <input className={styles.modalContentCreditCardItemInput} type="text" id="NameCard" name="NameCard" placeholder="Your name on card" autoComplete="off" />
+                  </div>
+                  <div className={`${styles.modalContentCreditCardItem}`}>
+                    <label className={styles.modalContentCreditCardItemLabel} htmlFor="CardInformation">Card Information
+                      <div className={styles.modalContentCreditCardItemLabelIcon}>
+                        <IconVisa className={`svgr-icon ${styles.IconVisa}`} />  
+                        <IconMasterCard className={`svgr-icon ${styles.IconMasterCard}`} />  
+                      </div>
+                    </label>
+                    <input className={styles.modalContentCreditCardItemInput} type="text" id="CardInformation" name="CardInformation" placeholder="1234 1234 1234 1234" autoComplete="off" />
+                    <div className={styles.modalContentCreditCardItemMonthCVC}>
+                      <input className={styles.modalContentCreditCardItemInput} type="text" id="MMYY" name="MMYY" placeholder="MM/YY" autoComplete="off" />
+                      <input className={styles.modalContentCreditCardItemInput} type="text" id="CVC" name="CVC" placeholder="CVC" autoComplete="off" />
+                    </div>
+                  </div>
+                  <div className={`${styles.modalContentCreditCardItem}`}>
+                    <label className={styles.modalContentCreditCardItemLabel} htmlFor="CountryRegion">Country or Region</label>
+                    <input className={styles.modalContentCreditCardItemInput} type="text" id="CountryRegion" name="CountryRegion" placeholder="United Kingdom" autoComplete="off" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* End Of : Modal Credit Card  */}
     </InnerLayout>
   )
 }

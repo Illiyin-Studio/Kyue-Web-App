@@ -424,6 +424,16 @@
                 flex-direction: row;
                 align-items: flex-start;
                 gap: toRem(4);
+                .IconStarSM{
+                  path{
+                    fill: $dark-20;
+                  }
+                  &.active{
+                    path{
+                      fill: $orange;
+                    }
+                  }
+                }
               }
             }
             .reviewDatesText {
