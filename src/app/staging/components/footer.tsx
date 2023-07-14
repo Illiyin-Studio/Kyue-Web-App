@@ -7,12 +7,12 @@ import Link from 'next/link'
 import styles from './footer.module.scss'
 
 import logoKyue from '@/assets/images/logo-kyue-title.png'
-import googlePlay from '@/assets/images/buttons/google-play-button.svg'
-import appStore from '@/assets/images/buttons/app-store-button.svg'
-import socmedFB from '@/assets/images/icons/icon-fb.svg'
-import socmedIG from '@/assets/images/icons/icon-ig.svg'
-import socmedLinkedin from '@/assets/images/icons/icon-linkedin.svg'
-import socmedTwitter from '@/assets/images/icons/icon-twitter.svg'
+import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
+import AppStore from '@/assets/images/buttons/app-store-button.svg'
+import SocmedFB from '@/assets/images/icons/icon-fb.svg'
+import SocmedIG from '@/assets/images/icons/icon-ig.svg'
+import SocmedLinkedin from '@/assets/images/icons/icon-linkedin.svg'
+import SocmedTwitter from '@/assets/images/icons/icon-twitter.svg'
 
 const Footer = () => {
   return (
@@ -22,20 +22,20 @@ const Footer = () => {
           <Col xs={12} className={styles.footerMainCol}>
             <div className={styles.footerContent}>
               <Link href="/staging" className={styles.footerImageWrapper}>
-                <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' width={166} height={72}/>              
+                <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' width={166} height={72} />
               </Link>
               <div className={styles.footerSocialMedia}>
                 <Link href="#" className={styles.socmedItem}>
-                  <Image src={socmedFB} alt='' width={40} height={40}/>              
+                  <GooglePlay />
                 </Link>
                 <Link href="#" className={styles.socmedItem}>
-                  <Image src={socmedLinkedin} alt='' width={40} height={40}/>              
+                  <AppStore />
                 </Link>
                 <Link href="#" className={styles.socmedItem}>
-                  <Image src={socmedIG} alt='' width={40} height={40}/>              
+                  <SocmedFB />
                 </Link>
                 <Link href="#" className={styles.socmedItem}>
-                  <Image src={socmedTwitter} alt='' width={40} height={40}/>              
+                  <SocmedIG />
                 </Link>
               </div>
             </div>
@@ -43,10 +43,10 @@ const Footer = () => {
               <p className={styles.DownloadAppTitle}>Get the app on :</p>
               <div className={styles.DownloadAppWrapper}>
                 <Link href="/staging" className={styles.DownloadAppItem}>
-                  <Image src={appStore} alt='Apps Store' width={170} height={50}/>              
+                  <SocmedLinkedin />
                 </Link>
                 <Link href="/staging" className={styles.DownloadAppItem}>
-                  <Image src={googlePlay} alt='Google Play' width={170} height={50}/>              
+                  <SocmedTwitter />
                 </Link>
               </div>
             </div>

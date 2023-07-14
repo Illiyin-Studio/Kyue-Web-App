@@ -1,0 +1,387 @@
+//main section
+.main {
+  position: relative;
+  padding: toRem(40) 0 toRem(40);
+  overflow-x: hidden;
+
+  .mainContainer {
+    position: relative;
+
+    .mainRow {
+      position: relative;
+
+      .mainContentCol {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(32);
+      }
+    }
+  }
+
+  .SignInLogo {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding-bottom: toRem(40);
+
+    img {
+      margin-right: toRem(21);
+    }
+  }
+}
+
+
+// Sign up section 
+
+.signUp {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+
+  .signUpContainer {
+    @include flex(column, stretch);
+    width: 100%;
+    background-color: $white;
+    max-width: toRem(444);
+    border-radius: toRem(12);
+
+    .form {
+      @include flex(column, center);
+      gap: toRem(32);
+
+      .formHeader {
+        @include flex(column, flex-start);
+        gap: toRem(8);
+        text-align: center;
+
+        .formHeaderTitle {
+          color: $dark;
+          text-align: left;
+          font-size: $font-size-xl;
+          font-weight: $font-weight-bold;
+        }
+
+        .formHeaderInfo {
+          font-size: $font-size-base;
+          color: $dark-50;
+          text-align: left;
+        }
+
+        .formHeaderUserEmail {
+          color: $dark;
+          font-weight: $font-weight-semibold
+        }
+
+      }
+
+      .formWrapper {
+        width: 100%;
+      }
+    }
+
+    .signUpHeader {
+      @include flex(row, center, space-between);
+
+      a {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $black;
+      }
+    }
+
+    .signUpCompany {
+      display: flex;
+      flex-direction: column;
+
+      .formPagination {
+        display: flex;
+        align-items: center;
+        align-self: stretch;
+        border-bottom: toRem(1) solid $dark-20;
+        gap: toRem(24);
+        padding: toRem(24) toRem(32);
+
+        .formPaginationIcon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: toRem(40);
+          height: toRem(40);
+          border-radius: toRem(8);
+          box-shadow: rgb(149 157 165 / 14%) 0px 10px 24px;
+          background-color: rgba(255, 255, 255, 0.2);
+        }
+      }
+
+      .formPaginationText {
+        color: $dark;
+        font-weight: $font-weight-bold;
+        margin-left: toRem(52);
+        margin-right: auto;
+        font-size: toRem(18);
+      }
+
+      .formPaginationLineOne {
+        width: 100%;
+        max-width: toRem(111);
+        height: toRem(2);
+        background: $babyblue;
+      }
+
+      .formPaginationLineTwo {
+        width: 100%;
+        max-width: toRem(222);
+        height: toRem(2);
+        background: $babyblue;
+      }
+
+      .formPaginationLineThird {
+        width: 100%;
+        max-width: toRem(333);
+        height: toRem(2);
+        background: $babyblue;
+      }
+
+      .formPaginationLineFourth {
+        width: 100%;
+        height: toRem(2);
+        background: $babyblue;
+      }
+    }
+
+
+    .formWrapper {
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32);
+
+      .formHeader {
+        @include flex(column, flex-start);
+        gap: toRem(8);
+      }
+
+      .formBody {
+        @include flex(column, stretch);
+        gap: toRem(16);
+
+        .formGroup {
+          position: relative;
+          @include flex(column, stretch);
+          gap: toRem(12);
+
+          input {
+            width: 100%;
+            padding: toRem(14) toRem(16);
+            border-radius: toRem(12);
+            border: toRem(1) solid $dark-20;
+            background: $white;
+            flex: 1 1 auto;
+            appearance: none;
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+              -webkit-appearance: none;
+              margin: 0;
+            }
+          }
+
+          label {
+            color: $dark;
+            font-weight: $font-weight-semibold;
+          }
+
+          input::placeholder {
+            color: $dark-50;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-base;
+            letter-spacing: toRem(-0.28);
+          }
+
+          .formInputIcon {
+            color: $dark;
+            position: absolute;
+            right: toRem(16);
+            top: 70%;
+            transform: translateY(-50%);
+          }
+
+        }
+
+
+        .formOtp {
+          @include flex(row, stretch);
+          justify-content: space-between;
+
+          input {
+            background: $white;
+            font-size: $h4-font-size;
+            font-weight: $font-weight-semibold;
+            text-align: center;
+            text-transform: capitalize;
+            flex: 1 1 auto;
+            max-width: toRem(64);
+            max-height: toRem(64);
+            padding: toRem(16) 0;
+            border-radius: toRem(12);
+            border: toRem(1) solid $dark-20;
+          }
+        }
+
+        .formInterest {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          gap: toRem(24);
+
+          .formInterestItem {
+            @include flex(row, center, space-between);
+          }
+
+          .formInterestContent {
+            @include flex(row, center);
+            gap: toRem(8);
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            color: $black;
+          }
+
+          input[type='checkbox'] {
+            padding: toRem(4);
+            border-radius: toRem(4);
+          }
+
+        }
+
+        .formHeard {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          gap: toRem(24);
+
+          .formHeardItem {
+            @include flex(row, center);
+            gap: toRem(8);
+
+            .formHeardForm {
+              border: 0;
+              height: toRem(19);
+              margin-left: toRem(8);
+              width: 100%;
+              max-width: toRem(153);
+              border-bottom: toRem(1) solid #C8CDD8;
+            }
+          }
+
+          .formHeardContent {
+            @include flex(row, center);
+            gap: toRem(8);
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            color: $black;
+          }
+
+          input[type='checkbox'] {
+            margin-top: unset;
+            border-radius: toRem(4);
+          }
+
+        }
+
+        .formForgotPass {
+          text-align: right;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-base;
+          color: $dark;
+        }
+
+        ::-webkit-scrollbar {
+          display: block;
+          width: toRem(6);
+        }
+
+        ::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          border-radius: 24px;
+          background: $dark-30;
+        }
+
+        .formCheck {
+          @include flex(row);
+          gap: toRem(8);
+
+          input[type='checkbox'] {
+            margin-top: unset;
+            width: 100%;
+            border-radius: toRem(4);
+            max-width: toRem(24);
+          }
+        }
+
+      }
+
+      .formFooter {
+        @include flex(column, stretch);
+        gap: toRem(8);
+
+        .formFooterCta {
+          padding: toRem(14) toRem(32);
+          font-weight: $font-weight-semibold;
+          text-align: center;
+
+          a {
+            color: $black;
+          }
+
+        }
+
+        .formFooterBack {
+          padding: toRem(14) toRem(32);
+          font-weight: $font-weight-semibold;
+          text-align: center;
+
+          a {
+            color: $dark;
+          }
+        }
+      }
+
+      h4 {
+        text-align: center;
+      }
+    }
+
+    .successWrap {
+      @include flex(column, stretch);
+      padding: toRem(32);
+      gap: toRem(24);
+
+      .successInner {
+        @include flex(column, center);
+        margin: 0 auto;
+        gap: toRem(24);
+        max-width: toRem(290);
+        text-align: center;
+      }
+
+      .successText {
+        @include flex(column, center);
+        gap: toRem(8);
+
+        h4 {
+          color: $dark;
+        }
+
+        .successTextDetail {
+          font-size: $font-size-base;
+          color: $dark-50;
+          text-align: center;
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
-import checkCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
+import CheckCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
 
 type wizardStep = 'sendEmail' | 'checkEmail' | 'setNewPass' | 'complete'
 
@@ -98,7 +98,7 @@ const ForgotPasswordPage = () => {
             {(currentStep === 'complete') && (
               <div className={styles.successWrap}>
                 <div className={styles.successInner}>
-                  <Image className='' src={checkCircle} priority={false} placeholder='empty' alt='' width={100} height={100} />
+                  <CheckCircle width={100} height={100} />
                   <div className={styles.successText}>
                     <h4>Password Reset</h4>
                     <p className={styles.successTextDetail}>Your password has been successfully reset. Click below to login magically.</p>

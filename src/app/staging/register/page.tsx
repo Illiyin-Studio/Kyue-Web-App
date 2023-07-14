@@ -18,7 +18,7 @@ import IconBeauty from '@/assets/images/icons/icon-services-beauty.svg'
 import IconBarber from '@/assets/images/icons/icon-services-barbershop.svg'
 import IconEyebrows from '@/assets/images/icons/icon-services-eyebrows.svg'
 import IconGym from '@/assets/images/icons/icon-services-gym.svg'
-import checkCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
+import CheckCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
 
 type wizardStep = 'form' | 'otp' | 'interest' | 'complete'
 
@@ -116,49 +116,49 @@ const RegisterPage = () => {
                       <div className={styles.formInterest}>
                         <label htmlFor='userInterestHair' className={styles.formInterestItem}>
                           <div className={styles.formInterestContent}>
-                            <Image className='' src={IconHair} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                            <IconHair priority={false} placeholder='empty' alt='' width={32} height={32} />
                             <p>Hair</p>
                           </div>
                           <FormCheckInput type="checkbox" name="userInteresthair" id="userInterestHair" />
                         </label>
                         <label htmlFor='userInterestNails' className={styles.formInterestItem}>
                           <div className={styles.formInterestContent}>
-                            <Image className='' src={IconNails} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                            <IconNails priority={false} placeholder='empty' alt='' width={32} height={32} />
                             <p>Nails</p>
                           </div>
                           <FormCheckInput type="checkbox" name="userInterestNails" id="userInterestNails" />
                         </label>
                         <label htmlFor='userInterestWax' className={styles.formInterestItem}>
                           <div className={styles.formInterestContent}>
-                            <Image className='' src={IconWax} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                            <IconWax priority={false} placeholder='empty' alt='' width={32} height={32} />
                             <p>Waxing</p>
                           </div>
                           <FormCheckInput type="checkbox" name="userInterestWax" id="userInterestWax" />
                         </label>
                         <label htmlFor='userInterestBeauty' className={styles.formInterestItem}>
                           <div className={styles.formInterestContent}>
-                            <Image className='' src={IconBeauty} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                            <IconBeauty priority={false} placeholder='empty' alt='' width={32} height={32} />
                             <p>Beauty</p>
                           </div>
                           <FormCheckInput type="checkbox" name="userInterestBeauty" id="userInterestBeauty" />
                         </label>
                         <label htmlFor='userInterestBarber' className={styles.formInterestItem}>
                           <div className={styles.formInterestContent}>
-                            <Image className='' src={IconBarber} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                            <IconBarber priority={false} placeholder='empty' alt='' width={32} height={32} />
                             <p>Barbershop</p>
                           </div>
                           <FormCheckInput type="checkbox" name="userInterestBarber" id="userInterestBarber" />
                         </label>
                         <label htmlFor='userInterestEyebrows' className={styles.formInterestItem}>
                           <div className={styles.formInterestContent}>
-                            <Image className='' src={IconEyebrows} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                            <IconEyebrows priority={false} placeholder='empty' alt='' width={32} height={32} />
                             <p>eyebrows</p>
                           </div>
                           <FormCheckInput type="checkbox" name="userInterestEyebrows" id="userInterestEyebrows" />
                         </label>
                         <label htmlFor='userInterestGym' className={styles.formInterestItem}>
                           <div className={styles.formInterestContent}>
-                            <Image className='' src={IconGym} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                            <IconGym priority={false} placeholder='empty' alt='' width={32} height={32} />
                             <p>Gym</p>
                           </div>
                           <FormCheckInput type="checkbox" name="userInterestGym" id="userInterestGym" />
@@ -173,7 +173,7 @@ const RegisterPage = () => {
                 {(currentStep === 'complete') && (
                   <div className={styles.successWrap}>
                     <div className={styles.successInner}>
-                      <Image className='' src={checkCircle} priority={false} placeholder='empty' alt='' width={100} height={100} />
+                      <CheckCircle priority={false} alt='' width={100} height={100} />
                       <div className={styles.successText}>
                         <h4>Welcome, John Doe!</h4>
                         <p className={styles.successTextDetail}>Your account is now setup and ready for you to make your first booking.</p>
