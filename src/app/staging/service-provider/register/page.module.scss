@@ -171,6 +171,156 @@
           @include flex(column, stretch);
           gap: toRem(12);
 
+          .heroFormDropdownLocation {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            transform: translateY(calc(100% + toRem(16)));
+
+            background-color: $white;
+            display: none;
+            visibility: hidden;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            overflow: hidden;
+            padding: toRem(24);
+            opacity: 0;
+            width: 100%;
+            z-index: 10;
+            gap: toRem(24);
+            border-radius: toRem(12);
+            box-shadow: toRem(2) toRem(8) toRem(80) toRem(0) rgba($black, 0.08);
+
+            &.active {
+              opacity: 1;
+              visibility: visible;
+              display: flex;
+            }
+
+            .inputTextDropdownAutoCompleteHeader {
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              color: $babyblue;
+              gap: toRem(8);
+              width: 100%;
+
+              svg {
+                width: toRem(20);
+                height: toRem(20);
+              }
+            }
+
+            .inputTextDropdownAutoComplete,
+            .autoCompleteGroups,
+            .dropdownRecentSearch,
+            .dropdownRecentSearchGroups {
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              width: 100%;
+
+
+            }
+
+            .autoCompleteTitle,
+            .dropdownRecentSearchTitle {
+              color: $babyblue;
+              font-weight: $font-weight-semibold;
+              font-size: toRem(16);
+              line-height: 1.5;
+            }
+
+            .inputTextDropdownAutoComplete,
+            .dropdownRecentSearch {
+              gap: toRem(8);
+            }
+
+            .autoCompleteGroups,
+            .dropdownRecentSearchGroups {
+              gap: toRem(20);
+            }
+
+            .autoCompleteItems {
+              display: flex;
+              width: 100%;
+              flex-direction: row;
+              align-items: flex-start;
+              gap: toRem(12);
+              cursor: pointer;
+
+              .autoCompleteItemsName {
+                color: $dark;
+
+                .bold {
+                  font-weight: 600;
+                  line-height: 1.25;
+                }
+              }
+
+              &:hover {
+                .autoCompleteItemsName {
+                  color: $babyblue;
+                }
+              }
+            }
+
+            .dropdownDivider {
+              width: 100%;
+              height: 1px;
+              background: $dark-20;
+              display: block;
+            }
+
+            .dropdownRecentSearchItems:first-child {
+
+              .dropdownRecentSearchName {
+                color: $babyblue;
+                font-weight: $font-weight-bold;
+
+                &:hover {
+                  color: $babyblue;
+                }
+              }
+
+              svg {
+                color: $babyblue;
+              }
+            }
+
+            .dropdownRecentSearchItems {
+              display: flex;
+              width: 100%;
+              flex-direction: row;
+              align-items: flex-start;
+              gap: toRem(12);
+              cursor: pointer;
+
+
+              .dropdownRecentSearchName {
+                color: $dark;
+                font-weight: $font-weight-bold;
+
+                &:hover {
+                  color: $babyblue;
+                }
+              }
+
+              .recentSearchIcon {
+                margin-left: auto;
+
+                &:hover {
+                  svg {
+                    path {
+                      stroke: $red;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
           input {
             width: 100%;
             padding: toRem(14) toRem(16);

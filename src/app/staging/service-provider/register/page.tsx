@@ -20,6 +20,8 @@ import IconEyebrows from '@/assets/images/icons/icon-services-eyebrows.svg'
 import IconGym from '@/assets/images/icons/icon-services-gym.svg'
 import IconArrowLeft from '@/assets/images/icons/icon-arrow-left.svg'
 import IconMapPin from '@/assets/images/icons/icon-map-pin.svg'
+import IconNavArrow from '@/assets/images/icons/icon-navigation-arrow.svg'
+import IconCheck from '@/assets/images/icons/icon-check.svg'
 import CheckCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
 
 type wizardStep = 'form' | 'otp' | 'company' | 'personal' | 'interest' | 'heard' | 'complete'
@@ -137,24 +139,59 @@ const RegisterPage = () => {
                         <div className={styles.formBody}>
                           <div className={styles.formGroup}>
                             <label htmlFor="SetNewPassword">Company Name</label>
-                            <input type="password" name="userNewPassword" id="SetNewPassword" placeholder='Your Company Name' />
+                            <input type="text" name="userNewPassword" id="SetNewPassword" placeholder='Your Company Name' />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Address</label>
-                            <input type="password" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Your Company Address' />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Your Company Address' />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Postcode</label>
-                            <input type="password" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Postcode' />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Postcode' />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">City</label>
-                            <input onFocus={handleFormLocationFocus} onBlur={handleFormLocationBlur} type="password" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Enter post code or area'></input>
+                            <input onFocus={handleFormLocationFocus} onBlur={handleFormLocationBlur} name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Enter post code or area'></input>
                             <IconMapPin className={`svgr-icon ${styles.formInputIcon}`} />
+                            <div className={`${styles.heroFormDropdownLocation} ${isLocationVisible ? styles.active : styles.hidden}`}>
+                              <div className={styles.inputTextDropdownAutoCompleteHeader}>
+                                <IconNavArrow />
+                                <p className={styles.autoCompleteTitle}>Current Location</p>
+                              </div>
+                              <div className={styles.dropdownDivider}></div>
+                              <div className={styles.dropdownRecentSearch}>
+                                <div className={styles.dropdownRecentSearchGroups}>
+                                  <div className={styles.dropdownRecentSearchItems}>
+                                    <p className={styles.dropdownRecentSearchName}>Birningham</p>
+                                    <Link href="#" className={styles.recentSearchIcon}>
+                                      <IconCheck />
+                                    </Link>
+                                  </div>
+                                  <div className={styles.dropdownRecentSearchItems}>
+                                    <p className={styles.dropdownRecentSearchName}>Manchester</p>
+                                  </div>
+                                  <div className={styles.dropdownRecentSearchItems}>
+                                    <p className={styles.dropdownRecentSearchName}>London</p>
+                                  </div>
+                                  <div className={styles.dropdownRecentSearchItems}>
+                                    <p className={styles.dropdownRecentSearchName}>Liverpool</p>
+                                  </div>
+                                  <div className={styles.dropdownRecentSearchItems}>
+                                    <p className={styles.dropdownRecentSearchName}>Leeds</p>
+                                  </div>
+                                  <div className={styles.dropdownRecentSearchItems}>
+                                    <p className={styles.dropdownRecentSearchName}>Newcastle</p>
+                                  </div>
+                                  <div className={styles.dropdownRecentSearchItems}>
+                                    <p className={styles.dropdownRecentSearchName}>Nottingham</p>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Country</label>
-                            <input type="password" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='United Kingdom' />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='United Kingdom' />
                           </div>
                         </div>
                         <div className={styles.formFooter}>
@@ -181,11 +218,11 @@ const RegisterPage = () => {
                         <div className={styles.formBody}>
                           <div className={styles.formGroup}>
                             <label htmlFor="SetNewPassword">Full Name</label>
-                            <input type="password" name="userNewPassword" id="SetNewPassword" placeholder='Your Full Name' />
+                            <input type="text" name="userNewPassword" id="SetNewPassword" placeholder='Your Full Name' />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Phone Number</label>
-                            <input type="password" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Phone Number' />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Phone Number' />
                           </div>
                           <div className={styles.formCheck}>
                             <FormCheckInput type="checkbox" name="userInteresthair" id="userCheckbox" checked />
@@ -332,6 +369,7 @@ const RegisterPage = () => {
                         </div>
                       </div>
                     </div>
+
                   </div>
                 )}
                 {(currentStep === 'complete') && (
