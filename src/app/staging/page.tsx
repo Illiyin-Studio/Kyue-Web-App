@@ -23,7 +23,9 @@ import IconMassage from '@/assets/images/icons/icon-massage.svg'
 import IconGym from '@/assets/images/icons/icon-gym.svg'
 import IconMore from '@/assets/images/icons/icon-more.svg'
 import IconStar from '@/assets/images/icons/icon-star.svg'
+import IconStar16 from '@/assets/images/icons/icon-star-16.svg'  
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
+import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg'
 import salonOne from '@/assets/images/illustration/salon-1.png'
 import salonTwo from '@/assets/images/illustration/salon-2.png'
 import salonThree from '@/assets/images/illustration/salon-3.png'
@@ -308,55 +310,55 @@ const Page = () => {
             <Col xs={12} className={styles.heroFeatureCol}>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <IconHaircut className={styles.featureItemIconSrc} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
+                  <IconHaircut className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconHaircut}`} />
                 </div>
                 <p>Hair Cut</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <IconNails className={styles.featureItemIconSrc} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
+                  <IconNails className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconNails}`} />
                 </div>
                 <p>Nails</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <IconWaxing className={styles.featureItemIconSrc} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
+                  <IconWaxing className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconWaxing}`} />
                 </div>
                 <p>Waxing</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <IconBeauty className={styles.featureItemIconSrc} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
+                  <IconBeauty className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconBeauty}`} />
                 </div>
                 <p>Beauty</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <IconBarbershop className={styles.featureItemIconSrc} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
+                  <IconBarbershop className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconBarbershop}`} />
                 </div>
                 <p>Barbershop</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <IconEyebrows className={styles.featureItemIconSrc} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
+                  <IconEyebrows className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconEyebrows}`} />
                 </div>
                 <p>Eyebrows</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <IconMassage className={styles.featureItemIconSrc} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
+                  <IconMassage className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconMassage}`} />
                 </div>
                 <p>Massage</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <IconGym className={styles.featureItemIconSrc} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
+                  <IconGym className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconGym}`} />
                 </div>
                 <p>Gym</p>
               </Link>
               <Link href="#" className={styles.featureItem}>
                 <div className={styles.featureItemIcon}>
-                  <IconMore className={styles.featureItemIconSrc} priority={false} placeholder='empty' alt='Icon' width={40} height={40} />
+                  <IconMore className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconMore}`} />
                 </div>
                 <p>More</p>
               </Link>
@@ -385,12 +387,12 @@ const Page = () => {
                     </div>
                     <div className={styles.slideItemRatingLocation}>
                       <div className={styles.slideItemRating}>
-                        <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                         <p>5.0</p>
                       </div>
                       <span></span>
                       <div className={styles.slideItemLocation}>
-                        <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                         <p>2.5 miles</p>
                       </div>
                     </div>
@@ -402,13 +404,13 @@ const Page = () => {
                       <p>16 Newgate Street, United Kingdom</p>
                     </div>
                     <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <div className={styles.slideItemRating}>                        
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                         <p>5.0</p>
                       </div>
                       <span></span>
                       <div className={styles.slideItemLocation}>
-                        <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                         <p>2.5 miles</p>
                       </div>
                     </div>
@@ -420,13 +422,13 @@ const Page = () => {
                       <p>16 Newgate Street, United Kingdom</p>
                     </div>
                     <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <div className={styles.slideItemRating}>                        
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                         <p>5.0</p>
                       </div>
                       <span></span>
                       <div className={styles.slideItemLocation}>
-                        <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                         <p>2.5 miles</p>
                       </div>
                     </div>
@@ -438,13 +440,13 @@ const Page = () => {
                       <p>16 Newgate Street, United Kingdom</p>
                     </div>
                     <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <div className={styles.slideItemRating}>                        
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                         <p>5.0</p>
                       </div>
                       <span></span>
                       <div className={styles.slideItemLocation}>
-                        <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                         <p>2.5 miles</p>
                       </div>
                     </div>
@@ -456,13 +458,13 @@ const Page = () => {
                       <p>16 Newgate Street, United Kingdom</p>
                     </div>
                     <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <div className={styles.slideItemRating}>                        
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                         <p>5.0</p>
                       </div>
                       <span></span>
                       <div className={styles.slideItemLocation}>
-                        <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                         <p>2.5 miles</p>
                       </div>
                     </div>
@@ -474,13 +476,13 @@ const Page = () => {
                       <p>16 Newgate Street, United Kingdom</p>
                     </div>
                     <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <div className={styles.slideItemRating}>                        
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                         <p>5.0</p>
                       </div>
                       <span></span>
                       <div className={styles.slideItemLocation}>
-                        <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                         <p>2.5 miles</p>
                       </div>
                     </div>
@@ -492,13 +494,13 @@ const Page = () => {
                       <p>16 Newgate Street, United Kingdom</p>
                     </div>
                     <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <div className={styles.slideItemRating}>                        
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                         <p>5.0</p>
                       </div>
                       <span></span>
                       <div className={styles.slideItemLocation}>
-                        <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                         <p>2.5 miles</p>
                       </div>
                     </div>
@@ -510,13 +512,13 @@ const Page = () => {
                       <p>16 Newgate Street, United Kingdom</p>
                     </div>
                     <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <div className={styles.slideItemRating}>                        
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                         <p>5.0</p>
                       </div>
                       <span></span>
                       <div className={styles.slideItemLocation}>
-                        <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                         <p>2.5 miles</p>
                       </div>
                     </div>
@@ -548,13 +550,13 @@ const Page = () => {
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.slideItemRatingLocation}>
-                        <div className={styles.slideItemRating}>
-                          <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <div className={styles.slideItemRating}>                          
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -568,13 +570,13 @@ const Page = () => {
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.slideItemRatingLocation}>
-                        <div className={styles.slideItemRating}>
-                          <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <div className={styles.slideItemRating}>                          
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -588,13 +590,13 @@ const Page = () => {
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.slideItemRatingLocation}>
-                        <div className={styles.slideItemRating}>
-                          <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <div className={styles.slideItemRating}>                          
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -608,13 +610,13 @@ const Page = () => {
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.slideItemRatingLocation}>
-                        <div className={styles.slideItemRating}>
-                          <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <div className={styles.slideItemRating}>                          
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -628,13 +630,13 @@ const Page = () => {
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.slideItemRatingLocation}>
-                        <div className={styles.slideItemRating}>
-                          <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <div className={styles.slideItemRating}>                          
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -648,13 +650,13 @@ const Page = () => {
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.slideItemRatingLocation}>
-                        <div className={styles.slideItemRating}>
-                          <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                        <div className={styles.slideItemRating}>                          
+                        <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                           <p>5.0</p>
                         </div>
                         <span></span>
                         <div className={styles.slideItemLocation}>
-                          <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                          <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                           <p>2.5 miles</p>
                         </div>
                       </div>
@@ -684,13 +686,13 @@ const Page = () => {
                     <p>16 Newgate Street, United Kingdom</p>
                   </div>
                   <div className={styles.ItemRatingLocation}>
-                    <div className={styles.ItemRating}>
-                      <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                    <div className={styles.ItemRating}>                      
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                       <p>5.0</p>
                     </div>
                     <span></span>
                     <div className={styles.ItemLocation}>
-                      <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                       <p>2.5 miles</p>
                     </div>
                   </div>
@@ -702,13 +704,13 @@ const Page = () => {
                     <p>16 Newgate Street, United Kingdom</p>
                   </div>
                   <div className={styles.ItemRatingLocation}>
-                    <div className={styles.ItemRating}>
-                      <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                    <div className={styles.ItemRating}>                      
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                       <p>5.0</p>
                     </div>
                     <span></span>
                     <div className={styles.ItemLocation}>
-                      <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                       <p>2.5 miles</p>
                     </div>
                   </div>
@@ -720,13 +722,13 @@ const Page = () => {
                     <p>16 Newgate Street, United Kingdom</p>
                   </div>
                   <div className={styles.ItemRatingLocation}>
-                    <div className={styles.ItemRating}>
-                      <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                    <div className={styles.ItemRating}>                      
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                       <p>5.0</p>
                     </div>
                     <span></span>
                     <div className={styles.ItemLocation}>
-                      <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                       <p>2.5 miles</p>
                     </div>
                   </div>
@@ -738,13 +740,13 @@ const Page = () => {
                     <p>16 Newgate Street, United Kingdom</p>
                   </div>
                   <div className={styles.ItemRatingLocation}>
-                    <div className={styles.ItemRating}>
-                      <IconStar priority={true} placeholder='empty' alt='' width={24} height={24} />
+                    <div className={styles.ItemRating}>                      
+                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                       <p>5.0</p>
                     </div>
                     <span></span>
                     <div className={styles.ItemLocation}>
-                      <IconMapPin priority={true} placeholder='empty' alt='' width={24} height={24} />
+                      <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
                       <p>2.5 miles</p>
                     </div>
                   </div>

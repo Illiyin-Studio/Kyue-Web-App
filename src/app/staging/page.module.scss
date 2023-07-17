@@ -449,6 +449,10 @@
             border-radius: toRem(12);
             width: toRem(80);
             height: toRem(80);
+            .featureItemIconSrc{
+              width: toRem(40);
+              height: toRem(40);
+            }
           }
           p{
             font-style: normal;

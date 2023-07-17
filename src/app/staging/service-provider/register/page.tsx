@@ -45,6 +45,7 @@ const RegisterPage = () => {
   };
 
   const [currentStep, setCurrentStep] = useState<wizardStep>('form')
+  const [beforeStep, setBeforeStep] = useState<wizardStep>('heard')
 
   const handleNextStep = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -124,7 +125,7 @@ const RegisterPage = () => {
                 {(currentStep === 'company') && (
                   <div className={styles.signUpCompany}>
                     <div className={styles.formPagination}>
-                      <Link href={'#'} className={styles.formPaginationIcon}>
+                      <Link href={'/staging/service-provider/register'} className={styles.formPaginationIcon}>
                         <IconArrowLeft />
                       </Link>
                       <p className={styles.formPaginationText}>Profile Setup 1 of 4</p>
@@ -225,7 +226,7 @@ const RegisterPage = () => {
                             <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Phone Number' />
                           </div>
                           <div className={styles.formCheck}>
-                            <FormCheckInput type="checkbox" name="userInteresthair" id="userCheckbox" checked />
+                            <FormCheckInput type="checkbox" name="userInteresthair" id="userCheckbox" />
                             <p>I agree with <Link href={'#'}>Terms and Conditions</Link> and <Link href={'#'}>Cancelation policies</Link></p>
                           </div>
                         </div>

@@ -22,20 +22,20 @@ const Footer = () => {
           <Col xs={12} className={styles.footerMainCol}>
             <div className={styles.footerContent}>
               <Link href="/staging" className={styles.footerImageWrapper}>
-                <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' width={166} height={72} />
+                <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' width={166} height={72}/>              
               </Link>
               <div className={styles.footerSocialMedia}>
                 <Link href="#" className={styles.socmedItem}>
-                  <GooglePlay />
+                  <SocmedFB className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedFB}`} />    
                 </Link>
                 <Link href="#" className={styles.socmedItem}>
-                  <AppStore />
+                  <SocmedLinkedin className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedLinkedin}`} />        
                 </Link>
                 <Link href="#" className={styles.socmedItem}>
-                  <SocmedFB />
+                  <SocmedIG className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedIG}`} />          
                 </Link>
                 <Link href="#" className={styles.socmedItem}>
-                  <SocmedIG />
+                  <SocmedTwitter className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedTwitter}`} />            
                 </Link>
               </div>
             </div>
@@ -43,10 +43,10 @@ const Footer = () => {
               <p className={styles.DownloadAppTitle}>Get the app on :</p>
               <div className={styles.DownloadAppWrapper}>
                 <Link href="/staging" className={styles.DownloadAppItem}>
-                  <SocmedLinkedin />
+                  <AppStore className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.AppStore}`} />     
                 </Link>
                 <Link href="/staging" className={styles.DownloadAppItem}>
-                  <SocmedTwitter />
+                  <GooglePlay className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.GooglePlay}`} />
                 </Link>
               </div>
             </div>

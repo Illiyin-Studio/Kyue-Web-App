@@ -424,6 +424,16 @@
                 flex-direction: row;
                 align-items: flex-start;
                 gap: toRem(4);
+                .IconStarSM{
+                  path{
+                    fill: $dark-20;
+                  }
+                  &.active{
+                    path{
+                      fill: $orange;
+                    }
+                  }
+                }
               }
             }
             .reviewDatesText {
@@ -591,7 +601,7 @@
 
   &.modalOpenAnimation {
     background-color: rgba(0, 0, 0, 0);
-    transition: all 0.2s ease-in-out;
+    // transition: all 0.2s ease-in-out;
     opacity: 0;
     z-index: -9999;
     &.modalOpen {
