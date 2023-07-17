@@ -1,0 +1,69 @@
+//main section
+.main {
+  position: relative;
+  padding: 0;
+  overflow-x: hidden;
+  .mainContainer {
+    position: relative;
+    .mainRow {
+      position: relative;
+      .mainContentCol {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(0);
+        &.mainContentColDashboard{
+          display: grid;
+          grid-template-columns: toRem(375) 1fr;
+          gap: toRem(32);
+          padding-top: toRem(32);
+          padding-bottom: toRem(64);
+        }
+      }
+    }
+  }
+  .bookingConfrimContainer {
+    position: relative;
+    .bookingConfrimRow {
+      position: relative;
+      .bookingConfrimContentCol {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(0);
+      }
+    }
+  }
+}
+
+//Sidebar Login
+.sidebarLogin{
+  position: relative;
+  width: 100%;
+  padding: toRem(24);
+  background: $white;
+  border-radius: toRem(12);
+  min-height: toRem(750);
+  display: flex;
+  flex-direction: column;
+  gap: toRem(32);
+  .sidebarLoginProfile{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    align-items: center;
+    justify-content: center;
+    .sidebarLoginProfileImage{
+      width: toRem(100);
+      height: toRem(100);
+      border-radius: 100%;
+      overflow: hidden;
+      background-color: $babyblue;
+      img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}
