@@ -137,6 +137,14 @@
       text-align: center;
     }
 
+    .successRounded {
+      background: #2dc19d2e;
+      border-radius: 50%;
+      animation-name: showSuccess;
+      animation-duration: .8s;
+      transform-origin: center;
+    }
+
     .successText {
       @include flex(column, center);
       gap: toRem(8);
@@ -152,4 +160,17 @@
       }
     }
   }
+}
+
+@keyframes showSuccess {
+
+  0% {
+    opacity: 0;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+
 }

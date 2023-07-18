@@ -7,6 +7,8 @@ import Image from 'next/image'
 
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
 import CheckCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
+import CheckCircleCustom from '@/assets/images/illustration/icon-checkmark-circle-custom.svg'
+
 
 type wizardStep = 'sendEmail' | 'checkEmail' | 'setNewPass' | 'complete'
 
@@ -50,7 +52,7 @@ const ForgotPasswordPage = () => {
                   </div>
                   <div className={styles.formFooter}>
                     <Button variant="dark" className='' type='submit'>Send Email</Button>
-                    <p className={styles.formFooterCta}><Link href={'/staging/signin'}>Back To Sign In</Link></p>
+                    <p className={styles.formFooterCta}><Link href={'/staging/signin'}>Book To Sign In</Link></p>
                   </div>
                 </div>
               </div>
@@ -98,7 +100,10 @@ const ForgotPasswordPage = () => {
             {(currentStep === 'complete') && (
               <div className={styles.successWrap}>
                 <div className={styles.successInner}>
-                  <CheckCircle width={100} height={100} />
+                  <div className={styles.successRounded}>
+                    <CheckCircleCustom priority={false} alt='' width={100} height={100} />
+                    {/* <CheckCircle priority={false} alt='' width={100} height={100} /> */}
+                  </div>
                   <div className={styles.successText}>
                     <h4>Password Reset</h4>
                     <p className={styles.successTextDetail}>Your password has been successfully reset. Click below to login magically.</p>
