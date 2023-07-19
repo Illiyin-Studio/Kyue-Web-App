@@ -1,0 +1,523 @@
+//main section
+.main {
+  position: relative;
+  padding: 0;
+  overflow-x: hidden;
+  .mainContainer {
+    position: relative;
+    .mainRow {
+      position: relative;
+      .mainContentCol {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(0);
+        &.mainContentColDashboard{
+          display: grid;
+          grid-template-columns: toRem(375) 1fr;
+          gap: toRem(32);
+          padding-top: toRem(32);
+        }
+      }
+    }
+  }
+  .bookingConfrimContainer {
+    position: relative;
+    .bookingConfrimRow {
+      position: relative;
+      .bookingConfrimContentCol {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(0);
+      }
+    }
+  }
+}
+
+//Sidebar Login
+.sidebarLogin{
+  position: relative;
+  width: 100%;
+  padding: toRem(24);
+  background: $white;
+  border-radius: toRem(12);
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  gap: toRem(32);
+  .sidebarLoginProfile{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    align-items: center;
+    justify-content: center;
+    .sidebarLoginProfileImage{
+      width: toRem(100);
+      height: toRem(100);
+      border-radius: 100%;
+      overflow: hidden;
+      background-color: $babyblue-30;
+      img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    .sidebarLoginProfileContent{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(4);
+      align-items: center;
+      justify-content: center;
+      .sidebarLoginProfileName{
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-120;
+        color: $dark;
+      }
+      .sidebarLoginProfileEmail{
+        font-size: toRem(14);
+        font-weight: $font-weight-normal;
+        line-height: $line-height-157;
+        color: $dark-50;
+      }
+    }
+  }
+  .sidebarLoginWrapper{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    .sidebarLoginGroup{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+      .sidebarLoginGroupTitle{
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-122;
+        color: $dark;
+      }
+      .sidebarLoginItem{
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        gap: toRem(8);
+        padding: toRem(16);
+        border: 1px solid $dark-20;
+        border-radius: toRem(12);
+        .sidebarLoginItemName{
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-125;
+          color: $dark;
+        }
+        .sidebarLoginItemSrc{
+          width: toRem(20);
+          height: toRem(20);
+          path{
+            stroke: $babyblue;
+          }
+          &.CaretRight{
+            margin-left: auto;
+            path{
+              stroke: $dark;
+            }
+          }
+        }
+        &:hover{
+          border: 1px solid $babyblue;
+          background: $babyblue;
+          .sidebarLoginItemName{
+            color: $white;
+          }
+          .sidebarLoginItemSrc{
+            path{
+              stroke: $white;
+            }
+            &.CaretRight{
+              path{
+                stroke: $white;
+              }
+            }
+          }
+        }
+        &.active{
+          border: 1px solid $babyblue;
+          background: $babyblue;
+          .sidebarLoginItemName{
+            color: $white;
+          }
+          .sidebarLoginItemSrc{
+            path{
+              stroke: $white;
+            }
+            &.CaretRight{
+              path{
+                stroke: $white;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+//My Bookings Upcoming - Previous
+.myBookings{
+  display: flex;
+  flex-direction: column;
+  gap: toRem(16);
+  .myBookingsTabContentRow,
+  .myBookingsTabContentCol,
+  .myBookingsTabContent,
+  .myBookingsTabPane{
+    height: 100%;
+  }
+  .myBookingsNavHeader{
+    display: flex;
+    flex-direction: row !important;
+    border-bottom: 1px solid $dark-20;
+    gap: toRem(16);
+    .myBookingsNavHeaderItem{
+      .myBookingsNavHeaderItemLink{
+        padding: toRem(12) 0;
+        background: transparent;
+        border-bottom: 2px solid transparent;
+        color: $dark-50;
+        border-radius: 0;
+
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-125;
+      }
+      &.active{
+        .myBookingsNavHeaderItemLink{
+          border-bottom: 2px solid $babyblue;
+          color: $babyblue;
+        }
+      }
+    }
+  }
+  .myBookingsGroups{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    .myBookingsItem{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+      padding: toRem(24);
+      border-radius: toRem(12);
+      background: $white;
+      .myBookingsItemHeader{
+        display: flex;
+        flex-direction: row;
+        gap: toRem(16);
+        .myBookingsItemHeaderLeft{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(8);
+          width: 100%;
+          .myBookingsItemHeaderDateValue{
+            font-size: $font-size-xl;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-120;
+            color: $dark;
+          }
+          .myBookingsItemHeaderBookingRef{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: toRem(8);
+            .myBookingsItemHeaderBookingRefLabel{
+              font-size: $font-size-base;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-125;
+              color: $dark-50;
+            }
+            .myBookingsItemHeaderBookingRefValue{
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-125;
+              color: $dark;
+            }
+          }
+        }
+        .myBookingsItemHeaderRight{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: flex-start;
+          gap: toRem(16);
+          .myBookingsItemHeaderLink{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: toRem(12);
+            border-radius: 100%;
+            border: 1px solid $dark-20;
+            .myBookingsItemHeaderRightSrc{
+              path{
+                stroke: $dark;
+              }
+            }
+            &:hover{
+              border: 1px solid $babyblue;
+              .myBookingsItemHeaderRightSrc{
+                path{
+                  stroke: $babyblue;
+                }
+              }
+            }&.myBookingsItemHeaderLinkReport{
+              &:hover{
+                border: 1px solid $orange;
+                .myBookingsItemHeaderRightSrc{
+                  path{
+                    stroke: $orange;
+                  }
+                }
+              }
+            }
+            &.myBookingsItemHeaderLinkCancel,
+            &.myBookingsItemHeaderLinkDelete{
+              border: 1px solid $red;
+              .myBookingsItemHeaderRightSrc{
+                path{
+                  stroke: $red;
+                }
+              }
+              &:hover{
+                background-color: $red;
+                .myBookingsItemHeaderRightSrc{
+                  path{
+                    stroke: $white;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      .myBookingsItemDivider{
+        width: 100%;
+        height: 1px;
+        background: $dark-20;
+      }
+      .myBookingsItemContent{
+        display: grid;
+        grid-template-columns: toRem(389) 1px  1fr;
+        gap: toRem(24);
+        .myBookingsItemContentLeft{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+          width: 100%;
+          align-items: stretch;
+        }
+        .checkoutContent{
+          display: flex;
+          padding: toRem(16);
+          flex-direction: column;
+          align-items: flex-start;
+          gap: toRem(12);
+          align-self: stretch;
+          border-radius: toRem(12);
+          background-color: $dark-10;
+          .checkoutContentPlace{
+            display: flex;
+            align-items: center;
+            gap: toRem(8);
+            width: 100%;
+            .checkoutContentPlaceSrc{
+              width: toRem(24);
+              height: toRem(24);
+              border-radius: toRem(8);
+              object-fit: cover;
+            }
+            .checkoutContentPlaceName{
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-125;
+              color: $dark;
+            }
+            .checkoutContentStatus{
+              margin-left: auto;
+              padding: toRem(4) toRem(8);
+              background-color: $babyblue;
+              border-radius: 100%;
+              font-size: $font-size-xs;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-133;
+              color: $white;
+              border-radius: toRem(64);
+              text-transform: capitalize;
+              &.completed{
+                background-color: $aquamarine;
+              }
+              &.canceled{
+                background-color: $red;
+              }
+            }
+          }
+          .checkoutContentStaffDuration{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);  
+            width: 100%;
+            .checkoutContentItem{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(4);
+              .checkoutContentItemTitle{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark-50;
+              }
+              .checkoutContentItemValue{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-129;
+                color: $dark;
+              }
+            }
+          }
+        }
+        .checkoutServices{
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: toRem(16);
+          width: 100%;
+          .checkoutServicesItem{
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: space-between;
+            width: 100%;
+            .checkoutServicesItemName{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(8);
+              .checkoutServicesItemTitle{
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+              .checkoutServicesItemDuration{
+                display: flex;
+                align-items: center;
+                gap: toRem(8);
+      
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark-50;
+                .divider{
+                  display: block;
+                  width: toRem(4);
+                  height: toRem(4);
+                  background-color: $dark-50;
+                  border-radius: 100%;
+                }
+              }
+            }
+            .checkoutServicesItemPrice{
+              .checkoutServicesItemPriceValue{
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+              .checkoutServicesItemPriceDiscount{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark-50;
+              }
+            }
+          }
+        }
+        .myBookingsItemDivider{
+          height: 100%;
+          width: 1px;
+          background: $dark-20;
+        }
+        .myBookingsItemContentTotal{
+          display: flex;
+          flex-direction: column;
+          .myBookingsItemContentTotalContent{
+            display: flex;
+            flex-direction: column;
+            .myBookingsItemContentTotalContentHeader{
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              justify-content: space-between;
+              gap: toRem(16);
+              .myBookingsItemContentTotalContentHeaderTitle{
+                font-size: $font-size-lg;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-122;
+                color: $dark;
+              }
+              .myBookingsItemContentTotalContentHeaderValue{
+                font-size: $font-size-lg;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-122;
+                color: $babyblue;
+              }
+            }
+            .myBookingsItemContentTotalButton{
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              justify-content: center;
+              &.myBookingsItemContentTotalButtonPaid{
+                margin-top: toRem(12);
+                margin-bottom: toRem(16);
+                padding: toRem(4) toRem(16);
+                width: 100%;
+                background-color: $orange-20;
+                border-radius: toRem(8);
+                gap: toRem(8);
+
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark;
+                &:hover{
+                  background-color: $orange-80;
+                }
+              }
+              &.myBookingsItemContentTotalButtonInvoice{
+                gap: toRem(4);
+                font-size: $font-size-sm;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-129;
+                color: $dark;
+                &:hover{
+                  color: $babyblue;
+                  .myBookingsItemContentTotalButtonIcon{
+                    path{
+                      stroke: $babyblue;
+                    }
+                  }
+                }
+              }
+            }
+          }
+          .myBookingsItemContentTotalFooter{
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: toRem(8);
+          }
+        }
+      }
+    }
+  }
+}

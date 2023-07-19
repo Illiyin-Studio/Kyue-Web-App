@@ -31,9 +31,26 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
           {isLoggedIn ? (
             <>
               {isAdmin ? (
-                <>
-                  {/* TODO: This for loggedin admin. Add nav menu here. */}
-                </>
+                <Col xs={6} className={styles.headerMenuCol}>
+                  <div className={styles.headerMenuWrapper}>
+                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                      <IconDate className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconDate}`} />            
+                      <span>My Bookings</span>
+                    </Link>
+                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                      <IconSaved className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconSaved}`} />      
+                      <span>Saved</span>
+                    </Link>
+                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                      <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />      
+                      <span>Messages</span>
+                    </Link>
+                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                      <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />   
+                      <span>Account</span>
+                    </Link>
+                  </div>
+                </Col>
               ) : (
                 <Col xs={6} className={styles.headerMenuCol}>
                   <div className={styles.headerMenuWrapper}>
