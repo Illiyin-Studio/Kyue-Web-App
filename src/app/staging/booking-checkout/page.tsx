@@ -118,7 +118,7 @@ const Page = () => {
                       </div>
                       <div className={styles.checkoutContent}>
                         <div className={styles.checkoutContentPlace}>
-                          <Image src={salonFive} alt="salon" className={styles.checkoutContentPlaceSrc}/>
+                          <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc}/>
                           <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
                         </div>
                         <div className={styles.checkoutContentStaffDuration}>
