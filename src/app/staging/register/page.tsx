@@ -19,6 +19,8 @@ import IconBarber from '@/assets/images/icons/icon-services-barbershop.svg'
 import IconEyebrows from '@/assets/images/icons/icon-services-eyebrows.svg'
 import IconGym from '@/assets/images/icons/icon-services-gym.svg'
 import CheckCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
+import CheckCircleCustom from '@/assets/images/illustration/icon-checkmark-circle-custom.svg'
+
 
 type wizardStep = 'form' | 'otp' | 'interest' | 'complete'
 
@@ -173,7 +175,10 @@ const RegisterPage = () => {
                 {(currentStep === 'complete') && (
                   <div className={styles.successWrap}>
                     <div className={styles.successInner}>
-                      <CheckCircle priority={false} alt='' width={100} height={100} />
+                      <div className={styles.successRounded}>
+                        <CheckCircleCustom priority={false} alt='' width={100} height={100} />
+                        {/* <CheckCircle priority={false} alt='' width={100} height={100} /> */}
+                      </div>
                       <div className={styles.successText}>
                         <h4>Welcome, John Doe!</h4>
                         <p className={styles.successTextDetail}>Your account is now setup and ready for you to make your first booking.</p>

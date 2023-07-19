@@ -23,6 +23,8 @@ import IconMapPin from '@/assets/images/icons/icon-map-pin.svg'
 import IconNavArrow from '@/assets/images/icons/icon-navigation-arrow.svg'
 import IconCheck from '@/assets/images/icons/icon-check.svg'
 import CheckCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
+import CheckCircleCustom from '@/assets/images/illustration/icon-checkmark-circle-custom.svg'
+
 
 type wizardStep = 'form' | 'otp' | 'company' | 'personal' | 'interest' | 'heard' | 'complete'
 
@@ -69,10 +71,20 @@ const RegisterPage = () => {
     }
     return
   }
-  const handleSkipStep = (event: React.MouseEvent) => {
+
+  const handlePreviousStep = (event: React.MouseEvent) => {
     event.preventDefault();
+    if (currentStep === 'company') {
+      return setCurrentStep('otp')
+    }
+    if (currentStep === 'personal') {
+      return setCurrentStep('company')
+    }
     if (currentStep === 'interest') {
-      return setCurrentStep('complete')
+      return setCurrentStep('personal')
+    }
+    if (currentStep === 'heard') {
+      return setCurrentStep('interest')
     }
     return
   }
@@ -121,15 +133,18 @@ const RegisterPage = () => {
                       <p className={styles.formFooterBack}><Link href={'#'}>Resend Code</Link></p>
                     </div>
                   </div>
+
                 )}
                 {(currentStep === 'company') && (
                   <div className={styles.signUpCompany}>
-                    <div className={styles.formPagination}>
-                      <Link href={'/staging/service-provider/register'} className={styles.formPaginationIcon}>
-                        <IconArrowLeft />
-                      </Link>
-                      <p className={styles.formPaginationText}>Profile Setup 1 of 4</p>
-                    </div>
+                    {(currentStep === 'company') && (
+                      <div className={styles.formPagination}>
+                        <Link href={'#'} onClick={handlePreviousStep} className={styles.formPaginationIcon}>
+                          <IconArrowLeft />
+                        </Link>
+                        <p className={styles.formPaginationText}>Profile Setup 1 of 4</p>
+                      </div>
+                    )}
                     <div className={styles.formPaginationLineOne}></div>
                     <div className={styles.form}>
                       <div className={styles.formWrapper}>
@@ -140,19 +155,19 @@ const RegisterPage = () => {
                         <div className={styles.formBody}>
                           <div className={styles.formGroup}>
                             <label htmlFor="SetNewPassword">Company Name</label>
-                            <input type="text" name="userNewPassword" id="SetNewPassword" placeholder='Your Company Name' />
+                            <input type="text" name="userNewPassword" id="SetNewPassword" placeholder='Your Company Name' autoComplete="off" />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Address</label>
-                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Your Company Address' />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Your Company Address' autoComplete="off" />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Postcode</label>
-                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Postcode' />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Postcode' autoComplete="off" />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">City</label>
-                            <input onFocus={handleFormLocationFocus} onBlur={handleFormLocationBlur} name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Enter post code or area'></input>
+                            <input onFocus={handleFormLocationFocus} onBlur={handleFormLocationBlur} name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Enter post code or area' autoComplete="off" />
                             <IconMapPin className={`svgr-icon ${styles.formInputIcon}`} />
                             <div className={`${styles.heroFormDropdownLocation} ${isLocationVisible ? styles.active : styles.hidden}`}>
                               <div className={styles.inputTextDropdownAutoCompleteHeader}>
@@ -192,7 +207,7 @@ const RegisterPage = () => {
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Country</label>
-                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='United Kingdom' />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='United Kingdom' autoComplete="off" />
                           </div>
                         </div>
                         <div className={styles.formFooter}>
@@ -204,12 +219,14 @@ const RegisterPage = () => {
                 )}
                 {(currentStep === 'personal') && (
                   <div className={styles.signUpCompany}>
-                    <div className={styles.formPagination}>
-                      <Link href={'#'} className={styles.formPaginationIcon}>
-                        <IconArrowLeft />
-                      </Link>
-                      <p className={styles.formPaginationText}>Profile Setup 2 of 4</p>
-                    </div>
+                    {(currentStep === 'personal') && (
+                      <div className={styles.formPagination}>
+                        <Link href={'#'} onClick={handlePreviousStep} className={styles.formPaginationIcon}>
+                          <IconArrowLeft />
+                        </Link>
+                        <p className={styles.formPaginationText}>Profile Setup 2 of 4</p>
+                      </div>
+                    )}
                     <div className={styles.formPaginationLineTwo}></div>
                     <div className={styles.form}>
                       <div className={styles.formWrapper}>
@@ -239,12 +256,14 @@ const RegisterPage = () => {
                 )}
                 {(currentStep == 'interest') && (
                   <div className={styles.signUpCompany}>
-                    <div className={styles.formPagination}>
-                      <Link href={'#'} className={styles.formPaginationIcon}>
-                        <IconArrowLeft />
-                      </Link>
-                      <p className={styles.formPaginationText}>Profile Setup 3 of 4</p>
-                    </div>
+                    {(currentStep === 'interest') && (
+                      <div className={styles.formPagination}>
+                        <Link href={'#'} onClick={handlePreviousStep} className={styles.formPaginationIcon}>
+                          <IconArrowLeft />
+                        </Link>
+                        <p className={styles.formPaginationText}>Profile Setup 3 of 4</p>
+                      </div>
+                    )}
                     <div className={styles.formPaginationLineThird}></div>
                     <div className={styles.form}>
                       <div className={styles.formWrapper}>
@@ -313,12 +332,14 @@ const RegisterPage = () => {
                 )}
                 {(currentStep == 'heard') && (
                   <div className={styles.signUpCompany}>
-                    <div className={styles.formPagination}>
-                      <Link href={'#'} className={styles.formPaginationIcon}>
-                        <IconArrowLeft />
-                      </Link>
-                      <p className={styles.formPaginationText}>Profile Setup 4 of 4</p>
-                    </div>
+                    {(currentStep === 'heard') && (
+                      <div className={styles.formPagination}>
+                        <Link href={'#'} onClick={handlePreviousStep} className={styles.formPaginationIcon}>
+                          <IconArrowLeft />
+                        </Link>
+                        <p className={styles.formPaginationText}>Profile Setup 4 of 4</p>
+                      </div>
+                    )}
                     <div className={styles.formPaginationLineFourth}></div>
                     <div className={styles.form}>
                       <div className={styles.formWrapper}>
@@ -376,7 +397,9 @@ const RegisterPage = () => {
                 {(currentStep === 'complete') && (
                   <div className={styles.successWrap}>
                     <div className={styles.successInner}>
-                      <CheckCircle priority={false} alt='' width={100} height={100} />
+                      <div className={styles.successRounded}>
+                        <CheckCircleCustom priority={false} alt='' width={100} height={100} />
+                      </div>
                       <div className={styles.successText}>
                         <h4>Your account is created</h4>
                         <p className={styles.successTextDetail}>Please continue to setup up your profile and services</p>
