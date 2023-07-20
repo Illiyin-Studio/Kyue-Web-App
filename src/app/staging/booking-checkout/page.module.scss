@@ -517,6 +517,8 @@
     display: flex;
     flex-direction: column;
     gap: toRem(40);
+    
+    z-index: 10000;
     .modalHeader{
       display: flex;
       align-items: center;

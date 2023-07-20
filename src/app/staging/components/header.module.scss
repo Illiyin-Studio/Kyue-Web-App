@@ -73,6 +73,17 @@
             font-size: $font-size-lg;
             line-height: $line-height-122;
           }
+          &.headerMenuItemAdmin{
+            &:hover{
+              opacity: 1;
+              color: $babyblue;
+              .socmedItemSrc{
+                path{
+                  stroke: $babyblue;
+                }
+              }
+            }
+          }
         }
       }
     }

@@ -66,12 +66,30 @@ const Page = () => {
     }, 100);
   };
   
-  const closeModal = (modalName :any) => {
+  const closeModal = () => {
     setModalOpen((prevModalOpen) => ({
       ...prevModalOpen,
-      [modalName]: false,
+      modalDate: false,
+      modalServices: false,
+      modalConfrim: false,
+      // Add more modal states as needed
     }));
   };
+  
+  //for close the modal when click outside wrapper
+  useEffect(() => {
+    const handleOutsideClick = (event: any) => {
+      if (!event.target.closest(`.${styles.modalWrapper}`)) {
+        closeModal();
+      }
+    };
+    if (modalOpen) {
+      document.addEventListener('click', handleOutsideClick);
+    }
+    return () => {
+      document.removeEventListener('click', handleOutsideClick);
+    };
+  }, [modalOpen]);
   
   //for date picker and time pick
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
@@ -340,7 +358,7 @@ const Page = () => {
         <div className={`${styles.modalWrapper} ${styles.modalDateWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Select Time and Date</h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal('modalDate');}}>
+            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
               <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
                 <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -459,7 +477,7 @@ const Page = () => {
               </Tab.Container>
             </div>
             <div className={styles.modalContentSubmit}>
-              <Button onClick={() =>{closeModal('modalDate');}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
+              <Button onClick={() =>{closeModal()}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
             </div>
           </div>
         </div>
@@ -470,7 +488,7 @@ const Page = () => {
         <div className={`${styles.modalWrapper} ${styles.modalServicesWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Add Services</h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal('modalServices');}}>
+            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
               <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
                 <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -508,7 +526,7 @@ const Page = () => {
               </div>
             </div>
             <div className={styles.modalContentSubmit}>
-              <Button onClick={() =>{closeModal('modalServices');}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
+              <Button onClick={() =>{closeModal()}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
             </div>
           </div>
         </div>
@@ -519,7 +537,7 @@ const Page = () => {
         <div className={`${styles.modalWrapper} ${styles.modalConfrimWrapper}`}>
           <div className={styles.modalHeader}>
             <h4></h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal('modalConfrim');}}>
+            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
               <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
                 <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

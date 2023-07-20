@@ -36,6 +36,8 @@ const Page = () => {
     modalSuccess: false,
     // Add more modal states as needed
   });
+
+  //Ref for modal pop up close when clicked outside
   const modalWrapperRef: any = useRef(null);
 
   //for open and close modal
@@ -73,21 +75,22 @@ const Page = () => {
       // Add more modal states as needed
     }));
   };
+  
 
+  //for close the modal when click outside wrapper
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (modalWrapperRef.current && !modalWrapperRef.current.contains(event.target as Node)) {
+    const handleOutsideClick = (event: any) => {
+      if (!event.target.closest(`.${styles.modalWrapper}`)) {
         closeModal();
       }
     };
-
-    document.addEventListener('click', handleClickOutside);
-
+    if (modalOpen) {
+      document.addEventListener('click', handleOutsideClick);
+    }
     return () => {
-      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener('click', handleOutsideClick);
     };
-  }, []);
-
+  }, [modalOpen]);
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
@@ -115,7 +118,7 @@ const Page = () => {
                       </div>
                       <div className={styles.checkoutContent}>
                         <div className={styles.checkoutContentPlace}>
-                          <Image src={salonFive} alt="salon" className={styles.checkoutContentPlaceSrc}/>
+                          <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc}/>
                           <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
                         </div>
                         <div className={styles.checkoutContentStaffDuration}>
