@@ -202,6 +202,7 @@
               display: flex;
               flex-direction: row;
               align-items: center;
+              cursor: pointer;
               color: $babyblue;
               gap: toRem(8);
               width: 100%;
@@ -472,9 +473,11 @@
         .formCheck {
           @include flex(row);
           gap: toRem(8);
+          cursor: pointer;
 
           input[type='checkbox'] {
             margin-top: unset;
+            cursor: pointer;
             width: 100%;
             border-radius: toRem(4);
             max-width: toRem(24);
@@ -528,13 +531,24 @@
 
       }
 
-      .successRounded {
-        background: #2dc19d2e;
-        border-radius: 50%;
-        animation-name: showSuccess;
-        animation-duration: .8s;
-        transform-origin: center;
+      .successRoundedBackground {
+        position: relative;
+
+        svg {
+          animation: showIcon .5s;
+        }
       }
+
+      .successRounded {
+        border-radius: 50%;
+        width: 100%;
+        height: 100%;
+        animation: showSuccess 1s ease;
+        position: absolute;
+        transform-origin: center;
+        background: #2dc19d2e;
+      }
+
 
       .successText {
         @include flex(column, center);
@@ -558,11 +572,27 @@
 
   0% {
     opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  80% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+}
+
+@keyframes showIcon {
+  0% {
+    opacity: 0;
   }
 
   80% {
     opacity: 1;
   }
-
-
 }

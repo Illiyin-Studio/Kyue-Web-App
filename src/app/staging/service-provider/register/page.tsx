@@ -155,19 +155,19 @@ const RegisterPage = () => {
                         <div className={styles.formBody}>
                           <div className={styles.formGroup}>
                             <label htmlFor="SetNewPassword">Company Name</label>
-                            <input type="text" name="userNewPassword" id="SetNewPassword" placeholder='Your Company Name' autoComplete="off" />
+                            <input type="text" name="userNewPassword" id="SetNewPassword" placeholder='Your Company Name' autoComplete="nope" />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Address</label>
-                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Your Company Address' autoComplete="off" />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Your Company Address' autoComplete="nope" />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Postcode</label>
-                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Postcode' autoComplete="off" />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Postcode' autoComplete="nope" />
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">City</label>
-                            <input onFocus={handleFormLocationFocus} onBlur={handleFormLocationBlur} name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Enter post code or area' autoComplete="off" />
+                            <input onFocus={handleFormLocationFocus} onBlur={handleFormLocationBlur} name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Enter post code or area' autoComplete="nope" />
                             <IconMapPin className={`svgr-icon ${styles.formInputIcon}`} />
                             <div className={`${styles.heroFormDropdownLocation} ${isLocationVisible ? styles.active : styles.hidden}`}>
                               <div className={styles.inputTextDropdownAutoCompleteHeader}>
@@ -207,7 +207,7 @@ const RegisterPage = () => {
                           </div>
                           <div className={styles.formGroup}>
                             <label htmlFor="ConfirmNewPassword">Country</label>
-                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='United Kingdom' autoComplete="off" />
+                            <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='United Kingdom' autoComplete="nope" />
                           </div>
                         </div>
                         <div className={styles.formFooter}>
@@ -242,10 +242,10 @@ const RegisterPage = () => {
                             <label htmlFor="ConfirmNewPassword">Phone Number</label>
                             <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Phone Number' />
                           </div>
-                          <div className={styles.formCheck}>
+                          <label className={styles.formCheck}>
                             <FormCheckInput type="checkbox" name="userInteresthair" id="userCheckbox" />
                             <p>I agree with <Link href={'#'}>Terms and Conditions</Link> and <Link href={'#'}>Cancelation policies</Link></p>
-                          </div>
+                          </label>
                         </div>
                         <div className={styles.formFooter}>
                           <Button variant="dark" className='' type='submit'>Continue</Button>
@@ -348,38 +348,38 @@ const RegisterPage = () => {
                         </div>
                         <div className={styles.formBody}>
                           <div className={styles.formHeard}>
-                            <label htmlFor='userHeard' className={styles.formHeardItem}>
+                            <label htmlFor='userHeard1' className={styles.formHeardItem}>
                               <FormCheckInput type="checkbox" name="userHeard1" id="userHeard1" />
                               <div className={styles.formHeardContent}>
                                 <p>Recommended by a friend</p>
                               </div>
                             </label>
-                            <label htmlFor='userHeard' className={styles.formHeardItem}>
-                              <FormCheckInput type="checkbox" name="userHeard1" id="userHeard1" />
+                            <label htmlFor='userHeard2' className={styles.formHeardItem}>
+                              <FormCheckInput type="checkbox" name="userHeard2" id="userHeard2" />
                               <div className={styles.formHeardContent}>
                                 <p>Search engine (e.g. Google, Yahoo)</p>
                               </div>
                             </label>
-                            <label htmlFor='userHeard' className={styles.formHeardItem}>
-                              <FormCheckInput type="checkbox" name="userHeard1" id="userHeard1" />
+                            <label htmlFor='userHeard3' className={styles.formHeardItem}>
+                              <FormCheckInput type="checkbox" name="userHeard3" id="userHeard3" />
                               <div className={styles.formHeardContent}>
                                 <p>Social media</p>
                               </div>
                             </label>
-                            <label htmlFor='userHeard' className={styles.formHeardItem}>
-                              <FormCheckInput type="checkbox" name="userHeard1" id="userHeard1" />
+                            <label htmlFor='userHeard4' className={styles.formHeardItem}>
+                              <FormCheckInput type="checkbox" name="userHeard4" id="userHeard4" />
                               <div className={styles.formHeardContent}>
                                 <p>Magazine ad</p>
                               </div>
                             </label>
-                            <label htmlFor='userHeard' className={styles.formHeardItem}>
-                              <FormCheckInput type="checkbox" name="userHeard1" id="userHeard1" />
+                            <label htmlFor='userHeard5' className={styles.formHeardItem}>
+                              <FormCheckInput type="checkbox" name="userHeard5" id="userHeard5" />
                               <div className={styles.formHeardContent}>
                                 <p>Ratings website (e.g. Capterra, Trustpilot)</p>
                               </div>
                             </label>
-                            <label htmlFor='userHeard' className={styles.formHeardItem}>
-                              <FormCheckInput type="checkbox" name="userHeard1" id="userHeard1" />
+                            <label htmlFor='userHeard6' className={styles.formHeardItem}>
+                              <FormCheckInput type="checkbox" name="userHeard6" id="userHeard6" />
                               <div className={styles.formHeardContent}>
                                 <p>Other <input type='text' className={styles.formHeardForm} /></p>
                               </div>
@@ -397,7 +397,8 @@ const RegisterPage = () => {
                 {(currentStep === 'complete') && (
                   <div className={styles.successWrap}>
                     <div className={styles.successInner}>
-                      <div className={styles.successRounded}>
+                      <div className={styles.successRoundedBackground}>
+                        <div className={styles.successRounded}></div>
                         <CheckCircleCustom priority={false} alt='' width={100} height={100} />
                       </div>
                       <div className={styles.successText}>

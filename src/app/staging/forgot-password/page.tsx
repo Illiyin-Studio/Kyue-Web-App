@@ -100,9 +100,9 @@ const ForgotPasswordPage = () => {
             {(currentStep === 'complete') && (
               <div className={styles.successWrap}>
                 <div className={styles.successInner}>
-                  <div className={styles.successRounded}>
+                  <div className={styles.successRoundedBackground}>
+                    <div className={styles.successRounded}></div>
                     <CheckCircleCustom priority={false} alt='' width={100} height={100} />
-                    {/* <CheckCircle priority={false} alt='' width={100} height={100} /> */}
                   </div>
                   <div className={styles.successText}>
                     <h4>Password Reset</h4>
