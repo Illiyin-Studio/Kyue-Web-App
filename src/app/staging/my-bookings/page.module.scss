@@ -521,3 +521,138 @@
     }
   }
 }
+
+
+
+//Modal Style
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0);
+  // transition: all 0.2s ease-in-out;
+  opacity: 0;
+  z-index: -9999;
+
+    &.modalOpen {
+      background-color: rgba(0, 0, 0, 0.5);
+      opacity: 1;
+      z-index: 9999;
+    }
+
+  .modalWrapper {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    max-height: calc(100vh - (toRem(24) * 2));
+    max-width: toRem(842);
+    background: $white;
+    overflow: hidden;
+    border-radius: toRem(12);
+    padding: toRem(32) toRem(24);
+
+    display: flex;
+    flex-direction: column;
+    gap: toRem(40);
+    .modalHeader{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .modalClose {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        outline: none;
+        display: flex;
+        &:hover {
+          .modalCloseSrc {
+            path {
+              stroke: $red;
+            }
+          }
+        }
+      }
+    }
+    .modalContent{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+      overflow-y: auto;
+      overflow-x: hidden;
+      
+    
+      scrollbar-color: $babyblue $white;
+      scrollbar-width: thin;
+      scroll-behavior: smooth;
+      &::-webkit-scrollbar {
+        width: 6px;
+        background-color: $white;
+      }
+      &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px $white;
+        background-color: $white;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: $babyblue;
+        border: 1px solid $white;
+      }
+
+      .modalContentSubmit{
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        .modalContentSubmitButton{
+          width: 100%;
+        }
+      }
+    }
+  }  
+  &.modalCancel{
+    .modalCancelWrapper{
+      max-width: toRem(406);
+      gap: toRem(32);
+      min-height: max-content;
+      height: max-content;
+      .modalContentCancel{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: toRem(16);
+        .modalContentCancelSubtitle{
+          font-size: $font-size-lg;
+          font-weight: $font-weight-normal;
+          line-height: $line-height-133;
+          color: $dark-50;
+        }
+        .modalContentCancelButtonWrapper{
+          margin-top: toRem(8);
+          display: flex;
+          flex-direction: column;
+          gap: toRem(8);
+          align-items: stretch;
+          .modalContentCancelButtonCancel{
+            color: $red;
+            &:hover{
+              color: $white;
+              background-color: $red;
+            }
+          }
+        }
+      }
+    }
+  }
+}

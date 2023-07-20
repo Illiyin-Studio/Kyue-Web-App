@@ -14,6 +14,7 @@ import IconDate from '@/assets/images/icons/icon-date--white.svg'
 import IconDateV2 from '@/assets/images/icons/icon-date-v2-20x20.svg'
 import IconChat from '@/assets/images/icons/icon-chat-20x20.svg'
 import IconXMark from '@/assets/images/icons/x-mark-20x20.svg'
+import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
 import IconSaved from '@/assets/images/icons/icon-saved.svg'
 import IconFaq from '@/assets/images/icons/icon-faq.svg'
 import IconShield from '@/assets/images/icons/icon-shield.svg'
@@ -30,6 +31,57 @@ const Page = () => {
   const handleTabChange = (eventKey : any) => {
     setActiveTab(eventKey);
   };
+
+  
+
+  //for modal pop up 
+  const [modalOpen, setModalOpen] = useState({
+    modalDate: false,
+    modalServices: false,
+    modalCancel: false,
+    // Add more modal states as needed
+  });
+  const modalWrapperRef: any = useRef(null);
+
+  //for open and close modal
+  const openModal = (modalName :any) => {
+    setModalOpen((prevModalOpen) => ({
+      ...prevModalOpen,
+      [modalName]: true,
+    }));
+
+    setTimeout(() => {
+      setModalOpen((prevModalOpen) => ({
+        ...prevModalOpen,
+        [modalName]: true,
+      }));
+    }, 100);
+  };
+  
+  const closeModal = () => {
+    setModalOpen((prevModalOpen) => ({
+      ...prevModalOpen,
+      modalDate: false,
+      modalServices: false,
+      modalCancel: false,
+      // Add more modal states as needed
+    }));
+  };
+  
+  //for close the modal when click outside wrapper
+  useEffect(() => {
+    const handleOutsideClick = (event: any) => {
+      if (!event.target.closest(`.${styles.modalWrapper}`)) {
+        closeModal();
+      }
+    };
+    if (modalOpen) {
+      document.addEventListener('click', handleOutsideClick);
+    }
+    return () => {
+      document.removeEventListener('click', handleOutsideClick);
+    };
+  }, [modalOpen]);
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={true} hideFooter={false}>
@@ -135,7 +187,7 @@ const Page = () => {
                                   <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
                                     <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
                                   </Link>
-                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`}>
+                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) =>{e.preventDefault(); openModal('modalCancel');}}>
                                     <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
                                   </Link>
                                 </div>
@@ -228,7 +280,7 @@ const Page = () => {
                                   <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
                                     <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
                                   </Link>
-                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`}>
+                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) =>{e.preventDefault(); openModal('modalCancel');}}>
                                     <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
                                   </Link>
                                 </div>
@@ -461,6 +513,28 @@ const Page = () => {
         </Container>
       </section>
       {/* -- End Of : Section Main  -- */}
+      {/* Start Of : Modal Cancel  */}
+      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalCancel} ${modalOpen.modalCancel && styles.modalOpen} `}>
+        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4></h4>
+            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentCancel}`}>
+              <h4 className={`${styles.modalContentCancelTitle}`}>Are you sure you want to cancel?</h4>
+              <p className={`${styles.modalContentCancelSubtitle}`}>If you want to change the appointment time, you can reschedule your appointment.</p>
+              <div className={`${styles.modalContentCancelButtonWrapper}`}>
+                <Button href="#" variant="dark" className={`${styles.modalContentCancelButtonReschedule}`}>Reschedule</Button>
+                <Button href="#" variant="link" className={`${styles.modalContentCancelButtonCancel}`}>Cancel</Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* End Of : Modal Cancel  */}
     </InnerLayout>
   )
 }

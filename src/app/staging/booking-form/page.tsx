@@ -555,7 +555,7 @@ const Page = () => {
           </div>
         </div>
       </div>
-      {/* End Of : Modal Services  */}
+      {/* End Of : Modal Confrim  */}
     </InnerLayout>
   )
 }
