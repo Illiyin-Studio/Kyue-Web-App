@@ -24,19 +24,30 @@ import IconMoney from '@/assets/images/icons/icon-money-24x24.svg'
 import IconDownload from '@/assets/images/icons/icon-download-simple.svg'
 import IconTrash from '@/assets/images/icons/icon-trash-20x20.svg'
 import IconWarning from '@/assets/images/icons/icon-warning-20x20.svg'
+import IconStar from '@/assets/images/icons/icon-star.svg'
+import IconStar32 from '@/assets/images/icons/icon-star-32.svg'
+import IconPlus from '@/assets/images/icons/icon-plus.svg'
+import IconXDelete from '@/assets/images/icons/icon-x-mark.svg'
 
 const Page = () => {
+  //Active NavTab
   const [activeTab, setActiveTab] = useState('upcoming');
-
   const handleTabChange = (eventKey : any) => {
     setActiveTab(eventKey);
   };
-
   
+  //text area count char
+  const [text, setText] = useState('');
+  const [count, setCount] = useState(0);  
+  const handleChange = (event : any) => {
+    const { value } = event.target;
+    setText(value);
+    setCount(value.length);
+  }; 
 
   //for modal pop up 
   const [modalOpen, setModalOpen] = useState({
-    modalDate: false,
+    modalReview: false,
     modalServices: false,
     modalCancel: false,
     // Add more modal states as needed
@@ -61,7 +72,7 @@ const Page = () => {
   const closeModal = () => {
     setModalOpen((prevModalOpen) => ({
       ...prevModalOpen,
-      modalDate: false,
+      modalReview: false,
       modalServices: false,
       modalCancel: false,
       // Add more modal states as needed
@@ -82,6 +93,45 @@ const Page = () => {
       document.removeEventListener('click', handleOutsideClick);
     };
   }, [modalOpen]);
+
+  //For Review Star
+  const [hoverStar, setHoverStar] = useState<number | null>(null);
+  const [activeStar, setActiveStar] = useState<number | null>(null);
+
+  const handleStarHover = (starNumber: number | null) => {
+    if (starNumber !== null) {
+      setHoverStar(starNumber); // Set the activeStar state when hovering
+    } else {
+      setHoverStar(null); // Clear the activeStar state when leaving
+    }
+  };
+
+  const handleStarClick = (starNumber: number) => {
+    setActiveStar(starNumber);
+  };
+
+  //Function Upload Image / Videos Preview
+  const [files, setFiles] = useState<File[]>([]);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const selectedFiles: File[] = Array.from(e.target.files);
+      setFiles(selectedFiles);
+    }
+  };
+
+  const handleRemoveFile = (fileIndex: number) => {
+    const updatedFiles = [...files];
+    updatedFiles.splice(fileIndex, 1);
+    setFiles(updatedFiles);
+  };  
+
+  
+  //Active NavTab
+  const [reviewState, setReviewState] = useState(false);
+  const handleReviewShow = function () {
+    setReviewState(true);
+  };
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={true} hideFooter={false}>
@@ -429,9 +479,44 @@ const Page = () => {
                                   </div>
                                   <div className={styles.myBookingsItemContentTotalFooter}>
                                     <Button href="#" variant="dark" className={styles.myBookingsItemContentTotalFooterBookAgain}>Book Again</Button>
-                                    <Button href="#" variant="link" className={styles.myBookingsItemContentTotalFooterReview}>Leave a Review</Button>
+                                    <Button href="#" variant="link" className={styles.myBookingsItemContentTotalFooterReview}  onClick={(e) =>{e.preventDefault(); openModal('modalReview');}}>Leave a Review</Button>
                                   </div>                                  
                                 </div>  
+                              </div>
+                              <div className={`${styles.myBookingsItemReview} ${reviewState === true ? "" : "d-none"}`}>
+                                <p className={styles.myBookingsItemReviewTitle}>Your Review</p>
+                                <div className={styles.myBookingsItemReviewContent}>
+                                  <div className={styles.myBookingsItemReviewContentHeader}>
+                                    <div className={styles.myBookingsItemReviewContentHeaderImage}>
+                                      <Image className={styles.myBookingsItemReviewContentHeaderImageSrc} src={ProfilePicture} priority={true} placeholder='empty' alt='Salon One' />
+                                    </div>
+                                    <div className={styles.myBookingsItemReviewContentHeaderProfileWrapper}>
+                                      <p className={styles.myBookingsItemReviewContentHeaderProfileName}>Janneth Alexandra</p>
+                                      <div className={styles.myBookingsItemReviewContentHeaderProfileRating}>
+                                        <div className={styles.bookingRating}>
+                                          <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                          <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                          <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                          <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                          <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar} ${styles.disabled}`} />
+                                        </div>
+                                        <div className={styles.divider}></div>
+                                        <p className={styles.ratingDates}>Dec 27, 2023</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div className={styles.divider}></div>
+                                  <div className={styles.myBookingsItemReviewContentBody}>
+                                    I really love with this service
+                                  </div>
+                                  <div className={styles.myBookingsItemReviewContentFilesWrapper}>
+                                    <div className={styles.myBookingsItemReviewContentFilesGroup}>
+                                      <div className={styles.myBookingsItemReviewContentFilesItem}>
+                                        <Image className={styles.myBookingsItemReviewContentFilesItemSrc} src={salonOne} priority={true} placeholder='empty' alt='Salon One' width={80} height={80} />
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>                                
                               </div>
                             </div>
                             <div className={styles.myBookingsItem}>
@@ -535,6 +620,97 @@ const Page = () => {
         </div>
       </div>
       {/* End Of : Modal Cancel  */}
+      {/* Start Of : Modal Review  */}
+      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalReview} ${modalOpen.modalReview && styles.modalOpen} `}>
+        <div className={`${styles.modalWrapper} ${styles.modalReviewWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Leave a Review</h4>
+            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentReview}`}>
+              <div className={styles.modalContentReviewContent}>
+                <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc}/>
+                <div className={styles.modalContentReviewContentPlace}>
+                  <p className={styles.modalContentReviewContentPlaceName}>Nihala Beauty Salon</p>
+                  <p className={styles.modalContentReviewContentPlaceAddress}>16 Newgate Street, United Kingdom</p>
+                </div>
+              </div>
+              <div className={styles.modalContentReviewRating}>
+                {[1, 2, 3, 4, 5].map((starNumber) => (
+                  <div
+                    className={`${styles.modalContentReviewRatingItem} 
+                                ${hoverStar !== null && starNumber <= (hoverStar as number) && styles.activeHovered } 
+                                ${activeStar !== null && starNumber <= (activeStar as number) && styles.activeChecked }`}
+                    key={starNumber}
+                  >
+                    <input
+                      type="checkbox"
+                      id={`ReviewStar${starNumber}`}
+                      name="ReviewRatingStar"
+                      value={`ReviewStar${starNumber}`}
+                      className={styles.modalContentReviewRatingItemCheck}
+                    />
+                    <label
+                      htmlFor={`ReviewStar${starNumber}`}
+                      className={`${styles.modalContentReviewRatingItemCheckLabel}`}
+                      onMouseEnter={() => handleStarHover(starNumber)}
+                      onMouseLeave={() => handleStarHover(null)}
+                      onClick={() => handleStarClick(starNumber)}
+                    >
+                      <IconStar32 className={`svgr-icon ${styles.modalContentReviewRatingSrc} ${styles.IconStar32}`} />
+                    </label>
+                  </div>
+                ))}
+              </div>
+              <div className={styles.modalContentDivider}>
+              </div>
+              <div className={styles.modalContentReviewComment}>
+                <p className={styles.modalContentReviewCommentTitle}>Leave a comment</p>
+                <div className={styles.modalContentReviewCommentInput}>
+                  <textarea className={styles.modalContentReviewCommentInputTextarea} value={text} onChange={handleChange} maxLength={250}/>
+                  <p className={styles.modalContentReviewCommentInputCount}>{count}/250</p>
+                </div>
+              </div>
+              <div className={styles.modalContentReviewUpload}>
+                <p className={styles.modalContentReviewUploadTitle}>Upload a photo or video</p>
+                <div className={styles.modalContentReviewUploadWrapper}>
+                  <div className={styles.modalContentReviewUploadGroup}>
+                    <div className={styles.modalContentReviewUploadItem}>
+                      <input type="file" id="fileInput" multiple accept="image/*, video/*" onChange={handleFileChange} className={styles.fileInput} />
+                      <label htmlFor="fileInput" className={styles.fileInputLabel}>
+                        <IconPlus className={`svgr-icon ${styles.fileInputLabelSrc} ${styles.IconPlus}`} />
+                      </label>
+                    </div>
+
+                    {files.map((file, index) => (
+                      <div key={index} className={styles.modalContentReviewUploadItem}>
+                        <div className={styles.filePreview}>
+                          {file.type.startsWith('image') ? (
+                            <img src={URL.createObjectURL(file)} alt={`Preview ${index}`} />
+                          ) : (
+                            <video controls>
+                              <source src={URL.createObjectURL(file)} type={file.type} />
+                              Your browser does not support the video tag.
+                            </video>
+                          )}
+                        </div>
+                        <button className={styles.filePreviewDelete} onClick={(e) =>{e.preventDefault(); e.stopPropagation(); handleRemoveFile(index); openModal('modalReview');}}>
+                          <IconXDelete className={`svgr-icon ${styles.filePreviewDeleteSrc} ${styles.IconXDelete}`} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>                  
+                </div>
+              </div>
+              <Button href="#" variant="dark" className={`${styles.modalContentReviewButton}`} onClick={(e) =>{e.preventDefault(); handleReviewShow(); closeModal();}}>Leave a Review</Button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* End Of : Modal Review  */}
     </InnerLayout>
   )
 }

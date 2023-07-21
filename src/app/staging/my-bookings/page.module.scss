@@ -518,6 +518,139 @@
           }
         }
       }
+      .myBookingsItemReview{
+        padding-top: toRem(24);
+        border-top: 1px solid $dark-20;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+        .myBookingsItemReviewTitle{
+          font-size: $font-size-lg;
+          font-weight: $font-weight-bold;
+          line-height: $line-height-122;
+          color: $dark;          
+        }
+        .myBookingsItemReviewContent{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+          padding: toRem(16);
+          border-radius: toRem(12);
+          background-color: $dark-10;
+          .myBookingsItemReviewContentHeader{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: toRem(12);
+            .myBookingsItemReviewContentHeaderImage{
+              width: toRem(32);
+              height: toRem(32);
+              border-radius: 100%;
+              background-color: $babyblue-30;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              .myBookingsItemReviewContentHeaderImageSrc{
+                width: toRem(32);
+                height: toRem(32);
+                object-fit: cover;
+              }
+            }
+            .myBookingsItemReviewContentHeaderProfileWrapper{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(4);
+              .myBookingsItemReviewContentHeaderProfileName{
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+              .myBookingsItemReviewContentHeaderProfileRating{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: toRem(8);
+                .bookingRating{
+                  display: flex;
+                  flex-direction: row;
+                  align-items: center;
+                  gap: toRem(2);
+                  .IconStar{
+                    height: toRem(16);
+                    width: toRem(16);
+                    path{
+                      fill: $orange;
+                    }
+                    &.disabled{
+                      path{
+                        fill: $dark-20;
+                      }
+                    }
+                  }
+                }
+                .divider{
+                  display: block;
+                  width: toRem(4);
+                  height: toRem(4);
+                  background-color: $dark-50;
+                  border-radius: 100%;
+                }
+                .ratingDates{
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                  color: $dark-50;
+                }
+              }
+            }
+          }
+          .divider{
+            width: 100%;
+            height: 1px;
+            background-color: $dark-20;
+          }
+          .myBookingsItemReviewContentBody{
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark;
+          }
+          .myBookingsItemReviewContentFilesWrapper{
+            position: relative;
+            width: 100%;
+            overflow-x: auto;
+            .modalContentReviewUploadGroup{
+              position: relative;
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              gap: toRem(16);
+              width: max-content;
+            }
+            .modalContentReviewUploadItem{
+              position: relative;
+              width: toRem(80);
+              height: toRem(80);
+              border-radius: toRem(12);
+              overflow: hidden;
+              border: 1px solid $dark-20;  
+              
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              .myBookingsItemReviewContentFilesItemSrc{
+                width: toRem(80);
+                height: toRem(80);
+                border-radius: toRem(12);
+                object-fit: cover;
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
@@ -649,6 +782,207 @@
             &:hover{
               color: $white;
               background-color: $red;
+            }
+          }
+        }
+      }
+    }
+  }
+  &.modalReview{
+    .modalReviewWrapper{
+      max-width: toRem(406);
+      gap: toRem(32);
+      max-height: calc(100vh - (toRem(24) * 2));
+      @media only screen and (min-height: 800px) {
+        max-height: max-content;
+      }
+      .modalContentReview{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(24);
+        .modalContentReviewContent{
+          display: flex;
+          flex-direction: row;
+          gap: toRem(16);
+          align-items: center;
+          .checkoutContentPlaceSrc{
+            width: toRem(80);
+            height: toRem(80);
+            border-radius: toRem(12);
+          }
+          .modalContentReviewContentPlace{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(6);
+            .modalContentReviewContentPlaceName{
+              font-size: $font-size-xl;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-120;
+              color: $dark;
+            }
+            .modalContentReviewContentPlaceAddress{
+              font-size: $font-size-base;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+          }
+        }
+        .modalContentReviewRating{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(16);
+          .modalContentReviewRatingItem{
+            &.activeHovered{
+              .modalContentReviewRatingItemCheckLabel{
+                .modalContentReviewRatingSrc{
+                  path{
+                    stroke: $orange;
+                    fill: $orange;
+                  }
+                }
+              }
+            }
+            &.activeChecked{
+              .modalContentReviewRatingItemCheckLabel{
+                .modalContentReviewRatingSrc{
+                  path{
+                    stroke: $orange;
+                    fill: $orange;
+                  }
+                }
+              }
+            }
+            .modalContentReviewRatingItemCheck{
+              display: none;
+            }
+            .modalContentReviewRatingItemCheckLabel{
+              cursor: pointer;
+              &:hover{
+                .modalContentReviewRatingSrc{
+                  path{
+                    stroke: $orange;
+                    fill: $orange;
+                  }
+                }
+              }
+            }
+          }
+        }
+        .modalContentDivider{
+          width: 100%;
+          height: 1px;
+          background-color: $dark-20;
+          display: block;
+        }
+        .modalContentReviewComment{
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: toRem(16);
+          width: 100%;
+          .modalContentReviewCommentTitle{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            color: $dark;
+            line-height: $line-height-122;
+          }
+          .modalContentReviewCommentInput{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            .modalContentReviewCommentInputTextarea{
+              width: 100%;
+              height: toRem(124);
+              padding: toRem(12) toRem(16);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;
+              outline: none !important;
+              resize: none;
+            }
+            .modalContentReviewCommentInputCount{
+              position: absolute;
+              right: toRem(16);
+              bottom: toRem(12);
+            }
+          }
+        }
+        .modalContentReviewUpload{
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: toRem(16);
+          width: 100%;
+          .modalContentReviewUploadTitle{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            color: $dark;
+            line-height: $line-height-122;
+          }
+          .modalContentReviewUploadWrapper{
+            position: relative;
+            width: 100%;
+            overflow-x: auto;
+            .modalContentReviewUploadGroup{
+              position: relative;
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              gap: toRem(16);
+              width: max-content;
+            }
+            .modalContentReviewUploadItem{
+              position: relative;
+              width: toRem(80);
+              height: toRem(80);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;  
+              
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              .fileInput{
+                display: none;
+              }
+              .fileInputLabel{
+                cursor: pointer;
+                .fileInputLabelSrc{
+                  height: toRem(20);
+                  width: toRem(20);
+                  color: $dark;
+                }
+              }
+              .filePreview{
+                position: relative;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                img,video{
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                }
+              }         
+              .filePreviewDelete{
+                position: absolute;
+                top: toRem(8);
+                right: toRem(8);
+                cursor: pointer;
+                width: toRem(16);
+                height: toRem(16);
+                border: none;
+                outline: none;
+                background: none;
+                .filePreviewDeleteSrc{
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $red;
+                  pointer-events: none;
+                }
+              }   
             }
           }
         }
