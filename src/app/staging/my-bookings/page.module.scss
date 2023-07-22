@@ -621,21 +621,20 @@
             position: relative;
             width: 100%;
             overflow-x: auto;
-            .modalContentReviewUploadGroup{
+            .myBookingsItemReviewContentFilesGroup{
               position: relative;
               display: flex;
               flex-direction: row;
               align-items: center;
               gap: toRem(16);
-              width: max-content;
+              flex-wrap: wrap;
             }
-            .modalContentReviewUploadItem{
+            .myBookingsItemReviewContentFilesItem{
               position: relative;
               width: toRem(80);
               height: toRem(80);
               border-radius: toRem(12);
               overflow: hidden;
-              border: 1px solid $dark-20;  
               
               display: flex;
               align-items: center;
@@ -983,6 +982,475 @@
                   pointer-events: none;
                 }
               }   
+            }
+          }
+        }
+      }
+    }
+  }
+}
+.modalBootstrap{
+  .modalHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .modalClose {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      display: flex;
+      &:hover {
+        .modalCloseSrc {
+          path {
+            stroke: $red;
+          }
+        }
+      }
+    }
+  }
+  .modalContent{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+  
+    scrollbar-color: $babyblue $white;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+    &::-webkit-scrollbar {
+      width: 6px;
+      background-color: $white;
+    }
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 6px $white;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $babyblue;
+      border: 1px solid $white;
+    }
+
+    .modalContentSubmit{
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      .modalContentSubmitButton{
+        width: 100%;
+      }
+    }
+  }
+  &.modalCancel{
+    max-width: toRem(406);
+    max-height: max-content;
+    .modalCancelWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContentCancel{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: toRem(16);
+        .modalContentCancelSubtitle{
+          font-size: $font-size-lg;
+          font-weight: $font-weight-normal;
+          line-height: $line-height-133;
+          color: $dark-50;
+        }
+        .modalContentCancelButtonWrapper{
+          margin-top: toRem(8);
+          display: flex;
+          flex-direction: column;
+          gap: toRem(8);
+          align-items: stretch;
+          .modalContentCancelButtonCancel{
+            color: $red;
+            &:hover{
+              color: $white;
+              background-color: $red;
+            }
+          }
+        }
+      }
+    }
+  }
+  &.modalReview{
+    max-width: toRem(406);
+    max-height: max-content;
+    .modalReviewWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContentReview{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(24);
+        .modalContentReviewContent{
+          display: flex;
+          flex-direction: row;
+          gap: toRem(16);
+          align-items: center;
+          .checkoutContentPlaceSrc{
+            width: toRem(80);
+            height: toRem(80);
+            border-radius: toRem(12);
+          }
+          .modalContentReviewContentPlace{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(6);
+            .modalContentReviewContentPlaceName{
+              font-size: $font-size-xl;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-120;
+              color: $dark;
+            }
+            .modalContentReviewContentPlaceAddress{
+              font-size: $font-size-base;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+          }
+        }
+        .modalContentReviewRating{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(16);
+          .modalContentReviewRatingItem{
+            &.activeHovered{
+              .modalContentReviewRatingItemCheckLabel{
+                .modalContentReviewRatingSrc{
+                  path{
+                    stroke: $orange;
+                    fill: $orange;
+                  }
+                }
+              }
+            }
+            &.activeChecked{
+              .modalContentReviewRatingItemCheckLabel{
+                .modalContentReviewRatingSrc{
+                  path{
+                    stroke: $orange;
+                    fill: $orange;
+                  }
+                }
+              }
+            }
+            .modalContentReviewRatingItemCheck{
+              display: none;
+            }
+            .modalContentReviewRatingItemCheckLabel{
+              cursor: pointer;
+              &:hover{
+                .modalContentReviewRatingSrc{
+                  path{
+                    stroke: $orange;
+                    fill: $orange;
+                  }
+                }
+              }
+            }
+          }
+        }
+        .modalContentDivider{
+          width: 100%;
+          height: 1px;
+          background-color: $dark-20;
+          display: block;
+        }
+        .modalContentReviewComment{
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: toRem(16);
+          width: 100%;
+          .modalContentReviewCommentTitle{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            color: $dark;
+            line-height: $line-height-122;
+          }
+          .modalContentReviewCommentInput{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            .modalContentReviewCommentInputTextarea{
+              width: 100%;
+              height: toRem(124);
+              padding: toRem(12) toRem(16);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;
+              outline: none !important;
+              resize: none;
+            }
+            .modalContentReviewCommentInputCount{
+              position: absolute;
+              right: toRem(16);
+              bottom: toRem(12);
+            }
+          }
+        }
+        .modalContentReviewUpload{
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: toRem(16);
+          width: 100%;
+          .modalContentReviewUploadTitle{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            color: $dark;
+            line-height: $line-height-122;
+          }
+          .modalContentReviewUploadWrapper{
+            position: relative;
+            width: 100%;
+            overflow-x: auto;
+            .modalContentReviewUploadGroup{
+              position: relative;
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              gap: toRem(16);
+              width: max-content;
+            }
+            .modalContentReviewUploadItem{
+              position: relative;
+              width: toRem(80);
+              height: toRem(80);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;  
+              
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              .fileInput{
+                display: none;
+              }
+              .fileInputLabel{
+                cursor: pointer;
+                .fileInputLabelSrc{
+                  height: toRem(20);
+                  width: toRem(20);
+                  color: $dark;
+                }
+              }
+              .filePreview{
+                position: relative;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                img,video{
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                }
+              }         
+              .filePreviewDelete{
+                position: absolute;
+                top: toRem(8);
+                right: toRem(8);
+                cursor: pointer;
+                width: toRem(16);
+                height: toRem(16);
+                border: none;
+                outline: none;
+                background: none;
+                .filePreviewDeleteSrc{
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $red;
+                  pointer-events: none;
+                }
+              }   
+            }
+          }
+        }
+      }
+    }
+  }
+  &.modalRescheduled{
+    max-width: toRem(406);
+    max-height: max-content;
+    .modalRescheduledWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContentRescheduled{
+        @include flex(column, stretch);
+        gap: toRem(32);
+        .modalContentRescheduledWrapper{
+          @include flex(column, stretch);
+          gap: toRem(16);
+        }
+        .rescheduleContent{
+          display: flex;
+          padding: toRem(16);
+          flex-direction: column;
+          align-items: flex-start;
+          gap: toRem(12);
+          align-self: stretch;
+          border-radius: toRem(12);
+          background-color: $dark-10;
+          .rescheduleContentPlace{
+            display: flex;
+            align-items: center;
+            gap: toRem(8);
+            .rescheduleContentPlaceSrc{
+              width: toRem(24);
+              height: toRem(24);
+              border-radius: toRem(8);
+              object-fit: cover;
+            }
+            .rescheduleContentPlaceName{
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-125;
+              color: $dark;
+            }
+          }
+          .rescheduleContentStaffDuration{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);  
+            width: 100%;
+            .rescheduleContentItem{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(4);
+              .rescheduleContentItemTitle{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark-50;
+              }
+              .rescheduleContentItemValue{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-129;
+                color: $dark;
+              }
+            }
+          }
+          .divider{
+            width: 100%;
+            height: 1px;
+            background-color: $dark-20;
+          }
+          .rescheduleServicesItem{
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: space-between;
+            width: 100%;
+            .rescheduleServicesItemName{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(4);
+              .rescheduleServicesItemTitle{
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+              .rescheduleServicesItemDuration{
+                display: flex;
+                align-items: center;
+                gap: toRem(8);
+      
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark-50;
+                .divider{
+                  display: block;
+                  width: toRem(4);
+                  height: toRem(4);
+                  background-color: $dark-50;
+                  border-radius: 100%;
+                }
+              }
+            }
+            .rescheduleServicesItemPrice{
+              .rescheduleServicesItemPriceValue{
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+              .rescheduleServicesItemPriceDiscount{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark-50;
+              }
+            }
+          }
+        }
+        .formGroup{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+          .formGroupLabel{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-122;
+            color: $dark;
+            span{
+              color: $dark-50;
+            }
+          }
+          .formGroupDatepicker{
+            width: 100%;
+            input{
+              width: 100%;
+              height: toRem(48);
+              padding: toRem(12) toRem(16);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;
+              outline: none !important;
+
+              font-size: $font-size-sm;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-129;
+              color: $dark;
+              &:hover{
+                border: 1px solid $babyblue;
+              }
+              &:focus{
+                border: 1px solid $babyblue;
+              }
+            }
+          }
+          .formGroupTextarea{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            .formGroupTextareaInput{
+              width: 100%;
+              height: toRem(124);
+              padding: toRem(12) toRem(16);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;
+              outline: none !important;
+              resize: none;
+            }
+            .formGroupTextareaCount{
+              position: absolute;
+              right: toRem(16);
+              bottom: toRem(12);
             }
           }
         }

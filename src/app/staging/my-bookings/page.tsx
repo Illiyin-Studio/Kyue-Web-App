@@ -2,12 +2,15 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import InnerLayout from '../components/layout'
-import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge } from 'react-bootstrap'
+import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 
 import styles from './page.module.scss'
 import salonOne from '@/assets/images/illustration/salon-1.png'
+import salonFive from '@/assets/images/illustration/salon-5.png'
 import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
 import IconAccount from '@/assets/images/icons/icon-account.svg'
 import IconDate from '@/assets/images/icons/icon-date--white.svg'
@@ -30,6 +33,9 @@ import IconPlus from '@/assets/images/icons/icon-plus.svg'
 import IconXDelete from '@/assets/images/icons/icon-x-mark.svg'
 
 const Page = () => {
+  //Datepicker
+  const [startDate, setStartDate] = useState<Date>();
+
   //Active NavTab
   const [activeTab, setActiveTab] = useState('upcoming');
   const handleTabChange = (eventKey : any) => {
@@ -46,53 +52,18 @@ const Page = () => {
   }; 
 
   //for modal pop up 
-  const [modalOpen, setModalOpen] = useState({
-    modalReview: false,
-    modalServices: false,
-    modalCancel: false,
-    // Add more modal states as needed
-  });
-  const modalWrapperRef: any = useRef(null);
-
-  //for open and close modal
-  const openModal = (modalName :any) => {
-    setModalOpen((prevModalOpen) => ({
-      ...prevModalOpen,
-      [modalName]: true,
-    }));
-
-    setTimeout(() => {
-      setModalOpen((prevModalOpen) => ({
-        ...prevModalOpen,
-        [modalName]: true,
-      }));
-    }, 100);
-  };
+  const [ModalRescheduled, setModalRescheduled] = useState(false);
+  const handleModalRescheduledClose = () => setModalRescheduled(false);
+  const handleModalRescheduledShow = () => setModalRescheduled(true);
   
-  const closeModal = () => {
-    setModalOpen((prevModalOpen) => ({
-      ...prevModalOpen,
-      modalReview: false,
-      modalServices: false,
-      modalCancel: false,
-      // Add more modal states as needed
-    }));
-  };
+  const [ModalCancel, setModalCancel] = useState(false);
+  const handleModalCancelClose = () => setModalCancel(false);
+  const handleModalCancelShow = () => setModalCancel(true);
   
-  //for close the modal when click outside wrapper
-  useEffect(() => {
-    const handleOutsideClick = (event: any) => {
-      if (!event.target.closest(`.${styles.modalWrapper}`)) {
-        closeModal();
-      }
-    };
-    if (modalOpen) {
-      document.addEventListener('click', handleOutsideClick);
-    }
-    return () => {
-      document.removeEventListener('click', handleOutsideClick);
-    };
-  }, [modalOpen]);
+  const [ModalReview, setModalReview] = useState(false);
+  const handleModalReviewClose = () => setModalReview(false);
+  const handleModalReviewShow = () => setModalReview(true);
+
 
   //For Review Star
   const [hoverStar, setHoverStar] = useState<number | null>(null);
@@ -231,13 +202,13 @@ const Page = () => {
                                   </div>
                                 </div>
                                 <div className={styles.myBookingsItemHeaderRight}>
-                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`}>
+                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) =>{e.preventDefault(); handleModalRescheduledShow();}}>
                                     <IconDateV2 className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconDateV2}`} />
                                   </Link>
                                   <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
                                     <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
                                   </Link>
-                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) =>{e.preventDefault(); openModal('modalCancel');}}>
+                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) =>{e.preventDefault(); handleModalCancelShow();}}>
                                     <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
                                   </Link>
                                 </div>
@@ -324,13 +295,13 @@ const Page = () => {
                                   </div>
                                 </div>
                                 <div className={styles.myBookingsItemHeaderRight}>
-                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`}>
+                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) =>{e.preventDefault(); handleModalRescheduledShow();}}>
                                     <IconDateV2 className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconDateV2}`} />
                                   </Link>
                                   <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
                                     <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
                                   </Link>
-                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) =>{e.preventDefault(); openModal('modalCancel');}}>
+                                  <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) =>{e.preventDefault(); handleModalCancelShow();}}>
                                     <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
                                   </Link>
                                 </div>
@@ -479,7 +450,7 @@ const Page = () => {
                                   </div>
                                   <div className={styles.myBookingsItemContentTotalFooter}>
                                     <Button href="#" variant="dark" className={styles.myBookingsItemContentTotalFooterBookAgain}>Book Again</Button>
-                                    <Button href="#" variant="link" className={styles.myBookingsItemContentTotalFooterReview}  onClick={(e) =>{e.preventDefault(); openModal('modalReview');}}>Leave a Review</Button>
+                                    <Button href="#" variant="link" className={styles.myBookingsItemContentTotalFooterReview}  onClick={(e) =>{e.preventDefault(); handleModalReviewShow();}}>Leave a Review</Button>
                                   </div>                                  
                                 </div>  
                               </div>
@@ -512,7 +483,7 @@ const Page = () => {
                                   <div className={styles.myBookingsItemReviewContentFilesWrapper}>
                                     <div className={styles.myBookingsItemReviewContentFilesGroup}>
                                       <div className={styles.myBookingsItemReviewContentFilesItem}>
-                                        <Image className={styles.myBookingsItemReviewContentFilesItemSrc} src={salonOne} priority={true} placeholder='empty' alt='Salon One' width={80} height={80} />
+                                        <Image className={styles.myBookingsItemReviewContentFilesItemSrc} src={salonFive} priority={true} placeholder='empty' alt='Salon One' width={80} height={80} />
                                       </div>
                                     </div>
                                   </div>
@@ -599,11 +570,13 @@ const Page = () => {
       </section>
       {/* -- End Of : Section Main  -- */}
       {/* Start Of : Modal Cancel  */}
-      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalCancel} ${modalOpen.modalCancel && styles.modalOpen} `}>
+      <Modal show={ModalCancel} onHide={handleModalCancelClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+        contentClassName={`${styles.modalCancelContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
           <div className={styles.modalHeader}>
             <h4></h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
+            <button className={styles.modalClose} onClick={() =>{handleModalCancelClose()}}>
               <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
             </button>
           </div>
@@ -617,15 +590,17 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </div>  
+      </Modal>
       {/* End Of : Modal Cancel  */}
       {/* Start Of : Modal Review  */}
-      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalReview} ${modalOpen.modalReview && styles.modalOpen} `}>
+      <Modal show={ModalReview} onHide={handleModalReviewClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalReview}`}
+        contentClassName={`${styles.modalReviewContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.modalReviewWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Leave a Review</h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
+            <button className={styles.modalClose} onClick={() =>{handleModalReviewClose()}}>
               <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
             </button>
           </div>
@@ -697,7 +672,7 @@ const Page = () => {
                             </video>
                           )}
                         </div>
-                        <button className={styles.filePreviewDelete} onClick={(e) =>{e.preventDefault(); e.stopPropagation(); handleRemoveFile(index); openModal('modalReview');}}>
+                        <button className={styles.filePreviewDelete} onClick={(e) =>{e.preventDefault(); e.stopPropagation(); handleRemoveFile(index);}}>
                           <IconXDelete className={`svgr-icon ${styles.filePreviewDeleteSrc} ${styles.IconXDelete}`} />
                         </button>
                       </div>
@@ -705,12 +680,72 @@ const Page = () => {
                   </div>                  
                 </div>
               </div>
-              <Button href="#" variant="dark" className={`${styles.modalContentReviewButton}`} onClick={(e) =>{e.preventDefault(); handleReviewShow(); closeModal();}}>Leave a Review</Button>
+              <Button href="#" variant="dark" className={`${styles.modalContentReviewButton}`} onClick={(e) =>{e.preventDefault(); handleReviewShow(); handleModalReviewClose();}}>Leave a Review</Button>
             </div>
           </div>
         </div>
-      </div>
+      </Modal>
       {/* End Of : Modal Review  */}
+      {/* Start Of : Modal Rescheduled  */}
+      <Modal show={ModalRescheduled} onHide={handleModalRescheduledClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalRescheduled}`}
+        contentClassName={`${styles.modalRescheduledContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalRescheduledWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Reschedule Booking</h4>
+            <button className={styles.modalClose} onClick={() =>{handleModalRescheduledClose()}}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentRescheduled}`}>
+              <div className={`${styles.modalContentRescheduledWrapper}`}>         
+                <div className={styles.rescheduleContent}>
+                  <div className={styles.rescheduleContentPlace}>
+                    <Image src={salonOne} alt="salon" className={styles.rescheduleContentPlaceSrc}/>
+                    <p className={styles.rescheduleContentPlaceName}>Nihala Beauty Salon</p>
+                  </div>
+                  <div className={styles.rescheduleContentStaffDuration}>
+                    <div className={styles.rescheduleContentItem}>
+                      <p className={styles.rescheduleContentItemTitle}>Specialist</p>
+                      <p className={styles.rescheduleContentItemValue}>Jane</p>
+                    </div>
+                    <div className={styles.rescheduleContentItem}>
+                      <p className={styles.rescheduleContentItemTitle}>Total Duration</p>
+                      <p className={styles.rescheduleContentItemValue}>1h 30m</p>
+                    </div>
+                  </div>
+                  <div className={styles.divider}></div>
+                  <div className={styles.rescheduleServicesItem}>
+                    <div className={styles.rescheduleServicesItemName}>
+                      <p className={styles.rescheduleServicesItemTitle}>Hair Cut</p>
+                      <p className={styles.rescheduleServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                    </div>
+                    <div className={styles.rescheduleServicesItemPrice}>
+                      <p className={styles.rescheduleServicesItemPriceValue}>£45.00</p>
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.formGroup}>
+                  <label htmlFor="formUserPassword" className={styles.formGroupLabel}>Select Date and Time</label>
+                  <div className={styles.formGroupDatepicker}>
+                    <DatePicker className={styles.formGroupDatepickerInput} selected={startDate} onChange={(date: Date) => setStartDate(date)} dateFormat="d MMMM yyyy" name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Rescheduled Date' />
+                  </div>
+                </div>
+                <div className={styles.formGroup}>
+                  <label htmlFor="RescheduledComment" className={styles.formGroupLabel}>Leave a comment <span>(Optional)</span></label>
+                  <div className={styles.formGroupTextarea}>
+                    <textarea id="RescheduledComment" className={styles.formGroupTextareaInput} value={text} onChange={handleChange} maxLength={250}/>
+                    <p className={styles.formGroupTextareaCount}>{count}/250</p>
+                  </div>
+                </div>
+              </div>   
+              <Button href="#" variant="dark" className={`${styles.rescheduleSubmit}`}>Save Changes</Button>
+            </div>
+          </div>
+        </div>        
+      </Modal>
+      {/* End Of : Modal Rescheduled  */}
     </InnerLayout>
   )
 }
