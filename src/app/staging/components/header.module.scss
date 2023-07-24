@@ -88,4 +88,98 @@
       }
     }
   }
+
+  &.headerServiceProvider{
+    .headerContainer{
+      padding: toRem(16) toRem(40);
+      border-bottom: 1px solid $dark-20;
+      .headerRow{
+        .headerLeft{
+          @include flex(column, stretch, flex-start);
+          gap: toRem(6);
+        }
+        .headerRight{
+          @include flex(row, center, flex-end);
+          gap: toRem(24);
+          .headerRightGroup{
+            position: relative;
+            @include flex(row, center);
+            gap: toRem(8);
+            .headerRightItem{
+              position: relative;
+              @include flex(row, center, center);
+              gap: toRem(8);
+              width: toRem(48);
+              height: toRem(48);
+              .headerRightItemSrc{
+                width: toRem(24);
+                height: toRem(24);
+                color: $dark;
+              }
+              .notif{
+                display: block;
+                position: absolute;
+                top: toRem(0);right: toRem(0);
+                width: toRem(10);
+                height: toRem(10);
+                border-radius: 100%;
+                background: $red;
+                border: 1px solid $white;
+                &.chat{
+                  top: toRem(12);
+                  right: toRem(10);
+                }
+                &.bell{
+                  top: toRem(12);
+                  right: toRem(14);
+                }
+              }
+              &:hover{
+                .headerRightItemSrc{
+                  color: $babyblue;
+                }
+              }
+            }
+          }
+          .headerRightDivider{
+            width: 1px;
+            height: toRem(34);
+            background: $dark-20;
+          }
+          .headerRightWallet{
+            @include flex(row, center, center);
+            gap: toRem(8);
+            .headerRightWalletSrc{
+              width: toRem(32);
+              height: toRem(32);
+              color: $babyblue;
+            }
+            .headerRightWalletValue{
+              font-weight: $font-weight-semibold;
+              font-size: $font-size-xl;
+              line-height: $line-height-120;
+              color: $dark;
+            }
+          }
+          .headerRightProfile{
+            @include flex(row, center, center);
+            gap: toRem(8);
+            .headerRightProfileItem{
+              width: toRem(40);
+              height: toRem(40);
+              border-radius: 100%;
+              background: $babyblue-30;
+              border: 1px solid $dark-20;
+              .headerRightProfileItemSrc{
+                width: toRem(40);
+                height: toRem(40);
+                border-radius: 100%;
+                object-fit: cover;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
