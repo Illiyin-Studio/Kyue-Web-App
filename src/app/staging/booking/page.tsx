@@ -151,7 +151,7 @@ const Page = () => {
   };
 
   return (
-    <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={false}>
+    <InnerLayout isAdmin={true} isServiceProvider={false} isLoggedIn={false} hideFooter={false}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
         <div className={`${styles.modalSliderImage} ${styles.modalOpenAnimation} ${"sliderPopup"} ${modalOpen && sliderInitialized ? styles.modalOpen : ''} `}>

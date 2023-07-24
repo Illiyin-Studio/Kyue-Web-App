@@ -33,7 +33,7 @@ const Page = () => {
   };
 
   return (
-    <InnerLayout isAdmin={true} isLoggedIn={true} hideFooter={false}>
+    <InnerLayout isAdmin={true} isServiceProvider={false} isLoggedIn={true} hideFooter={false}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
         <Container className={styles.mainContainer}>

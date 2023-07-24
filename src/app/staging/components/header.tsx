@@ -13,12 +13,13 @@ import IconAccount from '@/assets/images/icons/icon-account.svg'
 
 interface HeaderProps {
   isAdmin?: boolean
+  isServiceProvider?: boolean
   isLoggedIn?: boolean
 }
 
-const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
+const Header = ({ isAdmin, isServiceProvider, isLoggedIn }: HeaderProps) => {
   return (
-    <header className={`${styles.header} ${isAdmin && styles.headerAdmin}`}>
+    <header className={`${styles.header} ${isAdmin && styles.headerAdmin} ${isServiceProvider && styles.headerServiceProvider}`}>
       <Container className={styles.headerContainer}>
         <Row className={styles.headerRow}>
           <Col xs={6} className={styles.headerImageCol}>
@@ -30,6 +31,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
           </Col>
           {isLoggedIn ? (
             <>
+              {/* ADMIN */}
               {isAdmin ? (
                 <Col xs={6} className={styles.headerMenuCol}>
                   <div className={styles.headerMenuWrapper}>
@@ -67,6 +69,32 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
                       <span>Messages</span>
                     </Link>
                     <Link href="/#" className={styles.headerMenuItem}>
+                      <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />   
+                      <span>Account</span>
+                    </Link>
+                  </div>
+                </Col>
+              )}
+
+              {/* SERVICE PROVIDER */}
+              {isServiceProvider ? (
+                null
+              ):(
+                <Col xs={6} className={styles.headerMenuCol}>
+                  <div className={styles.headerMenuWrapper}>
+                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                      <IconDate className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconDate}`} />            
+                      <span>My Bookings</span>
+                    </Link>
+                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                      <IconSaved className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconSaved}`} />      
+                      <span>Saved</span>
+                    </Link>
+                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                      <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />      
+                      <span>Messages</span>
+                    </Link>
+                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
                       <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />   
                       <span>Account</span>
                     </Link>

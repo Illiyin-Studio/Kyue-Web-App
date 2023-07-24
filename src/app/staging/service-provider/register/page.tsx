@@ -91,7 +91,7 @@ const RegisterPage = () => {
 
   return (
     <>
-      <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true} hideHeader={true}>
+      <InnerLayout isAdmin={true} isServiceProvider={false} isLoggedIn={false} hideFooter={true} hideHeader={true}>
         <section className={styles.main}>
           <div className={styles.SignInLogo}>
             <Image className="" src={kyueLogo} priority={false} placeholder='empty' alt='' width={129} height={56} />

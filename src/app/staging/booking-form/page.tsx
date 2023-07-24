@@ -162,7 +162,7 @@ const Page = () => {
   };
 
   return (
-    <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true} hideHeader={false}>
+    <InnerLayout isAdmin={true} isServiceProvider={false} isLoggedIn={false} hideFooter={true} hideHeader={false}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
         <Container className={styles.mainContainer}>

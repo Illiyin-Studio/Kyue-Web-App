@@ -93,7 +93,7 @@ const Page = () => {
   }, [modalOpen]);
 
   return (
-    <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
+    <InnerLayout isAdmin={true} isServiceProvider={false} isLoggedIn={false} hideFooter={true}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
         <Container className={styles.mainContainer}>
