@@ -1,6 +1,7 @@
 .serviceProviderLayout{
   @include flex(column, stretch, flex-start);
   margin-left: toRem(81);
+  min-height: 100vh;
 }
 //sidebar section
 .sidebar{
@@ -38,6 +39,7 @@
           visibility: hidden;
           position: absolute;
           padding: toRem(6) toRem(12);
+          border-radius: toRem(6);
           top: toRem(0);bottom: toRem(0); right: toRem(0);
           transform: translateX(calc( toRem(12) + 100% ));
           margin: auto 0;    
@@ -188,6 +190,376 @@
             }
           }
         }
+      }
+    }
+  }
+}
+//booking section
+.booking{
+  &.bookingServiceProvider{
+    @include flex(column, stretch, flex-start);
+    height: 100%;
+    width: 100%;
+    flex-grow: 1;
+    padding: toRem(32) toRem(32) toRem(0);
+    .bookingWrapper{
+      @include flex(column, stretch, flex-start);
+      height: 100%;
+      flex-grow: 1;
+      background-color: $white;
+      border-top-left-radius: toRem(12);
+      border-top-right-radius: toRem(12);
+      overflow-y: auto;
+      overflow-x: hidden;
+      .bookingHeader{
+        position: relative;
+        @include flex(row, center, space-between);
+        padding: toRem(20) toRem(24);
+        .bookingHeaderLeft{
+          @include flex(row, center, flex-start);
+          gap: toRem(32);
+        }
+        .bookingHeaderMonthYear{
+          position: relative;
+          @include flex(row, center, center);
+          gap: toRem(8);
+          .bookingHeaderMonthYearValue{
+            font-size: $font-size-xl;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-133;
+            color: $dark;
+            .year{
+              font-size: $font-size-lg;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-133;
+            }
+          }
+          .bookingHeaderMonthYearSrc{
+            width: toRem(12);
+            height: toRem(12);
+            color: $dark;
+            pointer-events: none;
+          }
+        }
+        .bookingHeaderDateFilter{
+          position: relative;
+          @include flex(row, center, flex-end);
+          gap: toRem(24);
+          .bookingHeaderDateDayPick{
+            position: relative;
+            @include flex(row, center, flex-end);
+            gap: toRem(16);
+            .bookingHeaderDateDayPickSrc{
+              width: toRem(20);
+              height: toRem(20);
+              color: $dark;
+            }
+            .bookingHeaderDateDayPickValue{
+              font-size: $font-size-lg;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-122;
+              color: $dark;
+            }
+          }
+          .bookingHeaderFilter{
+            position: relative;
+            @include flex(row, center, flex-end);
+            gap: toRem(8);
+            .bookingHeaderFilterItem{
+              @include flex(row, center, center);
+              position: relative;
+              padding: toRem(8);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;
+              .bookingHeaderFilterItemIcon{
+                position: relative;
+                width: toRem(24);
+                height: toRem(24);
+                color: $dark;
+              }
+              .bookingHeaderFilterItemLabel{
+                pointer-events: none;
+                opacity: 0;
+                visibility: hidden;
+                position: absolute;
+                padding: toRem(6) toRem(12);
+                border-radius: toRem(6);
+                bottom: toRem(0);
+                transform: translateY(calc( toRem(14) + 100% ));
+                background-color: $white;
+                box-shadow: 2px 10px 48px 0px rgba($black, 0.18);
+                z-index: 1;
+      
+                width: max-content;
+                height: max-content;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark;
+                &::before {
+                  content: '';
+                  position: absolute;
+                  top: toRem(-7);
+                  left: 0;
+                  right: 0;
+                  margin: 0 auto;
+                  border-left: toRem(8) solid transparent;
+                  border-right: toRem(8) solid transparent; 
+                  border-bottom: toRem(8) solid $white; 
+                  width: toRem(8);
+                  height: toRem(8);
+                  z-index: 2;
+                }
+              }
+              &:hover{
+                .bookingHeaderFilterItemLabel{
+                  opacity: 1;
+                  visibility: visible;
+                }
+              }
+            }
+          }
+        }
+      }
+      .bookingBodyDateTable{
+        @include flex(column, stretch, flex-start);
+        border-top: 1px solid $dark-20;
+        height: 100%;
+        flex-grow: 1;
+        .bookingBodyDateTableHeader{
+          display: grid;
+          grid-template-columns: toRem(80) repeat(7,1fr);
+          border-bottom: 1px solid $dark-20;
+          .bookingBodyDateTableHeaderItem{
+            @include flex(column, center, center);
+            gap: toRem(4);
+            text-align: center;
+            padding: toRem(16);
+            .bookingBodyDateTableHeaderItemDateNumber{
+              font-size: $font-size-xl;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-120;
+              color: $dark;
+            }
+            .bookingBodyDateTableHeaderItemDateDay{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+            &.active{
+              .bookingBodyDateTableHeaderItemDateNumber{
+                color: $white;
+                background: $babyblue;
+                padding: toRem(8);
+                border-radius: toRem(12);
+              }
+              .bookingBodyDateTableHeaderItemDateDay{
+                color: $babyblue;
+              }
+            }
+          }
+        }
+        .bookingBodyDateTableContent{
+          @include flex(column, stretch, flex-start);
+          flex-grow: 1;
+          overflow: hidden;
+          .bookingBodyDateTableContentWrapper{
+            display: grid;
+            grid-template-columns: 1fr;
+            width: 100%;
+            height: calc( 100vh - toRem(322) );
+            padding-top: toRem(16);
+            overflow-y: scroll;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            grid-auto-rows: toRem(102);
+
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* Internet Explorer and Edge */
+            &::-webkit-scrollbar {
+              width: 0px;
+              background: transparent; /* Safari and Chrome */
+            }
+            .bookingBodyDateTableContentGroups{
+              position: relative;
+              display: grid;
+              grid-template-columns: toRem(80) repeat(7,1fr);
+              border: none;
+              .bookingBodyDateTableContentItem{
+                position: relative;
+                border: 1px solid $dark-10;
+                &:first-child{
+                  padding: 0 toRem(20);
+                  border: none !important;
+                }
+                .bookingBodyDateTableContentItemHour{
+                  position: absolute;
+                  top: toRem(-8);
+
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                  color: $dark-50;
+                }
+                .bookingBodyDateTableContentItemDetails{
+                  position: absolute;
+                  left: 0;right: 0;
+
+                  @include flex(column, stretch, flex-start);
+                  gap: toRem(8);
+                  padding: toRem(16);
+                  border-radius: toRem(12);
+                  margin: 0 toRem(4);
+                  border: none !important;
+                  z-index: 10;
+                  overflow: hidden;
+                  .bookingBodyDateTableContentItemDetailsBackground{
+                    position: absolute;
+                    left: 0;top: 0;right: 0;bottom: 0;
+                    z-index: -1;
+                  }
+                  .bookingDetail{
+                    .bookingDetailIcon{
+                      width: toRem(20);
+                      height: toRem(20);
+                      color: $dark;
+                    }
+                  }
+                  .bookingClient{
+                    @include flex(row, center, flex-start);
+                    gap: toRem(8);
+                    .bookingClientProfile{
+                      width: toRem(24);
+                      height: toRem(24);
+                      border-radius: toRem(8);
+                    }
+                    .bookingClientName{
+                      width: 100%;
+                      height: toRem(18);
+                      flex-grow: 1;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                      white-space: nowrap;
+                      color: $dark;
+                      font-size: $font-size-base;
+                      font-weight: $font-weight-semibold;
+                      line-height: $line-height-120;
+                    }
+                  }
+                  .bookingServices{
+                    @include flex(row, center, flex-start);
+                    gap: toRem(8);
+                    .bookingServicesName{
+                      text-transform: capitalize;
+                    }
+                    .bookingServicesName,
+                    .bookingServicesDuration{
+                      font-size: $font-size-sm;
+                      font-weight: $font-weight-normal;
+                      line-height: $line-height-157;
+                      color: $dark-50;
+                    }
+                    .divider{
+                      width: toRem(4);
+                      height: toRem(4);
+                      background: $dark-50;
+                      border-radius: 100%;
+                    }
+                  }
+                  &.green{
+                    background-color: $aquamarine-20;
+                  }
+                  &.orange{
+                    background-color: $orange-20;
+                  }
+                  &.babyblue{
+                    background-color: $babyblue-20;
+                  }
+                  &.blue{
+                    background-color: $blue-20;
+                  }
+                  &.red{
+                    background-color: $red-20;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+//Modal Style
+.modalBootstrap{
+  .modalHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .modalClose {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      display: flex;
+      &:hover {
+        .modalCloseSrc {
+          path {
+            stroke: $red;
+          }
+        }
+      }
+    }
+  }
+  .modalContent{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+  
+    scrollbar-color: $babyblue $white;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+    &::-webkit-scrollbar {
+      width: 6px;
+      background-color: $white;
+    }
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 6px $white;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $babyblue;
+      border: 1px solid $white;
+    }
+
+    .modalContentSubmit{
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      .modalContentSubmitButton{
+        width: 100%;
+      }
+    }
+  }
+  &.modalDatePicker{
+    max-width: toRem(406);
+    max-height: max-content;
+    .modalDatePickerWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContentDatePicker{
+        @include flex(column, stretch);
+        gap: toRem(32);
       }
     }
   }
