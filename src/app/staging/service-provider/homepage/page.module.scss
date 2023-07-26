@@ -386,6 +386,28 @@
               display: grid;
               grid-template-columns: toRem(80) repeat(7,1fr);
               border: none;
+              .bookingNowTime{
+                position: absolute;
+                left: toRem(16);
+                right: toRem(32);
+                width: calc( 100% - (toRem(16) + toRem(32)) );
+                background-color: $babyblue;
+                height: toRem(2);
+                z-index: 1000;
+                .bookingNowTimeValue{
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  transform: translateY(-50%);
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                  color: $white;
+                  padding: toRem(2) toRem(10);
+                  border-radius: toRem(12);
+                  background-color: $babyblue;
+                }
+              }
               .bookingBodyDateTableContentItem{
                 position: relative;
                 border: 1px solid $dark-10;
@@ -488,6 +510,126 @@
           }
         }
       }
+      .bookingBodyListView{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: toRem(32);
+        padding: 0 toRem(24) toRem(24);
+        .bookingBodyListViewItem{
+          @include flex(row, flex-start, space-between);
+          gap: toRem(16);
+          padding: toRem(20);
+          border-radius: toRem(12);
+          border-left: toRem(5) solid transparent;
+          box-shadow: toRem(2) toRem(3) toRem(32) 0 rgba($dark-50, 0.32);
+          .bookingClientWrapper{
+            @include flex(column, flex-start, flex-start);
+            gap: toRem(8);
+            flex-grow: 1;
+            width: 100%;
+          }
+          .bookingClient{
+            @include flex(row, center, flex-start);
+            gap: toRem(8);
+            .bookingClientProfile{
+              width: toRem(24);
+              height: toRem(24);
+              border-radius: toRem(8);
+            }
+            .bookingClientName{
+              width: 100%;
+              height: toRem(18);
+              flex-grow: 1;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              color: $dark;
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-120;
+            }
+          }
+          .bookingServices{
+            @include flex(row, center, flex-start);
+            gap: toRem(8);
+            .bookingServicesName{
+              text-transform: capitalize;
+            }
+            .bookingServicesName,
+            .bookingServicesDuration{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+            .divider{
+              width: toRem(4);
+              height: toRem(4);
+              background: $dark-50;
+              border-radius: 100%;
+            }
+          }
+          .bookingClientStatus{
+            .bookingClientStatusLabel{
+              padding: toRem(4) toRem(8);
+              border-radius: toRem(64);
+              color: $white;
+              font-size: $font-size-sm;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-129;
+              color: $white;
+              &.confrimed{
+                background-color: $babyblue;
+              }
+            }
+          }
+          &.babyblue{
+            border-color: $babyblue;
+          }
+          &.orange{
+            border-color: $orange;
+          }
+          &.green{
+            border-color: $aquamarine;
+          }
+          &.red{
+            border-color: $red;
+          }
+          &.blue{
+            border-color: $blue;
+          }
+          &.dark{
+            border-color: $dark;
+          }
+        }
+      }
+    }
+    &.bookingServiceList{
+      height: max-content;
+      flex-grow: 0;
+      padding: toRem(32) toRem(32);
+      .bookingWrapper{
+        border-radius: toRem(12);
+      }
+      .bookingHeader{
+        .bookingHeaderMonthYear{
+          padding: toRem(12) toRem(24);
+          border-radius: toRem(40);
+          background: $white;
+          border: 1px solid $dark-20;
+          .bookingHeaderMonthYearValue{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-122;
+            color: $dark;
+            .year{
+              font-size: $font-size-lg;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-122;
+            }
+          }
+        }
+      }
     }
   }
 }
@@ -498,6 +640,16 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    .modalHeaderTitle{
+      @include flex(row, center, flex-start);
+      gap: toRem(16);
+      .modalHeaderTitleBack{
+        height: toRem(24);
+        width: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
+    }
 
     .modalClose {
       background: none;
@@ -560,6 +712,174 @@
       .modalContentDatePicker{
         @include flex(column, stretch);
         gap: toRem(32);
+      }
+    }
+  }
+  &.modalFilter{
+    max-width: toRem(406);
+    max-height: max-content;
+    .modalFilterWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContentFilter{
+        @include flex(column, stretch);
+        gap: toRem(32);
+        .filterGroups{
+          @include flex(column, stretch);
+          gap: toRem(24);
+          .filterItems{
+            @include flex(column, stretch);
+            gap: toRem(16);
+            .filterItemsHeader{
+              @include flex(row, center, space-between);
+              gap: toRem(16);
+              .filterItemsHeaderTitle{
+                font-size: $font-size-lg;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-122;
+                color: $dark;
+              }
+              .filterItemsHeaderLink{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-bold;
+                line-height: $line-height-129;
+                color: $babyblue;
+              }
+            }
+            .filterItemsContent{
+              @include flex(row, center, flex-start);
+              column-gap: toRem(8);
+              row-gap: toRem(16);
+              flex-wrap: wrap;
+              .filterServicesItems{
+                .filterServicesInput{
+                  display: none;
+                }
+                .filterServicesLabel{
+                  cursor: pointer;
+                  padding: toRem(8) toRem(16);
+                  width: 100%;
+                  @include flex(row, center, center);
+                  border: 1px solid $dark-20;
+                  border-radius: toRem(40);
+                  background: $white;
+                  color: $dark;
+
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-142;
+                }
+                .filterServicesInput:checked + .filterServicesLabel {
+                  background: $babyblue-30;
+                  border: 1px solid $babyblue;
+                  font-weight: $font-weight-bold;
+                  line-height: $line-height-129;
+                  color: $babyblue;
+                }
+              }
+              .filterEmployeeItems{
+                .filterEmployeeInput{
+                  display: none;
+                }
+                .filterEmployeeLabel{
+                  cursor: pointer;
+                  padding: toRem(8) toRem(16);
+                  width: 100%;
+                  @include flex(row, center, center);
+                  gap: toRem(8);
+                  border: 1px solid $dark-20;
+                  border-radius: toRem(40);
+                  background: $white;
+                  color: $dark;
+
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-142;
+                }
+                .filterEmployeeProfile{
+                  width: toRem(20);
+                  height: toRem(20);
+                  object-fit: cover;
+                  border-radius: toRem(8);
+                }
+                .filterEmployeeInput:checked + .filterEmployeeLabel {
+                  background: $babyblue-30;
+                  border: 1px solid $babyblue;
+                  font-weight: $font-weight-bold;
+                  line-height: $line-height-129;
+                  color: $babyblue;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  &.modalFilterServices{
+    max-width: toRem(406);
+    max-height: max-content;
+    .modalFilterServicesWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContentFilterServices{
+        @include flex(column, stretch);
+        gap: toRem(32);
+        .filterServicesGroups{
+          @include flex(column, stretch, stretch);
+          gap: toRem(24);
+          .filterServicesItems{
+            .filterServicesInput{
+              display: none;
+            }
+            .filterServicesLabel{
+              @include flex(row, center, space-between);
+              gap: toRem(16);
+              cursor: pointer;
+              .filterEmployeeLabelBox{
+                @include flex(row, center);
+                gap: toRem(8);
+
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+                .filterEmployeeLabelIcon{
+                  width: toRem(32);
+                  height: toRem(32);
+                }
+              }
+              .checkBox{
+                display: flex;
+                @include flex(row, center center);
+                width: toRem(24);
+                height: toRem(24);
+                border-radius: toRem(4);
+                border: 1px solid $dark-20;
+                .checkBoxIcon{
+                  margin: auto;
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $white;
+                  opacity: 0;
+                  visibility: hidden;
+                }
+              }
+            }
+            .filterServicesInput:checked + .filterServicesLabel {
+              .checkBox{
+                background: $babyblue;
+                border: 1px solid $babyblue;
+                .checkBoxIcon{
+                  opacity: 1;
+                  visibility: visible;
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
