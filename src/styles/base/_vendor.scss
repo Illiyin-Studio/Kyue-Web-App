@@ -1,61 +1,339 @@
-.slick-slider{
-  /* the slides */
-  box-sizing: border-box;
-  .slick-track{
-    display: flex !important;
-  }
-  .slick-slide {
-    margin: 0 toRem(16);
+//SLICK SLICK SLICK SLICK SLICK SLICK SLICK SLICK SLICK
+.slickHomepage {
+  .slick-slider {
+    /* the slides */
     box-sizing: border-box;
-    height: inherit !important;
-    display: grid !important;
-    grid-template-columns: 1fr;
-    & > div{
+    .slick-track {
+      display: flex !important;
+    }
+    .slick-slide {
+      margin: 0 toRem(16);
+      box-sizing: border-box;
       height: inherit !important;
+      display: grid !important;
+      grid-template-columns: 1fr;
+      & > div {
+        height: inherit !important;
+      }
+      // opacity: 0;
+      // // transition-delay: 0s;
+      // // transition-duration: 0.2s;
+      // // transition-property: opacity;
+      // // transition-timing-function: ease-out;
+      // &.slick-active {
+        // opacity: 1;
+        // transition-delay: 0.3s;
+        // transition-duration: 0.2s;
+        // transition-property: opacity;
+        // transition-timing-function: ease-in;
+      // }
     }
-    // opacity: 0;
-    // visibility: hidden;
-    // transition: all linear .2s;
-    // &.slick-active{
-    //   opacity: 1;
-    //   visibility: visible;
-    // }
+    /* the parent */
+    .slick-list {
+      box-sizing: border-box;
+      // margin: 0 toRem(-16);
+    }
+    .slick-arrow {
+      width: toRem(40);
+      height: toRem(40);
+      padding: toRem(8);
+      top: 0;
+      bottom: 0;
+      margin: auto 0;
+      transform: unset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: $white;
+      box-shadow: toRem(2) toRem(3) toRem(32) rgba(209, 211, 227, 0.32);
+      border-radius: toRem(12);
+      z-index: 10;
+      &:hover {
+        background-color: $babyblue-10;
+      }
+      &::before {
+        display: none;
+      }
+      & > svg {
+        position: relative;
+      }
+    }
+    .slick-arrow.slick-prev {
+      left: toRem(-8);
+      @include media-breakpoint-down(xxl) {
+        left: toRem(-20);
+      }
+    }
+    .slick-arrow.slick-next {
+      right: toRem(-8);
+      @include media-breakpoint-down(xxl) {
+        right: toRem(-20);
+      }
+    }
   }
-  /* the parent */
-  .slick-list {
-    box-sizing: border-box;
-    // margin: 0 toRem(-16);
+}
+
+.sliderPopup {
+  .sliderPopupMain {
+    .slick-slider {
+      width: 100%;
+      height: 100%;
+      .slick-list {
+        width: 100%;
+        height: 100%;
+        .slick-slide {
+          width: 100%;
+          height: 100%;
+          max-height: calc( 100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181) );
+          img {
+            width: 100%;
+            height: 100%;
+            max-height: calc( 100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181) );
+            object-fit: cover;
+            border-radius: toRem(12);
+          }
+        }
+      }
+    }
   }
-  .slick-arrow{
-    width: toRem(40);
-    height: toRem(40);
-    padding: toRem(8);
-    top: 0;
-    bottom: 0;
-    margin: auto 0;
-    transform: unset;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: $white;
-    box-shadow: toRem(2) toRem(3) toRem(32) rgba(209, 211, 227, 0.32);
+  .sliderPopupNav {
+    .slick-slider {
+      width: 100%;
+      height: 100%;
+      .slick-list {
+        width: 100%;
+        height: 100%;
+        margin: 0 toRem(-8);
+        .slick-track {
+          margin: 0;
+        }
+        .slick-slide {
+          margin: 0 toRem(8);
+          cursor: pointer;
+          width: toRem(70);
+          height: toRem(70);
+          object-fit: cover;
+          border-radius: toRem(6);
+          img {
+            width: toRem(70);
+            height: toRem(70);
+            object-fit: cover;
+            border-radius: toRem(6);
+          }
+        }
+      }
+    }
+  }
+}
+
+//Bootstrap Tabs
+//Booking
+.kyueNavTab {
+  .nav {
+    .nav-item {
+      .nav-link {
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $dark;
+        line-height: $line-height-125;
+        &.active {
+          background-color: $babyblue;
+          color: $white;
+        }
+      }
+    }
+  }
+  .tab-content {
+    width: 100%;
+    .tab-pane {
+      &.active {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(24);
+      }
+    }
+  }
+}
+
+//Booking Modal Dates
+.modalContentDate{
+  .nav{
+    border: 1px solid $dark-20;
     border-radius: toRem(12);
-    z-index: 10;
-    &:hover{
-      background-color: $babyblue-10;
+    overflow: hidden;
+    .nav-item{
+      .nav-link{
+        padding: toRem(8) 0;
+        border-radius: 0;
+        border: none;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(8);
+        border-left: 1px solid rgba($dark-20,.3);
+        border-right: 1px solid rgba($dark-20,.3);
+  
+        font-size: $font-size-sm;
+        font-weight: 300;
+        line-height: $line-height-142;
+        color: $dark;
+        &.active{
+          color: $white;
+          svg{
+            path{
+              stroke: $white;
+            }
+          }
+        }
+      }
+      &:first-of-type{
+        .nav-link{
+          border-left: none;
+        }
+      }
+      &:last-of-type{
+        .nav-link{
+          border-right: none;
+        }
+      }
     }
-    &::before{
+  }
+  .tab-content{
+    .tab-pane{
+      display: none !important;
+      &.active{
+        display: grid !important;
+      }
+    }
+  }
+}
+
+
+//Icons
+.iconStar {
+  &--orange {
+    path {
+      fill: $orange !important;
+    }
+  }
+  &--dark-20 {
+    path {
+      fill: $dark-20 !important;
+    }
+  }
+  &--dark-50 {
+    path {
+      fill: $dark-50 !important;
+    }
+  }
+}
+
+
+//DatePicker
+.modalContentDate{
+  .rdrCalendarWrapper{
+    .rdrDateDisplay{
       display: none;
     }
-    & > svg{
-      position: relative;
+    .rdrMonthAndYearWrapper{
+      padding: 0;
+      .rdrMonthAndYearPickers{
+        .rdrMonthPicker,.rdrYearPicker{
+          select{
+            padding: 0;
+            background: none;
+          }
+        }
+      }
+    }
+    .rdrMonths,.rdrMonth{
+      width: 100%;
+    }
+    .rdrMonth{
+      padding-bottom: 0;
+    }
+    .rdrMonthPicker,.rdrYearPicker,
+    .rdrWeekDay{
+      font-size: $font-size-base !important;
+      font-weight: $font-weight-normal !important;
+      line-height: $line-height-150 !important;
+      color: $dark;
+    }    
+    .rdrDay{
+      background: transparent !important;
+      font-size: $font-size-base !important;
+      font-weight: $font-weight-normal !important;
+      line-height: $line-height-150 !important;
+      border: none !important;
+      outline: none !important;
+      .rdrSelected{
+        top: 0;bottom: 0;left: 0;right: 0;
+        background: $babyblue !important;
+        border-radius: toRem(12);
+        width: 100%;
+        height: 100%;
+        color: $white !important;
+      }
+      .rdrDayNumber{
+        position: relative;
+        font-size: $font-size-base !important;
+        font-weight: $font-weight-normal !important;
+        line-height: $line-height-150 !important;
+        color: $dark;
+        width: 100%;
+        height: 100%;
+
+        top: 0;bottom: 0;left: 0;right: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:after{
+          display: none !important;
+        }
+
+        span{
+          font-size: $font-size-base !important;
+          font-weight: $font-weight-normal !important;
+          line-height: $line-height-150 !important;        
+          &::after{
+            display: none;
+          }  
+        }
+      }
+      .rdrStartEdge.rdrEndEdge{
+        background-color: $babyblue;
+        border-radius: toRem(12);
+        width: 100%;
+        height: 100%;
+        color: $white !important;
+
+        top: 0;bottom: 0;left: 0;right: 0;
+      }
+      &.rdrDayPassive span {
+        color: $dark-30;
+      }
+      &:hover{
+        .rdrDayNumber{
+          background-color: $babyblue-40;
+          border-radius: toRem(12);
+          width: 100%;
+          height: 100%;
+          color: $dark;
+          span{
+            color: $dark;
+          }
+        }
+      }
+    }
+    .rdrDayStartPreview,.rdrDayEndPreview{
+      display: none !important;
     }
   }
-  .slick-arrow.slick-prev{
-    left: toRem(-20);
-  }
-  .slick-arrow.slick-next{
-    right: toRem(-20);
-  }
+}
 
+.react-datepicker-wrapper{
+  width: 100%;
 }
