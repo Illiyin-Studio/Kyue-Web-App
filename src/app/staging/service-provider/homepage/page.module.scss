@@ -241,6 +241,35 @@
             pointer-events: none;
           }
         }
+        .bookingHeaderLeftFilter{
+          @include flex(row, center, flex-start);
+          gap: toRem(8);
+          flex-wrap: wrap;
+          .bookingHeaderFilterItem{
+            @include flex(row, center, center);
+            position: relative;
+            padding: toRem(6) toRem(16);
+            border-radius: toRem(44);
+            gap: toRem(8);
+            background-color: $babyblue;
+            cursor: pointer;
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-129;
+            color: $white;
+            .bookingHeaderFilterItemDelete{
+              position: relative;
+              width: toRem(12);
+              height: toRem(12);
+              color: $white;
+            }
+            &.bookingHeaderFilterClear{
+              color: $dark;
+              background-color: $dark-20;
+            }
+          }
+        }
         .bookingHeaderDateFilter{
           position: relative;
           @include flex(row, center, flex-end);
@@ -658,6 +687,12 @@
       margin: 0;
       outline: none;
       display: flex;
+      .modalCloseSrc{
+        width: toRem(24);
+        height: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
       &:hover {
         .modalCloseSrc {
           path {
@@ -876,6 +911,292 @@
                   opacity: 1;
                   visibility: visible;
                 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  &.modalFilterEmployee{
+    max-width: toRem(406);
+    max-height: max-content;
+    .modalFilterEmployeeWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContentFilterEmployee{
+        @include flex(column, stretch);
+        gap: toRem(32);
+        .filterEmployeeGroups{
+          @include flex(column, stretch, stretch);
+          gap: toRem(24);
+          .filterEmployeeItems{
+            .filterEmployeeInput{
+              display: none;
+            }
+            .filterEmployeeLabel{
+              @include flex(row, center, space-between);
+              gap: toRem(16);
+              cursor: pointer;
+              .filterEmployeeLabelBox{
+                @include flex(row, center);
+                gap: toRem(12);
+
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+                .filterEmployeeLabelProfile{
+                  width: toRem(24);
+                  height: toRem(24);
+                  border-radius: toRem(8);
+                }
+              }
+              .checkBox{
+                display: flex;
+                @include flex(row, center center);
+                width: toRem(24);
+                height: toRem(24);
+                border-radius: toRem(4);
+                border: 1px solid $dark-20;
+                .checkBoxIcon{
+                  margin: auto;
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $white;
+                  opacity: 0;
+                  visibility: hidden;
+                }
+              }
+            }
+            .filterEmployeeInput:checked + .filterEmployeeLabel {
+              .checkBox{
+                background: $babyblue;
+                border: 1px solid $babyblue;
+                .checkBoxIcon{
+                  opacity: 1;
+                  visibility: visible;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  &.modalBookingDetail{
+    max-width: toRem(406);
+    max-height: max-content;
+    .modalBookingDetailWrapper{
+      @include flex(column, stretch);
+      gap: toRem(24);
+      padding: toRem(32) toRem(24);
+      .modalContentBookingDetail{
+        @include flex(column, stretch);
+        gap: toRem(24);
+        .bookingDetailProfile{
+          @include flex(column, stretch);
+          gap: toRem(24);
+          padding: toRem(16);
+          border-radius: toRem(12);
+          width: 100%;
+          background-color: $dark-10;
+          .bookingDetailProfileHeader{
+            @include flex(row, center, space-between);
+            gap: toRem(16);
+            .bookingDetailProfileDate{
+              font-size: $font-size-base;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-125;
+              color: $dark;
+            }
+            .bookingDetailProfileLabel{
+              padding: toRem(4) toRem(8);
+              border-radius: toRem(64);
+              color: $white;
+              font-size: $font-size-sm;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-129;
+              color: $white;
+              &.confrimed{
+                background-color: $babyblue;
+              }
+            }
+          }
+          .bookingDetailProfileBody{
+            @include flex(row, center, flex-start);
+            gap: toRem(16);
+            .bookingDetailProfileBodyLeft{
+              width: toRem(40);
+              height: toRem(40);
+              border-radius: toRem(8);
+              .bookingDetailProfileBodyLeftProfile{
+                width: toRem(40);
+                height: toRem(40);
+                border-radius: toRem(8);
+                object-fit: cover;
+              }
+            }
+            .bookingDetailProfileBodyRight{
+              @include flex(column, flex-start, flex-start);
+              gap: toRem(4);
+              .bookingDetailProfileBodyRightName{
+                font-size: $font-size-xl;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-120;
+                color: $dark;
+              }
+              .bookingDetailProfileBodyRightPhone{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark-50;
+              }
+            }
+          }
+        }
+        .bookingDetailClient{
+          display: grid;
+          grid-template-columns: repeat(2,1fr);
+          .bookingDetailClientItem{
+            flex-grow: 1;
+            @include flex(column, stretch, flex-start);
+            gap: toRem(8);
+            .bookingDetailClientItemHead{
+              font-size: $font-size-base;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-150;
+              color: $dark-50;
+            }
+            .bookingDetailClientItemContent{
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-125;
+              color: $dark;
+            }
+          }
+        }
+        .divider{
+          width: 100%;
+          height: 1px;
+          background: $dark-20;
+        }
+        .bookingServicesGroups{
+          @include flex(column, stretch);
+          gap: toRem(16);
+          width: 100%;
+          .bookingServicesItem {
+            position: relative;
+            @include flex(row, center, space-between);
+            padding: toRem(12);
+            border-radius: toRem(12);
+            border: 1px solid $white;
+            width: 100%;
+            background-color: $white;
+            .bookingServicesLeft {
+              @include flex(column, flex-start, flex-start);
+              gap: toRem(4);
+              .bookingServicesName {
+                font-size: $font-size-lg;
+                font-weight: $font-weight-semibold;
+                color: $dark;
+                line-height: $line-height-122;
+              }
+              .bookingServicesDuration {
+                @include flex(row, center);
+                gap: toRem(8);
+                font-size: $font-size-base;
+                font-weight: $font-weight-normal;
+                color: $dark-50;
+                line-height: $line-height-150;
+                .divider{
+                  width: toRem(4);
+                  height: toRem(4);
+                  background: $dark-50;
+                  border-radius: 100%;
+                }
+              }
+            }
+            .bookingServicesRight {
+              @include flex(row, center);
+              gap: toRem(5);
+              .bookingServicesPriceWrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: toRem(4);
+              }
+              .bookingServicesPrice {
+                font-size: $font-size-lg;
+                font-weight: $font-weight-semibold;
+                color: $babyblue;
+                line-height: $line-height-122;
+              }
+              .bookingServicesDiscount {
+                font-size: $font-size-xs;
+                font-weight: $font-weight-normal;
+                color: $dark-50;
+                line-height: $line-height-150;
+              }
+            }
+          }
+        }
+        .bookingNotes{
+          padding: toRem(12) toRem(16);
+          border-radius: toRem(12);
+          border: 1px solid $dark-20;
+          background-color: $white;
+          .bookingNotesDetail{
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark;
+          }
+        }
+        .bookingDetailFooter{
+          @include flex(row, center, center);
+          gap: toRem(32);
+          .bookingDetailFooterLink{
+            @include flex(column, center, center);
+            gap: toRem(8);
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark;
+            span{
+              @include flex(row, center, center);
+              width: toRem(64);
+              height: toRem(64);
+              border-radius: toRem(56);
+              border: 1px solid $dark-30;
+              .bookingDetailFooterLinkIcon{
+                width: toRem(24);
+                height: toRem(24);
+                color: $dark;
+                margin: auto;
+              }
+            }
+            &.bookingDetailCancel{
+              &:hover{
+                color: $red;
+                span{
+                  border: 1px solid $red;
+                  .bookingDetailFooterLinkIcon{
+                    color: $red;
+                  }
+                }            
+              }
+            }
+            &.bookingDetailReschedule{
+              &:hover{
+                color: $babyblue;
+                span{
+                  border: 1px solid $babyblue;
+                  .bookingDetailFooterLinkIcon{
+                    color: $babyblue;
+                  }
+                }            
               }
             }
           }
