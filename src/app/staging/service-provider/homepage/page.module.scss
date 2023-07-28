@@ -390,6 +390,7 @@
           }
         }
         .bookingBodyDateTableContent{
+          position: relative;
           @include flex(column, stretch, flex-start);
           flex-grow: 1;
           overflow: hidden;
@@ -464,6 +465,7 @@
                   margin: 0 toRem(4);
                   border: none !important;
                   z-index: 10;
+                  cursor: pointer;
                   overflow: hidden;
                   .bookingBodyDateTableContentItemDetailsBackground{
                     position: absolute;
@@ -537,13 +539,94 @@
               }
             }
           }
+          .bookingBodyDateTableContentEmpty{
+            position: absolute;
+            @include flex(column, center center);
+            gap: toRem(16);
+            padding: toRem(24);
+            background-color: $white;
+            top:0;left:0;right:0;bottom:0;
+            margin: auto;
+            width: toRem(514);
+            height: toRem(347);
+            text-align: center;
+            z-index: 1000;
+            .bookingBodyDateTableContentEmptyIllustration{
+              width: toRem(80);
+              height: toRem(80);
+              margin: 0 auto;
+            }
+            .bookingBodyDateTableContentEmptyContent{
+              margin: 0 auto;
+              width: 100%;
+              @include flex(column, center center);
+              text-align: center;
+              gap: toRem(8);
+              .bookingBodyDateTableContentEmptyContentTitle{
+                max-width: toRem(244);
+                margin: 0 auto;
+              }
+              .bookingBodyDateTableContentEmptyContentSubtitle{
+                max-width: toRem(276);
+                margin: 0 auto;
+                font-size: $font-size-base;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-150;
+                color: $dark-40;
+              }
+            }
+            .bookingBodyDateTableContentEmptyButton{
+              margin: 0 auto;
+              padding: toRem(14) toRem(32);
+              width: max-content;
+            }
+          }
         }
       }
       .bookingBodyListView{
-        display: grid;
-        grid-template-columns: repeat(3,1fr);
-        gap: toRem(32);
         padding: 0 toRem(24) toRem(24);
+        .bookingBodyListViewWrapper{
+          display: grid;
+          grid-template-columns: repeat(3,1fr);
+          gap: toRem(32);
+        }
+        .bookingBodyListViewEmpty{
+          position: relative;
+          @include flex(column, center center);
+          gap: toRem(16);
+          padding: toRem(24);
+          background-color: $white;
+          text-align: center;
+          .bookingBodyListViewEmptyIllustration{
+            width: toRem(80);
+            height: toRem(80);
+            margin: 0 auto;
+          }
+          .bookingBodyListViewEmptyContent{
+            margin: 0 auto;
+            width: 100%;
+            @include flex(column, center center);
+            text-align: center;
+            gap: toRem(8);
+            .bookingBodyListViewEmptyContentTitle{
+              max-width: toRem(244);
+              margin: 0 auto;
+            }
+            .bookingBodyListViewEmptyContentSubtitle{
+              max-width: toRem(276);
+              margin: 0 auto;
+              font-size: $font-size-base;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-150;
+              color: $dark-40;
+            }
+          }
+          .bookingBodyListViewEmptyButton{
+            margin: 0 auto;
+            padding: toRem(14) toRem(32);
+            width: max-content;
+          }
+        }
         .bookingBodyListViewItem{
           @include flex(row, flex-start, space-between);
           gap: toRem(16);

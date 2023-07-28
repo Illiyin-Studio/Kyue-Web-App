@@ -117,6 +117,7 @@ const Page = () => {
   const currentHour = now.getHours();
   const currentMinute = now.getMinutes();
 
+  //use effect to scroll hour now
   useEffect(() => {
     const currentHourMinus1 = currentHour - 1;
     const currentHourElement = document.getElementById(`hour${currentHourMinus1}`);
@@ -141,6 +142,19 @@ const Page = () => {
     setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`);
     console.log('currentHour ', bookingNowTimeValue);
   }, []);
+
+  // // for update line hour now every minute
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      const now = new Date();
+      const currentHour = now.getHours();
+      const currentMinute = now.getMinutes();
+      setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`);
+    }, 60000); // update every minute
+
+    return () => clearInterval(intervalId);
+  }, []);
+  
 
   // for checkbox inside modal
   // for the checkbox value of service
@@ -337,7 +351,7 @@ const Page = () => {
                               <p className={`${styles.bookingBodyDateTableContentItemHour}`}>{hour}</p>
                             </div>
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem24}`}>
-                              <Link href="#" onClick={(e) =>{e.preventDefault(); handleModalBookingDetailShow();}} className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.babyblue}`} data-start-minute="29" style={{ height: `${(calculateDuration('10.00', '11.30') / 60) * 102}px`, marginTop: `${(1 / 60) * 102}px`}}>                
+                              <div onClick={(e) =>{e.preventDefault(); handleModalBookingDetailShow();}} className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.babyblue}`} data-start-minute="29" style={{ height: `${(calculateDuration('10.00', '11.30') / 60) * 102}px`, marginTop: `${(1 / 60) * 102}px`}}>                
                                 <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' />
                                 <div className={`${styles.bookingClient}`}>
                                   <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
@@ -351,12 +365,12 @@ const Page = () => {
                                   <span className={styles.divider}></span>
                                   <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
                                 </div>                              
-                              </Link>
+                              </div>
                             </div>
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem25}`}>
                             </div>
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem26}`}>
-                              <div className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.blue}`} data-start-minute="29" style={{ height: `${(calculateDuration('10.29', '12.24') / 60) * 102}px`, marginTop: `${(29 / 60) * 102}px`}}>                
+                              <div onClick={(e) =>{e.preventDefault(); handleModalBookingDetailShow();}} className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.blue}`} data-start-minute="29" style={{ height: `${(calculateDuration('10.29', '12.24') / 60) * 102}px`, marginTop: `${(29 / 60) * 102}px`}}>                
                                 <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' />
                                 <div className={`${styles.bookingClient}`}>
                                   <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP4} placeholder='empty' alt='' />
@@ -375,7 +389,7 @@ const Page = () => {
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem27}`}>
                             </div>
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem28}`}>
-                              <div className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.babyblue}`} data-start-minute="43" style={{ height: `${(calculateDuration('10.00', '11.30') / 60) * 102}px`, marginTop: `${(1 / 60) * 102}px`}}>                
+                              <div onClick={(e) =>{e.preventDefault(); handleModalBookingDetailShow();}} className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.babyblue}`} data-start-minute="43" style={{ height: `${(calculateDuration('10.00', '11.30') / 60) * 102}px`, marginTop: `${(1 / 60) * 102}px`}}>                
                                 <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' />
                                 <div className={`${styles.bookingClient}`}>
                                   <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP6} placeholder='empty' alt='' />
@@ -413,7 +427,7 @@ const Page = () => {
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem24}`}>
                             </div>
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem25}`}>
-                              <div className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.green}`} data-start-minute="29" style={{ height: `${(calculateDuration('11.30', '13.30') / 60) * 102}px`, marginTop: `${(30 / 60) * 102}px`}}>                
+                              <div onClick={(e) =>{e.preventDefault(); handleModalBookingDetailShow();}} className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.green}`} data-start-minute="29" style={{ height: `${(calculateDuration('11.30', '13.30') / 60) * 102}px`, marginTop: `${(30 / 60) * 102}px`}}>                
                                 <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' />
                                 <div className={`${styles.bookingClient}`}>
                                   <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP3} placeholder='empty' alt='' />
@@ -436,7 +450,7 @@ const Page = () => {
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem28}`}>
                             </div>
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem29}`}>
-                              <div className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.red}`} data-start-minute="29" style={{ height: `${(calculateDuration('11.45', '12.59') / 60) * 102}px`, marginTop: `${(45 / 60) * 102}px`}}>                
+                              <div onClick={(e) =>{e.preventDefault(); handleModalBookingDetailShow();}} className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.red}`} data-start-minute="29" style={{ height: `${(calculateDuration('11.45', '12.59') / 60) * 102}px`, marginTop: `${(45 / 60) * 102}px`}}>                
                                 <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' />
                                 <div className={`${styles.bookingClient}`}>
                                   <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
@@ -471,7 +485,7 @@ const Page = () => {
                               <p className={`${styles.bookingBodyDateTableContentItemHour}`}>{hour}</p>
                             </div>
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem24}`}>
-                              <div className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.green}`} data-start-minute="29" style={{ height: `${(calculateDuration('12.29', '14.15') / 60) * 102}px`, marginTop: `${(29 / 60) * 102}px`}}>                
+                              <div onClick={(e) =>{e.preventDefault(); handleModalBookingDetailShow();}} className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.green}`} data-start-minute="29" style={{ height: `${(calculateDuration('12.29', '14.15') / 60) * 102}px`, marginTop: `${(29 / 60) * 102}px`}}>                
                                 <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' />
                                 <div className={`${styles.bookingClient}`}>
                                   <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
@@ -492,7 +506,7 @@ const Page = () => {
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem26}`}>
                             </div>
                             <div className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem27}`}>
-                              <div className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.orange}`} data-start-minute="43" style={{ height: `${(calculateDuration('12.43', '14.15') / 60) * 102}px`, marginTop: `${(43 / 60) * 102}px`}}>                
+                              <div onClick={(e) =>{e.preventDefault(); handleModalBookingDetailShow();}} className={`${styles.bookingBodyDateTableContentItemDetails} ${styles.orange}`} data-start-minute="43" style={{ height: `${(calculateDuration('12.43', '14.15') / 60) * 102}px`, marginTop: `${(43 / 60) * 102}px`}}>                
                                 <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' />
                                 <div className={`${styles.bookingClient}`}>
                                   <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP5} placeholder='empty' alt='' />
@@ -555,148 +569,150 @@ const Page = () => {
               </div>
             ) : (
               <div className={`${styles.bookingBodyListView}`}>
-                <div className={`${styles.bookingBodyListViewItem} ${styles.babyblue}`}>
-                  <div className={`${styles.bookingClientWrapper}`}>
-                    <div className={`${styles.bookingClient}`}>
-                      <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
-                      <p className={`${styles.bookingClientName}`}>Anneth Rebecca</p>
+                <div className={`${styles.bookingBodyListViewWrapper}`}>
+                  <div className={`${styles.bookingBodyListViewItem} ${styles.babyblue}`}>
+                    <div className={`${styles.bookingClientWrapper}`}>
+                      <div className={`${styles.bookingClient}`}>
+                        <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
+                        <p className={`${styles.bookingClientName}`}>Anneth Rebecca</p>
+                      </div>
+                      <div className={`${styles.bookingServices}`}>
+                        <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
+                        <span className={styles.divider}></span>
+                        <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
+                      </div>     
                     </div>
-                    <div className={`${styles.bookingServices}`}>
-                      <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                      <span className={styles.divider}></span>
-                      <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                    </div>     
-                  </div>
-                  <div className={`${styles.bookingClientStatus}`}>
-                    <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                  </div>
-                </div>
-                <div className={`${styles.bookingBodyListViewItem} ${styles.orange}`}>
-                  <div className={`${styles.bookingClientWrapper}`}>
-                    <div className={`${styles.bookingClient}`}>
-                      <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
-                      <p className={`${styles.bookingClientName}`}>Angelia</p>
+                    <div className={`${styles.bookingClientStatus}`}>
+                      <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
                     </div>
-                    <div className={`${styles.bookingServices}`}>
-                      <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                      <span className={styles.divider}></span>
-                      <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                    </div>     
                   </div>
-                  <div className={`${styles.bookingClientStatus}`}>
-                    <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                  </div>
-                </div>
-                <div className={`${styles.bookingBodyListViewItem} ${styles.green}`}>
-                  <div className={`${styles.bookingClientWrapper}`}>
-                    <div className={`${styles.bookingClient}`}>
-                      <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
-                      <p className={`${styles.bookingClientName}`}>Angelia</p>
+                  <div className={`${styles.bookingBodyListViewItem} ${styles.orange}`}>
+                    <div className={`${styles.bookingClientWrapper}`}>
+                      <div className={`${styles.bookingClient}`}>
+                        <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
+                        <p className={`${styles.bookingClientName}`}>Angelia</p>
+                      </div>
+                      <div className={`${styles.bookingServices}`}>
+                        <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
+                        <span className={styles.divider}></span>
+                        <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
+                      </div>     
                     </div>
-                    <div className={`${styles.bookingServices}`}>
-                      <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                      <span className={styles.divider}></span>
-                      <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                    </div>     
-                  </div>
-                  <div className={`${styles.bookingClientStatus}`}>
-                    <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                  </div>
-                </div>
-                <div className={`${styles.bookingBodyListViewItem} ${styles.babyblue}`}>
-                  <div className={`${styles.bookingClientWrapper}`}>
-                    <div className={`${styles.bookingClient}`}>
-                      <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
-                      <p className={`${styles.bookingClientName}`}>Anneth Rebecca</p>
+                    <div className={`${styles.bookingClientStatus}`}>
+                      <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
                     </div>
-                    <div className={`${styles.bookingServices}`}>
-                      <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                      <span className={styles.divider}></span>
-                      <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                    </div>     
                   </div>
-                  <div className={`${styles.bookingClientStatus}`}>
-                    <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                  </div>
-                </div>
-                <div className={`${styles.bookingBodyListViewItem} ${styles.red}`}>
-                  <div className={`${styles.bookingClientWrapper}`}>
-                    <div className={`${styles.bookingClient}`}>
-                      <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
-                      <p className={`${styles.bookingClientName}`}>Angelia</p>
+                  <div className={`${styles.bookingBodyListViewItem} ${styles.green}`}>
+                    <div className={`${styles.bookingClientWrapper}`}>
+                      <div className={`${styles.bookingClient}`}>
+                        <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
+                        <p className={`${styles.bookingClientName}`}>Angelia</p>
+                      </div>
+                      <div className={`${styles.bookingServices}`}>
+                        <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
+                        <span className={styles.divider}></span>
+                        <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
+                      </div>     
                     </div>
-                    <div className={`${styles.bookingServices}`}>
-                      <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                      <span className={styles.divider}></span>
-                      <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                    </div>     
-                  </div>
-                  <div className={`${styles.bookingClientStatus}`}>
-                    <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                  </div>
-                </div>
-                <div className={`${styles.bookingBodyListViewItem} ${styles.blue}`}>
-                  <div className={`${styles.bookingClientWrapper}`}>
-                    <div className={`${styles.bookingClient}`}>
-                      <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
-                      <p className={`${styles.bookingClientName}`}>Angelia</p>
+                    <div className={`${styles.bookingClientStatus}`}>
+                      <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
                     </div>
-                    <div className={`${styles.bookingServices}`}>
-                      <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                      <span className={styles.divider}></span>
-                      <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                    </div>     
                   </div>
-                  <div className={`${styles.bookingClientStatus}`}>
-                    <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                  </div>
-                </div>
-                <div className={`${styles.bookingBodyListViewItem} ${styles.babyblue}`}>
-                  <div className={`${styles.bookingClientWrapper}`}>
-                    <div className={`${styles.bookingClient}`}>
-                      <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
-                      <p className={`${styles.bookingClientName}`}>Anneth Rebecca</p>
+                  <div className={`${styles.bookingBodyListViewItem} ${styles.babyblue}`}>
+                    <div className={`${styles.bookingClientWrapper}`}>
+                      <div className={`${styles.bookingClient}`}>
+                        <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
+                        <p className={`${styles.bookingClientName}`}>Anneth Rebecca</p>
+                      </div>
+                      <div className={`${styles.bookingServices}`}>
+                        <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
+                        <span className={styles.divider}></span>
+                        <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
+                      </div>     
                     </div>
-                    <div className={`${styles.bookingServices}`}>
-                      <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                      <span className={styles.divider}></span>
-                      <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                    </div>     
-                  </div>
-                  <div className={`${styles.bookingClientStatus}`}>
-                    <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                  </div>
-                </div>
-                <div className={`${styles.bookingBodyListViewItem} ${styles.green}`}>
-                  <div className={`${styles.bookingClientWrapper}`}>
-                    <div className={`${styles.bookingClient}`}>
-                      <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
-                      <p className={`${styles.bookingClientName}`}>Angelia</p>
+                    <div className={`${styles.bookingClientStatus}`}>
+                      <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
                     </div>
-                    <div className={`${styles.bookingServices}`}>
-                      <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                      <span className={styles.divider}></span>
-                      <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                    </div>     
                   </div>
-                  <div className={`${styles.bookingClientStatus}`}>
-                    <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                  </div>
-                </div>
-                <div className={`${styles.bookingBodyListViewItem} ${styles.orange}`}>
-                  <div className={`${styles.bookingClientWrapper}`}>
-                    <div className={`${styles.bookingClient}`}>
-                      <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
-                      <p className={`${styles.bookingClientName}`}>Angelia</p>
+                  <div className={`${styles.bookingBodyListViewItem} ${styles.red}`}>
+                    <div className={`${styles.bookingClientWrapper}`}>
+                      <div className={`${styles.bookingClient}`}>
+                        <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
+                        <p className={`${styles.bookingClientName}`}>Angelia</p>
+                      </div>
+                      <div className={`${styles.bookingServices}`}>
+                        <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
+                        <span className={styles.divider}></span>
+                        <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
+                      </div>     
                     </div>
-                    <div className={`${styles.bookingServices}`}>
-                      <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                      <span className={styles.divider}></span>
-                      <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                    </div>     
+                    <div className={`${styles.bookingClientStatus}`}>
+                      <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
+                    </div>
                   </div>
-                  <div className={`${styles.bookingClientStatus}`}>
-                    <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
+                  <div className={`${styles.bookingBodyListViewItem} ${styles.blue}`}>
+                    <div className={`${styles.bookingClientWrapper}`}>
+                      <div className={`${styles.bookingClient}`}>
+                        <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
+                        <p className={`${styles.bookingClientName}`}>Angelia</p>
+                      </div>
+                      <div className={`${styles.bookingServices}`}>
+                        <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
+                        <span className={styles.divider}></span>
+                        <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
+                      </div>     
+                    </div>
+                    <div className={`${styles.bookingClientStatus}`}>
+                      <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
+                    </div>
+                  </div>
+                  <div className={`${styles.bookingBodyListViewItem} ${styles.babyblue}`}>
+                    <div className={`${styles.bookingClientWrapper}`}>
+                      <div className={`${styles.bookingClient}`}>
+                        <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
+                        <p className={`${styles.bookingClientName}`}>Anneth Rebecca</p>
+                      </div>
+                      <div className={`${styles.bookingServices}`}>
+                        <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
+                        <span className={styles.divider}></span>
+                        <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
+                      </div>     
+                    </div>
+                    <div className={`${styles.bookingClientStatus}`}>
+                      <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
+                    </div>
+                  </div>
+                  <div className={`${styles.bookingBodyListViewItem} ${styles.green}`}>
+                    <div className={`${styles.bookingClientWrapper}`}>
+                      <div className={`${styles.bookingClient}`}>
+                        <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
+                        <p className={`${styles.bookingClientName}`}>Angelia</p>
+                      </div>
+                      <div className={`${styles.bookingServices}`}>
+                        <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
+                        <span className={styles.divider}></span>
+                        <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
+                      </div>     
+                    </div>
+                    <div className={`${styles.bookingClientStatus}`}>
+                      <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
+                    </div>
+                  </div>
+                  <div className={`${styles.bookingBodyListViewItem} ${styles.orange}`}>
+                    <div className={`${styles.bookingClientWrapper}`}>
+                      <div className={`${styles.bookingClient}`}>
+                        <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
+                        <p className={`${styles.bookingClientName}`}>Angelia</p>
+                      </div>
+                      <div className={`${styles.bookingServices}`}>
+                        <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
+                        <span className={styles.divider}></span>
+                        <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
+                      </div>     
+                    </div>
+                    <div className={`${styles.bookingClientStatus}`}>
+                      <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
+                    </div>
                   </div>
                 </div>
               </div>
