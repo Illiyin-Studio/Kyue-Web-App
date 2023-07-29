@@ -664,3 +664,112 @@
     }
   }
 }
+
+
+
+//Modal Style
+.modalBootstrap{
+  .modalHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .modalHeaderTitle{
+      @include flex(row, center, flex-start);
+      gap: toRem(16);
+      .modalHeaderTitleBack{
+        height: toRem(24);
+        width: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
+    }
+
+    .modalClose {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      display: flex;
+      .modalCloseSrc{
+        width: toRem(24);
+        height: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
+      &:hover {
+        .modalCloseSrc {
+          path {
+            stroke: $red;
+          }
+        }
+      }
+    }
+  }
+  .modalContent{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+  
+    scrollbar-color: $babyblue $white;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+    &::-webkit-scrollbar {
+      width: 6px;
+      background-color: $white;
+    }
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 6px $white;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $babyblue;
+      border: 1px solid $white;
+    }
+
+    .modalContentSubmit{
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      .modalContentSubmitButton{
+        width: 100%;
+      }
+    }
+  }
+  &.ModalSlider{
+    max-width: toRem(842);
+    max-height: max-content;
+    .ModalSliderWrapper{
+      @include flex(column, stretch);
+      gap: toRem(40);
+      padding: toRem(32) toRem(24);
+      .modalContentSlider{
+        @include flex(column, stretch);
+        gap: toRem(40);
+        .modalSliderMain {
+          display: flex;
+          flex-direction: column;
+          gap: toRem(24);
+          .modalSliderMainCount {
+            margin-left: auto;
+            width: max-content;
+            padding: toRem(8) toRem(12);
+            border-radius: toRem(9.52);
+
+            color: $white;
+            background: rgba($dark, 0.6);
+
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-125;
+          }
+        }
+      }
+    }
+  }
+}

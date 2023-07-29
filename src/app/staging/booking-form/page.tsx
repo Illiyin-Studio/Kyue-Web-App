@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import InnerLayout from '../components/layout'
-import { Button, Container, Row, Col, Tab, Tabs, Nav } from 'react-bootstrap'
+import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 
@@ -26,6 +26,10 @@ import bookingStaffThree from '@/assets/images/illustration/booking-staff-3.png'
 import bookingStaffFour from '@/assets/images/illustration/booking-staff-4.png'
 import iconMorning from '@/assets/images/icons/icon-morning.svg'
 import IconCheck from '@/assets/images/icons/icon-check-circle.svg'
+import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
+import IconMorning from '@/assets/images/icons/icon-morning.svg'
+import IconAfternoon from '@/assets/images/icons/icon-afternoon.svg'
+import IconEvening from '@/assets/images/icons/icon-evening.svg'
 
 const Page = () => {
   // go back to previous page
@@ -103,6 +107,7 @@ const Page = () => {
     const selectedTime = event.currentTarget.value.slice(-5);
     setSelectedTime(selectedTime);
   };
+
   //convert date
   const formatDate = (date: Date): string => {
     const options: Intl.DateTimeFormatOptions = {
@@ -113,8 +118,7 @@ const Page = () => {
     const formattedDate = date.toLocaleDateString(undefined, options);
     const [month, day, year] = formattedDate.split(' ');
     return `${day} ${month} ${year}`;
-  };
-  
+  };  
 
   //for selected services and function
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -160,6 +164,27 @@ const Page = () => {
       setSelectedStaff(staffName);
     }
   };
+
+  //for modal pop up date
+  const [ModalDate, setModalDate] = useState(false);
+  const handleModalDateClose = () => setModalDate(false);
+  const handleModalDateShow = () => setModalDate(true);  
+
+  //for modal pop up services
+  const [ModalServices, setModalServices] = useState(false);
+  const handleModalServicesClose = () => setModalServices(false);
+  const handleModalServicesShow = () => setModalServices(true);  
+
+  //for modal pop up confrim
+  const [ModalConfrim, setModalConfrim] = useState(false);
+  const handleModalConfrimClose = () => setModalConfrim(false);
+  const handleModalConfrimShow = () => setModalConfrim(true); 
+
+  //Active NavTab
+  const [activeTab, setActiveTab] = useState('morning');
+  const handleTabChange = (eventKey : any) => {
+    setActiveTab(eventKey);
+  }; 
 
   return (
     <InnerLayout isAdmin={true} isServiceProvider={false} isLoggedIn={false} hideFooter={true} hideHeader={false}>
@@ -303,12 +328,12 @@ const Page = () => {
                     </div>
                   </div>
                   <div className={styles.bookingServicesAdd}>
-                    <Button href="#" variant="link" onClick={(e) =>{e.preventDefault(); openModal('modalServices');}} className={styles.bookingServicesAddLink}>+ Add Service</Button>
+                    <Button href="#" variant="link" onClick={(e) =>{e.preventDefault(); handleModalServicesShow();}} className={styles.bookingServicesAddLink}>+ Add Service</Button>
                   </div>
                 </div>
                 <div className={styles.bookingDate}>
                   <p className={styles.bookingDateTitle}>Select Date and Time</p>
-                  <Link href="#" className={styles.bookingDateInput} onClick={(e) =>{e.preventDefault(); openModal('modalDate');}}>
+                  <Link href="#" className={styles.bookingDateInput} onClick={(e) =>{e.preventDefault(); handleModalDateShow();}}>
                     <div className={styles.bookingDateInputContent}>
                       <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
                         <path d="M16.25 3.125H3.75C3.40482 3.125 3.125 3.40482 3.125 3.75V16.25C3.125 16.5952 3.40482 16.875 3.75 16.875H16.25C16.5952 16.875 16.875 16.5952 16.875 16.25V3.75C16.875 3.40482 16.5952 3.125 16.25 3.125Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -345,7 +370,7 @@ const Page = () => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                  <Button variant="dark" className={`${styles.bookingConfrimButton} ${!(selectedDate && selectedTime && selectedStaff) ? styles.disabled : ''}`} onClick={(e) =>{e.preventDefault(); openModal('modalConfrim');}}>Process to confirmation</Button>
+                  <Button variant="dark" className={`${styles.bookingConfrimButton} ${!(selectedDate && selectedTime && selectedStaff) ? styles.disabled : ''}`} onClick={(e) =>{e.preventDefault(); handleModalConfrimShow();}}>Process to confirmation</Button>
               </Col>
             </Row>
           </Container>
@@ -354,15 +379,14 @@ const Page = () => {
       </section>
       {/* -- End Of : Section Main  -- */}
       {/* Start Of : Modal Dates  */}
-      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalDate} ${modalOpen.modalDate && styles.modalOpen} `}>
-        <div className={`${styles.modalWrapper} ${styles.modalDateWrapper}`}>
+      <Modal show={ModalDate} onHide={handleModalDateClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalDate}`}
+        contentClassName={`${styles.ModalDateContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalDateWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Select Time and Date</h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
-                <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <button className={styles.modalClose} onClick={() =>{handleModalDateClose()}}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
@@ -371,37 +395,25 @@ const Page = () => {
               <Calendar onChange={handleDateChange} date={selectedDate} />
 
               <div className={styles.divider}></div>
-              <Tab.Container id="bookingTimes" defaultActiveKey="morning">
+              <Tab.Container id="bookingTimes" defaultActiveKey={activeTab} onSelect={handleTabChange}>
                 <Row>
                   <Col>
                     <Nav variant="pills" className={`${styles.timesNavHeader} ${"flex-column"}`}>
-                      <Nav.Item>
+                      <Nav.Item className={`${styles.timesNavHeaderItem} ${activeTab === "morning" ? styles.active : ""}`}>
                         <Nav.Link eventKey="morning">
-                          <svg xmlns="http://www.w3.org/2000/svg" width={21} height={20} viewBox="0 0 21 20" fill="none">
-                            <path d="M3.33203 14.5L18.3322 14.5M6.83203 17.75L14.832 17.75" stroke="#162238" strokeLinecap="round" />
-                            <path d="M15.832 6.5L16.832 5.5M10.832 4.5V3M5.83203 6.5L4.83203 5.5M4.33203 11.5H2.83203M17.332 11.5H18.832M14.832 11.5C14.832 9.29086 13.0412 7.5 10.832 7.5C8.62289 7.5 6.83203 9.29086 6.83203 11.5C6.83203 12.6947 7.35579 13.7671 8.18621 14.5H13.4779C14.3083 13.7671 14.832 12.6947 14.832 11.5Z" stroke="#162238" strokeLinecap="round" />
-                          </svg>
+                          <IconMorning className={`svgr-icon ${styles.timesNavHeaderIcon} ${styles.IconMorning}`} />
                           Morning
                         </Nav.Link>
                       </Nav.Item>
-                      <Nav.Item>
+                      <Nav.Item className={`${styles.timesNavHeaderItem} ${activeTab === "afternoon" ? styles.active : ""}`}>
                         <Nav.Link eventKey="afternoon">
-                          <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
-                            <path d="M10 3.5V2.5M10 16.5V17.5M14 10C14 12.2091 12.2091 14 10 14C7.79086 14 6 12.2091 6 10C6 7.79086 7.79086 6 10 6C12.2091 6 14 7.79086 14 10Z" stroke="#162238" strokeLinecap="round" />
-                            <path d="M5.40272 5.40358L4.69561 4.69648M14.5951 14.596L15.3022 15.3031M12.8273 7.17135C14.3894 8.73345 14.3894 11.2661 12.8273 12.8282C11.2652 14.3903 8.73259 14.3903 7.17049 12.8282C5.60839 11.2661 5.60839 8.73345 7.17049 7.17135C8.73259 5.60925 11.2652 5.60925 12.8273 7.17135Z" stroke="#162238" strokeLinecap="round" />
-                            <path d="M14.594 5.4037L15.3011 4.69659M5.40159 14.5961L4.69448 15.3032M12.8262 12.8283C11.2641 14.3904 8.73145 14.3904 7.16936 12.8283C5.60726 11.2662 5.60726 8.73356 7.16936 7.17146C8.73145 5.60937 11.2641 5.60937 12.8262 7.17146C14.3883 8.73356 14.3883 11.2662 12.8262 12.8283Z" stroke="#162238" strokeLinecap="round" />
-                            <path d="M16.5 10L17.5 10M3.5 10L2.5 10M10 14C7.79086 14 6 12.2091 6 10C6 7.79086 7.79086 6 10 6C12.2091 6 14 7.79086 14 10C14 12.2091 12.2091 14 10 14Z" stroke="#162238" strokeLinecap="round" />
-                          </svg>
+                          <IconAfternoon className={`svgr-icon ${styles.timesNavHeaderIcon} ${styles.IconAfternoon}`} />
                           Afternoon
                         </Nav.Link>
                       </Nav.Item>
-                      <Nav.Item>
+                      <Nav.Item className={`${styles.timesNavHeaderItem} ${activeTab === "evening" ? styles.active : ""}`}>
                         <Nav.Link eventKey="evening">
-                          <svg xmlns="http://www.w3.org/2000/svg" width={21} height={20} viewBox="0 0 21 20" fill="none">
-                            <path d="M13.4144 13.7462L13.8473 13.9964C13.9529 13.8138 13.9324 13.5845 13.7962 13.4233C13.6599 13.2622 13.4372 13.204 13.2395 13.2778L13.4144 13.7462ZM9.36709 7L9.69829 7.37457C9.85621 7.23494 9.90959 7.01126 9.83175 6.81537C9.75391 6.61947 9.56157 6.49343 9.35088 6.50026L9.36709 7ZM13.2395 13.2778C12.8592 13.4198 12.4471 13.4976 12.0156 13.4976V14.4976C12.5683 14.4976 13.0988 14.3977 13.5893 14.2146L13.2395 13.2778ZM12.0156 13.4976C10.0826 13.4976 8.51562 11.9306 8.51562 9.99761H7.51562C7.51562 12.4829 9.53034 14.4976 12.0156 14.4976V13.4976ZM8.51562 9.99761C8.51562 8.95345 8.97222 8.01658 9.69829 7.37457L9.03589 6.62543C8.10426 7.44919 7.51562 8.65497 7.51562 9.99761H8.51562ZM5.51562 11.4976C5.51562 9.33273 7.23558 7.56939 9.3833 7.49974L9.35088 6.50026C6.66555 6.58735 4.51562 8.7913 4.51562 11.4976H5.51562ZM9.51562 15.4976C7.30649 15.4976 5.51562 13.7067 5.51562 11.4976H4.51562C4.51562 14.259 6.7542 16.4976 9.51562 16.4976V15.4976ZM12.9815 13.496C12.2893 14.6936 10.9961 15.4976 9.51562 15.4976V16.4976C11.3676 16.4976 12.9837 15.4905 13.8473 13.9964L12.9815 13.496Z" fill="#162238" />
-                            <path d="M9.5149 4C5.88496 4 2.85733 6.57877 2.16406 10.0042" stroke="#162238" strokeLinecap="round" />
-                            <path d="M15.9846 4.82648C15.9119 4.63026 15.7248 4.5 15.5156 4.5C15.3064 4.5 15.1193 4.63026 15.0467 4.82648L14.4513 6.43563L12.8421 7.03107C12.6459 7.10368 12.5156 7.29078 12.5156 7.5C12.5156 7.70922 12.6459 7.89632 12.8421 7.96893L14.4513 8.56437L15.0467 10.1735C15.1193 10.3697 15.3064 10.5 15.5156 10.5C15.7248 10.5 15.9119 10.3697 15.9846 10.1735L16.58 8.56437L18.1891 7.96893C18.3854 7.89632 18.5156 7.70922 18.5156 7.5C18.5156 7.29078 18.3854 7.10368 18.1891 7.03107L16.58 6.43563L15.9846 4.82648Z" stroke="#162238" strokeLinejoin="round" />
-                          </svg>
+                          <IconEvening className={`svgr-icon ${styles.timesNavHeaderIcon} ${styles.IconEvening}`} />
                           Evening
                         </Nav.Link>
                       </Nav.Item>
@@ -477,22 +489,22 @@ const Page = () => {
               </Tab.Container>
             </div>
             <div className={styles.modalContentSubmit}>
-              <Button onClick={() =>{closeModal()}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
+              <Button onClick={() =>{handleModalDateClose()}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
             </div>
           </div>
-        </div>
-      </div>
+        </div>        
+      </Modal>
       {/* End Of : Modal Dates  */}
-      {/* Start Of : Modal Services  */}
-      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalServices} ${modalOpen.modalServices && styles.modalOpen} `}>
-        <div className={`${styles.modalWrapper} ${styles.modalServicesWrapper}`}>
+
+      {/* Start Of : Modal Services  */}      
+      <Modal show={ModalServices} onHide={handleModalServicesClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalServices}`}
+        contentClassName={`${styles.ModalServicesContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalServicesWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Add Services</h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
-                <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <button className={styles.modalClose} onClick={() =>{handleModalServicesClose()}}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
@@ -526,22 +538,22 @@ const Page = () => {
               </div>
             </div>
             <div className={styles.modalContentSubmit}>
-              <Button onClick={() =>{closeModal()}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
+              <Button onClick={() =>{handleModalServicesClose()}} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
             </div>
           </div>
-        </div>
-      </div>
+        </div>        
+      </Modal>
       {/* End Of : Modal Services  */}
+
       {/* Start Of : Modal Confrim  */}
-      <div ref={modalWrapperRef} className={`${styles.modal} ${styles.modalConfrim} ${modalOpen.modalConfrim && styles.modalOpen} `}>
-        <div className={`${styles.modalWrapper} ${styles.modalConfrimWrapper}`}>
+      <Modal show={ModalConfrim} onHide={handleModalConfrimClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalConfrim}`}
+        contentClassName={`${styles.ModalConfrimContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalConfrimWrapper}`}>
           <div className={styles.modalHeader}>
             <h4></h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal()}}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
-                <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <button className={styles.modalClose} onClick={() =>{handleModalConfrimClose()}}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
@@ -553,8 +565,8 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </div>        
+      </Modal>
       {/* End Of : Modal Confrim  */}
     </InnerLayout>
   )

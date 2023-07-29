@@ -528,6 +528,42 @@
               line-height: 1.5;
               font-weight: 400;
             }
+            .filterPriceInput{
+              position: relative;
+              background: $white;
+              span{
+                position: relative;
+                background: $white;
+                border-color: $dark-20;
+                padding: toRem(14) toRem(16);
+                padding-right: toRem(8);
+                &::after{
+                  content: "";
+                  position: absolute;
+                  right: 0;top: 0;bottom: 0;
+                  margin: auto 0;
+                  height: toRem(20);
+                  width: toRem(1);
+                  background-color: $dark-20;
+                }
+              }
+              input{
+                position: relative;
+                background: $white;
+                border-color: $dark-20;
+                border-left: none;
+                padding: toRem(14) toRem(16);
+                padding-left: toRem(8);
+              }
+              &:focus,&:focus-visible,&:focus-within{
+                span,input{
+                  border-color: $dark;
+                  &::after{
+                    background-color: $dark;
+                  }
+                }
+              }
+            }
           }
         }      
       }

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import InnerLayout from '../components/layout'
-import { Button, Container, Row, Col, Tab, Tabs } from 'react-bootstrap'
+import { Button, Container, Row, Col, Tab, Tabs, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 
@@ -17,6 +17,7 @@ import featuredImageThree from '@/assets/images/illustration/booking-featured-im
 import IconStar from '@/assets/images/icons/icon-star.svg'  
 import IconStarSM from '@/assets/images/icons/icon-star-sm.svg'  
 import IconStar16 from '@/assets/images/icons/icon-star-16.svg'  
+import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import IconStar20 from '@/assets/images/icons/icon-star-20.svg'  
 import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg'
 import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png'
@@ -35,6 +36,10 @@ const Page = () => {
   const toggleReadMore = () => {
     setReadMore(!readMore);
   };
+  //for modal pop up 
+  const [ModalSlider, setModalSlider] = useState(false);
+  const handleModalSliderClose = () => setModalSlider(false);
+  const handleModalSliderShow = () => setModalSlider(true);
 
   //for modal and image state
   const [modalOpen, setModalOpen] = useState(false);
@@ -54,7 +59,7 @@ const Page = () => {
   //for open and close modal
   const openModal = (index: number) => {
     setClickedImageIndex(index);
-    setModalOpen(true);
+    handleModalSliderShow();
 
     setTimeout(() => {
       setModalOpen(true);
@@ -68,59 +73,60 @@ const Page = () => {
     sliderRef.current?.slickPlay();
   };
 
-  //for close the modal when click outside wrapper
-  useEffect(() => {
-    const handleOutsideClick = (event: any) => {
-      if (!event.target.closest(`.${styles.modalSliderWrapper}`)) {
-        closeModal();
-      }
-    };
-
-    if (modalOpen) {
-      document.addEventListener('click', handleOutsideClick);
+//for close the modal when click outside wrapper
+useEffect(() => {
+  const handleOutsideClick = (event: any) => {
+    if (!event.target.closest(`.${styles.modalSliderWrapper}`)) {
+      closeModal();
     }
-
-    return () => {
-      document.removeEventListener('click', handleOutsideClick);
-    };
-  }, [modalOpen]);
-
-  // function for open the slide based on clicked images
-  useEffect(() => {
-    if (modalOpen && !sliderInitialized) {
-      // Update the modalSliderSettings and navSliderSettings with the new settings
-      setSliderInitialized(true);
-      setTimeout(() => {
-        sliderRef.current?.slickGoTo(clickedImageIndex);
-        sliderRef.current?.slickPlay();
-      }, 0);
-    }
-  }, [modalOpen, sliderInitialized]);
-
-  //settings for main slider
-  const modalSliderSettings: Settings = {
-    autoplay: false,
-    infinite: true,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    arrows: false,
-    fade: true,
-    asNavFor: navSliderRef.current,
   };
 
-  //settings for nav slider
-  const navSliderSettings: Settings = {
-    autoplay: false,
-    slidesToShow: dummyItems.length,
-    slidesToScroll: 1,
-    asNavFor: sliderRef.current,
-    focusOnSelect: true,
-    swipeToSlide: true,
-    variableWidth: true,
-    centerMode: true,
-    nextArrow: <button className="slick-next" />,
-    prevArrow: <button className="slick-prev" />,
+  if (modalOpen) {
+    document.addEventListener('click', handleOutsideClick);
+  }
+
+  return () => {
+    document.removeEventListener('click', handleOutsideClick);
   };
+}, [modalOpen]);
+
+// function for open the slide based on clicked images
+useEffect(() => {
+  if (modalOpen && !sliderInitialized) {
+    // Update the modalSliderSettings and navSliderSettings with the new settings
+    setSliderInitialized(true);
+    setTimeout(() => {
+      sliderRef.current?.slickGoTo(clickedImageIndex);
+      sliderRef.current?.slickPlay();
+    }, 0);
+  }
+}, [modalOpen, sliderInitialized]);
+
+//settings for main slider
+const modalSliderSettings: Settings = {
+  infinite: true,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  arrows: false,
+  fade: true,
+  autoplay: false,
+  asNavFor: navSliderRef.current,
+};
+
+//settings for nav slider
+const navSliderSettings: Settings = {
+  slidesToShow: dummyItems.length,
+  slidesToScroll: 1,
+  asNavFor: sliderRef.current,
+  focusOnSelect: true,
+  swipeToSlide: true,
+  variableWidth: true,
+  centerMode: true,
+  autoplay: false,
+  nextArrow: <button className="slick-next" />,
+  prevArrow: <button className="slick-prev" />,
+};
+  
 
   //Selected State and function
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -154,44 +160,13 @@ const Page = () => {
     <InnerLayout isAdmin={true} isServiceProvider={false} isLoggedIn={false} hideFooter={false}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
-        <div className={`${styles.modalSliderImage} ${styles.modalOpenAnimation} ${"sliderPopup"} ${modalOpen && sliderInitialized ? styles.modalOpen : ''} `}>
-          <div className={`${styles.modalSliderWrapper}`}>
-            <button className={styles.modalSliderClose} onClick={closeModal}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={25} viewBox="0 0 24 25" fill="none">
-                <path d="M18.75 5.75L5.25 19.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M18.75 19.25L5.25 5.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            <div className={`${styles.modalSliderMain} ${"sliderPopupMain"}`}>
-              <Slider className={styles.MainSlider} {...modalSliderSettings} ref={sliderRef} beforeChange={handleSlideChange}>
-                {dummyItems.map(({ url }, index) => (
-                  <div key={index}>
-                    <Image src={url} alt='' />
-                  </div>
-                ))}
-                {/* Add more images here */}
-              </Slider>
-              <span className={styles.modalSliderMainCount}>{activeSlide + 1}/{dummyItems.length}</span>
-            </div>
-            <div className={`${styles.modalSliderNav} ${"sliderPopupNav"}`}>
-              <Slider className={styles.NavSlider} ref={navSliderRef} {...navSliderSettings}>
-                {dummyItems.map(({ url }, index) => (
-                  <div key={index}>
-                    <Image src={url} alt='' />
-                  </div>
-                ))}
-              </Slider>
-            </div>
-          </div>
-        </div>
-
         <Container className={styles.mainContainer}>
           <Row className={styles.mainRow}>
             <Col xs={12} className={styles.mainContentCol}>
               {/* -- Start Of : Section Featured Image  -- */}
               <div className={styles.featuredImage}>
                 {dummyItems.filter((_, index) => index < 3).map(({ url }, index) => (
-                  <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href="#" onClick={() => openModal(index)} >
+                  <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href="#" onClick={() => openModal(index)}>
                     <Image className={styles.featuredImageSrc} src={url} alt='' />
                   </Link>
                 ))}
@@ -498,6 +473,44 @@ const Page = () => {
         </Container>
       </section>
       {/* -- End Of : Section Main  -- */}
+      {/* Start Of : Modal Slider  */}
+      <Modal show={ModalSlider} onHide={handleModalSliderClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalSlider}`}
+        contentClassName={`${styles.ModalSliderContainer} ${"sliderPopup"}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalSliderWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4></h4>
+            <button className={styles.modalClose} onClick={() =>{handleModalSliderClose()}}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentSlider}`}>
+              <div className={`${styles.modalSliderMain} ${"sliderPopupMain"}`}>
+                <Slider className={styles.MainSlider} {...modalSliderSettings} ref={sliderRef} beforeChange={handleSlideChange}>
+                  {dummyItems.map(({ url }, index) => (
+                    <div key={index}>
+                      <Image src={url} alt='' />
+                    </div>
+                  ))}
+                  {/* Add more images here */}
+                </Slider>
+                <span className={styles.modalSliderMainCount}>{activeSlide + 1}/{dummyItems.length}</span>
+              </div>
+              <div className={`${styles.modalSliderNav} ${"sliderPopupNav"}`}>
+                <Slider className={styles.NavSlider} ref={navSliderRef} {...navSliderSettings}>
+                  {dummyItems.map(({ url }, index) => (
+                    <div key={index}>
+                      <Image src={url} alt='' />
+                    </div>
+                  ))}
+                </Slider>
+              </div>
+            </div>
+          </div>
+        </div>        
+      </Modal>
+      {/* End Of : Modal Slider  */}
     </InnerLayout>
   )
 }

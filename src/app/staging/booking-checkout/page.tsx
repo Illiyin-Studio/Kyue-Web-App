@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import InnerLayout from '../components/layout'
-import { Button, Container, Row, Col, Tab, Tabs, Nav } from 'react-bootstrap'
+import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 
@@ -22,76 +22,30 @@ import IconVisa from '@/assets/images/icons/icon-visa.svg'
 import IconMasterCard from '@/assets/images/icons/icon-mastercard.svg'
 import IconCheckoutSuccess from '@/assets/images/icons/icon-date-success.svg'
 import IconDownloadSimple from '@/assets/images/icons/icon-download-simple.svg'
+import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 
 const Page = () => {
   // go back to previous page
   function goBack() {
     window.history.back();
   }
-  //fix this when open a modal then close other modal
-  //for modal pop up 
-  const [modalOpen, setModalOpen] = useState({
-    modalPaymentMethod: false,
-    modalCreditCard: false,
-    modalSuccess: false,
-    // Add more modal states as needed
-  });
-
-  //Ref for modal pop up close when clicked outside
-  const modalWrapperRef: any = useRef(null);
-
-  //for open and close modal
-  const openModal = (modalName: any) => {
-    // Close all modal states
-    setModalOpen((prevModalOpen) => ({
-      ...prevModalOpen,
-      modalPaymentMethod: false,
-      modalCreditCard: false,
-      modalSuccess: false,
-      // Add more modal states as needed
-    }));
   
-    // Open the desired modal
-    setModalOpen((prevModalOpen) => ({
-      ...prevModalOpen,
-      [modalName]: true,
-    }));
-
   
-    setTimeout(() => {
-      setModalOpen((prevModalOpen) => ({
-        ...prevModalOpen,
-        [modalName]: true,
-      }));
-    }, 100);
-  };
-  
-  const closeModal = () => {
-    setModalOpen((prevModalOpen) => ({
-      ...prevModalOpen,
-      modalPaymentMethod: false,
-      modalCreditCard: false,
-      modalSuccess: false,
-      // Add more modal states as needed
-    }));
-  };
-  
+  //for modal pop up payment method
+  const [ModalPaymentMethod, setModalPaymentMethod] = useState(false);
+  const handleModalPaymentMethodClose = () => setModalPaymentMethod(false);
+  const handleModalPaymentMethodShow = () => setModalPaymentMethod(true);
 
-  //for close the modal when click outside wrapper
-  useEffect(() => {
-    const handleOutsideClick = (event: any) => {
-      if (!event.target.closest(`.${styles.modalWrapper}`)) {
-        closeModal();
-      }
-    };
-    if (modalOpen) {
-      document.addEventListener('click', handleOutsideClick);
-    }
-    return () => {
-      document.removeEventListener('click', handleOutsideClick);
-    };
-  }, [modalOpen]);
+  //for modal pop up credit card
+  const [ModalCreditCard, setModalCreditCard] = useState(false);
+  const handleModalCreditCardClose = () => setModalCreditCard(false);
+  const handleModalCreditCardShow = () => setModalCreditCard(true);
 
+  //for modal pop up success
+  const [ModalSuccess, setModalSuccess] = useState(false);
+  const handleModalSuccessClose = () => setModalSuccess(false);
+  const handleModalSuccessShow = () => setModalSuccess(true);  
+  
   return (
     <InnerLayout isAdmin={true} isServiceProvider={false} isLoggedIn={false} hideFooter={true}>
       {/* -- Start Of : Section Main  -- */}
@@ -168,7 +122,7 @@ const Page = () => {
                         </div>
                       </div>
                     </div>
-                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) =>{e.preventDefault(); openModal('modalPaymentMethod');}}>
+                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) =>{e.preventDefault(); handleModalPaymentMethodShow();}}>
                       <div className={styles.paymentMethodHeader}>
                         <p className={styles.paymentMethodHeaderTitle}>Payment Method</p>
                         <IconArrowRight className={`svgr-icon ${styles.IconArrowRight}`} />
@@ -213,7 +167,7 @@ const Page = () => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                  <Button variant="dark" className={`${styles.bookingConfrimButton}`} onClick={(e) =>{e.preventDefault(); openModal('modalSuccess');}}>Process to confirmation</Button>
+                  <Button variant="dark" className={`${styles.bookingConfrimButton}`} onClick={(e) =>{e.preventDefault(); handleModalSuccessShow();}}>Process to confirmation</Button>
               </Col>
             </Row>
           </Container>
@@ -222,16 +176,15 @@ const Page = () => {
       </section>
       {/* -- End Of : Section Main  -- */}
 
-      {/* Start Of : Modal Payment Method  */}
-      <div className={`${styles.modal} ${styles.modalPaymentMethod} ${modalOpen.modalPaymentMethod && styles.modalOpen} `}>
-        <div ref={modalWrapperRef} className={`${styles.modalWrapper} ${styles.modalPaymentMethodWrapper}`}>
+      {/* Start Of : Modal Payment Method  */}      
+      <Modal show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalPaymentMethod}`}
+        contentClassName={`${styles.ModalPaymentMethodContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalPaymentMethodWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Payment Method</h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal();}}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
-                <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <button className={styles.modalClose} onClick={() =>{handleModalPaymentMethodClose()}}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
@@ -261,7 +214,7 @@ const Page = () => {
                 <p className={styles.modalContentPaymentMethodItemTitle}>Select Payment</p>
                 <div className={styles.modalSelectPaymentGroups}>
                   <div className={styles.modalSelectPaymentItem}>
-                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`}  onClick={(e) =>{e.preventDefault(); openModal('modalCreditCard');}}>
+                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`}  onClick={(e) =>{e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow();}}>
                       <div className={styles.modalSelectPaymentItemIcon}>
                         <IconCreditCard className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconCreditCard}`} />
                       </div>
@@ -301,26 +254,25 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </div>        
+      </Modal>
       {/* End Of : Modal Payment Method  */}
 
-      {/* Start Of : Modal Credit Card  */}
-      <div className={`${styles.modal} ${styles.modalCreditCard} ${modalOpen.modalCreditCard && styles.modalOpen} `}>
-        <div ref={modalWrapperRef} className={`${styles.modalWrapper} ${styles.modalCreditCardWrapper}`}>
+      {/* Start Of : Modal Credit Card  */}      
+      <Modal show={ModalCreditCard} onHide={handleModalCreditCardClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalCreditCard}`}
+        contentClassName={`${styles.ModalCreditCardContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalCreditCardWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Payment Method</h4>
-            <button className={styles.modalClose} onClick={() =>{closeModal();}}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none">
-                <path d="M18.75 5.25L5.25 18.75" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M18.75 18.75L5.25 5.25" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <button className={styles.modalClose} onClick={() =>{handleModalCreditCardClose()}}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentCreditCard}`}>
               <div className={`${styles.modalContentCreditCardHeader}`}>
-                  <Link href="#" onClick={(e) =>{e.preventDefault(); openModal('modalPaymentMethod');}} className={styles.bookingHeaderBack}>
+                  <Link href="#" onClick={(e) =>{e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow();}} className={styles.bookingHeaderBack}>
                     <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />  
                   </Link>
                 <p className={styles.modalContentCreditCardHeaderTitle}>Credit Card / Debit</p>
@@ -353,13 +305,15 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </div>        
+      </Modal>
       {/* End Of : Modal Credit Card  */}
 
-      {/* Start Of : Modal Success Checkout  */}
-      <div className={`${styles.modal} ${styles.modalSuccess} ${modalOpen.modalSuccess && styles.modalOpen} `}>
-        <div ref={modalWrapperRef} className={`${styles.modalWrapper} ${styles.modalSuccessWrapper}`}>
+      {/* Start Of : Modal Success Checkout  */}       
+      <Modal show={ModalSuccess} onHide={handleModalSuccessClose} animation={true} centered={true} 
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalSuccess}`}
+        contentClassName={`${styles.ModalSuccessContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalSuccessWrapper}`}>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentSuccess}`}>
               <div className={`${styles.modalContentSuccessHeader}`}>
@@ -429,8 +383,8 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </div>        
+      </Modal>
       {/* End Of : Modal Success Checkout  */}
     </InnerLayout>
   )

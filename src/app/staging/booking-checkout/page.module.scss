@@ -477,229 +477,205 @@
   }
 }
 
-//Modal
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -9999;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0);
-  // transition: all 0.2s ease-in-out;
-  opacity: 0;
-  z-index: -9999;
-
-    &.modalOpen {
-      background-color: rgba(0, 0, 0, 0.5);
-      opacity: 1;
-      z-index: 9999;
-    }
-
-  .modalWrapper {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    margin: auto;
-    max-height: calc(100vh - (toRem(24) * 2));
-    max-width: toRem(406);
-    background: $white;
-    overflow: hidden;
-    border-radius: toRem(12);
-    padding: toRem(32) toRem(24);
-
+//Modal Style
+.modalBootstrap{
+  .modalHeader{
     display: flex;
-    flex-direction: column;
-    gap: toRem(40);
-    
-    z-index: 10000;
-    .modalHeader{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      .modalClose {
-        background: none;
-        border: none;
-        padding: 0;
-        margin: 0;
-        outline: none;
-        display: flex;
-        &:hover {
-          svg {
-            path {
-              stroke: $red;
-            }
-          }
-        }
+    align-items: center;
+    justify-content: space-between;
+    .modalHeaderTitle{
+      @include flex(row, center, flex-start);
+      gap: toRem(16);
+      .modalHeaderTitleBack{
+        height: toRem(24);
+        width: toRem(24);
+        color: $dark;
+        cursor: pointer;
       }
     }
-    .modalContent{
+
+    .modalClose {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
       display: flex;
-      flex-direction: column;
-      gap: toRem(24);
-      overflow-y: auto;
-      overflow-x: hidden;
-      
-    
-      scrollbar-color: $babyblue $white;
-      scrollbar-width: thin;
-      scroll-behavior: smooth;
-      &::-webkit-scrollbar {
-        width: 6px;
-        background-color: $white;
+      .modalCloseSrc{
+        width: toRem(24);
+        height: toRem(24);
+        color: $dark;
+        cursor: pointer;
       }
-      &::-webkit-scrollbar-track {
-        -webkit-box-shadow: inset 0 0 6px $white;
-        background-color: $white;
-      }
-
-      &::-webkit-scrollbar-thumb {
-        background-color: $babyblue;
-        border: 1px solid $white;
-      }
-
-      .modalContentSubmit{
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: center;
-        .modalContentSubmitButton{
-          width: 100%;
+      &:hover {
+        .modalCloseSrc {
+          path {
+            stroke: $red;
+          }
         }
       }
     }
   }
-  &.modalPaymentMethod{
-    .modalPaymentMethodWrapper{
-      max-height: calc(100vh - (toRem(24) * 2));
-      @media only screen and (min-height: 850px) {
-        max-height: max-content;
-      }
+  .modalContent{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+  
+    scrollbar-color: $babyblue $white;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+    &::-webkit-scrollbar {
+      width: 6px;
+      background-color: $white;
     }
-    .modalContentPaymentMethod{
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 6px $white;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $babyblue;
+      border: 1px solid $white;
+    }
+
+    .modalContentSubmit{
       display: flex;
       flex-direction: column;
-      gap: toRem(24);
-      .modalContentPaymentMethodItem{
+      align-items: stretch;
+      justify-content: center;
+      .modalContentSubmitButton{
+        width: 100%;
+      }
+    }
+  }
+  &.ModalPaymentMethod{
+    max-width: toRem(406);
+    max-height: max-content;
+    .ModalPaymentMethodWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContentPaymentMethod{
         display: flex;
         flex-direction: column;
-        gap: toRem(16);
-        .modalContentPaymentMethodItemTitle{
-          font-size: $font-size-lg;
-          font-weight: $font-weight-bold;
-          color: $dark;
-        }
-        .modalBookingInformationGroups{
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          gap: toRem(16);
-          width: 100%;
-        }
-        .modalBookingInformationItem{
+        gap: toRem(24);
+        .modalContentPaymentMethodItem{
           display: flex;
           flex-direction: column;
-          align-items: center;
-          gap: toRem(12);
-          width: 100%;
-          .modalBookingInformationItemInput{
-            width: 100%;
-            padding: toRem(14) toRem(16);
-            border: 1px solid $dark-20;
-            border-radius: toRem(12);
-          }
-          .modalBookingInformationItemLabel{
-            width: 100%;
-            font-size: $font-size-sm;
-            font-weight: $font-weight-semibold;
-            line-height: $line-height-129;
+          gap: toRem(16);
+          .modalContentPaymentMethodItemTitle{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
             color: $dark;
           }
-        }
-        .modalSelectPaymentGroups{
-          display: flex;
-          flex-direction: column;
-          gap: toRem(16);
-          .modalSelectPaymentItem{
-            input[type="radio"]{
-              display: none;
-            }
-            .modalSelectPaymentItemLabel{
-              cursor: pointer;
-              display: flex;
-              flex-direction: row;
-              align-items: center;
-              gap: toRem(16);
-              padding: toRem(12);
-              border-radius: toRem(12);
-              border: 1px solid $dark-20;
+          .modalBookingInformationGroups{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: toRem(16);
+            width: 100%;
+          }
+          .modalBookingInformationItem{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: toRem(12);
+            width: 100%;
+            .modalBookingInformationItemInput{
               width: 100%;
-              background-color: $white;
-              .modalSelectPaymentItemIcon{
+              padding: toRem(14) toRem(16);
+              border: 1px solid $dark-20;
+              border-radius: toRem(12);
+            }
+            .modalBookingInformationItemLabel{
+              width: 100%;
+              font-size: $font-size-sm;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-129;
+              color: $dark;
+            }
+          }
+          .modalSelectPaymentGroups{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+            .modalSelectPaymentItem{
+              input[type="radio"]{
+                display: none;
+              }
+              .modalSelectPaymentItemLabel{
+                cursor: pointer;
                 display: flex;
-                width: toRem(40);
-                height: toRem(40);
-                justify-content: center;
+                flex-direction: row;
                 align-items: center;
-                border-radius: 12px;
-                background: $babyblue-10;
-                overflow: hidden;
-                .modalSelectPaymentItemIconSrc{
-                  width: auto;
-                  height: auto;
+                gap: toRem(16);
+                padding: toRem(12);
+                border-radius: toRem(12);
+                border: 1px solid $dark-20;
+                width: 100%;
+                background-color: $white;
+                .modalSelectPaymentItemIcon{
+                  display: flex;
+                  width: toRem(40);
+                  height: toRem(40);
+                  justify-content: center;
+                  align-items: center;
+                  border-radius: 12px;
+                  background: $babyblue-10;
+                  overflow: hidden;
+                  .modalSelectPaymentItemIconSrc{
+                    width: auto;
+                    height: auto;
+                  }
                 }
-              }
-              .modalSelectPaymentItemDetailTitle{
-                font-size: $font-size-base;
-                font-weight: $font-weight-semibold;
-                line-height: $line-height-125;
-                color: $dark;
-              }
-              .modalSelectPaymentItemRadio{
-                position: relative;
-                margin-left: auto;
-                width: toRem(20);
-                display: block;
-                height: toRem(20);
-                border: 2px solid $dark;
-                border-radius: 100%;
-                &::after{
-                  content: "";
-                  position: absolute;
-                  top: 0;left: 0;right: 0;bottom: 0;
-                  width: toRem(10);
-                  height: toRem(10);
-                  opacity: 0;
-                  margin: auto;
-                  background: $dark;
+                .modalSelectPaymentItemDetailTitle{
+                  font-size: $font-size-base;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-125;
+                  color: $dark;
+                }
+                .modalSelectPaymentItemRadio{
+                  position: relative;
+                  margin-left: auto;
+                  width: toRem(20);
+                  display: block;
+                  height: toRem(20);
+                  border: 2px solid $dark;
                   border-radius: 100%;
+                  &::after{
+                    content: "";
+                    position: absolute;
+                    top: 0;left: 0;right: 0;bottom: 0;
+                    width: toRem(10);
+                    height: toRem(10);
+                    opacity: 0;
+                    margin: auto;
+                    background: $dark;
+                    border-radius: 100%;
+                  }
                 }
               }
-            }
-            
-            input[type="radio"]:checked + .modalSelectPaymentItemLabel{
-              .modalSelectPaymentItemRadio{
-                &::after{
-                  opacity: 1;
+              
+              input[type="radio"]:checked + .modalSelectPaymentItemLabel{
+                .modalSelectPaymentItemRadio{
+                  &::after{
+                    opacity: 1;
+                  }
                 }
               }
-            }
-
-            .modalSelectPaymentItemLabelLink{
-              .modalSelectPaymentItemIconLink{
-                margin-left: auto;
-              }
-              &:hover{
+  
+              .modalSelectPaymentItemLabelLink{
                 .modalSelectPaymentItemIconLink{
-                  path{
-                    stroke: $babyblue;
+                  margin-left: auto;
+                }
+                &:hover{
+                  .modalSelectPaymentItemIconLink{
+                    path{
+                      stroke: $babyblue;
+                    }
                   }
                 }
               }
@@ -709,350 +685,344 @@
       }
     }
   }
-  &.modalCreditCard{
-    .modalCreditCardWrapper{
-      max-height: calc(100vh - (toRem(24) * 2));
-      @media only screen and (min-height: toRem(620)) {
-        max-height: max-content;
-      }
-    }
-    .modalContentCreditCard{
-      display: flex;
-      flex-direction: column;
-      gap: toRem(24);
-      .modalContentCreditCardHeader{
+  &.ModalCreditCard{
+    max-width: toRem(406);
+    max-height: max-content;
+    .ModalCreditCardWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContentCreditCard{
         display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: toRem(16);
-        .bookingHeaderBack{
+        flex-direction: column;
+        gap: toRem(24);
+        .modalContentCreditCardHeader{
           display: flex;
+          flex-direction: row;
           align-items: center;
-          justify-content: center;
-          width: toRem(40);
-          height: toRem(40);
-          border-radius: toRem(8);
-          background: rgba($white, 0.20);
-          backdrop-filter: blur(2px);
-        }
-        .modalContentCreditCardHeaderTitle{
-          font-size: $font-size-lg;
-          font-weight: $font-weight-bold;
-          line-height: $line-height-122;
-          color: $dark;
-        }
-      }
-      .modalContentCreditCardContent{
-        display: flex;
-        flex-direction: column;
-        gap: toRem(16);
-        .modalContentCreditCardContentTitle{
-          font-size: $font-size-base;
-          font-weight: $font-weight-bold;
-          color: $dark;
-        }
-        .modalContentCreditCardGroups{
-          display: flex;
-          flex-direction: column;
           gap: toRem(16);
-        }
-        .modalContentCreditCardItem{
-          display: flex;
-          flex-direction: column;
-          gap: toRem(12);
-          .modalContentCreditCardItemLabel{
-            font-size: $font-size-sm;
-            font-weight: $font-weight-semibold;
-            line-height: $line-height-129;
-            color: $dark;
-
+          .bookingHeaderBack{
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            .modalContentCreditCardItemLabelIcon{
-              display: flex;
-              align-items: center;
-              gap: toRem(10);
-            }
+            justify-content: center;
+            width: toRem(40);
+            height: toRem(40);
+            border-radius: toRem(8);
+            background: rgba($white, 0.20);
+            backdrop-filter: blur(2px);
           }
-          .modalContentCreditCardItemInput{
-            width: 100%;
-            padding: toRem(14) toRem(16);
-            border: 1px solid $dark-20;
-            border-radius: toRem(12);
-          }
-          .modalContentCreditCardItemMonthCVC{
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: toRem(8);
-          }
-        }
-      }
-    }
-  }
-  &.modalSuccess{
-    .modalSuccessWrapper{
-      max-height: calc(100vh - (toRem(24) * 2));
-      padding: toRem(20);
-      padding-bottom: toRem(42);
-      overflow: unset;
-      @media only screen and (min-height: toRem(840)) {
-        max-height: max-content;
-        min-height: toRem(762);
-      }
-    }
-    .modalContent{
-      overflow: unset;
-    }
-    .modalContentSuccess{
-      display: flex;
-      flex-direction: column;
-      .modalContentSuccessHeader{
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: toRem(16);
-        padding-bottom: toRem(24);
-        margin-bottom: toRem(24);
-        border-bottom: 1px dashed $dark-20;
-        &::before,
-        &::after{
-          content: "";
-          position: absolute;
-          bottom: toRem(-12);
-          width: toRem(24);
-          height: toRem(24);
-          border-radius: 100%;
-          background-color: $white;
-          filter: brightness(0.5);
-        }
-        &::before{
-          left: toRem(-32);
-        }
-        &::after{
-          right: toRem(-32);
-        }
-
-        .modalContentSuccessHeaderContent{
-          display: flex;
-          flex-direction: column;
-          gap: toRem(4);
-        }
-      }
-      .modalContentSuccessContentWrapper{
-        display: flex;
-        flex-direction: column;
-        gap: toRem(16);
-        max-height: calc(100vh - (toRem(24) * 2) - toRem(248) - toRem(20) );
-        width: calc( 100% + 6px );
-        overflow: auto;
-        @media only screen and (min-height: toRem(820)) {
-          max-height: max-content;
-          width: 100%;
-        }
-      }
-      .modalContentSuccessContent{
-        display: flex;
-        flex-direction: column;
-        gap: toRem(16);
-        padding: toRem(20) toRem(16);
-        border-radius: 12px;
-        background: $dark-10;
-        margin-bottom: toRem(16);
-        .modalContentSuccessContentHeader{
-          display: flex;
-          flex-direction: column;
-          gap: toRem(8);
-          .modalContentSuccessContentHeaderTitle{
+          .modalContentCreditCardHeaderTitle{
             font-size: $font-size-lg;
             font-weight: $font-weight-bold;
             line-height: $line-height-122;
             color: $dark;
           }
-          .modalContentSuccessContentHeaderBookingRef{
+        }
+        .modalContentCreditCardContent{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+          .modalContentCreditCardContentTitle{
+            font-size: $font-size-base;
+            font-weight: $font-weight-bold;
+            color: $dark;
+          }
+          .modalContentCreditCardGroups{
             display: flex;
-            flex-direction: row;
-            gap: toRem(8);
-            align-items: center;
-            .modalContentSuccessContentHeaderText{
-              font-size: $font-size-sm;
-              font-weight: $font-weight-base;
-              line-height: $line-height-157;
-              color: $dark-50;
-            }
-            .modalContentSuccessContentHeaderValue{
+            flex-direction: column;
+            gap: toRem(16);
+          }
+          .modalContentCreditCardItem{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(12);
+            .modalContentCreditCardItemLabel{
               font-size: $font-size-sm;
               font-weight: $font-weight-semibold;
               line-height: $line-height-129;
               color: $dark;
+    
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              .modalContentCreditCardItemLabelIcon{
+                display: flex;
+                align-items: center;
+                gap: toRem(10);
+              }
             }
-          }
-        }
-        .divider{
-          width: 100%;
-          display: block;
-          height: 1px;
-          background-color: $dark-20;
-        }
-        .modalContentSuccessContentDetail{
-          display: flex;
-          flex-direction: column;
-          gap: toRem(12);
-          .modalContentSuccessContentDetailHeader{
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            .modalContentSuccessContentDetailHeaderPlace{
+            .modalContentCreditCardItemInput{
+              width: 100%;
+              padding: toRem(14) toRem(16);
+              border: 1px solid $dark-20;
+              border-radius: toRem(12);
+            }
+            .modalContentCreditCardItemMonthCVC{
               display: flex;
               flex-direction: row;
               align-items: center;
               gap: toRem(8);
-              .modalContentSuccessContentDetailHeaderPlaceSrc{
-                width: toRem(20);
-                height: toRem(20);
-                border-radius: toRem(8);
-                object-fit: cover;
-              }
-              .modalContentSuccessContentDetailHeaderPlaceName{
-                font-size: $font-size-base;
-                font-weight: $font-weight-semibold;
-                line-height: $line-height-125;
-                color: $dark;
-              }
             }
-            .modalContentSuccessContentDetailHeaderBadge{
-              .modalContentSuccessContentDetailHeaderBadgeValue{
-                padding: toRem(4) toRem(8);
-                border-radius: toRem(64);
-                
-                font-size: $font-size-xs;
-                font-weight: $font-weight-semibold;
-                line-height: $line-height-133;
-                &.primary{
-                  background-color: $babyblue;
-                  color: $white;
-                }
-              }
-            }
-          }
-          .modalContentSuccessContentDetailGroups{
-            display: grid;
-            grid-template-columns: repeat(2,1fr);
-            .modalContentSuccessContentDetailItem{
-              display: flex;
-              flex-direction: column;
-              gap: toRem(4);
-              .modalContentSuccessContentDetailItemTitle{
-                font-size: $font-size-sm;
-                font-weight: $font-weight-base;
-                line-height: $line-height-157;
-                color: $dark-50;
-              }
-              .modalContentSuccessContentDetailItemValue{
-                font-size: $font-size-base;
-                font-weight: $font-weight-semibold;
-                line-height: $line-height-129;
-                color: $dark;
-              }
-            }
-          }
-        }
-        .modalContentSuccessContentServices{
-          display: flex;
-          flex-direction: column;
-          gap: toRem(16);
-          .modalContentSuccessContentServicesItem{
-            display: flex;
-            flex-direction: row;
-            align-items: flex-start;
-            justify-content: space-between;
-            .modalContentSuccessContentServicesItemName{
-              display: flex;
-              flex-direction: column;
-              gap: toRem(4);
-              .modalContentSuccessContentServicesItemTitle{
-                font-size: $font-size-sm;
-                font-weight: $font-weight-semibold;
-                line-height: $line-height-129;
-                color: $dark;
-              }
-              .modalContentSuccessContentServicesItemDuration{
-                display: flex;
-                align-items: center;
-                gap: toRem(8);
-
-                font-size: $font-size-sm;
-                font-weight: $font-weight-base;
-                line-height: $line-height-157;
-                color: $dark-50;
-                .divider{
-                  display: block;
-                  width: toRem(4);
-                  height: toRem(4);
-                  background-color: $dark-50;
-                  border-radius: 100%;
-                }
-              }
-            }
-            .modalContentSuccessContentServicesItemPrice{
-              .modalContentSuccessContentServicesItemPriceValue{
-                font-size: $font-size-sm;
-                font-weight: $font-weight-semibold;
-                line-height: $line-height-129;
-                color: $dark;
-              }
-            }
-          }
-        }
-        .modalContentSuccessContentNotes{
-          padding: toRem(12) toRem(16);
-          border-radius: toRem(12);
-          border: 1px solid $dark-20;
-          background-color: $white;
-          .modalContentSuccessContentNotesDetail{
-            font-size: $font-size-sm;
-            font-weight: $font-weight-base;
-            line-height: $line-height-157;
-            color: $dark;
-          }
-        }
-        .modalContentSuccessContentTotal{
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          .modalContentSuccessContentTotalName{
-            font-size: $font-size-lg;
-            font-weight: $font-weight-semibold;
-            line-height: $line-height-122;
-            color: $dark;
-          }
-          .modalContentSuccessContentTotalValue{
-            font-size: $font-size-lg;
-            font-weight: $font-weight-semibold;
-            line-height: $line-height-122;
-            color: $babyblue;
           }
         }
       }
-      .modalContentSuccessDownloadInvoice{
+    }
+  }
+  &.ModalSuccess{
+    max-width: toRem(406);
+    max-height: max-content;
+    .ModalSuccessWrapper{
+      @include flex(column, stretch);
+      padding: toRem(20);
+      padding-bottom: toRem(42);
+      overflow: unset;
+      .modalContent{
+        overflow: unset;
+      }
+      .modalContentSuccess{
         display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: toRem(4);
-        color: $dark;
-        font-size: $font-size-sm;
-        font-weight: $font-weight-semibold;
-        line-height: $line-height-129;
-        &:hover{
-          color: $babyblue;
-          .modalContentSuccessDownloadInvoiceIcon{
-            path{
-              stroke: $babyblue;
+        flex-direction: column;
+        .modalContentSuccessHeader{
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          gap: toRem(16);
+          padding-bottom: toRem(24);
+          margin-bottom: toRem(24);
+          border-bottom: 1px dashed $dark-20;
+          // &::before,
+          // &::after{
+          //   content: "";
+          //   position: absolute;
+          //   bottom: toRem(-12);
+          //   width: toRem(24);
+          //   height: toRem(24);
+          //   border-radius: 100%;
+          //   background-color: $white;
+          //   filter: brightness(0.5);
+          // }
+          // &::before{
+          //   left: toRem(-32);
+          // }
+          // &::after{
+          //   right: toRem(-32);
+          // }
+    
+          .modalContentSuccessHeaderContent{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(4);
+          }
+        }
+        .modalContentSuccessContentWrapper{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+          max-height: max-content;
+          width: 100%;
+        }
+        .modalContentSuccessContent{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+          padding: toRem(20) toRem(16);
+          border-radius: 12px;
+          background: $dark-10;
+          margin-bottom: toRem(16);
+          .modalContentSuccessContentHeader{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(8);
+            .modalContentSuccessContentHeaderTitle{
+              font-size: $font-size-lg;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-122;
+              color: $dark;
+            }
+            .modalContentSuccessContentHeaderBookingRef{
+              display: flex;
+              flex-direction: row;
+              gap: toRem(8);
+              align-items: center;
+              .modalContentSuccessContentHeaderText{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-base;
+                line-height: $line-height-157;
+                color: $dark-50;
+              }
+              .modalContentSuccessContentHeaderValue{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-129;
+                color: $dark;
+              }
+            }
+          }
+          .divider{
+            width: 100%;
+            display: block;
+            height: 1px;
+            background-color: $dark-20;
+          }
+          .modalContentSuccessContentDetail{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(12);
+            .modalContentSuccessContentDetailHeader{
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              justify-content: space-between;
+              .modalContentSuccessContentDetailHeaderPlace{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: toRem(8);
+                .modalContentSuccessContentDetailHeaderPlaceSrc{
+                  width: toRem(20);
+                  height: toRem(20);
+                  border-radius: toRem(8);
+                  object-fit: cover;
+                }
+                .modalContentSuccessContentDetailHeaderPlaceName{
+                  font-size: $font-size-base;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-125;
+                  color: $dark;
+                }
+              }
+              .modalContentSuccessContentDetailHeaderBadge{
+                .modalContentSuccessContentDetailHeaderBadgeValue{
+                  padding: toRem(4) toRem(8);
+                  border-radius: toRem(64);
+                  
+                  font-size: $font-size-xs;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-133;
+                  &.primary{
+                    background-color: $babyblue;
+                    color: $white;
+                  }
+                }
+              }
+            }
+            .modalContentSuccessContentDetailGroups{
+              display: grid;
+              grid-template-columns: repeat(2,1fr);
+              .modalContentSuccessContentDetailItem{
+                display: flex;
+                flex-direction: column;
+                gap: toRem(4);
+                .modalContentSuccessContentDetailItemTitle{
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-base;
+                  line-height: $line-height-157;
+                  color: $dark-50;
+                }
+                .modalContentSuccessContentDetailItemValue{
+                  font-size: $font-size-base;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-129;
+                  color: $dark;
+                }
+              }
+            }
+          }
+          .modalContentSuccessContentServices{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+            .modalContentSuccessContentServicesItem{
+              display: flex;
+              flex-direction: row;
+              align-items: flex-start;
+              justify-content: space-between;
+              .modalContentSuccessContentServicesItemName{
+                display: flex;
+                flex-direction: column;
+                gap: toRem(4);
+                .modalContentSuccessContentServicesItemTitle{
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-129;
+                  color: $dark;
+                }
+                .modalContentSuccessContentServicesItemDuration{
+                  display: flex;
+                  align-items: center;
+                  gap: toRem(8);
+    
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-base;
+                  line-height: $line-height-157;
+                  color: $dark-50;
+                  .divider{
+                    display: block;
+                    width: toRem(4);
+                    height: toRem(4);
+                    background-color: $dark-50;
+                    border-radius: 100%;
+                  }
+                }
+              }
+              .modalContentSuccessContentServicesItemPrice{
+                .modalContentSuccessContentServicesItemPriceValue{
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-129;
+                  color: $dark;
+                }
+              }
+            }
+          }
+          .modalContentSuccessContentNotes{
+            padding: toRem(12) toRem(16);
+            border-radius: toRem(12);
+            border: 1px solid $dark-20;
+            background-color: $white;
+            .modalContentSuccessContentNotesDetail{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-base;
+              line-height: $line-height-157;
+              color: $dark;
+            }
+          }
+          .modalContentSuccessContentTotal{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            .modalContentSuccessContentTotalName{
+              font-size: $font-size-lg;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-122;
+              color: $dark;
+            }
+            .modalContentSuccessContentTotalValue{
+              font-size: $font-size-lg;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-122;
+              color: $babyblue;
+            }
+          }
+        }
+        .modalContentSuccessDownloadInvoice{
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: toRem(4);
+          color: $dark;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-129;
+          &:hover{
+            color: $babyblue;
+            .modalContentSuccessDownloadInvoiceIcon{
+              path{
+                stroke: $babyblue;
+              }
             }
           }
         }
