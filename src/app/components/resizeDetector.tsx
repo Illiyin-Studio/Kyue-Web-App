@@ -7,8 +7,10 @@ const ResizeDetector = ({ redirect }: { redirect?: string }) => {
   const { width, ref } = useResizeDetector()
 
   useEffect(() => {
+    const url = new URL(redirect + window.location.pathname + (window.location.search || ''))
+
     if (width && width <= 992) {
-      if (redirect) document.location.href = redirect
+      if (redirect) document.location.href = url.toString()
     }
   }, [width, redirect])
 
