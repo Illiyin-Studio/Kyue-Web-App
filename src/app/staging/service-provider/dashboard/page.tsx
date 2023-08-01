@@ -42,15 +42,7 @@ import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import ArrowLeft from '@/assets/images/icons/ArrowLeft.svg'
 
-import IconHaircut from '@/assets/images/icons/IconHaircut.svg'
-import IconNails from '@/assets/images/icons/IconNails.svg'
-import IconWaxing from '@/assets/images/icons/IconWaxing.svg'
-import IconBeauty from '@/assets/images/icons/IconBeauty.svg'
-import IconBarbershop from '@/assets/images/icons/IconBarbershop.svg'
-import IconEyebrows from '@/assets/images/icons/IconEyebrows.svg'
-import IconMassage from '@/assets/images/icons/IconMassage.svg'
-import IconGym from '@/assets/images/icons/IconGym.svg'
-import IconCheck from '@/assets/images/icons/IconCheck.svg'
+import IconMastercard from '@/assets/images/icons/IconMastercard.svg'
 
 const Page = () => {
   return (
@@ -143,19 +135,138 @@ const Page = () => {
               <div className={`${styles.dashboardCardContent}`}>
 
               </div>            
-            </div>           
+            </div>        
+            {/* Start of : Recent Transaction */}   
             <div className={`${styles.dashboardCard} ${styles.recentTransaction}`}>  
               <p className={styles.dashboardCardTitle}>Recent Transaction</p>
-              <div className={`${styles.dashboardCardContent}`}>
-
+              <div className={`${styles.dashboardCardContent} ${styles.recentTransactionWrapper}`}>
+                <div className={`${styles.recentTransactionGroup}`}>
+                  <p className={styles.recentTransactionDateTitle}>Yesterday</p>
+                  <div className={`${styles.recentTransactionItem}`}>
+                    <div className={`${styles.recentTransactionItemLeft}`}>
+                      <div className={`${styles.recentTransactionItemImage}`}>
+                        <IconMastercard className={`svgr-icon ${styles.recentTransactionItemImageSrc} ${styles.IconMastercard}`} />                      
+                      </div>
+                      <div className={`${styles.recentTransactionItemContent}`}>
+                        <p className={`${styles.recentTransactionItemContentTitle}`}>Card Withdrawal</p>
+                        <div className={`${styles.recentTransactionItemContentDateHour}`}>
+                          <p className={`${styles.recentTransactionItemContentDateValue}`}>Aug 23, 2023</p>
+                          <span className={styles.divider}></span>
+                          <p className={`${styles.recentTransactionItemContentHourValue}`}>11.00</p>
+                        </div> 
+                      </div>                    
+                    </div>
+                    <div className={`${styles.recentTransactionItemRight}`}>
+                      <p className={`${styles.recentTransactionItemRightValue}`}>-£45.00</p>
+                    </div>
+                  </div>
+                  <div className={`${styles.recentTransactionItem}`}>
+                    <div className={`${styles.recentTransactionItemLeft}`}>
+                      <div className={`${styles.recentTransactionItemImage}`}>
+                        <Image className={`${styles.recentTransactionItemImagePhoto}`} src={ProfileBookingSP6} placeholder='empty' alt='' />                  
+                      </div>
+                      <div className={`${styles.recentTransactionItemContent}`}>
+                        <p className={`${styles.recentTransactionItemContentTitle}`}>Jennie Whang</p>
+                        <div className={`${styles.recentTransactionItemContentDateHour}`}>
+                          <p className={`${styles.recentTransactionItemContentDateValue}`}>Aug 23, 2023</p>
+                          <span className={styles.divider}></span>
+                          <p className={`${styles.recentTransactionItemContentHourValue}`}>11.00</p>
+                        </div> 
+                      </div>                    
+                    </div>
+                    <div className={`${styles.recentTransactionItemRight}`}>
+                      <p className={`${styles.recentTransactionItemRightValue} ${styles.deposit}`}>+£95.00</p>
+                    </div>
+                  </div>
+                  <div className={`${styles.recentTransactionItem}`}>
+                    <div className={`${styles.recentTransactionItemLeft}`}>
+                      <div className={`${styles.recentTransactionItemImage}`}>
+                        <Image className={`${styles.recentTransactionItemImagePhoto}`} src={ProfileBookingSP5} placeholder='empty' alt='' />                  
+                      </div>
+                      <div className={`${styles.recentTransactionItemContent}`}>
+                        <p className={`${styles.recentTransactionItemContentTitle}`}>Mandy Pierce</p>
+                        <div className={`${styles.recentTransactionItemContentDateHour}`}>
+                          <p className={`${styles.recentTransactionItemContentDateValue}`}>Aug 23, 2023</p>
+                          <span className={styles.divider}></span>
+                          <p className={`${styles.recentTransactionItemContentHourValue}`}>11.00</p>
+                        </div> 
+                      </div>                    
+                    </div>
+                    <div className={`${styles.recentTransactionItemRight}`}>
+                      <p className={`${styles.recentTransactionItemRightValue} ${styles.deposit}`}>+£95.00</p>
+                    </div>
+                  </div>
+                  <div className={`${styles.divider}`}></div>
+                  <p className={styles.recentTransactionDateTitle}>Apr 17, 2023</p>
+                  <div className={`${styles.recentTransactionItem}`}>
+                    <div className={`${styles.recentTransactionItemLeft}`}>
+                      <div className={`${styles.recentTransactionItemImage}`}>
+                        <IconMastercard className={`svgr-icon ${styles.recentTransactionItemImageSrc} ${styles.IconMastercard}`} />                      
+                      </div>
+                      <div className={`${styles.recentTransactionItemContent}`}>
+                        <p className={`${styles.recentTransactionItemContentTitle}`}>Card Withdrawal</p>
+                        <div className={`${styles.recentTransactionItemContentDateHour}`}>
+                          <p className={`${styles.recentTransactionItemContentDateValue}`}>Aug 23, 2023</p>
+                          <span className={styles.divider}></span>
+                          <p className={`${styles.recentTransactionItemContentHourValue}`}>11.00</p>
+                        </div> 
+                      </div>                    
+                    </div>
+                    <div className={`${styles.recentTransactionItemRight}`}>
+                      <p className={`${styles.recentTransactionItemRightValue}`}>-£45.00</p>
+                    </div>
+                  </div>
+                  <div className={`${styles.recentTransactionItem}`}>
+                    <div className={`${styles.recentTransactionItemLeft}`}>
+                      <div className={`${styles.recentTransactionItemImage}`}>
+                        <Image className={`${styles.recentTransactionItemImagePhoto}`} src={ProfileBookingSP6} placeholder='empty' alt='' />                  
+                      </div>
+                      <div className={`${styles.recentTransactionItemContent}`}>
+                        <p className={`${styles.recentTransactionItemContentTitle}`}>Jennie Whang</p>
+                        <div className={`${styles.recentTransactionItemContentDateHour}`}>
+                          <p className={`${styles.recentTransactionItemContentDateValue}`}>Aug 23, 2023</p>
+                          <span className={styles.divider}></span>
+                          <p className={`${styles.recentTransactionItemContentHourValue}`}>11.00</p>
+                        </div> 
+                      </div>                    
+                    </div>
+                    <div className={`${styles.recentTransactionItemRight}`}>
+                      <p className={`${styles.recentTransactionItemRightValue} ${styles.deposit}`}>+£95.00</p>
+                    </div>
+                  </div>
+                  <div className={`${styles.recentTransactionItem}`}>
+                    <div className={`${styles.recentTransactionItemLeft}`}>
+                      <div className={`${styles.recentTransactionItemImage}`}>
+                        <Image className={`${styles.recentTransactionItemImagePhoto}`} src={ProfileBookingSP5} placeholder='empty' alt='' />                  
+                      </div>
+                      <div className={`${styles.recentTransactionItemContent}`}>
+                        <p className={`${styles.recentTransactionItemContentTitle}`}>Mandy Pierce</p>
+                        <div className={`${styles.recentTransactionItemContentDateHour}`}>
+                          <p className={`${styles.recentTransactionItemContentDateValue}`}>Aug 23, 2023</p>
+                          <span className={styles.divider}></span>
+                          <p className={`${styles.recentTransactionItemContentHourValue}`}>11.00</p>
+                        </div> 
+                      </div>                    
+                    </div>
+                    <div className={`${styles.recentTransactionItemRight}`}>
+                      <p className={`${styles.recentTransactionItemRightValue} ${styles.deposit}`}>+£95.00</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>           
+            </div>        
+            {/* End of : Recent Transaction */}
+
+            {/* Start of : Service Popularity */}
             <div className={`${styles.dashboardCard} ${styles.servicePopularity}`}>  
               <p className={styles.dashboardCardTitle}>Services Popularity</p>
               <div className={`${styles.dashboardCardContent}`}>
 
               </div>            
             </div>           
+            {/* End of : Service Popularity */}
+            
+            {/* Start of : Booking Activity */}
             <div className={`${styles.dashboardCard} ${styles.bookingActivity}`}>  
               <p className={styles.dashboardCardTitle}>Booking Activity</p>
               <div className={`${styles.dashboardCardContent}`}>
@@ -307,6 +418,7 @@ const Page = () => {
                 </div>
               </div>            
             </div>           
+            {/* End of : Booking Activity */}
           </div>
         </div>
         {/* End of : Booking Section Service Provider */}
