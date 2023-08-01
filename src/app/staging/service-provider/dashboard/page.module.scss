@@ -1,0 +1,355 @@
+.serviceProviderLayout{
+  @include flex(column, stretch, flex-start);
+  margin-left: toRem(81);
+  min-height: 100vh;
+}
+//sidebar section
+.sidebar{
+  &.sidebarServiceProvider{
+    position: fixed;
+    z-index: 1000;
+    top: 0;left: 0;
+    width: toRem(80);
+    height: 100vh;
+    padding: toRem(32) toRem(16); 
+    border-right: 1px solid $dark-20;
+    @include flex(column, center, space-between);
+    gap: toRem(32);
+    .sidebarLogo{
+      @include flex(column, center, center);
+      .sidebarLogoSrc{
+        width: toRem(32);
+        height: toRem(32);
+      }
+    }
+    .sidebarMenuGroups,
+    .sidebarMenuFooter{
+      @include flex(column, center, center);
+      gap: toRem(32);
+      .sidebarMenuItem{
+        @include flex(column, center, center);
+        position: relative;
+        padding: toRem(12);
+        width: toRem(48);
+        height: toRem(48);
+        border-radius: toRem(12);
+        .sidebarMenuItemLabel{
+          pointer-events: none;
+          opacity: 0;
+          visibility: hidden;
+          position: absolute;
+          padding: toRem(6) toRem(12);
+          border-radius: toRem(6);
+          top: toRem(0);bottom: toRem(0); right: toRem(0);
+          transform: translateX(calc( toRem(12) + 100% ));
+          margin: auto 0;    
+          background-color: $white;
+          box-shadow: 2px 10px 48px 0px rgba($black, 0.18);
+          z-index: 1;
+
+          width: max-content;
+          height: max-content;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-normal;
+          line-height: $line-height-157;
+          color: $dark;
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0;bottom: 0;
+            margin: auto 0;
+            left: toRem(-7);
+            border-top: toRem(8) solid transparent;
+            border-bottom: toRem(8) solid transparent;
+            border-right: toRem(8) solid $white; /* adjust color and size as needed */
+            width: toRem(8);
+            height: toRem(8);
+            z-index: 2;
+          }
+        }
+        .sidebarMenuItemSrc{
+          width: toRem(24);
+          height: toRem(24);
+          color: $dark-80;
+        }
+        &:hover{
+          background: $babyblue;
+          .sidebarMenuItemLabel{
+            opacity: 1;
+            visibility: visible;
+          }
+          .sidebarMenuItemSrc{
+            color: $white;
+          }
+        }
+        &.active{
+          background: $babyblue;
+          .sidebarMenuItemSrc{
+            color: $white;
+          }
+        }
+      }
+
+    }
+  }
+}
+//header section
+.header {
+  position: relative;
+  z-index: 100;
+  &.headerServiceProvider{
+    width: 100%;
+    .headerContainer{
+      width: 100%;
+      padding: toRem(16) toRem(40);
+      border-bottom: 1px solid $dark-20;
+      .headerRow{
+        @include flex(row, center, space-between);
+        .headerLeft{
+          @include flex(column, stretch, flex-start);
+          gap: toRem(6);
+        }
+        .headerRight{
+          @include flex(row, center, flex-end);
+          gap: toRem(24);
+          .headerRightGroup{
+            position: relative;
+            @include flex(row, center);
+            gap: toRem(8);
+            .headerRightItem{
+              position: relative;
+              @include flex(row, center, center);
+              gap: toRem(8);
+              width: toRem(48);
+              height: toRem(48);
+              .headerRightItemSrc{
+                width: toRem(24);
+                height: toRem(24);
+                color: $dark;
+              }
+              .notif{
+                display: block;
+                position: absolute;
+                top: toRem(0);right: toRem(0);
+                width: toRem(10);
+                height: toRem(10);
+                border-radius: 100%;
+                background: $red;
+                border: 1px solid $white;
+                &.chat{
+                  top: toRem(12);
+                  right: toRem(10);
+                }
+                &.bell{
+                  top: toRem(12);
+                  right: toRem(14);
+                }
+              }
+              &:hover{
+                .headerRightItemSrc{
+                  color: $babyblue;
+                }
+              }
+            }
+          }
+          .headerRightDivider{
+            width: 1px;
+            height: toRem(34);
+            background: $dark-20;
+          }
+          .headerRightWallet{
+            @include flex(row, center, center);
+            gap: toRem(8);
+            .headerRightWalletSrc{
+              width: toRem(32);
+              height: toRem(32);
+              color: $babyblue;
+            }
+            .headerRightWalletValue{
+              font-weight: $font-weight-semibold;
+              font-size: $font-size-xl;
+              line-height: $line-height-120;
+              color: $dark;
+            }
+          }
+          .headerRightProfile{
+            @include flex(row, center, center);
+            gap: toRem(8);
+            .headerRightProfileItem{
+              width: toRem(40);
+              height: toRem(40);
+              border-radius: 100%;
+              background: $babyblue-30;
+              border: 1px solid $dark-20;
+              .headerRightProfileItemSrc{
+                width: toRem(40);
+                height: toRem(40);
+                border-radius: 100%;
+                object-fit: cover;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+//booking section
+.main{
+  &.mainServiceProvider{
+    @include flex(column, stretch, flex-start);
+    height: 100%;
+    width: 100%;
+    flex-grow: 1;
+    padding: toRem(32) toRem(32);
+    background-color: $bg;
+    .mainWrapper{
+      @include flex(column, stretch, flex-start);
+      height: 100%;
+      flex-grow: 1;
+      overflow-y: hidden;
+      overflow-x: hidden;
+      &.dashboard{
+        display: grid;
+        grid-template-columns: repeat(2,1fr) 23.30882352941176%;
+        grid-row-gap: toRem(24);
+        grid-column-gap: toRem(32);
+        .dashboardCard{
+          @include flex(column, stretch, flex-start);
+          gap: toRem(16);
+          width: 100%;
+          flex-grow: 1;
+          height: 100%;
+          max-height: toRem(430);
+          overflow: hidden;
+          .dashboardCardTitle{
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-122;
+            color: $dark;
+          }
+          .dashboardCardContent{
+            @include flex(column, stretch, flex-start);
+            width: 100%;
+            flex-grow: 1;
+            height: max-content;
+            padding: toRem(24);
+            gap: toRem(24);
+            background-color: $white;
+            border-radius: toRem(12);
+            overflow: hidden;
+          }
+        }
+        .recentTransaction{
+          grid-column: 3/4;
+          grid-row: 1/3;
+          max-height: 100%;
+        }  
+        .bookingActivity{
+          .dashboardCardContent{
+            padding: toRem(0);
+          }
+          .bookingActivityGroups{
+            @include flex(column, stretch, flex-start);
+            width: 100%;
+            height: max-content;
+            padding: toRem(24);
+            gap: toRem(16);
+            overflow-y: scroll;
+            overflow-x: hidden;
+            .bookingActivityItem{
+              @include flex(row, flex-start, space-between);
+              gap: toRem(16);
+              padding: toRem(20);
+              border-radius: toRem(12);
+              border-left: toRem(5) solid transparent;
+              box-shadow: toRem(2) toRem(3) toRem(32) 0 rgba($dark-50, 0.2);
+              .bookingClientWrapper{
+                @include flex(column, flex-start, flex-start);
+                gap: toRem(8);
+                flex-grow: 1;
+                width: 100%;
+              }
+              .bookingClient{
+                @include flex(row, center, flex-start);
+                gap: toRem(8);
+                .bookingClientProfile{
+                  width: toRem(24);
+                  height: toRem(24);
+                  border-radius: toRem(8);
+                }
+                .bookingClientName{
+                  width: 100%;
+                  height: toRem(18);
+                  flex-grow: 1;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                  color: $dark;
+                  font-size: $font-size-base;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-120;
+                }
+              }
+              .bookingServices{
+                @include flex(row, center, flex-start);
+                gap: toRem(8);
+                .bookingServicesName{
+                  text-transform: capitalize;
+                }
+                .bookingServicesName,
+                .bookingServicesDuration{
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                  color: $dark-50;
+                }
+                .divider{
+                  width: toRem(4);
+                  height: toRem(4);
+                  background: $dark-50;
+                  border-radius: 100%;
+                }
+              }
+              .bookingClientStatus{
+                .bookingClientStatusLabel{
+                  padding: toRem(4) toRem(8);
+                  border-radius: toRem(64);
+                  color: $white;
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-129;
+                  color: $white;
+                  &.confrimed{
+                    background-color: $babyblue;
+                  }
+                  &.cancelled{
+                    background-color: $red;
+                  }
+                }
+              }
+              &.babyblue{
+                border-color: $babyblue;
+              }
+              &.orange{
+                border-color: $orange;
+              }
+              &.green{
+                border-color: $aquamarine;
+              }
+              &.red{
+                border-color: $red;
+              }
+              &.blue{
+                border-color: $blue;
+              }
+              &.dark{
+                border-color: $dark;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

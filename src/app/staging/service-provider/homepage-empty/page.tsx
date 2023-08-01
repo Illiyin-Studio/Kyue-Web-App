@@ -184,7 +184,7 @@ const Page = () => {
             </Link>
             <Link href="#" className={styles.sidebarMenuItem}>
               <IconActivity className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconActivity}`} />  
-              <span className={styles.sidebarMenuItemLabel}>Activity</span>
+              <span className={styles.sidebarMenuItemLabel}>Dashboard Analytics</span>
             </Link>
             <Link href="#" className={styles.sidebarMenuItem}>
               <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />  

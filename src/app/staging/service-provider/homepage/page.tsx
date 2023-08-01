@@ -197,7 +197,7 @@ const Page = () => {
             </Link>
             <Link href="#" className={styles.sidebarMenuItem}>
               <IconActivity className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconActivity}`} />  
-              <span className={styles.sidebarMenuItemLabel}>Activity</span>
+              <span className={styles.sidebarMenuItemLabel}>Dashboard Analytics</span>
             </Link>
             <Link href="#" className={styles.sidebarMenuItem}>
               <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />  
@@ -606,7 +606,7 @@ const Page = () => {
                     <div className={`${styles.bookingClientWrapper}`}>
                       <div className={`${styles.bookingClient}`}>
                         <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
-                        <p className={`${styles.bookingClientName}`}>Angelia</p>
+                        <p className={`${styles.bookingClientName}`}>Amelia</p>
                       </div>
                       <div className={`${styles.bookingServices}`}>
                         <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
@@ -654,7 +654,7 @@ const Page = () => {
                     <div className={`${styles.bookingClientWrapper}`}>
                       <div className={`${styles.bookingClient}`}>
                         <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
-                        <p className={`${styles.bookingClientName}`}>Angelia</p>
+                        <p className={`${styles.bookingClientName}`}>Amelia</p>
                       </div>
                       <div className={`${styles.bookingServices}`}>
                         <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
@@ -686,7 +686,7 @@ const Page = () => {
                     <div className={`${styles.bookingClientWrapper}`}>
                       <div className={`${styles.bookingClient}`}>
                         <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
-                        <p className={`${styles.bookingClientName}`}>Angelia</p>
+                        <p className={`${styles.bookingClientName}`}>Amelia</p>
                       </div>
                       <div className={`${styles.bookingServices}`}>
                         <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
