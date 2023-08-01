@@ -436,7 +436,7 @@ const Page = () => {
                     </div>
                   </div>
                 </div>
-                <p className={styles.rightMainContentBottomItemInfoIncrease}>-£45.00</p>
+                <p className={styles.rightMainContentBottomItemInfoIncrease}>+£95.00</p>
               </div>
               <div className={styles.rightMainContentBottomItem}>
                 <div className={styles.rightMainContentBottomItemDesc}>
@@ -452,7 +452,7 @@ const Page = () => {
                     </div>
                   </div>
                 </div>
-                <p className={styles.rightMainContentBottomItemInfoIncrease}>-£45.00</p>
+                <p className={styles.rightMainContentBottomItemInfoIncrease}>+£95.00</p>
               </div>
               <div className={styles.rightMainContentBottomSeparator}></div>
               <div className={styles.rightMainContentBottomItem}>
@@ -485,7 +485,7 @@ const Page = () => {
                     </div>
                   </div>
                 </div>
-                <p className={styles.rightMainContentBottomItemInfoIncrease}>-£45.00</p>
+                <p className={styles.rightMainContentBottomItemInfoIncrease}>+£95.00</p>
               </div>
               <div className={styles.rightMainContentBottomItem}>
                 <div className={styles.rightMainContentBottomItemDesc}>
@@ -501,7 +501,7 @@ const Page = () => {
                     </div>
                   </div>
                 </div>
-                <p className={styles.rightMainContentBottomItemInfoIncrease}>-£45.00</p>
+                <p className={styles.rightMainContentBottomItemInfoIncrease}>+£95.00</p>
               </div>
             </div>
           </div>

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import InnerLayout from '../../components/layout'
-import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal } from 'react-bootstrap'
+import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal, Dropdown, DropdownButton } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 
@@ -10,6 +10,178 @@ import Link from 'next/link'
 import { DateRange, DateRangeProps } from 'react-date-range';
 import 'react-date-range/dist/styles.css'; // main style file
 import 'react-date-range/dist/theme/default.css'; // theme css file
+
+// Chart Js
+import {
+  Chart as ChartJS,
+  ArcElement,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js';
+
+import { Line, Bar, Doughnut } from 'react-chartjs-2';
+
+ChartJS.register(
+  CategoryScale,
+  ArcElement,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
+
+const labels = ['1 Apr', '2 Apr', '3 Apr', '4 Apr', '5 Apr', '6 Apr', '7 Apr'];
+
+const optionsCashflowAnalytics = {
+  maintainAspectRatio: false,
+  responsive: true,
+  locale: 'en',
+  scales: {
+    x: {
+      ticks: {
+        fontFamily: "Outfit",
+        color: '#959EAE',
+      },
+      grid: { display: false }
+    },
+    y: {
+      ticks: {
+        fontFamily: "Outfit",
+        color: '#959EAE',
+        stepSize: 200,
+        maxTicksLimit: 6,
+        callback: function (value: any, index: any, values: any) {
+          return '€' + value;
+        }
+      },
+      beginAtZero: true,
+      grid: { display: false }
+    }
+  },
+
+  plugins: {
+    legend: {
+      display: false,
+    },
+    title: {
+      display: false,
+      text: 'Chart.js Line Chart',
+    },
+    customCanvasBackgroundColor: {
+      color: 'lightGreen',
+    }
+  },
+};
+
+const optionsAppointmentAnalytics = {
+  maintainAspectRatio: false,
+  responsive: true,
+  scales: {
+    x: {
+      grid: { display: false }
+    },
+    y: {
+      grid: { display: false }
+    }
+  },
+  plugins: {
+    legend: {
+      display: false,
+    },
+    title: {
+      display: false,
+      text: 'Chart.js Bar Chart',
+    },
+  },
+};
+
+const optionsServicePopularity = {
+  maintainAspectRatio: false,
+  responsive: true,
+  scale: {},
+  plugins: {
+    legend: {
+      display: false,
+    },
+  },
+};
+
+const dataCashflowAnalytics = {
+  labels,
+  datasets: [
+    {
+      label: 'Apple Pay',
+      data: [500, 600, 400, 550, 400, 650, 800],
+      borderColor: '#66C1EE',
+      pointRadius: 0,
+      borderWidth: 1.5,
+    },
+    {
+      label: 'Google Pay',
+      data: [600, 80, 400, 300, 100, 800, 500],
+      borderColor: '#6F7DF5',
+      pointRadius: 0,
+      borderWidth: 1.5,
+    },
+    {
+      label: 'Credit Card',
+      data: [600, 400, 400, 200, 100, 150, 400],
+      borderColor: '#FD964B',
+      pointRadius: 0,
+      borderWidth: 1.5,
+    },
+    {
+      label: 'Cash',
+      data: [50, 200, 150, 150, 800, 500, 100],
+      borderColor: '#2DC19D',
+      pointRadius: 0,
+      borderWidth: 1.5,
+    },
+  ],
+};
+
+const dataAppointmentAnalytics = {
+  labels,
+  datasets: [
+    {
+      label: 'Total Appointments',
+      data: [41, 25, 54, 28, 37, 28, 16],
+      backgroundColor: '#66C1EE',
+    },
+  ],
+};
+
+const dataServicePopularity = {
+  labels: ['Wax', 'Hair Cut', 'Spa', 'Beauty'],
+  datasets: [
+    {
+      label: 'Total Appointments',
+      data: [30, 35, 12, 23],
+      backgroundColor: [
+        '#66C1EE',
+        '#6F7DF5',
+        '#FD964B',
+        '#2DC19D',
+      ],
+      borderColor: [
+        '#66C1EE',
+        '#6F7DF5',
+        '#FD964B',
+        '#2DC19D',
+      ],
+      borderWidth: 1,
+    },
+  ],
+};
 
 import styles from './page.module.scss'
 import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
@@ -126,15 +298,86 @@ const Page = () => {
           <div className={`${styles.mainWrapper} ${styles.dashboard}`}>  
             <div className={`${styles.dashboardCard} ${styles.cashflowAnalytics}`}>  
               <p className={styles.dashboardCardTitle}>Cashflow Analytics</p>
-              <div className={`${styles.dashboardCardContent}`}>
-
+              <div className={`${styles.dashboardCardContent} ${styles.cashflowAnalyticsWrapper}`}>
+                <div className={styles.cashflowAnalyticsWallet}>
+                  <div className={styles.cashflowAnalyticsEarned}>
+                    <p>Total Earned : </p>
+                    <p className={styles.cashflowAnalyticsEarnedValue}>£7,812</p>
+                  </div>
+                  <button className={`btn btn-lg btn-babyblue-20 ${styles.cashflowAnalyticsButton}`}>View Wallet</button>
+                </div>
+                <div className={styles.cashflowAnalyticsChart}>
+                  <div className={styles.cashflowAnalyticsChartHeader}>
+                    <div className={styles.cashflowAnalyticsChartDropwdown}>
+                      <p>Period</p>
+                      <DropdownButton id="dropdown-basic-button" className={styles.cashflowAnalyticsChartToggle} title="This Month">
+                        <Dropdown.Item value="a" href="#">Action</Dropdown.Item>
+                        <Dropdown.Item href="#">Another action</Dropdown.Item>
+                        <Dropdown.Item href="#">Something else</Dropdown.Item>
+                      </DropdownButton>
+                    </div>
+                    <div className={styles.cashflowAnalyticsChartDropwdown}>
+                      <p>Payment Type</p>
+                      <DropdownButton id="dropdown-basic-button" className={styles.cashflowAnalyticsChartToggle} title="All">
+                        <Dropdown.Item href="#">Action</Dropdown.Item>
+                        <Dropdown.Item href="#">Another action</Dropdown.Item>
+                        <Dropdown.Item href="#">Something else</Dropdown.Item>
+                      </DropdownButton>
+                    </div>
+                  </div>
+                  <Line options={optionsCashflowAnalytics} data={dataCashflowAnalytics} height={212} className={styles.cashflowAnalyticsChartContent} />
+                  <div className={styles.cashflowAnalyticsChartType}>
+                    <div className={styles.cashflowAnalyticsChartItem1}>
+                      <div className={styles.cashflowAnalyticsChartItemRounded1}></div>
+                      <p className={styles.cashflowAnalyticsChartItem1}>Apple Pay</p>
+                    </div>
+                    <div className={styles.cashflowAnalyticsChartItem2}>
+                      <div className={styles.cashflowAnalyticsChartItemRounded2}></div>
+                      <p className={styles.cashflowAnalyticsChartItem2}>Google Pay</p>
+                    </div>
+                    <div className={styles.cashflowAnalyticsChartItem3}>
+                      <div className={styles.cashflowAnalyticsChartItemRounded3}></div>
+                      <p className={styles.cashflowAnalyticsChartItem3}>Credit Card</p>
+                    </div>
+                    <div className={styles.cashflowAnalyticsChartItem4}>
+                      <div className={styles.cashflowAnalyticsChartItemRounded4}></div>
+                      <p className={styles.cashflowAnalyticsChartItem4}>Cash</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>           
             <div className={`${styles.dashboardCard} ${styles.appointmentAnalytics}`}>  
               <p className={styles.dashboardCardTitle}>Appointment Analytics</p>
-              <div className={`${styles.dashboardCardContent}`}>
-
-              </div>            
+              <div className={`${styles.dashboardCardContent} ${styles.appointmentAnalyticsWrapper}`}>
+                <div className={styles.appointmentAnalyticsWallet}>
+                  <div className={styles.appointmentAnalyticsEarned}>
+                    <p>Total Appointments : </p>
+                    <p className={styles.appointmentAnalyticsEarnedValue}>54</p>
+                  </div>
+                </div>
+                <div className={styles.appointmentAnalyticsChart}>
+                  <div className={styles.appointmentAnalyticsChartHeader}>
+                    <div className={styles.appointmentAnalyticsChartDropwdown}>
+                      <p>Period</p>
+                      <DropdownButton id="dropdown-basic-button" className={styles.appointmentAnalyticsChartToggle} title="This Month">
+                        <Dropdown.Item value="a" href="#">Action</Dropdown.Item>
+                        <Dropdown.Item href="#">Another action</Dropdown.Item>
+                        <Dropdown.Item href="#">Something else</Dropdown.Item>
+                      </DropdownButton>
+                    </div>
+                    <div className={styles.appointmentAnalyticsChartDropwdown}>
+                      <p>Payment Type</p>
+                      <DropdownButton id="dropdown-basic-button" className={styles.appointmentAnalyticsChartToggle} title="All">
+                        <Dropdown.Item href="#">Action</Dropdown.Item>
+                        <Dropdown.Item href="#">Another action</Dropdown.Item>
+                        <Dropdown.Item href="#">Something else</Dropdown.Item>
+                      </DropdownButton>
+                    </div>
+                  </div>
+                  <Bar options={optionsAppointmentAnalytics} data={dataAppointmentAnalytics} height={212} className={styles.appointmentAnalyticsChartContent} />
+                </div>
+              </div>
             </div>        
             {/* Start of : Recent Transaction */}   
             <div className={`${styles.dashboardCard} ${styles.recentTransaction}`}>  
@@ -261,7 +504,27 @@ const Page = () => {
             <div className={`${styles.dashboardCard} ${styles.servicePopularity}`}>  
               <p className={styles.dashboardCardTitle}>Services Popularity</p>
               <div className={`${styles.dashboardCardContent}`}>
-
+                <div className={styles.servicePopularityChart}>
+                  <div className={styles.servicePopularityChartHeader}>
+                    <div className={styles.servicePopularityChartDropwdown}>
+                      <p>Period</p>
+                      <DropdownButton id="dropdown-basic-button" className={styles.servicePopularityChartToggle} title="This Month">
+                        <Dropdown.Item value="a" href="#">Action</Dropdown.Item>
+                        <Dropdown.Item href="#">Another action</Dropdown.Item>
+                        <Dropdown.Item href="#">Something else</Dropdown.Item>
+                      </DropdownButton>
+                    </div>
+                    <div className={styles.servicePopularityChartDropwdown}>
+                      <p>Payment Type</p>
+                      <DropdownButton id="dropdown-basic-button" className={styles.servicePopularityChartToggle} title="All">
+                        <Dropdown.Item href="#">Action</Dropdown.Item>
+                        <Dropdown.Item href="#">Another action</Dropdown.Item>
+                        <Dropdown.Item href="#">Something else</Dropdown.Item>
+                      </DropdownButton>
+                    </div>
+                  </div>
+                  <Doughnut data={dataServicePopularity} options={optionsServicePopularity} height={190} className={styles.servicePopularityChartContent} />
+                </div>
               </div>            
             </div>           
             {/* End of : Service Popularity */}
