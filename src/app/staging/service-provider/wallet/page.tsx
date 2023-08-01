@@ -129,7 +129,8 @@ import IconScissors from '@/assets/images/icons/IconScissors.svg'
 import IconUsers from '@/assets/images/icons/IconUsers.svg'
 import IconUsersThree from '@/assets/images/icons/IconUsersThree.svg'
 import IconGear from '@/assets/images/icons/IconGear.svg'
-import IconCreditCard from '@/assets/images/icons/icon-dollar-2.svg'
+import IconDollar from '@/assets/images/icons/icon-dollar-2.svg'
+import IconCreditCard from '@/assets/images/icons/icon-credit-card-outline.svg'
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import ArrowUpRight from '@/assets/images/icons/ArrowUpRight.svg'
 
@@ -408,7 +409,7 @@ const Page = () => {
               <div className={styles.rightMainContentBottomItem}>
                 <div className={styles.rightMainContentBottomItemDesc}>
                   <div className={styles.rightMainContentBottomItemIcon}>
-                    <IconCreditCard />
+                    <IconDollar />
                   </div>
                   <div className={styles.rightMainContentBottomItemInfo}>
                     <p className={styles.rightMainContentBottomItemInfoMinus}>Card Withdrawal</p>
@@ -457,7 +458,7 @@ const Page = () => {
               <div className={styles.rightMainContentBottomItem}>
                 <div className={styles.rightMainContentBottomItemDesc}>
                   <div className={styles.rightMainContentBottomItemIcon}>
-                    <IconCreditCard />
+                    <IconDollar />
                   </div>
                   <div className={styles.rightMainContentBottomItemInfo}>
                     <p className={styles.rightMainContentBottomItemInfoMinus}>Card Withdrawal</p>
@@ -518,172 +519,84 @@ const Page = () => {
         filterEmployee={filterEmployee} setFilterEmployee={setFilterEmployee} >
         <div className={`${styles.modalWrapper} ${styles.modalFilterWrapper}`}>
           <div className={styles.modalHeader}>
-            <h4>Filter</h4>
+            <h4>Choose withdrawal method</h4>
             <button className={styles.modalClose} onClick={() => { handleModalFilterClose() }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentFilter}`}>
-              <div className={`${styles.filterGroups}`}>
-                <div className={`${styles.filterItems}`}>
-                  <div className={`${styles.filterItemsHeader}`}>
-                    <p className={styles.filterItemsHeaderTitle}>Service</p>
-                    <Link href="#" className={styles.filterItemsHeaderLink} onClick={(e) => { e.preventDefault(); handleModalFilterClose(); handleModalFilterServicesShow(); }}>View All</Link>
+              <div className={`${styles.cardGroups}`}>
+                <div className={`${styles.cardItems}`}>
+                  <div className={`${styles.cardItemsIconWrap}`}>
+                    <IconCreditCard className={`svgr-icon ${styles.cardItemsIcon} ${styles.IconXMark}`} />
                   </div>
-                  <div className={`${styles.filterItemsContent} ${styles.filterServices}`}>
-                    <div className={`${styles.filterServicesItems}`}>
-                      <input type="checkbox" name="filterServicesInput" id="ServiceHairCut" value="HairCut" className={styles.filterServicesInput} checked={filterServices.HairCut} onChange={(e) => setFilterServices({ ...filterServices, HairCut: e.target.checked })} /><label htmlFor="ServiceHairCut" className={styles.filterServicesLabel}>Hair Cut</label>
+                  <div className={`${styles.cardItemsDesc}`}>
+                    <p className={`${styles.cardItemsDescHeader}`}>Debit card or Bank Account</p>
+                    <div className={`${styles.cardItemsDescWrap}`}>
+                      <ul>
+                        <li className={`${styles.cardItemsDescValue}`}>You'll be redirected to the Stripe website</li>
+                      </ul>
+                      <ul>
+                        <li className={`${styles.cardItemsDescValue}`}>Up to 5-7 business days to receive funds</li>
+                      </ul>
                     </div>
-                    <div className={`${styles.filterServicesItems}`}>
-                      <input type="checkbox" name="filterServicesInput" id="ServiceWaxing" value="Waxing" className={styles.filterServicesInput} checked={filterServices.Waxing} onChange={(e) => setFilterServices({ ...filterServices, Waxing: e.target.checked })} /><label htmlFor="ServiceWaxing" className={styles.filterServicesLabel}>Waxing</label>
-                    </div>
-                    <div className={`${styles.filterServicesItems}`}>
-                      <input type="checkbox" name="filterServicesInput" id="ServiceNails" value="Nails" className={styles.filterServicesInput} checked={filterServices.Nails} onChange={(e) => setFilterServices({ ...filterServices, Nails: e.target.checked })} /><label htmlFor="ServiceNails" className={styles.filterServicesLabel}>Nails</label>
-                    </div>
-                    <div className={`${styles.filterServicesItems}`}>
-                      <input type="checkbox" name="filterServicesInput" id="ServiceBeauty" value="Beauty" className={styles.filterServicesInput} checked={filterServices.Beauty} onChange={(e) => setFilterServices({ ...filterServices, Beauty: e.target.checked })} /><label htmlFor="ServiceBeauty" className={styles.filterServicesLabel}>Beauty</label>
-                    </div>
-                    <div className={`${styles.filterServicesItems}`}>
-                      <input type="checkbox" name="filterServicesInput" id="ServiceBarbershop" value="Barbershop" className={styles.filterServicesInput} checked={filterServices.Barbershop} onChange={(e) => setFilterServices({ ...filterServices, Barbershop: e.target.checked })} /><label htmlFor="ServiceBarbershop" className={styles.filterServicesLabel}>Barbershop</label>
-                    </div>
-                    <div className={`${styles.filterServicesItems}`}>
-                      <input type="checkbox" name="filterServicesInput" id="ServiceEyebrows" value="Eyebrows" className={styles.filterServicesInput} checked={filterServices.Eyebrows} onChange={(e) => setFilterServices({ ...filterServices, Eyebrows: e.target.checked })} /><label htmlFor="ServiceEyebrows" className={styles.filterServicesLabel}>Eyebrows</label>
-                    </div>
-                    <div className={`${styles.filterServicesItems}`}>
-                      <input type="checkbox" name="filterServicesInput" id="ServiceMassage" value="Massage" className={styles.filterServicesInput} checked={filterServices.Massage} onChange={(e) => setFilterServices({ ...filterServices, Massage: e.target.checked })} /><label htmlFor="ServiceMassage" className={styles.filterServicesLabel}>Massage</label>
-                    </div>
+
                   </div>
                 </div>
+                <div className={styles.modalSelectPaymentItem}>
+                  <input type="radio" id="ApplePay" name="selectPayment" value="ApplePay" />
+                  <label className={styles.modalSelectPaymentItemLabel} htmlFor="ApplePay">
+                    <div className={styles.modalSelectPaymentItemRadio}>
+                    </div>
+                  </label>
+                </div>
               </div>
-              <Button href="#" variant="dark" onClick={() => { handleModalFilterClose(); handleModalFilterServicesShow(); }} className={`${styles.rescheduleSubmit}`}>Apply</Button>
+              <Button href="#" variant="dark" onClick={() => { handleModalFilterClose(); handleModalFilterServicesShow(); }} className={`${styles.rescheduleSubmit}`}>Process to Confirmation</Button>
             </div>
           </div>
         </div>
       </Modal>
       {/* End Of : Modal Filter  */}
 
-      {/* Start Of : Modal Filter Services */}
+      {/* Start Of : Modal Filter Confirmation  */}
       <Modal show={ModalFilterServices} onHide={handleModalFilterServicesClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.modalFilterServices}`}
-        contentClassName={`${styles.modalFilterServicesContainer}`}
-        filterServices={filterServices} setFilterServices={setFilterServices} >
-        <div className={`${styles.modalWrapper} ${styles.modalFilterServicesWrapper}`}>
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalFilter}`}
+        contentClassName={`${styles.modalFilterContainer}`}
+        filterServices={filterServices} setFilterServices={setFilterServices}
+        filterEmployee={filterEmployee} setFilterEmployee={setFilterEmployee} >
+        <div className={`${styles.modalWrapper} ${styles.modalFilterWrapper}`}>
           <div className={styles.modalHeader}>
-            <div className={styles.modalHeaderTitle}>
-              {/* <ArrowLeft className={`svgr-icon ${styles.modalHeaderTitleBack} ${styles.ArrowLeft}`} onClick={() => { handleModalFilterServicesClose(); handleModalFilterShow(); }} /> */}
-              <h4>Service</h4>
-            </div>
-            <button className={styles.modalClose} onClick={() => { handleModalFilterServicesClose() }}>
+            <h4>Choose withdrawal method</h4>
+            <button className={styles.modalClose} onClick={() => { handleModalFilterServicesClose(); }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
-            <div className={`${styles.modalContentFilterServices}`}>
-              <div className={`${styles.filterServicesGroups}`}>
-                <div className={`${styles.filterServicesItems}`}>
-                  <input type="checkbox" name="filterServicesInput" id="ServiceHairCut" value="HairCut" className={styles.filterServicesInput} checked={filterServices.HairCut} onChange={(e) => setFilterServices({ ...filterServices, HairCut: e.target.checked })} />
-                  <label htmlFor="ServiceHairCut" className={styles.filterServicesLabel}>
-                    <span className={styles.filterEmployeeLabelBox}>
-                      {/* <IconHaircut className={`svgr-icon ${styles.filterEmployeeLabelIcon} ${styles.IconHaircut}`} /> */}
-                      Hair Cut
-                    </span>
-                    <span className={styles.checkBox}>
-                      {/* <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} /> */}
-                    </span>
-                  </label>
+            <div className={`${styles.modalContentFilter}`}>
+              <div className={`${styles.cardWithdraw}`}>
+                <div className={`${styles.cardConfirm}`}>
+                  <div className={`${styles.cardConfirmIconWrap}`}>
+                    <IconCreditCard className={`svgr-icon ${styles.cardConfirmIcon} ${styles.IconXMark}`} />
+                  </div>
+                  <div className={`${styles.cardConfirmDesc}`}>
+                    <p className={`${styles.cardConfirmDescHeader}`}>Debit card or Bank Account</p>
+                    <p className={`${styles.cardConfirmDescDate}`}>1234 **** **** ****</p>
+                  </div>
                 </div>
-                <div className={`${styles.filterServicesItems}`}>
-                  <input type="checkbox" name="filterServicesInput" id="ServiceWaxing" value="Waxing" className={styles.filterServicesInput} checked={filterServices.Waxing} onChange={(e) => setFilterServices({ ...filterServices, Waxing: e.target.checked })} />
-                  <label htmlFor="ServiceWaxing" className={styles.filterServicesLabel}>
-                    <span className={styles.filterEmployeeLabelBox}>
-                      {/* <IconWaxing className={`svgr-icon ${styles.filterEmployeeLabelIcon} ${styles.IconWaxing}`} /> */}
-                      Waxing
-                    </span>
-                    <span className={styles.checkBox}>
-                      {/* <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} /> */}
-                    </span>
-                  </label>
-                </div>
-                <div className={`${styles.filterServicesItems}`}>
-                  <input type="checkbox" name="filterServicesInput" id="ServiceNails" value="Nails" className={styles.filterServicesInput} checked={filterServices.Nails} onChange={(e) => setFilterServices({ ...filterServices, Nails: e.target.checked })} />
-                  <label htmlFor="ServiceNails" className={styles.filterServicesLabel}>
-                    <span className={styles.filterEmployeeLabelBox}>
-                      {/* <IconNails className={`svgr-icon ${styles.filterEmployeeLabelIcon} ${styles.IconNails}`} /> */}
-                      Nails
-                    </span>
-                    <span className={styles.checkBox}>
-                      {/* <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} /> */}
-                    </span>
-                  </label>
-                </div>
-                <div className={`${styles.filterServicesItems}`}>
-                  <input type="checkbox" name="filterServicesInput" id="ServiceBeauty" value="Beauty" className={styles.filterServicesInput} checked={filterServices.Beauty} onChange={(e) => setFilterServices({ ...filterServices, Beauty: e.target.checked })} />
-                  <label htmlFor="ServiceBeauty" className={styles.filterServicesLabel}>
-                    <span className={styles.filterEmployeeLabelBox}>
-                      {/* <IconBeauty className={`svgr-icon ${styles.filterEmployeeLabelIcon} ${styles.IconBeauty}`} /> */}
-                      Beauty
-                    </span>
-                    <span className={styles.checkBox}>
-                      {/* <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} /> */}
-                    </span>
-                  </label>
-                </div>
-                <div className={`${styles.filterServicesItems}`}>
-                  <input type="checkbox" name="filterServicesInput" id="ServiceBarbershop" value="Barbershop" className={styles.filterServicesInput} checked={filterServices.Barbershop} onChange={(e) => setFilterServices({ ...filterServices, Barbershop: e.target.checked })} />
-                  <label htmlFor="ServiceBarbershop" className={styles.filterServicesLabel}>
-                    <span className={styles.filterEmployeeLabelBox}>
-                      {/* <IconBarbershop className={`svgr-icon ${styles.filterEmployeeLabelIcon} ${styles.IconBarbershop}`} /> */}
-                      Barbershop
-                    </span>
-                    <span className={styles.checkBox}>
-                      {/* <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} /> */}
-                    </span>
-                  </label>
-                </div>
-                <div className={`${styles.filterServicesItems}`}>
-                  <input type="checkbox" name="filterServicesInput" id="ServiceEyebrows" value="Eyebrows" className={styles.filterServicesInput} checked={filterServices.Eyebrows} onChange={(e) => setFilterServices({ ...filterServices, Eyebrows: e.target.checked })} />
-                  <label htmlFor="ServiceEyebrows" className={styles.filterServicesLabel}>
-                    <span className={styles.filterEmployeeLabelBox}>
-                      {/* <IconEyebrows className={`svgr-icon ${styles.filterEmployeeLabelIcon} ${styles.IconEyebrows}`} /> */}
-                      Eyebrows
-                    </span>
-                    <span className={styles.checkBox}>
-                      {/* <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} /> */}
-                    </span>
-                  </label>
-                </div>
-                <div className={`${styles.filterServicesItems}`}>
-                  <input type="checkbox" name="filterServicesInput" id="ServiceMassage" value="Massage" className={styles.filterServicesInput} checked={filterServices.Massage} onChange={(e) => setFilterServices({ ...filterServices, Massage: e.target.checked })} />
-                  <label htmlFor="ServiceMassage" className={styles.filterServicesLabel}>
-                    <span className={styles.filterEmployeeLabelBox}>
-                      {/* <IconMassage className={`svgr-icon ${styles.filterEmployeeLabelIcon} ${styles.IconMassage}`} /> */}
-                      Massage
-                    </span>
-                    <span className={styles.checkBox}>
-                      {/* <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} /> */}
-                    </span>
-                  </label>
-                </div>
-                <div className={`${styles.filterServicesItems}`}>
-                  <input type="checkbox" name="filterServicesInput" id="ServiceGym" value="Gym" className={styles.filterServicesInput} checked={filterServices.Gym} onChange={(e) => setFilterServices({ ...filterServices, Gym: e.target.checked })} />
-                  <label htmlFor="ServiceGym" className={styles.filterServicesLabel}>
-                    <span className={styles.filterEmployeeLabelBox}>
-                      {/* <IconGym className={`svgr-icon ${styles.filterEmployeeLabelIcon} ${styles.IconGym}`} /> */}
-                      Gym
-                    </span>
-                    <span className={styles.checkBox}>
-                      {/* <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} /> */}
-                    </span>
-                  </label>
+                <div className={`${styles.cardWithdrawSeparator}`}></div>
+                <div className={`${styles.cardConfirmBottom}`}>
+                  <p className={`${styles.cardConfirmBottomDesc}`}>Total</p>
+                  <p className={`${styles.cardConfirmBottomPrice}`}>£45.00</p>
                 </div>
               </div>
-              <Button href="#" variant="dark" onClick={() => { handleModalFilterServicesClose(); }} className={`${styles.rescheduleSubmit}`}>Apply</Button>
+              <Button href="#" variant="dark" onClick={() => { handleModalFilterServicesClose(); }} className={`${styles.rescheduleSubmit}`}>Withdraw Balance</Button>
             </div>
           </div>
         </div>
       </Modal>
-      {/* End Of : Modal Filter Services */}
+      {/* End Of : Modal Filter Confirmation */}
+
     </InnerLayout>
   )
 }
