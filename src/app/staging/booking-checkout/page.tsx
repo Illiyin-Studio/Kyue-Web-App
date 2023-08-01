@@ -29,8 +29,8 @@ const Page = () => {
   function goBack() {
     window.history.back();
   }
-  
-  
+
+
   //for modal pop up payment method
   const [ModalPaymentMethod, setModalPaymentMethod] = useState(false);
   const handleModalPaymentMethodClose = () => setModalPaymentMethod(false);
@@ -44,8 +44,8 @@ const Page = () => {
   //for modal pop up success
   const [ModalSuccess, setModalSuccess] = useState(false);
   const handleModalSuccessClose = () => setModalSuccess(false);
-  const handleModalSuccessShow = () => setModalSuccess(true);  
-  
+  const handleModalSuccessShow = () => setModalSuccess(true);
+
   return (
     <InnerLayout isAdmin={true} isServiceProvider={false} isLoggedIn={false} hideFooter={true}>
       {/* -- Start Of : Section Main  -- */}
@@ -57,7 +57,7 @@ const Page = () => {
               <div className={styles.booking}>
                 <div className={styles.bookingHeader}>
                   <div onClick={goBack} className={styles.bookingHeaderBack}>
-                    <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />  
+                    <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />
                   </div>
                   <h2>Confirm Booking</h2>
                 </div>
@@ -67,12 +67,12 @@ const Page = () => {
                       <div className={styles.checkoutHeader}>
                         <p className={styles.checkoutHeaderTitle}>Today, 18 Jan 2023 at 10:00</p>
                         <Link href="#">
-                          <IconNotePencil className={`svgr-icon ${styles.IconNotePencil}`} />  
+                          <IconNotePencil className={`svgr-icon ${styles.IconNotePencil}`} />
                         </Link>
                       </div>
                       <div className={styles.checkoutContent}>
                         <div className={styles.checkoutContentPlace}>
-                          <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc}/>
+                          <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
                           <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
                         </div>
                         <div className={styles.checkoutContentStaffDuration}>
@@ -103,7 +103,7 @@ const Page = () => {
                       <div className={styles.checkoutDivider}>
                       </div>
                       <form action="#" className={styles.checkoutDiscount}>
-                        <IconDiscount className={`svgr-icon ${styles.IconDiscount}`} />  
+                        <IconDiscount className={`svgr-icon ${styles.IconDiscount}`} />
                         <input className={styles.checkoutDiscountText} type="text" name="place" id="place" placeholder='Discount Code' autoComplete="off" />
                         <Button variant="dark" className={`${styles.checkoutDiscountButton}`}>Apply</Button>
                       </form>
@@ -122,7 +122,7 @@ const Page = () => {
                         </div>
                       </div>
                     </div>
-                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) =>{e.preventDefault(); handleModalPaymentMethodShow();}}>
+                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodShow(); }}>
                       <div className={styles.paymentMethodHeader}>
                         <p className={styles.paymentMethodHeaderTitle}>Payment Method</p>
                         <IconArrowRight className={`svgr-icon ${styles.IconArrowRight}`} />
@@ -136,7 +136,7 @@ const Page = () => {
                           <p className={styles.paymentMethodContentDetailValue}>johndoe@icloud.com</p>
                         </div>
                       </div>
-                    </Link>                    
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -152,9 +152,9 @@ const Page = () => {
                 <div className={styles.tosCheckbox}>
                   <input type="checkbox" name="tos" id="tos" />
                   <label htmlFor="tos">I agree to the <Link href="#" className={styles.tosLink}>Terms of Service</Link> and <Link href="#" className={styles.tosLink}>Cancelation Policy</Link>
-                  <div className={styles.checkboxLabelIcon}>
-                    <IconCheck className={`svgr-icon ${styles.IconCheck}`} />  
-                  </div>
+                    <div className={styles.checkboxLabelIcon}>
+                      <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
+                    </div>
                   </label>
                 </div>
               </div>
@@ -167,7 +167,7 @@ const Page = () => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                  <Button variant="dark" className={`${styles.bookingConfrimButton}`} onClick={(e) =>{e.preventDefault(); handleModalSuccessShow();}}>Process to confirmation</Button>
+                <Button variant="dark" className={`${styles.bookingConfrimButton}`} onClick={(e) => { e.preventDefault(); handleModalSuccessShow(); }}>Process to confirmation</Button>
               </Col>
             </Row>
           </Container>
@@ -176,14 +176,14 @@ const Page = () => {
       </section>
       {/* -- End Of : Section Main  -- */}
 
-      {/* Start Of : Modal Payment Method  */}      
-      <Modal show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true} 
+      {/* Start Of : Modal Payment Method  */}
+      <Modal show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalPaymentMethod}`}
         contentClassName={`${styles.ModalPaymentMethodContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalPaymentMethodWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Payment Method</h4>
-            <button className={styles.modalClose} onClick={() =>{handleModalPaymentMethodClose()}}>
+            <button className={styles.modalClose} onClick={() => { handleModalPaymentMethodClose() }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
@@ -214,7 +214,7 @@ const Page = () => {
                 <p className={styles.modalContentPaymentMethodItemTitle}>Select Payment</p>
                 <div className={styles.modalSelectPaymentGroups}>
                   <div className={styles.modalSelectPaymentItem}>
-                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`}  onClick={(e) =>{e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow();}}>
+                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow(); }}>
                       <div className={styles.modalSelectPaymentItemIcon}>
                         <IconCreditCard className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconCreditCard}`} />
                       </div>
@@ -226,16 +226,8 @@ const Page = () => {
                   </div>
                   <div className={styles.modalSelectPaymentItem}>
                     <input type="radio" id="ApplePay" name="selectPayment" value="ApplePay" />
-                    <label className={styles.modalSelectPaymentItemLabel} htmlFor="ApplePay">
-                      <div className={styles.modalSelectPaymentItemIcon}>
-                        <IconApplePay className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconApplePay}`} />
-                      </div>
-                      <div className={styles.modalSelectPaymentItemDetail}>
-                        <p className={styles.modalSelectPaymentItemDetailTitle}>Apple Pay</p>
-                      </div>
-                      <div className={styles.modalSelectPaymentItemRadio}>
-                      </div>
-                    </label>
+                    <div className={styles.modalSelectPaymentItemRadio}>
+                    </div>
                   </div>
                   <div className={styles.modalSelectPaymentItem}>
                     <input type="radio" id="IconMoney" name="selectPayment" value="IconMoney" />
@@ -254,31 +246,31 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>        
+        </div>
       </Modal>
       {/* End Of : Modal Payment Method  */}
 
-      {/* Start Of : Modal Credit Card  */}      
-      <Modal show={ModalCreditCard} onHide={handleModalCreditCardClose} animation={true} centered={true} 
+      {/* Start Of : Modal Credit Card  */}
+      <Modal show={ModalCreditCard} onHide={handleModalCreditCardClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalCreditCard}`}
         contentClassName={`${styles.ModalCreditCardContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalCreditCardWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Payment Method</h4>
-            <button className={styles.modalClose} onClick={() =>{handleModalCreditCardClose()}}>
+            <button className={styles.modalClose} onClick={() => { handleModalCreditCardClose() }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentCreditCard}`}>
               <div className={`${styles.modalContentCreditCardHeader}`}>
-                  <Link href="#" onClick={(e) =>{e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow();}} className={styles.bookingHeaderBack}>
-                    <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />  
-                  </Link>
+                <Link href="#" onClick={(e) => { e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow(); }} className={styles.bookingHeaderBack}>
+                  <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />
+                </Link>
                 <p className={styles.modalContentCreditCardHeaderTitle}>Credit Card / Debit</p>
               </div>
               <div className={`${styles.modalContentCreditCardContent}`}>
-                <p className={styles.modalContentCreditCardContentTitle}>Card Information</p>              
+                <p className={styles.modalContentCreditCardContentTitle}>Card Information</p>
                 <div className={`${styles.modalContentCreditCardGroups}`}>
                   <div className={`${styles.modalContentCreditCardItem}`}>
                     <label className={styles.modalContentCreditCardItemLabel} htmlFor="NameCard">Name on Card</label>
@@ -287,8 +279,8 @@ const Page = () => {
                   <div className={`${styles.modalContentCreditCardItem}`}>
                     <label className={styles.modalContentCreditCardItemLabel} htmlFor="CardInformation">Card Information
                       <div className={styles.modalContentCreditCardItemLabelIcon}>
-                        <IconVisa className={`svgr-icon ${styles.IconVisa}`} />  
-                        <IconMasterCard className={`svgr-icon ${styles.IconMasterCard}`} />  
+                        <IconVisa className={`svgr-icon ${styles.IconVisa}`} />
+                        <IconMasterCard className={`svgr-icon ${styles.IconMasterCard}`} />
                       </div>
                     </label>
                     <input className={styles.modalContentCreditCardItemInput} type="text" id="CardInformation" name="CardInformation" placeholder="1234 1234 1234 1234" autoComplete="off" />
@@ -305,19 +297,19 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>        
+        </div>
       </Modal>
       {/* End Of : Modal Credit Card  */}
 
-      {/* Start Of : Modal Success Checkout  */}       
-      <Modal show={ModalSuccess} onHide={handleModalSuccessClose} animation={true} centered={true} 
+      {/* Start Of : Modal Success Checkout  */}
+      <Modal show={ModalSuccess} onHide={handleModalSuccessClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalSuccess}`}
         contentClassName={`${styles.ModalSuccessContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalSuccessWrapper}`}>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentSuccess}`}>
               <div className={`${styles.modalContentSuccessHeader}`}>
-                <IconCheckoutSuccess className={`svgr-icon ${styles.IconCheckoutSuccess}`} />  
+                <IconCheckoutSuccess className={`svgr-icon ${styles.IconCheckoutSuccess}`} />
                 <div className={styles.modalContentSuccessHeaderContent}>
                   <h4 className={styles.modalContentSuccessHeaderTitle}>Success!</h4>
                   <p className={styles.modalContentSuccessHeaderSubtitle}>You have finished booking</p>
@@ -336,7 +328,7 @@ const Page = () => {
                   <div className={`${styles.modalContentSuccessContentDetail}`}>
                     <div className={`${styles.modalContentSuccessContentDetailHeader}`}>
                       <div className={styles.modalContentSuccessContentDetailHeaderPlace}>
-                        <Image src={salonOne} alt="salon" className={styles.modalContentSuccessContentDetailHeaderPlaceSrc}/>
+                        <Image src={salonOne} alt="salon" className={styles.modalContentSuccessContentDetailHeaderPlaceSrc} />
                         <p className={styles.modalContentSuccessContentDetailHeaderPlaceName}>Nihala Beauty Salon</p>
                       </div>
                       <div className={styles.modalContentSuccessContentDetailHeaderBadge}>
@@ -383,7 +375,7 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>        
+        </div>
       </Modal>
       {/* End Of : Modal Success Checkout  */}
     </InnerLayout>
