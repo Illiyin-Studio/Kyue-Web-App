@@ -31,7 +31,8 @@ ChartJS.register(
   Legend
 );
 
-export const options = {
+const optionsCharts = {
+  maintainAspectRatio: false,
   responsive: true,
   locale: 'en',
   scales: {
@@ -73,7 +74,7 @@ export const options = {
 
 const labels = ['1 Apr', '2 Apr', '3 Apr', '4 Apr', '5 Apr', '6 Apr', '7 Apr'];
 
-export const data = {
+const dataCharts = {
   labels,
   datasets: [
     {
@@ -379,7 +380,7 @@ const Page = () => {
                       </DropdownButton>
                     </div>
                   </div>
-                  <Line options={options} data={data} />
+                  <Line options={optionsCharts} data={dataCharts} />
                   <div className={styles.leftMainContentBottomChartType}>
                     <div className={styles.leftMainContentBottomChartItem1}>
                       <div className={styles.leftMainContentBottomChartItemRounded1}></div>

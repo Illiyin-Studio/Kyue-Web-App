@@ -102,12 +102,17 @@ const optionsAppointmentAnalytics = {
       text: 'Chart.js Bar Chart',
     },
   },
+  borderRadius: 8,
+  barThickness: 24,
 };
 
 const optionsServicePopularity = {
   maintainAspectRatio: false,
   responsive: true,
   scale: {},
+  cutout: '85%',
+  borderWidth: 0,
+  borderAlign: 'inner',
   plugins: {
     legend: {
       display: false,
@@ -523,7 +528,45 @@ const Page = () => {
                       </DropdownButton>
                     </div>
                   </div>
-                  <Doughnut data={dataServicePopularity} options={optionsServicePopularity} height={190} className={styles.servicePopularityChartContent} />
+                  <div className={styles.servicePopularityChartWrapper}>
+                    <div className={styles.servicePopularityChartWrapperChart}>
+                      <Doughnut data={dataServicePopularity} options={optionsServicePopularity} height={190} className={styles.servicePopularityChartContent} />
+                      <div className={styles.servicePopularityChartContentBox}>
+                        <p className={styles.servicePopularityChartContentTitle}>26</p>
+                        <p className={styles.servicePopularityChartContentSubitle}>Total Services</p>
+                      </div>                      
+                    </div>  
+                    <div className={styles.servicePopularityChartWrapperList}>
+                      <div className={`${styles.servicePopularityChartWrapperListItem} ${styles.babyblue}`}>
+                        <p className={styles.servicePopularityChartWrapperListItemName}>
+                          <span className={styles.servicePopularityChartWrapperListItemDots}></span>Wax
+                        </p>
+                        <span className={styles.divider}></span>
+                        <p className={styles.servicePopularityChartWrapperListItemValue}>42%</p>
+                      </div>  
+                      <div className={`${styles.servicePopularityChartWrapperListItem} ${styles.blue}`}>
+                        <p className={styles.servicePopularityChartWrapperListItemName}>
+                          <span className={styles.servicePopularityChartWrapperListItemDots}></span>Hair Cut
+                        </p>
+                        <span className={styles.divider}></span>
+                        <p className={styles.servicePopularityChartWrapperListItemValue}>14%</p>
+                      </div>  
+                      <div className={`${styles.servicePopularityChartWrapperListItem} ${styles.orange}`}>
+                        <p className={styles.servicePopularityChartWrapperListItemName}>
+                          <span className={styles.servicePopularityChartWrapperListItemDots}></span>Spa
+                        </p>
+                        <span className={styles.divider}></span>
+                        <p className={styles.servicePopularityChartWrapperListItemValue}>21%</p>
+                      </div>  
+                      <div className={`${styles.servicePopularityChartWrapperListItem} ${styles.aquamarine}`}>
+                        <p className={styles.servicePopularityChartWrapperListItemName}>
+                          <span className={styles.servicePopularityChartWrapperListItemDots}></span>Beauty
+                        </p>
+                        <span className={styles.divider}></span>
+                        <p className={styles.servicePopularityChartWrapperListItemValue}>9%</p>
+                      </div>  
+                    </div>                  
+                  </div>
                 </div>
               </div>            
             </div>           

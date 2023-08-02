@@ -690,8 +690,7 @@
               }
 
             }
-
-
+            
             .servicePopularityChartType {
               display: flex;
               justify-content: center;
@@ -760,10 +759,104 @@
               }
             }
 
-          }
-          .servicePopularityChartContent{
-            max-height: toRem(190);
-            max-width: toRem(190);
+            .servicePopularityChartWrapper{
+              position: relative;
+              @include flex(row, center);
+              gap: toRem(40);
+              .servicePopularityChartWrapperChart{
+                position: relative;
+                @include flex(column, center);
+                .servicePopularityChartContent{
+                  height: toRem(190);
+                  width: toRem(190);
+                }
+                .servicePopularityChartContentBox{
+                  pointer-events: none;
+                  position: absolute;
+                  @include flex(column, center, center);
+                  left: 0;top: 0;right: 0;bottom: 0;
+                  margin: auto;
+                  text-align: center;
+                  .servicePopularityChartContentTitle{
+                    font-size: $font-size-xxl;
+                    font-weight: $font-weight-bold;
+                    line-height: $line-height-133;
+                    color: $dark;
+                  }
+                  .servicePopularityChartContentSubitle{
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-base;
+                    line-height: $line-height-157;
+                    color: $dark-50;
+                  }
+                }
+              }
+              .servicePopularityChartWrapperList{
+                position: relative;
+                @include flex(column, flex-start, center);
+                gap: toRem(16);
+                .servicePopularityChartWrapperListItem{
+                  @include flex(row,center);
+                  gap: toRem(8);
+                  .servicePopularityChartWrapperListItemName{
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-normal;
+                    line-height: $line-height-157;
+                    @include flex(row,center);
+                    gap: toRem(4);
+                    .servicePopularityChartWrapperListItemDots{
+                      width: toRem(6);
+                      height: toRem(6);
+                      background-color: transparent;
+                      border-radius: 100%;
+                    }
+                  }
+                  .divider{
+                    width: toRem(4);
+                    height: toRem(4);
+                    background: $dark-50;
+                    border-radius: 100%;
+                  }
+                  .servicePopularityChartWrapperListItemValue{
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-normal;
+                    line-height: $line-height-157;
+                    color: $dark-50 !important;
+                  }
+                  &.babyblue{
+                    color: $babyblue;
+                    .servicePopularityChartWrapperListItemDots{
+                      background-color: $babyblue;
+                    }
+                  }
+                  &.blue{
+                    color: $blue;
+                    .servicePopularityChartWrapperListItemDots{ 
+                      background-color: $blue;
+                    }
+                  }
+                  &.red{
+                    color: $red;
+                    .servicePopularityChartWrapperListItemDots{ 
+                      background-color: $red;
+                    }
+                  }
+                  &.orange{
+                    color: $orange;
+                    .servicePopularityChartWrapperListItemDots{ 
+                      background-color: $orange;
+                    }
+                  }
+                  &.aquamarine{
+                    color: $aquamarine;
+                    .servicePopularityChartWrapperListItemDots{ 
+                      background-color: $aquamarine;
+                    }
+                  }
+                }
+              }
+            }
+
           }
 
         }
