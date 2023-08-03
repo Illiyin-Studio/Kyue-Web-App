@@ -6,6 +6,13 @@ import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import Dropdown from 'react-bootstrap/Dropdown';
 import DropdownButton from 'react-bootstrap/DropdownButton';
+import styles from './page.module.scss'
+import RecentTransactionPeople1 from '@/assets/images/illustration/service-provider-wallet-1.png'
+import RecentTransactionPeople2 from '@/assets/images/illustration/service-provider-wallet-2.png'
+import IconDollar from '@/assets/images/icons/icon-dollar-2.svg'
+import IconCreditCard from '@/assets/images/icons/icon-credit-card-outline.svg'
+import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
+import ArrowUpRight from '@/assets/images/icons/ArrowUpRight.svg'
 
 // Chart Js
 import {
@@ -108,151 +115,19 @@ const dataCharts = {
 };
 
 
-
-//DatePicker
-import { DateRange, DateRangeProps } from 'react-date-range';
-import 'react-date-range/dist/styles.css'; // main style file
-import 'react-date-range/dist/theme/default.css'; // theme css file
-
-import styles from './page.module.scss'
-import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
-import RecentTransactionPeople1 from '@/assets/images/illustration/service-provider-wallet-1.png'
-import RecentTransactionPeople2 from '@/assets/images/illustration/service-provider-wallet-2.png'
-import IconChat from '@/assets/images/icons/IconChat.svg'
-import IconBell from '@/assets/images/icons/IconBell.svg'
-import IconWallet from '@/assets/images/icons/IconWallet.svg'
-import IconWalletOutline from '@/assets/images/icons/IconWalletOutline.svg'
-import LogoKyue from '@/assets/images/icons/LogoKyue.svg'
-import IconDateBlank from '@/assets/images/icons/IconDateBlank.svg'
-import IconActivity from '@/assets/images/icons/IconActivity.svg'
-import IconScissors from '@/assets/images/icons/IconScissors.svg'
-import IconUsers from '@/assets/images/icons/IconUsers.svg'
-import IconUsersThree from '@/assets/images/icons/IconUsersThree.svg'
-import IconGear from '@/assets/images/icons/IconGear.svg'
-import IconDollar from '@/assets/images/icons/icon-dollar-2.svg'
-import IconCreditCard from '@/assets/images/icons/icon-credit-card-outline.svg'
-import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
-import ArrowUpRight from '@/assets/images/icons/ArrowUpRight.svg'
-
-
 const Page = () => {
-  //for datepick to choose month and year
-  const [startDate, setStartDate] = useState(new Date());
-
-  //function to calculate duration of service
-  function calculateDuration(start: string, end: string): number {
-    const [startHour, startMinute] = start.split('.').map(Number);
-    const [endHour, endMinute] = end.split('.').map(Number);
-    const startMinutes = startHour * 60 + startMinute;
-    const endMinutes = endHour * 60 + endMinute;
-    return endMinutes - startMinutes;
-  }
-
 
   //for modal pop up Filter
-  const [ModalFilter, setModalFilter] = useState(false);
-  const handleModalFilterClose = () => setModalFilter(false);
-  const handleModalFilterShow = () => setModalFilter(true);
+  const [withDrawal, setwithDrawal] = useState(false);
+  const [ModalWithdrawal, setModalWithdrawal] = useState(false);
+  const handleModalWithdrawalClose = () => setModalWithdrawal(false);
+  const handleModalWithdrawalShow = () => setModalWithdrawal(true);
 
   //for modal pop up Filter Services
-  const [ModalFilterServices, setModalFilterServices] = useState(false);
-  const handleModalFilterServicesClose = () => setModalFilterServices(false);
-  const handleModalFilterServicesShow = () => setModalFilterServices(true);
-
-
-  // CurentStep
-
-
-  //for datepicker
-  const [selectedDate, setSelectedDate] = useState([
-    {
-      startDate: new Date(),
-      endDate: new Date(),
-      key: 'selection'
-    }
-  ]);
-
-  const month = selectedDate[0].startDate.toLocaleString('default', { month: 'long' });
-  const year = selectedDate[0].startDate.getFullYear();
-
-  //Toggle View List And Date Table 
-  const [showDateTable, setShowDateTable] = useState(true);
-  const [viewListText, setViewListText] = useState('View as list');
-  const toggleView = () => {
-    setShowDateTable(!showDateTable);
-    setViewListText(showDateTable ? 'View as date table' : 'View as list');
-  };
-
-  //scroll to hour now
-  const [bookingNowTimeValue, setBookingNowTimeValue] = useState('');
-  const hourRef = useRef(null);
-  const now = new Date();
-  const currentHour = now.getHours();
-  const currentMinute = now.getMinutes();
-
-  //use effect to scroll hour now
-  useEffect(() => {
-    const currentHourMinus1 = currentHour - 1;
-    const currentHourElement = document.getElementById(`hour${currentHourMinus1}`);
-    if (currentHourElement) {
-      const wrapper = document.getElementById(`bookingDateTableView`);
-      if (wrapper) {
-        const targetScrollTop = currentHourElement.offsetTop - wrapper.offsetTop;
-        const duration = 500; // milliseconds
-        let start: number | null = null;
-        const step = (timestamp: number) => {
-          if (!start) start = timestamp;
-          const progress = timestamp - start;
-          const percent = Math.min(progress / duration, 1);
-          wrapper.scrollTop = wrapper.scrollTop + (targetScrollTop - wrapper.scrollTop) * percent;
-          if (progress < duration) {
-            window.requestAnimationFrame(step);
-          }
-        };
-        window.requestAnimationFrame(step);
-      }
-    }
-    setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`);
-    console.log('currentHour ', bookingNowTimeValue);
-  }, []);
-
-  // // for update line hour now every minute
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      const now = new Date();
-      const currentHour = now.getHours();
-      const currentMinute = now.getMinutes();
-      setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`);
-    }, 60000); // update every minute
-
-    return () => clearInterval(intervalId);
-  }, []);
-
-
-  // for checkbox inside modal
-  // for the checkbox value of service
-  const [filterServices, setFilterServices] = useState({
-    HairCut: false,
-    Waxing: false,
-    Nails: false,
-    Beauty: false,
-    Barbershop: false,
-    Eyebrows: false,
-    Massage: false,
-    Gym: false
-  });
-
-  // for the checkbox value of employee
-  const [filterEmployee, setFilterEmployee] = useState({
-    Anneth: false,
-    Angelia: false,
-    Amelia: false,
-    Chyntia: false,
-    Rebecca: false,
-    JamieWelson: false,
-    MandyPierce: false,
-  });
-
+  const [withDrawalConfirm, setwithDrawalConfirm] = useState(false);
+  const [ModalWithdrawalConfirm, setModalWithdrawalConfirm] = useState(false);
+  const handleModalWithdrawalConfirmClose = () => setModalWithdrawalConfirm(false);
+  const handleModalWithdrawalConfirmShow = () => setModalWithdrawalConfirm(true);
 
   return (
     <>
@@ -272,7 +147,7 @@ const Page = () => {
                 <p>1.82% (£210)</p>
               </div>
             </div>
-            <button className={`btn btn-md btn-babyblue-20 ${styles.leftMainContentTopButton}`} onClick={(e) => { e.preventDefault(); handleModalFilterShow(); }}>Withdraw</button>
+            <button className={`btn btn-md btn-babyblue-20 ${styles.leftMainContentTopButton}`} onClick={(e) => { e.preventDefault(); handleModalWithdrawalShow(); }}>Withdraw</button>
           </div>
           <div className={styles.leftMainContentBottomWrap}>
             <p className={styles.leftMainContentBottomDesc}>Cashflow Analytics</p>
@@ -303,7 +178,7 @@ const Page = () => {
                     </DropdownButton>
                   </div>
                 </div>
-                <Line options={optionsCharts} data={dataCharts} />
+                <Line options={optionsCharts} data={dataCharts} height={212} className={styles.leftMainContentBottomChartContent} />
                 <div className={styles.leftMainContentBottomChartType}>
                   <div className={styles.leftMainContentBottomChartItem1}>
                     <div className={styles.leftMainContentBottomChartItemRounded1}></div>
@@ -379,6 +254,7 @@ const Page = () => {
               <p className={styles.rightMainContentBottomItemInfoIncrease}>+£95.00</p>
             </div>
             <div className={styles.rightMainContentBottomSeparator}></div>
+            <p>Yesterday</p>
             <div className={styles.rightMainContentBottomItem}>
               <div className={styles.rightMainContentBottomItemDesc}>
                 <div className={styles.rightMainContentBottomItemIcon}>
@@ -427,21 +303,36 @@ const Page = () => {
               </div>
               <p className={styles.rightMainContentBottomItemInfoIncrease}>+£95.00</p>
             </div>
+            <div className={styles.rightMainContentBottomItem}>
+              <div className={styles.rightMainContentBottomItemDesc}>
+                <div className={styles.rightMainContentBottomItemImage}>
+                  <Image src={RecentTransactionPeople1} priority={true} placeholder='empty' alt='' width={40} height={40} />
+                </div>
+                <div className={styles.rightMainContentBottomItemInfo}>
+                  <p className={styles.rightMainContentBottomItemInfoMinus}>Jennie Whang</p>
+                  <div className={styles.rightMainContentBottomItemDate}>
+                    <p>Aug 23, 2023</p>
+                    <div className={styles.rightMainContentBottomItemRounded}></div>
+                    <p>11.00</p>
+                  </div>
+                </div>
+              </div>
+              <p className={styles.rightMainContentBottomItemInfoIncrease}>+£95.00</p>
+            </div>
           </div>
         </div>
       </section>
       {/* End of : Main Service Wallet Content */}
 
-      {/* Start Of : Modal Filter  */}
-      <Modal show={ModalFilter} onHide={handleModalFilterClose} animation={true} centered={true}
+      {/* Start Of : Modal Withdrawal  */}
+      <Modal show={ModalWithdrawal} onHide={handleModalWithdrawalClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.modalFilter}`}
         contentClassName={`${styles.modalFilterContainer}`}
-        filterServices={filterServices} setFilterServices={setFilterServices}
-        filterEmployee={filterEmployee} setFilterEmployee={setFilterEmployee} >
+        withDrawal={withDrawal} setwithDrawal={setwithDrawal} >
         <div className={`${styles.modalWrapper} ${styles.modalFilterWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Choose withdrawal method</h4>
-            <button className={styles.modalClose} onClick={() => { handleModalFilterClose() }}>
+            <button className={styles.modalClose} onClick={() => { handleModalWithdrawalClose() }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
@@ -473,23 +364,22 @@ const Page = () => {
                   </label>
                 </div>
               </div>
-              <Button href="#" variant="dark" onClick={() => { handleModalFilterClose(); handleModalFilterServicesShow(); }} className={`${styles.rescheduleSubmit}`}>Process to Confirmation</Button>
+              <Button href="#" variant="dark" onClick={() => { handleModalWithdrawalClose(); handleModalWithdrawalConfirmShow(); }} className={`${styles.rescheduleSubmit}`}>Process to Confirmation</Button>
             </div>
           </div>
         </div>
       </Modal>
-      {/* End Of : Modal Filter  */}
+      {/* End Of : Modal Withdrawal  */}
 
-      {/* Start Of : Modal Filter Confirmation  */}
-      <Modal show={ModalFilterServices} onHide={handleModalFilterServicesClose} animation={true} centered={true}
+      {/* Start Of : Modal Withdrawal Confirmation  */}
+      <Modal show={ModalWithdrawalConfirm} onHide={handleModalWithdrawalConfirmClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.modalFilter}`}
         contentClassName={`${styles.modalFilterContainer}`}
-        filterServices={filterServices} setFilterServices={setFilterServices}
-        filterEmployee={filterEmployee} setFilterEmployee={setFilterEmployee} >
+        filterEmployee={withDrawalConfirm} setFilterEmployee={setwithDrawalConfirm} >
         <div className={`${styles.modalWrapper} ${styles.modalFilterWrapper}`}>
           <div className={styles.modalHeader}>
             <h4>Choose withdrawal method</h4>
-            <button className={styles.modalClose} onClick={() => { handleModalFilterServicesClose(); }}>
+            <button className={styles.modalClose} onClick={() => { handleModalWithdrawalConfirmClose(); }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
@@ -511,7 +401,7 @@ const Page = () => {
                   <p className={`${styles.cardConfirmBottomPrice}`}>£45.00</p>
                 </div>
               </div>
-              <Button href="#" variant="dark" onClick={() => { handleModalFilterServicesClose(); }} className={`${styles.rescheduleSubmit}`}>Withdraw Balance</Button>
+              <Button href="#" variant="dark" onClick={() => { handleModalWithdrawalConfirmClose(); }} className={`${styles.rescheduleSubmit}`}>Withdraw Balance</Button>
             </div>
           </div>
         </div>
