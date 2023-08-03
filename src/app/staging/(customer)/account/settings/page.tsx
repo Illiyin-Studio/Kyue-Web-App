@@ -21,23 +21,6 @@ import IconPencil from '@/assets/images/icons/icon-pencil.svg'
 
 
 const Page = () => {
-  //Datepicker
-  const [startDate, setStartDate] = useState<Date>();
-
-  //Active NavTab
-  const [activeTab, setActiveTab] = useState('upcoming');
-  const handleTabChange = (eventKey: any) => {
-    setActiveTab(eventKey);
-  };
-
-  //text area count char
-  const [text, setText] = useState('');
-  const [count, setCount] = useState(0);
-  const handleChange = (event: any) => {
-    const { value } = event.target;
-    setText(value);
-    setCount(value.length);
-  };
 
   //for modal name pop up 
   const [ModalName, setModalName] = useState(false);
@@ -63,13 +46,6 @@ const Page = () => {
   const [ModalPassword, setModalPassword] = useState(false);
   const handleModalPasswordClose = () => setModalPassword(false);
   const handleModalPasswordShow = () => setModalPassword(true);
-
-
-  //Active NavTab
-  const [reviewState, setReviewState] = useState(false);
-  const handleReviewShow = function () {
-    setReviewState(true);
-  };
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={true} hideFooter={false}>
