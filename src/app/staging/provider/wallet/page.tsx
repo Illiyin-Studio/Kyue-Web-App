@@ -60,6 +60,7 @@ const optionsCharts = {
         }
       },
       beginAtZero: true,
+      grid: { display: false }
     }
   },
 
