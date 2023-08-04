@@ -903,6 +903,7 @@
       width: 100%;
       border-radius: $border-radius-lg;
       background: $white;
+      max-height: toRem(172);
 
       .leftMainContentTopButton {
         width: 100%;
@@ -923,7 +924,8 @@
       .leftMainContentTopCurrency {
         color: $dark;
         font-size: $font-size-xl;
-        font-weight: $font-weight-semibold
+        font-weight: $font-weight-semibold;
+        line-height: $line-height-120;
       }
 
       .leftMainContentTopPrice {
@@ -966,6 +968,7 @@
       align-self: stretch;
       padding: toRem(24);
       gap: toRem(24);
+      max-height: toRem(392);
 
       .leftMainContentBottomWallet {
         @include flex(row, center, space-between);
@@ -992,6 +995,10 @@
         padding: toRem(4) toRem(16);
         gap: toRem(8);
         border-radius: toRem(40);
+      }
+
+      .leftMainContentBottomChartContent {
+        max-height: toRem(212);
       }
 
       .leftMainContentBottomChart {
@@ -1127,6 +1134,8 @@
       align-self: stretch;
       padding: toRem(24);
       gap: toRem(24);
+      max-height: toRem(596);
+      overflow: auto;
 
       .rightMainContentBottomWallet {
         @include flex(row, center, space-between);
