@@ -79,6 +79,9 @@ const optionsCharts = {
   },
 };
 
+
+
+
 const labels = ['1 Apr', '2 Apr', '3 Apr', '4 Apr', '5 Apr', '6 Apr', '7 Apr'];
 
 const dataCharts = {
@@ -91,6 +94,7 @@ const dataCharts = {
       pointRadius: 0,
       borderWidth: 1.5,
     },
+
     {
       label: 'Google Pay',
       data: [600, 80, 400, 300, 100, 800],
@@ -98,6 +102,7 @@ const dataCharts = {
       pointRadius: 0,
       borderWidth: 1.5,
     },
+
     {
       label: 'Credit Card',
       data: [600, 400, 400, 200, 100, 100],
@@ -105,6 +110,7 @@ const dataCharts = {
       pointRadius: 0,
       borderWidth: 1.5,
     },
+
     {
       label: 'Cash',
       data: [50, 200, 150, 150, 800, 500],
@@ -112,11 +118,12 @@ const dataCharts = {
       pointRadius: 0,
       borderWidth: 1.5,
     },
+
   ],
 };
 
-
 const Page = () => {
+
 
   //for modal pop up Filter
   const [withDrawal, setwithDrawal] = useState(false);
@@ -165,7 +172,7 @@ const Page = () => {
                   <div className={styles.leftMainContentBottomChartDropwdown}>
                     <p>Period</p>
                     <DropdownButton id="dropdown-basic-button" className={styles.leftMainContentBottomChartToggle} title="This Month">
-                      <Dropdown.Item value="a" href="#">Action</Dropdown.Item>
+                      <Dropdown.Item href="#">Action</Dropdown.Item>
                       <Dropdown.Item href="#">Another action</Dropdown.Item>
                       <Dropdown.Item href="#">Something else</Dropdown.Item>
                     </DropdownButton>
@@ -173,13 +180,16 @@ const Page = () => {
                   <div className={styles.leftMainContentBottomChartDropwdown}>
                     <p>Payment Type</p>
                     <DropdownButton id="dropdown-basic-button" className={styles.leftMainContentBottomChartToggle} title="All">
-                      <Dropdown.Item href="#">Action</Dropdown.Item>
-                      <Dropdown.Item href="#">Another action</Dropdown.Item>
-                      <Dropdown.Item href="#">Something else</Dropdown.Item>
+                      <Dropdown.Item value="0" href="#">Apple Pay</Dropdown.Item>
+                      <Dropdown.Item value="1" href="#">Google Pay</Dropdown.Item>
+                      <Dropdown.Item value="2" href="#">Credit Card</Dropdown.Item>
+                      <Dropdown.Item value="3" href="#">Cash</Dropdown.Item>
                     </DropdownButton>
                   </div>
                 </div>
+                {/* Chart */}
                 <Line options={optionsCharts} data={dataCharts} height={212} className={styles.leftMainContentBottomChartContent} />
+                {/* Chart */}
                 <div className={styles.leftMainContentBottomChartType}>
                   <div className={styles.leftMainContentBottomChartItem1}>
                     <div className={styles.leftMainContentBottomChartItemRounded1}></div>

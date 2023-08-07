@@ -1,0 +1,442 @@
+.mainClient {
+    @include flex(row);
+    padding: toRem(32);
+    gap: toRem(24);
+
+    .sidebarClient {
+        position: relative;
+        width: 100%;
+        max-width: toRem(462);
+        border-radius: toRem(12);
+        height: max-content;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(32);
+
+        .sidebarClientHeader {
+            @include flex(row, flex-start, space-between);
+
+            &.sidebarClientHeaderButton {
+                max-height: toRem(48);
+            }
+        }
+
+        .sidebarClientHeaderDesc {
+            @include flex(column);
+            gap: toRem(8);
+        }
+
+        .sidebarClientSearch {
+            display: flex;
+            align-items: center;
+            border-radius: toRem(12);
+            background: $white;
+
+            .sidebarClientField {
+                padding: toRem(14) toRem(16);
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: toRem(8);
+                align-self: stretch;
+                border-radius: toRem(12);
+                background: $white;
+
+                input {
+                    width: 100%;
+                    border: none;
+
+                    &:focus-visible {
+                        border: none !important;
+                    }
+                }
+            }
+        }
+
+        .sidebarClientWrapper {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(24);
+
+            .sidebarClientGroup {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(16);
+
+                .sidebarClientGroupTitle {
+                    font-size: $font-size-lg;
+                    font-weight: $font-weight-base;
+                    line-height: $line-height-122;
+                    color: $dark;
+                }
+
+                .sidebarClientItem {
+                    display: flex;
+                    align-items: center;
+                    flex-direction: row;
+                    gap: toRem(8);
+                    padding: toRem(16);
+                    border: 1px solid $dark-20;
+                    border-radius: toRem(12);
+
+                    img {
+                        border-radius: 12px;
+                        object-fit: cover;
+                        object-position: top center;
+                    }
+
+                    .sidebarClientItemWrap {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px;
+                    }
+
+
+                    .sidebarClientItemName {
+                        font-size: $font-size-base;
+                        font-weight: $font-weight-semibold;
+                        line-height: $line-height-125;
+                        color: $dark;
+                    }
+
+                    .sidebarClientItemMail {
+                        color: $dark-50;
+                        font-size: $font-size-sm;
+                        font-weight: $font-weight-base;
+                    }
+
+                    .sidebarClientItemSrc {
+                        width: toRem(20);
+                        height: toRem(20);
+
+                        path {
+                            stroke: $babyblue;
+                        }
+
+                        &.CaretRight {
+                            margin-left: auto;
+
+                            path {
+                                stroke: $dark;
+                            }
+                        }
+                    }
+
+                    &:hover {
+                        border: 1px solid $babyblue;
+                        background: $babyblue;
+
+                        .sidebarClientItemName {
+                            color: $white;
+                        }
+
+                        .sidebarClientItemMail {
+                            color: $dark-20;
+                        }
+
+                        .sidebarClientItemSrc {
+                            path {
+                                stroke: $white;
+                            }
+
+                            &.CaretRight {
+                                path {
+                                    stroke: $white;
+                                }
+                            }
+                        }
+                    }
+
+                    &.active {
+                        border: 1px solid $babyblue;
+                        background: $babyblue;
+
+                        .sidebarClientItemName {
+                            color: $white;
+                        }
+
+                        .sidebarClientItemMail {
+                            color: $dark-20;
+                        }
+
+                        .sidebarClientItemSrc {
+                            path {
+                                stroke: $white;
+                            }
+
+                            &.CaretRight {
+                                path {
+                                    stroke: $white;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .mainClientContent {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+        gap: 24px;
+        border-radius: 12px;
+        background: var(--white, #FFF);
+
+        .mainClientContentSeparator {
+            height: toRem(1);
+            width: 100%;
+            background-color: $dark-20;
+        }
+
+        .mainClientContentHeader {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+
+            .mainClientContentHeaderIcon {
+                color: $dark;
+                width: toRem(24);
+                height: toRem(24);
+            }
+
+            .mainClientContentHeaderDesc {
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                gap: toRem(16);
+                max-height: toRem(100);
+
+                .mainClientContentHeaderImage {
+                    img {
+                        border-radius: $border-radius-lg;
+                        object-fit: cover;
+                        object-position: top center;
+                    }
+                }
+            }
+        }
+
+        .mainClientInfo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            align-self: stretch;
+            gap: toRem(16);
+            width: 100%;
+
+            .mainClientInfoHeader {
+                color: $dark;
+                font-size: $font-size-lg;
+                font-weight: $font-weight-bold;
+                line-height: $line-height-122;
+            }
+
+            .mainClientInfoItem {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                align-self: stretch;
+
+                .Desc {
+                    color: $dark-50;
+                    font-weight: $font-weight-base;
+                    line-height: $line-height-150;
+                }
+
+                .Value {
+                    color: $dark;
+                    font-weight: $font-weight-semibold;
+                    line-height: $line-height-125;
+                }
+
+                .ageValue {
+                    display: flex;
+                    gap: toRem(8);
+                    color: $dark;
+                    font-weight: $font-weight-semibold;
+                    line-height: $line-height-125;
+                }
+            }
+
+        }
+
+        .mainClientPurchases {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            align-self: stretch;
+            gap: toRem(16);
+
+            .mainClientPurchasesHeader {
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .mainClientPurchasesItem {
+                display: flex;
+                padding: 12px;
+                justify-content: space-between;
+                align-items: flex-start;
+                align-self: stretch;
+                border-radius: 12px;
+                border: 1px solid var(--base-color-dark-20, #E0E3EB);
+
+                .mainClientPurchasesItemInfo {
+                    color: $dark;
+                    font-weight: $font-weight-semibold;
+                    line-height: $line-height-125;
+                }
+
+                .mainClientPurchasesItemTime {
+                    color: $dark-50;
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-base;
+                    line-height: $line-height-157;
+                }
+
+                .mainClientPurchasesItemPrice {
+                    color: $dark;
+                    font-weight: $font-weight-semibold;
+                    line-height: $line-height-125;
+                }
+            }
+
+            .mainClientPurchasesInfoHeader {
+                color: $dark;
+                font-size: $font-size-lg;
+                font-weight: $font-weight-bold;
+            }
+
+            .mainClientPurchasesLinkHeader {
+                color: $babyblue;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-bold;
+            }
+        }
+
+        .mainClientBookings {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            align-self: stretch;
+            gap: toRem(16);
+
+            .mainClientBookingsHeader {
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .mainClientBookingsItem {
+                display: flex;
+                padding: 12px;
+                justify-content: space-between;
+                align-items: flex-start;
+                align-self: stretch;
+                border-radius: 12px;
+                border: 1px solid var(--base-color-dark-20, #E0E3EB);
+
+
+                .mainClientBookingsItemWrap {
+                    display: flex;
+                    flex-direction: column;
+                    gap: toRem(8);
+                }
+
+                .mainClientBookingsItemCustomer {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: toRem(8);
+
+                    .mainClientBookingsItemCustomerImage {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        overflow: hidden;
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 8px;
+                        background: var(--brand-color-baby-blue-baby-blue-20, #DDF3FF);
+
+                        img {
+                            object-fit: cover;
+                            object-position: top center;
+                        }
+                    }
+
+                    .Name {
+                        color: $dark;
+                        font-size: $font-size-base;
+                        font-weight: $font-weight-semibold;
+                        line-height: $line-height-125;
+                    }
+
+                }
+
+                .mainClientBookingsItemDesc {
+                    display: flex;
+                    flex-direction: row;
+                    gap: toRem(8);
+                }
+
+                .mainClientBookingsItemInfo {
+                    color: $dark-50;
+                    font-weight: $font-weight-base;
+                    line-height: $line-height-125;
+                }
+
+                .mainClientBookingsItemTime {
+                    color: $dark-50;
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-base;
+                    line-height: $line-height-157;
+                }
+
+                .mainClientBookingsItemLabel {
+                    display: flex;
+                    padding: 4px 8px;
+                    align-items: flex-start;
+                    gap: 8px;
+                    border-radius: 64px;
+
+                    &.Confirmed {
+                        color: $white;
+                        font-weight: $font-weight-semibold;
+                        font-size: $font-size-xs;
+                        background: var(--brand-color-baby-blue-baby-blue-100, #66C1EE);
+                    }
+
+                    &.Canceled {
+                        color: $white;
+                        font-weight: $font-weight-semibold;
+                        font-size: $font-size-xs;
+                        background: var(--accent-red-red-100, #F47575);
+                    }
+
+                }
+            }
+
+
+            .mainClientBookingsInfoHeader {
+                color: $dark;
+                font-size: $font-size-lg;
+                font-weight: $font-weight-bold;
+            }
+
+            .mainClientBookingsLinkHeader {
+                color: $babyblue;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-bold;
+            }
+        }
+    }
+
+}

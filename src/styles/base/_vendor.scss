@@ -3,36 +3,42 @@
   .slick-slider {
     /* the slides */
     box-sizing: border-box;
+
     .slick-track {
       display: flex !important;
     }
+
     .slick-slide {
       margin: 0 toRem(16);
       box-sizing: border-box;
       height: inherit !important;
       display: grid !important;
       grid-template-columns: 1fr;
-      & > div {
+
+      &>div {
         height: inherit !important;
       }
+
       // opacity: 0;
       // // transition-delay: 0s;
       // // transition-duration: 0.2s;
       // // transition-property: opacity;
       // // transition-timing-function: ease-out;
       // &.slick-active {
-        // opacity: 1;
-        // transition-delay: 0.3s;
-        // transition-duration: 0.2s;
-        // transition-property: opacity;
-        // transition-timing-function: ease-in;
+      // opacity: 1;
+      // transition-delay: 0.3s;
+      // transition-duration: 0.2s;
+      // transition-property: opacity;
+      // transition-timing-function: ease-in;
       // }
     }
+
     /* the parent */
     .slick-list {
       box-sizing: border-box;
       // margin: 0 toRem(-16);
     }
+
     .slick-arrow {
       width: toRem(40);
       height: toRem(40);
@@ -48,24 +54,31 @@
       box-shadow: toRem(2) toRem(3) toRem(32) rgba(209, 211, 227, 0.32);
       border-radius: toRem(12);
       z-index: 10;
+
       &:hover {
         background-color: $babyblue-10;
       }
+
       &::before {
         display: none;
       }
-      & > svg {
+
+      &>svg {
         position: relative;
       }
     }
+
     .slick-arrow.slick-prev {
       left: toRem(-8);
+
       @include media-breakpoint-down(xxl) {
         left: toRem(-20);
       }
     }
+
     .slick-arrow.slick-next {
       right: toRem(-8);
+
       @include media-breakpoint-down(xxl) {
         right: toRem(-20);
       }
@@ -78,17 +91,20 @@
     .slick-slider {
       width: 100%;
       height: 100%;
+
       .slick-list {
         width: 100%;
         height: 100%;
+
         .slick-slide {
           width: 100%;
           height: 100%;
-          max-height: calc( 100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181) );
+          max-height: calc(100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181));
+
           img {
             width: 100%;
             height: 100%;
-            max-height: calc( 100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181) );
+            max-height: calc(100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181));
             object-fit: cover;
             border-radius: toRem(12);
           }
@@ -96,17 +112,21 @@
       }
     }
   }
+
   .sliderPopupNav {
     .slick-slider {
       width: 100%;
       height: 100%;
+
       .slick-list {
         width: 100%;
         height: 100%;
         margin: 0 toRem(-8);
+
         .slick-track {
           margin: 0;
         }
+
         .slick-slide {
           margin: 0 toRem(8);
           cursor: pointer;
@@ -114,6 +134,7 @@
           height: toRem(70);
           object-fit: cover;
           border-radius: toRem(6);
+
           img {
             width: toRem(70);
             height: toRem(70);
@@ -136,6 +157,7 @@
         font-weight: $font-weight-semibold;
         color: $dark;
         line-height: $line-height-125;
+
         &.active {
           background-color: $babyblue;
           color: $white;
@@ -143,8 +165,40 @@
       }
     }
   }
+
   .tab-content {
     width: 100%;
+
+    .tab-pane {
+      &.active {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(24);
+      }
+    }
+  }
+}
+
+.clientNavTab {
+  .nav {
+    .nav-item {
+      .nav-link {
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $dark;
+        line-height: $line-height-125;
+
+        &.active {
+          background-color: $babyblue;
+          color: $white;
+        }
+      }
+    }
+  }
+
+  .tab-content {
+    width: 100%;
+
     .tab-pane {
       &.active {
         display: flex;
@@ -156,13 +210,14 @@
 }
 
 //Booking Modal Dates
-.modalContentDate{
-  .nav{
+.modalContentDate {
+  .nav {
     border: 1px solid $dark-20;
     border-radius: toRem(12);
     overflow: hidden;
-    .nav-item{
-      .nav-link{
+
+    .nav-item {
+      .nav-link {
         padding: toRem(8) 0;
         border-radius: 0;
         border: none;
@@ -171,38 +226,44 @@
         align-items: center;
         justify-content: center;
         gap: toRem(8);
-        border-left: 1px solid rgba($dark-20,.3);
-        border-right: 1px solid rgba($dark-20,.3);
-  
+        border-left: 1px solid rgba($dark-20, .3);
+        border-right: 1px solid rgba($dark-20, .3);
+
         font-size: $font-size-sm;
         font-weight: 300;
         line-height: $line-height-142;
         color: $dark;
-        &.active{
+
+        &.active {
           color: $white;
-          svg{
-            path{
+
+          svg {
+            path {
               stroke: $white;
             }
           }
         }
       }
-      &:first-of-type{
-        .nav-link{
+
+      &:first-of-type {
+        .nav-link {
           border-left: none;
         }
       }
-      &:last-of-type{
-        .nav-link{
+
+      &:last-of-type {
+        .nav-link {
           border-right: none;
         }
       }
     }
   }
-  .tab-content{
-    .tab-pane{
+
+  .tab-content {
+    .tab-pane {
       display: none !important;
-      &.active{
+
+      &.active {
         display: grid !important;
       }
     }
@@ -217,11 +278,13 @@
       fill: $orange !important;
     }
   }
+
   &--dark-20 {
     path {
       fill: $dark-20 !important;
     }
   }
+
   &--dark-50 {
     path {
       fill: $dark-50 !important;
@@ -231,51 +294,66 @@
 
 
 //DatePicker
-.modalContentDate{
-  .rdrCalendarWrapper{
-    .rdrDateDisplay{
+.modalContentDate {
+  .rdrCalendarWrapper {
+    .rdrDateDisplay {
       display: none;
     }
-    .rdrMonthAndYearWrapper{
+
+    .rdrMonthAndYearWrapper {
       padding: 0;
-      .rdrMonthAndYearPickers{
-        .rdrMonthPicker,.rdrYearPicker{
-          select{
+
+      .rdrMonthAndYearPickers {
+
+        .rdrMonthPicker,
+        .rdrYearPicker {
+          select {
             padding: 0;
             background: none;
           }
         }
       }
     }
-    .rdrMonths,.rdrMonth{
+
+    .rdrMonths,
+    .rdrMonth {
       width: 100%;
     }
-    .rdrMonth{
+
+    .rdrMonth {
       padding-bottom: 0;
     }
-    .rdrMonthPicker,.rdrYearPicker,
-    .rdrWeekDay{
+
+    .rdrMonthPicker,
+    .rdrYearPicker,
+    .rdrWeekDay {
       font-size: $font-size-base !important;
       font-weight: $font-weight-normal !important;
       line-height: $line-height-150 !important;
       color: $dark;
-    }    
-    .rdrDay{
+    }
+
+    .rdrDay {
       background: transparent !important;
       font-size: $font-size-base !important;
       font-weight: $font-weight-normal !important;
       line-height: $line-height-150 !important;
       border: none !important;
       outline: none !important;
-      .rdrSelected{
-        top: 0;bottom: 0;left: 0;right: 0;
+
+      .rdrSelected {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
         background: $babyblue !important;
         border-radius: toRem(12);
         width: 100%;
         height: 100%;
         color: $white !important;
       }
-      .rdrDayNumber{
+
+      .rdrDayNumber {
         position: relative;
         font-size: $font-size-base !important;
         font-weight: $font-weight-normal !important;
@@ -284,61 +362,74 @@
         width: 100%;
         height: 100%;
 
-        top: 0;bottom: 0;left: 0;right: 0;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
 
         display: flex;
         align-items: center;
         justify-content: center;
 
-        &:after{
+        &:after {
           display: none !important;
         }
 
-        span{
+        span {
           font-size: $font-size-base !important;
           font-weight: $font-weight-normal !important;
-          line-height: $line-height-150 !important;        
-          &::after{
+          line-height: $line-height-150 !important;
+
+          &::after {
             display: none;
-          }  
+          }
         }
       }
-      .rdrStartEdge.rdrEndEdge{
+
+      .rdrStartEdge.rdrEndEdge {
         background-color: $babyblue;
         border-radius: toRem(12);
         width: 100%;
         height: 100%;
         color: $white !important;
 
-        top: 0;bottom: 0;left: 0;right: 0;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
       }
+
       &.rdrDayPassive span {
         color: $dark-30;
       }
-      &:hover{
-        .rdrDayNumber{
+
+      &:hover {
+        .rdrDayNumber {
           background-color: $babyblue-40;
           border-radius: toRem(12);
           width: 100%;
           height: 100%;
           color: $dark;
-          span{
+
+          span {
             color: $dark;
           }
         }
       }
     }
-    .rdrDayStartPreview,.rdrDayEndPreview{
+
+    .rdrDayStartPreview,
+    .rdrDayEndPreview {
       display: none !important;
     }
   }
 }
 
-.react-datepicker-wrapper{
+.react-datepicker-wrapper {
   width: 100%;
 }
 
 //Badge
-.badge{
+.badge {
   border-radius: 100%;
 }
