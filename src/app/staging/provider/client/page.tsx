@@ -189,6 +189,7 @@ const Page = () => {
                 <IconDotsGray width={4} heigth={4} />
                 <p className={`${styles.mainClientBookingsItemTime}`}>1h 30m</p>
               </div>
+
             </div>
             <p className={`${styles.mainClientBookingsItemLabel} ${styles.Confirmed}`}>Confirmed</p>
           </div>

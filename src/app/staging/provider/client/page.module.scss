@@ -47,7 +47,7 @@
                     border: none;
 
                     &:focus-visible {
-                        border: none !important;
+                        outline: none;
                     }
                 }
             }
@@ -365,6 +365,7 @@
                         height: 24px;
                         border-radius: 8px;
                         background: var(--brand-color-baby-blue-baby-blue-20, #DDF3FF);
+
 
                         img {
                             object-fit: cover;
