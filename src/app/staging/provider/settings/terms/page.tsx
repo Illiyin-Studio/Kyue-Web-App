@@ -151,7 +151,7 @@ const Page = () => {
                     <input type="checkbox" name="specializationInput" id="ServiceNails" value="Nails" className={styles.specializationInput} /><label htmlFor="ServiceNails" className={styles.specializationLabel}>48 Hr</label>
                   </div>
                   <div className={`${styles.specializationItems}`}>
-                    <input type="checkbox" name="specializationInput" id="ServiceNails" value="Nails" className={styles.specializationInput} /><label htmlFor="ServiceNails" className={styles.specializationLabel}>72 Hr</label>
+                    <input type="checkbox" name="specializationInput" id="Service" value="Nails" className={styles.specializationInput} /><label htmlFor="Service" className={styles.specializationLabel}>72 Hr</label>
                   </div>
                 </div>
               </div>
