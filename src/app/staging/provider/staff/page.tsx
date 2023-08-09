@@ -53,7 +53,7 @@ const Page = () => {
   //for modal pop up specialization  
   const [isDropdownSpecializationVisible, setDropdownSpecializationVisible] = useState(false);
   const specializationSelectRef = useRef<HTMLDivElement | null>(null);
-  
+
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -63,16 +63,16 @@ const Page = () => {
         setDropdownSpecializationVisible(false);
       }
     }
-  
+
     window.addEventListener('click', handleClickOutside);
-  
+
     return () => {
       window.removeEventListener('click', handleClickOutside);
     };
   }, []);
-  
-  
-  const handleDropdownClick: MouseEventHandler<HTMLDivElement> = (event : any) => {
+
+
+  const handleDropdownClick: MouseEventHandler<HTMLDivElement> = (event: any) => {
     // Prevent event propagation to the window click handler
     event.stopPropagation();
   };
@@ -102,7 +102,7 @@ const Page = () => {
     <>
       {/* Start of : Booking Section Service Provider */}
       <section className={`${styles.main} ${styles.mainServiceProvider}`}>
-        <div className={`${styles.mainWrapper} ${styles.staff}`}>  
+        <div className={`${styles.mainWrapper} ${styles.staff}`}>
           {/* Start Of : Staff List */}
           <div className={`${styles.staffList}`}>
             <div className={`${styles.staffListHeader}`}>
@@ -186,13 +186,13 @@ const Page = () => {
               <p className={styles.staffDetailItemTitle}>Specialization</p>
               <div className={`${styles.specializationGroups}`}>
                 <div className={`${styles.specializationItems}`}>
-                  <input type="checkbox" name="specializationInput" id="ServiceHairCut" value="HairCut" className={styles.specializationInput}/><label htmlFor="ServiceHairCut" className={styles.specializationLabel}>Hair Cut</label>
+                  <input type="checkbox" name="specializationInput" id="ServiceHairCut" value="HairCut" className={styles.specializationInput} /><label htmlFor="ServiceHairCut" className={styles.specializationLabel}>Hair Cut</label>
                 </div>
                 <div className={`${styles.specializationItems}`}>
-                  <input type="checkbox" name="specializationInput" id="ServiceWaxing" value="Waxing" className={styles.specializationInput}/><label htmlFor="ServiceWaxing" className={styles.specializationLabel}>Waxing</label>
+                  <input type="checkbox" name="specializationInput" id="ServiceWaxing" value="Waxing" className={styles.specializationInput} /><label htmlFor="ServiceWaxing" className={styles.specializationLabel}>Waxing</label>
                 </div>
                 <div className={`${styles.specializationItems}`}>
-                  <input type="checkbox" name="specializationInput" id="ServiceNails" value="Nails" className={styles.specializationInput}/><label htmlFor="ServiceNails" className={styles.specializationLabel}>Nails</label>
+                  <input type="checkbox" name="specializationInput" id="ServiceNails" value="Nails" className={styles.specializationInput} /><label htmlFor="ServiceNails" className={styles.specializationLabel}>Nails</label>
                 </div>
               </div>
             </div>
@@ -230,13 +230,13 @@ const Page = () => {
               </div>
               <div className={`${styles.hourAvailabilityFilterGroups}`}>
                 <div className={`${styles.hourAvailabilityFilterItems}`}>
-                  <input type="checkbox" name="hourAvailabilityFilterInput" id="Service1100AM" value="11:00 AM" className={styles.hourAvailabilityFilterInput}/><label htmlFor="Service1100AM" className={styles.hourAvailabilityFilterLabel}>11:00 AM</label>
+                  <input type="checkbox" name="hourAvailabilityFilterInput" id="Service1100AM" value="11:00 AM" className={styles.hourAvailabilityFilterInput} /><label htmlFor="Service1100AM" className={styles.hourAvailabilityFilterLabel}>11:00 AM</label>
                 </div>
                 <div className={`${styles.hourAvailabilityFilterItems}`}>
-                  <input type="checkbox" name="hourAvailabilityFilterInput" id="Service12:30PM" value="12:30 PM" className={styles.hourAvailabilityFilterInput}/><label htmlFor="Service12:30PM" className={styles.hourAvailabilityFilterLabel}>12:30 PM</label>
+                  <input type="checkbox" name="hourAvailabilityFilterInput" id="Service12:30PM" value="12:30 PM" className={styles.hourAvailabilityFilterInput} /><label htmlFor="Service12:30PM" className={styles.hourAvailabilityFilterLabel}>12:30 PM</label>
                 </div>
                 <div className={`${styles.hourAvailabilityFilterItems}`}>
-                  <input type="checkbox" name="hourAvailabilityFilterInput" id="Service14:00PM" value="14:00 PM" className={styles.hourAvailabilityFilterInput}/><label htmlFor="Service14:00PM" className={styles.hourAvailabilityFilterLabel}>14:00 PM</label>
+                  <input type="checkbox" name="hourAvailabilityFilterInput" id="Service14:00PM" value="14:00 PM" className={styles.hourAvailabilityFilterInput} /><label htmlFor="Service14:00PM" className={styles.hourAvailabilityFilterLabel}>14:00 PM</label>
                 </div>
               </div>
             </div>
@@ -251,7 +251,7 @@ const Page = () => {
               <Image className={`${styles.gallerySrc}`} src={Salon5} placeholder='empty' alt='' width={80} height={80} />
             </div>
             <div className={`${styles.staffDetailItem} ${styles.review}`}>
-              <p className={styles.staffDetailItemTitle}>Reviews</p>              
+              <p className={styles.staffDetailItemTitle}>Reviews</p>
               <div className={styles.reviewGroup}>
                 <div className={styles.reviewItem}>
                   <div className={styles.reviewProfile}>
@@ -339,7 +339,7 @@ const Page = () => {
         </div>
       </section>
       {/* End of : Booking Section Service Provider */}
-      
+
 
       {/* Start Of : Modal Add New Staff */}
       <Modal show={ModalAddStaff} onHide={handleModalAddStaffClose} animation={true} centered={true}
@@ -367,7 +367,7 @@ const Page = () => {
                   </label>
                   <input type="file" name="addStaffProfileFormInput" id="addStaffProfileFormInput" className={`${styles.addStaffProfileFormInput}`} />
                 </div>
-              </div>              
+              </div>
               <div className={styles.addStaffForm}>
                 <div className={styles.addStaffFormItem}>
                   <label htmlFor="addStaffName" className={styles.addStaffFormLabel}>Name</label>
@@ -391,7 +391,7 @@ const Page = () => {
                   <p className={styles.addStaffFormLabel}>Hour Availability</p>
                   <div className={styles.hourAvailabilityGroup}>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="mondayHourAvailability" value="mondayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="mondayHourAvailability" value="mondayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="mondayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -406,7 +406,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="tuesdayHourAvailability" value="tuesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="tuesdayHourAvailability" value="tuesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="tuesdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -421,7 +421,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="wednesdayHourAvailability" value="wednesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="wednesdayHourAvailability" value="wednesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="wednesdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -436,7 +436,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="thursdayHourAvailability" value="thursdayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="thursdayHourAvailability" value="thursdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="thursdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -451,7 +451,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="fridayHourAvailability" value="fridayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="fridayHourAvailability" value="fridayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="fridayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -466,7 +466,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="saturdayHourAvailability" value="saturdayHourAvailability" className={styles.hourAvailabilityItemInput}/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="saturdayHourAvailability" value="saturdayHourAvailability" className={styles.hourAvailabilityItemInput} />
                       <label htmlFor="saturdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -481,7 +481,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="sundayHourAvailability" value="sundayHourAvailability" className={styles.hourAvailabilityItemInput}/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="sundayHourAvailability" value="sundayHourAvailability" className={styles.hourAvailabilityItemInput} />
                       <label htmlFor="sundayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -543,7 +543,7 @@ const Page = () => {
         </div>
       </Modal>
       {/* End Of : Modal Add New Staff */}
-      
+
 
       {/* Start Of : Modal Edit Staff */}
       <Modal show={ModalEditStaff} onHide={handleModalEditStaffClose} animation={true} centered={true}
@@ -571,7 +571,7 @@ const Page = () => {
                   </label>
                   <input type="file" name="editStaffProfileFormInput" id="editStaffProfileFormInput" className={`${styles.editStaffProfileFormInput}`} />
                 </div>
-              </div>              
+              </div>
               <div className={styles.editStaffForm}>
                 <div className={styles.editStaffFormItem}>
                   <label htmlFor="editStaffName" className={styles.editStaffFormLabel}>Name</label>
@@ -594,7 +594,7 @@ const Page = () => {
                   <p className={styles.editStaffFormLabel}>Hour Availability</p>
                   <div className={styles.hourAvailabilityGroup}>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="mondayHourAvailability" value="mondayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="mondayHourAvailability" value="mondayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="mondayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -609,7 +609,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="tuesdayHourAvailability" value="tuesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="tuesdayHourAvailability" value="tuesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="tuesdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -624,7 +624,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="wednesdayHourAvailability" value="wednesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="wednesdayHourAvailability" value="wednesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="wednesdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -639,7 +639,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="thursdayHourAvailability" value="thursdayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="thursdayHourAvailability" value="thursdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="thursdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -654,7 +654,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="fridayHourAvailability" value="fridayHourAvailability" className={styles.hourAvailabilityItemInput} checked/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="fridayHourAvailability" value="fridayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
                       <label htmlFor="fridayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -669,7 +669,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="saturdayHourAvailability" value="saturdayHourAvailability" className={styles.hourAvailabilityItemInput}/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="saturdayHourAvailability" value="saturdayHourAvailability" className={styles.hourAvailabilityItemInput} />
                       <label htmlFor="saturdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
@@ -684,7 +684,7 @@ const Page = () => {
                       </label>
                     </div>
                     <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="sundayHourAvailability" value="sundayHourAvailability" className={styles.hourAvailabilityItemInput}/>
+                      <input type="checkbox" name="hourAvailabilityItemInput" id="sundayHourAvailability" value="sundayHourAvailability" className={styles.hourAvailabilityItemInput} />
                       <label htmlFor="sundayHourAvailability" className={styles.hourAvailabilityItemLabel}>
                         <span className={styles.checkBox}>
                           <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />

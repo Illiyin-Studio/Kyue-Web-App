@@ -1,0 +1,812 @@
+.mainSettings {
+    @include flex(row);
+    padding: toRem(32);
+    gap: toRem(24);
+
+    //Sidebar Settings
+    .sidebarSettings {
+        position: relative;
+        width: 100%;
+        max-width: toRem(462);
+        border-radius: toRem(12);
+        height: max-content;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(32);
+
+        .sidebarSettingsProfile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: $border-radius-lg;
+            background: $white;
+            gap: toRem(16);
+            padding: toRem(32) toRem(16);
+
+            .sidebarSettingsProfileImage {
+                width: toRem(100);
+                height: toRem(100);
+                border-radius: 100%;
+                overflow: hidden;
+                background-color: $babyblue-30;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .sidebarSettingsProfileContent {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(4);
+                align-items: center;
+                justify-content: center;
+
+                .sidebarSettingsProfileName {
+                    font-size: $font-size-xl;
+                    font-weight: $font-weight-bold;
+                    line-height: $line-height-120;
+                    color: $dark;
+                }
+
+                .sidebarSettingsProfileEmail {
+                    font-size: toRem(14);
+                    font-weight: $font-weight-normal;
+                    line-height: $line-height-157;
+                    color: $dark-50;
+                }
+            }
+        }
+
+        .sidebarSettingsWrapper {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(24);
+
+            .sidebarSettingsGroup {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(24);
+
+                .sidebarSettingsGroupTitle {
+                    font-size: $font-size-lg;
+                    font-weight: $font-weight-bold;
+                    line-height: $line-height-122;
+                    color: $dark;
+                }
+
+                .sidebarSettingsItem {
+                    display: flex;
+                    align-items: center;
+                    flex-direction: row;
+                    gap: toRem(8);
+                    padding: toRem(16);
+                    background: $white;
+                    border-radius: toRem(12);
+
+                    .sidebarSettingsItemName {
+                        font-size: $font-size-base;
+                        font-weight: $font-weight-semibold;
+                        line-height: $line-height-125;
+                        color: $dark;
+                    }
+
+                    .sidebarSettingsItemSrc {
+                        width: toRem(20);
+                        height: toRem(20);
+
+                        path {
+                            stroke: $babyblue;
+                        }
+
+                        &.CaretRight {
+                            margin-left: auto;
+
+                            path {
+                                stroke: $dark;
+                            }
+                        }
+                    }
+
+                    &:hover {
+                        background: $babyblue;
+
+                        .sidebarSettingsItemName {
+                            color: $white;
+                        }
+
+                        .sidebarSettingsItemSrc {
+                            path {
+                                stroke: $white;
+                            }
+
+                            &.CaretRight {
+                                path {
+                                    stroke: $white;
+                                }
+                            }
+                        }
+                    }
+
+                    &.active {
+                        background: $babyblue;
+
+                        .sidebarSettingsItemName {
+                            color: $white;
+                        }
+
+                        .sidebarSettingsItemSrc {
+                            path {
+                                stroke: $white;
+                            }
+
+                            &.CaretRight {
+                                path {
+                                    stroke: $white;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .businessSettingsWrap {
+        @include flex(column);
+        gap: toRem(24);
+        width: 100%;
+
+
+        .businessSettingsImage {
+            @include flex(column);
+            gap: toRem(12);
+            width: 100%;
+
+
+            .businessSettingsImageContainer {
+                @include flex(row);
+                flex-wrap: wrap;
+                gap: toRem(16);
+                position: relative;
+
+            }
+
+            .businessSettingsImageWrap {
+                @include flex(row);
+                gap: toRem(16);
+                position: relative;
+
+            }
+
+            .businessSettingsImageItem {
+                display: flex;
+                align-items: center;
+                cursor: pointer;
+                overflow: hidden;
+                justify-content: center;
+                border-radius: 12px;
+                width: 72px;
+                height: 72px;
+                padding: 14px 16px;
+                color: black;
+
+
+                .businessSettingsImageXMark {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    position: absolute;
+                    width: 16px;
+                    height: 16px;
+                    padding: 2px;
+                    border-radius: 48px;
+                    top: 0;
+                    transform: translate(5px, -5px);
+                    right: 0;
+                    color: #FFFFFF;
+                    background: var(--base-color-dark-100, #162238);
+                }
+
+                &.Dashed {
+                    background: var(--white, #FFF);
+                    border: 2px dashed var(--base-color-dark-20, #E0E3EB);
+                }
+
+                img {
+                    object-fit: cover;
+                    object-position: center;
+                }
+            }
+        }
+
+        .businessSettingsButton {
+            color: $dark;
+            border-radius: $border-radius-lg;
+            background: $white;
+            border: toRem(1) solid $dark-20;
+            width: 100%;
+            max-width: toRem(335);
+            font-size: $font-size-sm;
+        }
+
+        .businessSettingsButtonBottom {
+            width: 100%;
+            max-width: toRem(160);
+        }
+
+        .businessSettingsHeader {
+            @include flex(column, flex-start);
+            gap: toRem(16);
+
+            .businessSettingsHeaderImage {
+                width: toRem(100);
+                height: toRem(100);
+                border-radius: 100%;
+                overflow: hidden;
+                background-color: $babyblue-30;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .businessSettingsHeaderValue {
+                font-size: $font-size-sm;
+                font-weight: $font-weight-bold;
+            }
+
+            .businessSettingsHeaderDesc {
+                font-size: $font-size-sm;
+                font-weight: $font-weight-base;
+            }
+
+
+        }
+
+        .businessSettings {
+            @include flex(column, flex-start);
+            border-radius: $border-radius-lg;
+            background: $white;
+            width: 100%;
+            gap: toRem(24);
+            padding: toRem(24);
+
+            .formBody {
+                @include flex(column, stretch);
+                gap: toRem(16);
+                width: 100%;
+
+                .formGroup {
+                    position: relative;
+                    @include flex(column, stretch);
+                    gap: toRem(12);
+
+                    .heroFormDropdownLocation {
+                        position: absolute;
+                        right: 0;
+                        bottom: 0;
+                        transform: translateY(calc(100% + toRem(16)));
+
+                        background-color: $white;
+                        display: none;
+                        visibility: hidden;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        justify-content: flex-start;
+                        overflow: hidden;
+                        padding: toRem(24);
+                        opacity: 0;
+                        width: 100%;
+                        z-index: 10;
+                        gap: toRem(24);
+                        border-radius: toRem(12);
+                        box-shadow: toRem(2) toRem(8) toRem(80) toRem(0) rgba($black, 0.08);
+
+                        &.active {
+                            opacity: 1;
+                            visibility: visible;
+                            display: flex;
+                        }
+
+                        .inputTextDropdownAutoCompleteHeader {
+                            display: flex;
+                            flex-direction: row;
+                            align-items: center;
+                            cursor: pointer;
+                            color: $babyblue;
+                            gap: toRem(8);
+                            width: 100%;
+
+                            svg {
+                                width: toRem(20);
+                                height: toRem(20);
+                            }
+                        }
+
+                        .inputTextDropdownAutoComplete,
+                        .autoCompleteGroups,
+                        .dropdownRecentSearch,
+                        .dropdownRecentSearchGroups {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+                            width: 100%;
+
+
+                        }
+
+                        .autoCompleteTitle,
+                        .dropdownRecentSearchTitle {
+                            color: $babyblue;
+                            font-weight: $font-weight-semibold;
+                            font-size: toRem(16);
+                            line-height: 1.5;
+                        }
+
+                        .inputTextDropdownAutoComplete,
+                        .dropdownRecentSearch {
+                            gap: toRem(8);
+                        }
+
+                        .autoCompleteGroups,
+                        .dropdownRecentSearchGroups {
+                            gap: toRem(20);
+                        }
+
+                        .autoCompleteItems {
+                            display: flex;
+                            width: 100%;
+                            flex-direction: row;
+                            align-items: flex-start;
+                            gap: toRem(12);
+                            cursor: pointer;
+
+                            .autoCompleteItemsName {
+                                color: $dark;
+
+                                .bold {
+                                    font-weight: 600;
+                                    line-height: 1.25;
+                                }
+                            }
+
+                            &:hover {
+                                .autoCompleteItemsName {
+                                    color: $babyblue;
+                                }
+                            }
+                        }
+
+                        .dropdownDivider {
+                            width: 100%;
+                            height: 1px;
+                            background: $dark-20;
+                            display: block;
+                        }
+
+                        .dropdownRecentSearchItems:first-child {
+
+                            .dropdownRecentSearchName {
+                                color: $babyblue;
+                                font-weight: $font-weight-bold;
+
+                                &:hover {
+                                    color: $babyblue;
+                                }
+                            }
+
+                            svg {
+                                color: $babyblue;
+                            }
+                        }
+
+                        .dropdownRecentSearchItems {
+                            display: flex;
+                            width: 100%;
+                            flex-direction: row;
+                            align-items: flex-start;
+                            gap: toRem(12);
+                            cursor: pointer;
+
+
+                            .dropdownRecentSearchName {
+                                color: $dark;
+                                font-weight: $font-weight-semibold;
+
+                                &:hover {
+                                    color: $babyblue;
+                                }
+                            }
+
+                            .recentSearchIcon {
+                                margin-left: auto;
+
+                                &:hover {
+                                    svg {
+                                        path {
+                                            stroke: $red;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    input {
+                        width: 100%;
+                        padding: toRem(14) toRem(16);
+                        border-radius: toRem(12);
+                        border: toRem(1) solid $dark-20;
+                        background: $white;
+                        flex: 1 1 auto;
+                        appearance: none;
+
+                        &::-webkit-outer-spin-button,
+                        &::-webkit-inner-spin-button {
+                            -webkit-appearance: none;
+                            margin: 0;
+                        }
+                    }
+
+                    label {
+                        color: $dark;
+                        font-weight: $font-weight-semibold;
+                    }
+
+                    input::placeholder {
+                        color: $dark-50;
+                        font-size: $font-size-sm;
+                        font-weight: $font-weight-base;
+                        letter-spacing: toRem(-0.28);
+                    }
+
+                    .formInputIcon {
+                        color: $dark;
+                        position: absolute;
+                        right: toRem(16);
+                        top: 70%;
+                        transform: translateY(-50%);
+                    }
+
+                }
+
+
+                .formOtp {
+                    @include flex(row, stretch);
+                    justify-content: space-between;
+
+                    input {
+                        cursor: pointer;
+                        background: $white;
+                        font-size: $h4-font-size;
+                        font-weight: $font-weight-semibold;
+                        text-align: center;
+                        text-transform: capitalize;
+                        flex: 1 1 auto;
+                        max-width: toRem(64);
+                        max-height: toRem(64);
+                        padding: toRem(16) 0;
+                        border-radius: toRem(12);
+                        border: toRem(1) solid $dark-20;
+                    }
+                }
+
+                .formInterest {
+                    position: relative;
+                    display: flex;
+                    flex-direction: column;
+                    gap: toRem(24);
+
+                    .formInterestItem {
+                        @include flex(row, center, space-between);
+                        cursor: pointer;
+                    }
+
+                    .formInterestContent {
+                        @include flex(row, center);
+                        gap: toRem(8);
+                        font-size: $font-size-lg;
+                        font-weight: $font-weight-semibold;
+                        color: $black;
+                    }
+
+                    input[type='checkbox'] {
+                        cursor: pointer;
+                        padding: toRem(4);
+                        border-radius: toRem(4);
+                    }
+
+                }
+
+                .formHeard {
+                    position: relative;
+                    display: flex;
+                    flex-direction: column;
+                    gap: toRem(16);
+
+                    .formHeardWrap {
+                        @include flex(row, center, space-between);
+                        cursor: pointer;
+                    }
+
+                    .formHeardItem {
+                        @include flex(row, center);
+                        gap: toRem(16);
+                        cursor: pointer;
+
+                        .formHeardForm {
+                            border: 0;
+                            height: toRem(19);
+                            margin-left: toRem(8);
+                            width: 100%;
+                            max-width: toRem(153);
+                            border-bottom: toRem(1) solid #C8CDD8;
+                        }
+
+                        input[type="text"] {
+                            cursor: pointer;
+                        }
+                    }
+
+                    .formHeardContent {
+                        @include flex(row, center);
+                        font-size: $font-size-base;
+                        font-weight: $font-weight-base;
+                        color: $dark;
+
+                        &.Gray {
+                            color: $dark-50;
+
+                        }
+
+                        p:first-child {
+                            width: 64px;
+                        }
+                    }
+
+                    input[type='checkbox'] {
+                        margin-top: unset;
+                        border-radius: toRem(4);
+                        cursor: pointer;
+                    }
+
+                    .formHeardIcon {
+                        cursor: pointer;
+                        color: $dark;
+                    }
+
+                }
+
+                ::-webkit-scrollbar {
+                    display: block;
+                    width: toRem(6);
+                }
+
+                ::-webkit-scrollbar-track {
+                    background: transparent;
+                }
+
+                ::-webkit-scrollbar-thumb {
+                    border-radius: 24px;
+                    background: $dark-30;
+                }
+
+                .formCheck {
+                    @include flex(row);
+                    gap: toRem(8);
+                    cursor: pointer;
+
+                    input[type='checkbox'] {
+                        margin-top: unset;
+                        cursor: pointer;
+                        width: 100%;
+                        border-radius: toRem(4);
+                        max-width: toRem(24);
+                    }
+                }
+
+            }
+
+            .businessSettingsHeaderWrap {
+                @include flex(column);
+                gap: toRem(12);
+
+                .specialization {
+                    .specializationGroups {
+                        @include flex(row, center, flex-start);
+                        column-gap: toRem(8);
+                        row-gap: toRem(16);
+                        flex-wrap: wrap;
+
+                        .specializationItems {
+                            .specializationInput {
+                                display: none;
+                            }
+
+                            .specializationLabel {
+                                cursor: pointer;
+                                padding: toRem(8) toRem(16);
+                                width: 100%;
+                                @include flex(row, center, center);
+                                border: 1px solid $dark-20;
+                                border-radius: toRem(40);
+                                background: $white;
+                                color: $dark;
+
+                                font-size: $font-size-sm;
+                                font-weight: $font-weight-normal;
+                                line-height: $line-height-142;
+                            }
+
+                            .specializationInput:checked+.specializationLabel {
+                                background: $babyblue-30;
+                                border: 1px solid $babyblue;
+                                font-weight: $font-weight-bold;
+                                line-height: $line-height-129;
+                                color: $babyblue;
+                            }
+                        }
+                    }
+                }
+
+                .leftMainContentBottomChartToggle {
+                    button {
+                        @include flex(row, center, center);
+                        padding: toRem(14) toRem(16);
+                        font-size: $font-size-sm;
+                        border-radius: toRem(80);
+                        border: toRem(1) solid $dark-20;
+                        background: $white;
+                        color: $dark;
+                        font-weight: $font-weight-semibold;
+
+                        &:after {
+                            width: toRem(18);
+                            height: toRem(18);
+                            border: 0;
+                            margin-left: 0;
+                            background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.75 4.5L6 8.25L2.25 4.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+                        }
+                    }
+                }
+
+                textarea {
+                    width: toRem(335);
+                    max-height: toRem(124);
+                    height: toRem(124);
+                    padding: toRem(12) toRem(16);
+                    border-radius: $border-radius-lg;
+                    border: toRem(1) solid $dark-20;
+                    background: $white;
+
+                    &::placeholder {
+                        font-size: $font-size-sm;
+                    }
+                }
+            }
+
+
+
+            .businessSettingsHeaderValue {
+                color: $dark;
+                font-size: $font-size-lg;
+                font-weight: $font-weight-bold;
+            }
+
+            .businessSettingsSeparator {
+                width: 100%;
+                height: toRem(1);
+                background-color: $dark-20;
+            }
+
+            .businessSettingsContent {
+                @include flex(column, flex-start);
+                align-self: stretch;
+                gap: toRem(16);
+
+                .formMain {
+                    width: 100%;
+                }
+
+                .formWrapper {
+                    @include flex(column, stretch);
+                    gap: toRem(24);
+                    border-radius: toRem(12);
+                    width: 100%;
+                    background-color: $white;
+
+                    .formBody {
+                        display: grid;
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: toRem(16);
+
+                        .formGroup {
+                            @include flex(column, stretch);
+                            gap: toRem(12);
+
+                            label {
+                                color: $dark;
+                                font-weight: $font-weight-semibold;
+                            }
+
+                            input {
+                                padding: toRem(14) toRem(16);
+                                border-radius: toRem(12);
+                                border: toRem(1) solid $dark-20;
+                                background: $white;
+                            }
+
+                            input::placeholder {
+                                color: $dark-50;
+                                font-size: $font-size-sm;
+                                font-weight: $font-weight-base;
+                                letter-spacing: toRem(-0.28);
+                            }
+                        }
+
+                        .formForgotPass {
+                            text-align: right;
+                            font-size: $font-size-sm;
+                            font-weight: $font-weight-base;
+                            color: $dark;
+                        }
+
+
+                    }
+
+                    .formFooter {
+                        @include flex(column, stretch);
+                        gap: toRem(8);
+
+                        .formFooterCta {
+                            padding: toRem(14) toRem(32);
+                            text-align: center;
+
+                            a {
+                                color: $black;
+                                font-weight: $font-weight-semibold;
+                            }
+                        }
+                    }
+
+
+                    h4 {
+                        text-align: center;
+                    }
+                }
+
+                .businessSettingsIcon {
+                    color: $dark;
+                }
+
+                .businessSettingsToggle {
+                    border: 0;
+                    background: unset;
+                    padding: 0;
+                }
+
+                .businessSettingsContentItem {
+                    @include flex(row, flex-start, space-between);
+                    align-self: stretch;
+                }
+
+                .businessSettingsContentLabel {
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-base;
+                }
+
+                .businessSettingsContentValue {
+                    color: $dark;
+                    font-size: $font-size-base;
+                    font-weight: $font-weight-semibold;
+                }
+            }
+        }
+    }
+}

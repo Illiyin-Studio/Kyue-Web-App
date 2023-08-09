@@ -155,19 +155,19 @@
         }
     }
 
-    .businessSettingsWrap {
+    .availableSettingsWrap {
         @include flex(column);
         gap: toRem(24);
         width: 100%;
 
 
-        .businessSettingsImage {
+        .availableSettingsImage {
             @include flex(column);
             gap: toRem(12);
             width: 100%;
 
 
-            .businessSettingsImageContainer {
+            .availableSettingsImageContainer {
                 @include flex(row);
                 flex-wrap: wrap;
                 gap: toRem(16);
@@ -175,14 +175,14 @@
 
             }
 
-            .businessSettingsImageWrap {
+            .availableSettingsImageWrap {
                 @include flex(row);
                 gap: toRem(16);
                 position: relative;
 
             }
 
-            .businessSettingsImageItem {
+            .availableSettingsImageItem {
                 display: flex;
                 align-items: center;
                 cursor: pointer;
@@ -195,7 +195,7 @@
                 color: black;
 
 
-                .businessSettingsImageXMark {
+                .availableSettingsImageXMark {
                     display: flex;
                     justify-content: center;
                     align-items: center;
@@ -223,7 +223,7 @@
             }
         }
 
-        .businessSettingsButton {
+        .availableSettingsButton {
             color: $dark;
             border-radius: $border-radius-lg;
             background: $white;
@@ -233,16 +233,16 @@
             font-size: $font-size-sm;
         }
 
-        .businessSettingsButtonBottom {
+        .availableSettingsButtonBottom {
             width: 100%;
             max-width: toRem(160);
         }
 
-        .businessSettingsHeader {
+        .availableSettingsHeader {
             @include flex(column, flex-start);
             gap: toRem(16);
 
-            .businessSettingsHeaderImage {
+            .availableSettingsHeaderImage {
                 width: toRem(100);
                 height: toRem(100);
                 border-radius: 100%;
@@ -256,26 +256,20 @@
                 }
             }
 
-            .businessSettingsHeaderValue {
-                font-size: $font-size-sm;
-                font-weight: $font-weight-bold;
-            }
-
-            .businessSettingsHeaderDesc {
-                font-size: $font-size-sm;
-                font-weight: $font-weight-base;
-            }
-
-
         }
 
-        .businessSettings {
+        .availableSettings {
             @include flex(column, flex-start);
             border-radius: $border-radius-lg;
             background: $white;
             width: 100%;
             gap: toRem(24);
             padding: toRem(24);
+
+            .formButton {
+                width: 100%;
+                max-width: 160px;
+            }
 
             .formBody {
                 @include flex(column, stretch);
@@ -524,23 +518,25 @@
 
                 }
 
-                .formHeard {
+                .formAvailable {
                     position: relative;
                     display: flex;
                     flex-direction: column;
                     gap: toRem(16);
 
-                    .formHeardWrap {
+
+
+                    .formAvailableWrap {
                         @include flex(row, center, space-between);
                         cursor: pointer;
                     }
 
-                    .formHeardItem {
+                    .formAvailableItem {
                         @include flex(row, center);
                         gap: toRem(16);
                         cursor: pointer;
 
-                        .formHeardForm {
+                        .formAvailableForm {
                             border: 0;
                             height: toRem(19);
                             margin-left: toRem(8);
@@ -554,7 +550,7 @@
                         }
                     }
 
-                    .formHeardContent {
+                    .formAvailableContent {
                         @include flex(row, center);
                         font-size: $font-size-base;
                         font-weight: $font-weight-base;
@@ -576,7 +572,7 @@
                         cursor: pointer;
                     }
 
-                    .formHeardIcon {
+                    .formAvailableIcon {
                         cursor: pointer;
                         color: $dark;
                     }
@@ -620,24 +616,29 @@
 
             }
 
-            .businessSettingsHeaderWrap {
+            .availableSettingsHeaderWrap {
                 @include flex(column);
                 gap: toRem(4);
+
+                .availableSettingsHeaderValue {
+                    color: $dark;
+                    font-size: $font-size-lg;
+                    font-weight: $font-weight-bold;
+                }
+
+                .availableSettingsHeaderDesc {
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-base;
+                }
             }
 
-            .businessSettingsHeaderValue {
-                color: $dark;
-                font-size: $font-size-lg;
-                font-weight: $font-weight-bold;
-            }
-
-            .businessSettingsSeparator {
+            .availableSettingsSeparator {
                 width: 100%;
                 height: toRem(1);
                 background-color: $dark-20;
             }
 
-            .businessSettingsContent {
+            .availableSettingsContent {
                 @include flex(column, flex-start);
                 align-self: stretch;
                 gap: toRem(16);
@@ -713,31 +714,33 @@
                     }
                 }
 
-                .businessSettingsIcon {
+                .availableSettingsIcon {
                     color: $dark;
                 }
 
-                .businessSettingsToggle {
+                .availableSettingsToggle {
                     border: 0;
                     background: unset;
                     padding: 0;
                 }
 
-                .businessSettingsContentItem {
+                .availableSettingsContentItem {
                     @include flex(row, flex-start, space-between);
                     align-self: stretch;
                 }
 
-                .businessSettingsContentLabel {
+                .availableSettingsContentLabel {
                     font-size: $font-size-sm;
                     font-weight: $font-weight-base;
                 }
 
-                .businessSettingsContentValue {
+                .availableSettingsContentValue {
                     color: $dark;
                     font-size: $font-size-base;
                     font-weight: $font-weight-semibold;
                 }
+
+
             }
         }
     }
