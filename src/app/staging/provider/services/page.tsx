@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef, MouseEventHandler } from "react"
-import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal, Dropdown, DropdownButton } from 'react-bootstrap'
+import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal, Dropdown, DropdownButton, Form, InputGroup } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 
@@ -54,15 +54,25 @@ const Page = () => {
   const handleModalEditCategoryClose = () => setModalEditCategory(false);
   const handleModalEditCategoryShow = () => setModalEditCategory(true);
 
+  //for modal pop up add service
+  const [ModalAddService, setModalAddService] = useState(false);
+  const handleModalAddServiceClose = () => setModalAddService(false);
+  const handleModalAddServiceShow = () => setModalAddService(true);
+
+  //for modal pop up edit service
+  const [ModalEditService, setModalEditService] = useState(false);
+  const handleModalEditServiceClose = () => setModalEditService(false);
+  const handleModalEditServiceShow = () => setModalEditService(true);
+
   //for modal dropdown select category
   const [isDropdownSpecializationVisible, setDropdownSpecializationVisible] = useState(false);
-  const specializationSelectRef = useRef<HTMLDivElement | null>(null);
+  const categorySelectRef = useRef<HTMLDivElement | null>(null);
   
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
-        specializationSelectRef.current &&
-        !specializationSelectRef.current.contains(event.target as Node)
+        categorySelectRef.current &&
+        !categorySelectRef.current.contains(event.target as Node)
       ) {
         setDropdownSpecializationVisible(false);
       }
@@ -119,6 +129,51 @@ const Page = () => {
     '#5DB37E',
   ];
 
+  //For Employee Data
+  const employeeData = [
+    { id: 'EmployeeAnneth', value: 'Anneth', profileSrc: ProfileBookingSP1, name: 'Anneth' },
+    { id: 'EmployeeAngelia', value: 'Angelia', profileSrc: ProfileBookingSP7, name: 'Angelia' },
+    { id: 'EmployeeAmelia', value: 'Amelia', profileSrc: ProfileBookingSP2, name: 'Amelia' },
+    { id: 'EmployeeChyntia', value: 'Chyntia', profileSrc: ProfileBookingSP3, name: 'Chyntia' },
+    { id: 'EmployeeRebecca', value: 'Rebecca', profileSrc: ProfileBookingSP4, name: 'Rebecca' },
+    { id: 'EmployeeJamieWelson', value: 'JamieWelson', profileSrc: ProfileBookingSP5, name: 'Jamie Welson' },
+    { id: 'EmployeeMandyPierce', value: 'MandyPierce', profileSrc: ProfileBookingSP6, name: 'Mandy Pierce' }
+  ];  
+
+  //For Selected Employee
+  const [selectedEmployees, setSelectedEmployees] = useState<string[]>([]);
+
+  function handleEmployeeCheckboxChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const employeeName = event.target.value;
+    if (event.target.checked) {
+      setSelectedEmployees((prevSelectedEmployees) => [
+        ...prevSelectedEmployees,
+        employeeName,
+      ]);
+    } else {
+      setSelectedEmployees((prevSelectedEmployees) =>
+        prevSelectedEmployees.filter((name) => name !== employeeName)
+      );
+    }
+  }
+  
+  //text area count char
+  const [text, setText] = useState('');
+  const [count, setCount] = useState(0);
+  const handleTextareaChange = (event: any) => {
+    const { value } = event.target;
+    setText(value);
+    setCount(value.length);
+  };
+
+  const [textEdit, setTextEdit] = useState('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam tincidunt, lacus ac pretium fermentum, quam neque accumsan eros, vel varius lectus ex nec diam. Donec vel lobortis sapien, et sodales velit.');
+  const [countEdit, setCountEdit] = useState(textEdit.length);
+  const handleTextareaEditChange = (event: any) => {
+    const { value } = event.target;
+    setTextEdit(value);
+    setCountEdit(value.length);
+  };
+
   return (
     <>
       {/* Start of : Booking Section Service Provider */}
@@ -130,7 +185,7 @@ const Page = () => {
               <p className={styles.serviceHeaderSubitle}>Your have 3 Services Category</p>
             </div>
             <div className={`${styles.serviceHeaderRight}`}>
-              <Button variant="dark" className={`${styles.serviceHeaderRightButton} ${styles.button}`} onClick={(e) => { e.preventDefault(); handleModalAddCategoryShow(); }}>Add New Category </Button>
+              <Button variant="dark" className={`${styles.serviceHeaderRightButton} ${styles.button}`} onClick={(e) => { e.preventDefault(); handleModalAddCategoryShow(); }}>Add Category </Button>
             </div>
           </div>
           <div className={`${styles.serviceWrapper}`}>  
@@ -159,9 +214,9 @@ const Page = () => {
                       </div>
                     </div>
                   </div>
-                  <div className={`${styles.serviceCardItemEdit}`}>
+                  <Link href="#" className={`${styles.serviceCardItemEdit}`} onClick={(e) => { e.preventDefault(); handleModalEditServiceShow(); }}>
                     <Pencil className={`svgr-icon ${styles.serviceCardItemEditIcon} ${styles.Pencil}`} />                    
-                  </div>
+                  </Link>
                 </div>
                 <div className={`${styles.divider}`}></div>
                 <div className={`${styles.serviceCardItem}`}>
@@ -178,9 +233,9 @@ const Page = () => {
                       </div>
                     </div>
                   </div>
-                  <div className={`${styles.serviceCardItemEdit}`}>
+                  <Link href="#" className={`${styles.serviceCardItemEdit}`} onClick={(e) => { e.preventDefault(); handleModalEditServiceShow(); }}>
                     <Pencil className={`svgr-icon ${styles.serviceCardItemEditIcon} ${styles.Pencil}`} />                    
-                  </div>
+                  </Link>
                 </div>
                 <div className={`${styles.divider}`}></div>
                 <div className={`${styles.serviceCardItem}`}>
@@ -197,12 +252,12 @@ const Page = () => {
                       </div>
                     </div>
                   </div>
-                  <div className={`${styles.serviceCardItemEdit}`}>
+                  <Link href="#" className={`${styles.serviceCardItemEdit}`} onClick={(e) => { e.preventDefault(); handleModalEditServiceShow(); }}>
                     <Pencil className={`svgr-icon ${styles.serviceCardItemEditIcon} ${styles.Pencil}`} />                    
-                  </div>
+                  </Link>
                 </div>
               </div>
-              <Link href="#" className={styles.serviceCardAddService}>+ Add Service</Link>
+              <Link href="#" className={styles.serviceCardAddService} onClick={(e) => { e.preventDefault(); handleModalAddServiceShow(); }}>+ Add Service</Link>
             </div>
             <div className={`${styles.serviceCard}`}>  
               <div className={`${styles.serviceCardHeader} ${styles.blue}`}>
@@ -229,12 +284,12 @@ const Page = () => {
                       </div>
                     </div>
                   </div>
-                  <div className={`${styles.serviceCardItemEdit}`}>
+                  <Link href="#" className={`${styles.serviceCardItemEdit}`} onClick={(e) => { e.preventDefault(); handleModalEditServiceShow(); }}>
                     <Pencil className={`svgr-icon ${styles.serviceCardItemEditIcon} ${styles.Pencil}`} />                    
-                  </div>
+                  </Link>
                 </div>
               </div>
-              <Link href="#" className={styles.serviceCardAddService}>+ Add Service</Link>
+              <Link href="#" className={styles.serviceCardAddService} onClick={(e) => { e.preventDefault(); handleModalAddServiceShow(); }}>+ Add Service</Link>
             </div>
             <div className={`${styles.serviceCard}`}>  
               <div className={`${styles.serviceCardHeader} ${styles.red}`}>
@@ -261,26 +316,26 @@ const Page = () => {
                       </div>
                     </div>
                   </div>
-                  <div className={`${styles.serviceCardItemEdit}`}>
+                  <Link href="#" className={`${styles.serviceCardItemEdit}`} onClick={(e) => { e.preventDefault(); handleModalEditServiceShow(); }}>
                     <Pencil className={`svgr-icon ${styles.serviceCardItemEditIcon} ${styles.Pencil}`} />                    
-                  </div>
+                  </Link>
                 </div>
               </div>
-              <Link href="#" className={styles.serviceCardAddService}>+ Add Service</Link>
+              <Link href="#" className={styles.serviceCardAddService} onClick={(e) => { e.preventDefault(); handleModalAddServiceShow(); }}>+ Add Service</Link>
             </div>
           </div>
         </div>
       </section>
       {/* End of : Booking Section Service Provider */}
       
-      {/* Start Of : Modal Add New Category */}
+      {/* Start Of : Modal Add Category */}
       <Modal show={ModalAddCategory} onHide={handleModalAddCategoryClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.modalAddCategory}`}
         contentClassName={`${styles.modalAddCategoryContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.modalAddCategoryWrapper}`}>
           <div className={styles.modalHeader}>
             <div className={styles.modalHeaderTitle}>
-              <h4>Add New Category</h4>
+              <h4>Add Category</h4>
             </div>
             <button className={styles.modalClose} onClick={() => { handleModalAddCategoryClose() }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
@@ -290,7 +345,7 @@ const Page = () => {
             <div className={`${styles.modalContentAddCategory}`}>
               <div className={`${styles.addCategoryFormItem} ${styles.selectCategory}`}>
                 <p className={styles.addCategoryFormLabel}>Select Category</p>
-                <div className={`${styles.selectCategorySelect}`} onClick={toggleDropdown} ref={specializationSelectRef}>
+                <div className={`${styles.selectCategorySelect}`} onClick={toggleDropdown} ref={categorySelectRef}>
                   <p className={`${styles.selectCategorySelectValue}`}>{selectedCategory}</p>
                   <CaretDown className={`svgr-icon ${styles.selectCategorySelectIcon} ${styles.CaretDown}`} />
                 </div>
@@ -346,7 +401,7 @@ const Page = () => {
           </div>
         </div>
       </Modal>
-      {/* End Of : Modal Add New Category */}
+      {/* End Of : Modal Add Category */}
       
       {/* Start Of : Modal Edit Category */}
       <Modal show={ModalEditCategory} onHide={handleModalEditCategoryClose} animation={true} centered={true}
@@ -365,7 +420,7 @@ const Page = () => {
             <div className={`${styles.modalContentEditCategory}`}>
               <div className={`${styles.editCategoryFormItem} ${styles.selectCategory}`}>
                 <p className={styles.editCategoryFormLabel}>Select Category</p>
-                <div className={`${styles.selectCategorySelect}`} onClick={toggleDropdown} ref={specializationSelectRef}>
+                <div className={`${styles.selectCategorySelect}`} onClick={toggleDropdown} ref={categorySelectRef}>
                   <p className={`${styles.selectCategorySelectValue}`}>{selectedCategory}</p>
                   <CaretDown className={`svgr-icon ${styles.selectCategorySelectIcon} ${styles.CaretDown}`} />
                 </div>
@@ -422,6 +477,192 @@ const Page = () => {
         </div>
       </Modal>
       {/* End Of : Modal Edit Category */}
+      
+      {/* Start Of : Modal Add New Service */}
+      <Modal show={ModalAddService} onHide={handleModalAddServiceClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalAddService}`}
+        contentClassName={`${styles.modalAddServiceContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalAddServiceWrapper}`}>
+          <div className={styles.modalHeader}>
+            <div className={styles.modalHeaderTitle}>
+              <h4>Add New Service</h4>
+            </div>
+            <button className={styles.modalClose} onClick={() => { handleModalAddServiceClose() }}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentAddService}`}>
+              <div className={`${styles.addServiceFormGroups}`}>
+                <div className={`${styles.addServiceFormItem}`}>
+                  <p className={styles.addServiceFormLabel}>Service Name</p>
+                  <input type="text" name="addServiceName" id="addServiceName" placeholder="Your Name" autoComplete="off" className={styles.addServiceFormInput} />
+                </div>
+                <div className={`${styles.addServiceFormItem}`}>
+                  <Form.Label className={styles.addServiceFormLabel} htmlFor="minimumPrice">Min Price</Form.Label>
+                  <InputGroup className={`${styles.addServiceFormInputGroups}`}>
+                    <InputGroup.Text>£</InputGroup.Text>
+                    <Form.Control id="minimumPrice" type="number" min="0" placeholder="0" aria-label="Amount (to the nearest pound sterling)" />
+                  </InputGroup>
+                </div>
+                <div className={styles.addServiceFormItem}>
+                  <label htmlFor="addServiceDuration" className={styles.addServiceFormLabel}>Duration</label>
+                  <select name="addServiceDuration" id="addServiceDuration" className={`${styles.addServiceFormInput} ${styles.addServiceFormInputSelect}`}>
+                    <option value="" disabled selected>Select</option>
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="60">60 minutes</option>
+                    <option value="90">90 minutes</option>
+                    <option value="120">120 minutes</option>
+                    <option value="150">150 minutes</option>
+                    <option value="180">180 minutes</option>
+                    <option value="240">240 minutes</option>
+                  </select>
+                </div>
+                <div className={`${styles.addServiceFormItem} ${styles.selectEmployee}`}>
+                  <p className={styles.addServiceFormLabel}>Employee Providing Services</p>
+                  <div className={`${styles.selectEmployeeSelect}`} onClick={toggleDropdown} ref={categorySelectRef}>
+                    <p className={`${styles.selectEmployeeSelectValue}`}>
+                      {selectedEmployees.length > 0
+                        ? selectedEmployees.join(', ')
+                        : 'Select Employee'}
+                    </p>
+                    <CaretDown className={`svgr-icon ${styles.selectEmployeeSelectIcon} ${styles.CaretDown}`} />
+                  </div>
+                  <div className={`${styles.selectEmployeeSelectDropdown} ${isDropdownSpecializationVisible ? '' : styles.none}`} onClick={handleDropdownClick}>
+                    <div className={`${styles.selectEmployeeSelectDropdownGroups}`}>
+                      {employeeData.map((employee) => (
+                        <div className={`${styles.selectEmployeeSelectDropdownItems}`} key={employee.id}>
+                          <input
+                            type="checkbox"
+                            name="selectEmployeeSelectDropdownInput"
+                            id={employee.id}
+                            value={employee.name}
+                            className={styles.selectEmployeeSelectDropdownInput}
+                            onChange={handleEmployeeCheckboxChange}
+                          />
+                          <label htmlFor={employee.id} className={styles.selectEmployeeSelectDropdownLabel}>
+                            <span className={styles.selectEmployeeSelectDropdownBox}>
+                              <Image className={`${styles.selectEmployeeSelectDropdownLabelProfile}`} src={employee.profileSrc} placeholder='empty' alt='' />
+                              {employee.name}
+                            </span>
+                            <span className={styles.checkBox}>
+                              <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
+                            </span>
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className={`${styles.addServiceFormItem} ${styles.description}`}>
+                  <p className={styles.addServiceFormLabel}>Description</p>  
+                  <div className={styles.descriptionInput}>
+                    <textarea className={styles.descriptionInputTextarea} value={text} onChange={handleTextareaChange} maxLength={250} />
+                    <p className={styles.descriptionInputCount}>{count}/250</p>
+                  </div>
+                </div>
+
+              </div>
+              <Button href="#" variant="dark" className={`${styles.addServiceFormSubmit}`}>Save</Button>              
+            </div>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Add New Service */}
+      
+      {/* Start Of : Modal Edit Service */}
+      <Modal show={ModalEditService} onHide={handleModalEditServiceClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalEditService}`}
+        contentClassName={`${styles.modalEditServiceContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalEditServiceWrapper}`}>
+          <div className={styles.modalHeader}>
+            <div className={styles.modalHeaderTitle}>
+              <h4>Edit Service</h4>
+            </div>
+            <button className={styles.modalClose} onClick={() => { handleModalEditServiceClose() }}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentEditService}`}>
+              <div className={`${styles.editServiceFormGroups}`}>
+                <div className={`${styles.editServiceFormItem}`}>
+                  <p className={styles.editServiceFormLabel}>Service Name</p>
+                  <input type="text" name="editServiceName" id="editServiceName" placeholder="Your Name" autoComplete="off" className={styles.editServiceFormInput} value="Blow Dry" />
+                </div>
+                <div className={`${styles.editServiceFormItem}`}>
+                  <Form.Label className={styles.editServiceFormLabel} htmlFor="minimumPrice">Min Price</Form.Label>
+                  <InputGroup className={`${styles.editServiceFormInputGroups}`}>
+                    <InputGroup.Text>£</InputGroup.Text>
+                    <Form.Control id="minimumPrice" type="number" min="0" placeholder="0" aria-label="Amount (to the nearest pound sterling)" value={40}/>
+                  </InputGroup>
+                </div>
+                <div className={styles.editServiceFormItem}>
+                  <label htmlFor="editServiceDuration" className={styles.editServiceFormLabel}>Duration</label>
+                  <select name="editServiceDuration" id="editServiceDuration" className={`${styles.editServiceFormInput} ${styles.editServiceFormInputSelect}`}>
+                    <option value="90" disabled selected>90 minutes</option>
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="60">60 minutes</option>
+                    <option value="90">90 minutes</option>
+                    <option value="120">120 minutes</option>
+                    <option value="150">150 minutes</option>
+                    <option value="180">180 minutes</option>
+                    <option value="240">240 minutes</option>
+                  </select>
+                </div>
+                <div className={`${styles.editServiceFormItem} ${styles.selectEmployee}`}>
+                  <p className={styles.editServiceFormLabel}>Employee Providing Services</p>
+                  <div className={`${styles.selectEmployeeSelect}`} onClick={toggleDropdown} ref={categorySelectRef}>
+                    <p className={`${styles.selectEmployeeSelectValue}`}>
+                      {selectedEmployees.length > 0
+                        ? selectedEmployees.join(', ')
+                        : 'Select Employee'}
+                    </p>
+                    <CaretDown className={`svgr-icon ${styles.selectEmployeeSelectIcon} ${styles.CaretDown}`} />
+                  </div>
+                  <div className={`${styles.selectEmployeeSelectDropdown} ${isDropdownSpecializationVisible ? '' : styles.none}`} onClick={handleDropdownClick}>
+                    <div className={`${styles.selectEmployeeSelectDropdownGroups}`}>
+                      {employeeData.map((employee) => (
+                        <div className={`${styles.selectEmployeeSelectDropdownItems}`} key={employee.id}>
+                          <input
+                            type="checkbox"
+                            name="selectEmployeeSelectDropdownInput"
+                            id={employee.id}
+                            value={employee.name}
+                            className={styles.selectEmployeeSelectDropdownInput}
+                            onChange={handleEmployeeCheckboxChange}
+                          />
+                          <label htmlFor={employee.id} className={styles.selectEmployeeSelectDropdownLabel}>
+                            <span className={styles.selectEmployeeSelectDropdownBox}>
+                              <Image className={`${styles.selectEmployeeSelectDropdownLabelProfile}`} src={employee.profileSrc} placeholder='empty' alt='' />
+                              {employee.name}
+                            </span>
+                            <span className={styles.checkBox}>
+                              <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
+                            </span>
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className={`${styles.editServiceFormItem} ${styles.description}`}>
+                  <p className={styles.editServiceFormLabel}>Description</p>  
+                  <div className={styles.descriptionInput}>
+                    <textarea className={styles.descriptionInputTextarea} value={textEdit} onChange={handleTextareaEditChange} maxLength={250} />
+                    <p className={styles.descriptionInputCount}>{countEdit}/250</p>
+                  </div>
+                </div>
+
+              </div>
+              <Button href="#" variant="dark" className={`${styles.editServiceFormSubmit}`}>Save</Button>              
+            </div>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Edit Service */}
     </>
   )
 }
