@@ -155,19 +155,19 @@
         }
     }
 
-    .businessSettingsWrap {
+    .termsSettingsWrap {
         @include flex(column);
         gap: toRem(24);
         width: 100%;
 
 
-        .businessSettingsImage {
+        .termsSettingsImage {
             @include flex(column);
             gap: toRem(12);
             width: 100%;
 
 
-            .businessSettingsImageContainer {
+            .termsSettingsImageContainer {
                 @include flex(row);
                 flex-wrap: wrap;
                 gap: toRem(16);
@@ -175,14 +175,14 @@
 
             }
 
-            .businessSettingsImageWrap {
+            .termsSettingsImageWrap {
                 @include flex(row);
                 gap: toRem(16);
                 position: relative;
 
             }
 
-            .businessSettingsImageItem {
+            .termsSettingsImageItem {
                 display: flex;
                 align-items: center;
                 cursor: pointer;
@@ -195,7 +195,7 @@
                 color: black;
 
 
-                .businessSettingsImageXMark {
+                .termsSettingsImageXMark {
                     display: flex;
                     justify-content: center;
                     align-items: center;
@@ -223,7 +223,7 @@
             }
         }
 
-        .businessSettingsButton {
+        .termsSettingsButton {
             color: $dark;
             border-radius: $border-radius-lg;
             background: $white;
@@ -233,16 +233,16 @@
             font-size: $font-size-sm;
         }
 
-        .businessSettingsButtonBottom {
+        .termsSettingsButtonBottom {
             width: 100%;
             max-width: toRem(160);
         }
 
-        .businessSettingsHeader {
+        .termsSettingsHeader {
             @include flex(column, flex-start);
             gap: toRem(16);
 
-            .businessSettingsHeaderImage {
+            .termsSettingsHeaderImage {
                 width: toRem(100);
                 height: toRem(100);
                 border-radius: 100%;
@@ -256,12 +256,12 @@
                 }
             }
 
-            .businessSettingsHeaderValue {
+            .termsSettingsHeaderValue {
                 font-size: $font-size-sm;
                 font-weight: $font-weight-bold;
             }
 
-            .businessSettingsHeaderDesc {
+            .termsSettingsHeaderDesc {
                 font-size: $font-size-sm;
                 font-weight: $font-weight-base;
             }
@@ -269,7 +269,7 @@
 
         }
 
-        .businessSettings {
+        .termsSettings {
             @include flex(column, flex-start);
             border-radius: $border-radius-lg;
             background: $white;
@@ -613,23 +613,23 @@
 
             }
 
-            .businessSettingsHeaderWrap {
+            .termsSettingsHeaderWrap {
                 @include flex(column);
                 gap: toRem(12);
 
-                .specialization {
-                    .specializationGroups {
+                .policies {
+                    .policiesGroups {
                         @include flex(row, center, flex-start);
                         column-gap: toRem(8);
                         row-gap: toRem(16);
                         flex-wrap: wrap;
 
-                        .specializationItems {
-                            .specializationInput {
+                        .policiesItems {
+                            .policiesInput {
                                 display: none;
                             }
 
-                            .specializationLabel {
+                            .policiesLabel {
                                 cursor: pointer;
                                 padding: toRem(8) toRem(16);
                                 width: 100%;
@@ -644,7 +644,7 @@
                                 line-height: $line-height-142;
                             }
 
-                            .specializationInput:checked+.specializationLabel {
+                            .policiesInput:checked+.policiesLabel {
                                 background: $babyblue-30;
                                 border: 1px solid $babyblue;
                                 font-weight: $font-weight-bold;
@@ -655,7 +655,7 @@
                     }
                 }
 
-                .leftMainContentBottomChartToggle {
+                .termsSettingsHeaderDropdown {
                     button {
                         @include flex(row, center, center);
                         padding: toRem(14) toRem(16);
@@ -693,19 +693,19 @@
 
 
 
-            .businessSettingsHeaderValue {
+            .termsSettingsHeaderValue {
                 color: $dark;
                 font-size: $font-size-lg;
                 font-weight: $font-weight-bold;
             }
 
-            .businessSettingsSeparator {
+            .termsSettingsSeparator {
                 width: 100%;
                 height: toRem(1);
                 background-color: $dark-20;
             }
 
-            .businessSettingsContent {
+            .termsSettingsContent {
                 @include flex(column, flex-start);
                 align-self: stretch;
                 gap: toRem(16);
@@ -781,27 +781,27 @@
                     }
                 }
 
-                .businessSettingsIcon {
+                .termsSettingsIcon {
                     color: $dark;
                 }
 
-                .businessSettingsToggle {
+                .termsSettingsToggle {
                     border: 0;
                     background: unset;
                     padding: 0;
                 }
 
-                .businessSettingsContentItem {
+                .termsSettingsContentItem {
                     @include flex(row, flex-start, space-between);
                     align-self: stretch;
                 }
 
-                .businessSettingsContentLabel {
+                .termsSettingsContentLabel {
                     font-size: $font-size-sm;
                     font-weight: $font-weight-base;
                 }
 
-                .businessSettingsContentValue {
+                .termsSettingsContentValue {
                     color: $dark;
                     font-size: $font-size-base;
                     font-weight: $font-weight-semibold;

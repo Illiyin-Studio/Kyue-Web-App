@@ -124,47 +124,47 @@ const Page = () => {
       {/* -- End Of : Section Sidebar Login  -- */}
 
       {/* -- Start Of : Section account-settings  -- */}
-      <div className={styles.businessSettingsWrap}>
-        <div className={styles.businessSettings}>
-          <div className={styles.businessSettingsItem}>
-            <div className={styles.businessSettingsHeaderWrap}>
-              <p className={styles.businessSettingsHeaderValue}>Payment Services</p>
-              <DropdownButton id="dropdown-basic-button" className={styles.leftMainContentBottomChartToggle} title="SP pays 0.75% + 25p & customer pays 0.75% + 25p">
+      <div className={styles.termsSettingsWrap}>
+        <div className={styles.termsSettings}>
+          <div className={styles.termsSettingsItem}>
+            <div className={styles.termsSettingsHeaderWrap}>
+              <p className={styles.termsSettingsHeaderValue}>Payment Services</p>
+              <DropdownButton id="dropdown-basic-button" className={styles.termsSettingsHeaderDropdown} title="SP pays 0.75% + 25p & customer pays 0.75% + 25p">
                 <Dropdown.Item href="#" name="" value="">Action</Dropdown.Item>
                 <Dropdown.Item href="#" name="" value="">Another action</Dropdown.Item>
                 <Dropdown.Item href="#" name="" value="">Something else</Dropdown.Item>
               </DropdownButton>
             </div>
           </div>
-          <div className={styles.businessSettingsItem}>
-            <div className={styles.businessSettingsHeaderWrap}>
-              <p className={styles.businessSettingsHeaderValue}>Cancellation policies</p>
-              <div className={`${styles.staffDetailItem} ${styles.specialization}`}>
-                <div className={`${styles.specializationGroups}`}>
-                  <div className={`${styles.specializationItems}`}>
-                    <input type="checkbox" name="specializationInput" id="ServiceHairCut" value="HairCut" className={styles.specializationInput} /><label htmlFor="ServiceHairCut" className={styles.specializationLabel}>12 Hr</label>
+          <div className={styles.termsSettingsItem}>
+            <div className={styles.termsSettingsHeaderWrap}>
+              <p className={styles.termsSettingsHeaderValue}>Cancellation policies</p>
+              <div className={`${styles.staffDetailItem} ${styles.policies}`}>
+                <div className={`${styles.policiesGroups}`}>
+                  <div className={`${styles.policiesItems}`}>
+                    <input type="checkbox" name="policiesInput" id="ServiceHairCut" value="HairCut" className={styles.policiesInput} /><label htmlFor="ServiceHairCut" className={styles.policiesLabel}>12 Hr</label>
                   </div>
-                  <div className={`${styles.specializationItems}`}>
-                    <input type="checkbox" name="specializationInput" id="ServiceWaxing" value="Waxing" className={styles.specializationInput} /><label htmlFor="ServiceWaxing" className={styles.specializationLabel}>24 Hr</label>
+                  <div className={`${styles.policiesItems}`}>
+                    <input type="checkbox" name="policiesInput" id="ServiceWaxing" value="Waxing" className={styles.policiesInput} /><label htmlFor="ServiceWaxing" className={styles.policiesLabel}>24 Hr</label>
                   </div>
-                  <div className={`${styles.specializationItems}`}>
-                    <input type="checkbox" name="specializationInput" id="ServiceNails" value="Nails" className={styles.specializationInput} /><label htmlFor="ServiceNails" className={styles.specializationLabel}>48 Hr</label>
+                  <div className={`${styles.policiesItems}`}>
+                    <input type="checkbox" name="policiesInput" id="ServiceNails" value="Nails" className={styles.policiesInput} /><label htmlFor="ServiceNails" className={styles.policiesLabel}>48 Hr</label>
                   </div>
-                  <div className={`${styles.specializationItems}`}>
-                    <input type="checkbox" name="specializationInput" id="Service" value="Nails" className={styles.specializationInput} /><label htmlFor="Service" className={styles.specializationLabel}>72 Hr</label>
+                  <div className={`${styles.policiesItems}`}>
+                    <input type="checkbox" name="policiesInput" id="Service" value="Nails" className={styles.policiesInput} /><label htmlFor="Service" className={styles.policiesLabel}>72 Hr</label>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div className={styles.businessSettingsItem}>
-            <div className={styles.businessSettingsHeaderWrap}>
-              <p className={styles.businessSettingsHeaderValue}>Other policies</p>
-              <textarea className={styles.businessSettingsTextarea} name="" id="" placeholder='Describe Policies'></textarea>
+          <div className={styles.termsSettingsItem}>
+            <div className={styles.termsSettingsHeaderWrap}>
+              <p className={styles.termsSettingsHeaderValue}>Other policies</p>
+              <textarea className={styles.termsSettingsTextarea} name="" id="" placeholder='Describe Policies'></textarea>
             </div>
           </div>
 
-          <Button variant="dark" className={`${styles.businessSettingsButtonBottom}`} type='submit'>Save</Button>
+          <Button variant="dark" className={`${styles.termsSettingsButtonBottom}`} type='submit'>Save</Button>
         </div>
       </div>
       {/* -- End Of : Section account settings  -- */}
