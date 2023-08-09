@@ -1,0 +1,1038 @@
+//booking section
+.main{
+  &.mainServiceProvider{
+    @include flex(column, stretch, flex-start);
+    height: 100%;
+    width: 100%;
+    flex-grow: 1;
+    padding: toRem(32) toRem(32);
+    background-color: $bg;
+    .mainWrapper{
+      @include flex(column, stretch, flex-start);
+      height: 100%;
+      flex-grow: 1;
+      overflow-y: hidden;
+      overflow-x: hidden;
+      &.staff{
+        display: grid;
+        grid-template-columns: 32.08333% 1fr;
+        gap: toRem(24);
+      }
+    }
+  }
+}
+
+
+//section Staff List
+.staffList{
+  @include flex(column, stretch, flex-start);
+  gap: toRem(32);
+  .staffListHeader{
+    @include flex(row, flex-start, space-between);
+    gap: toRem(16);
+    .staffListHeaderSubtitle{
+      font-size: $font-size-base;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-150;
+      color: $dark-50;
+    }
+  }
+  .staffListSearch{
+    @include flex(column, stretch, flex-start);
+    position: relative;
+    .staffListSearchSrc{
+      position: absolute;
+      top:0;bottom: 0; left: toRem(16);
+      margin: auto 0;
+      width: toRem(20);
+      height: toRem(20);
+      color: $dark;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .staffListSearchInput{
+      position: relative;
+      border: 1px solid transparent;
+      outline: none;
+
+      padding: toRem(14) toRem(16);
+      padding-left: toRem(44);
+      border-radius: toRem(12);
+      &:focus, &:focus-visible, &:focus-within{
+        border: 1px solid $dark;
+      }
+    }
+  }
+  .staffListWrapper{
+    @include flex(column, stretch, flex-start);
+    gap: toRem(32);
+    .staffListGroups{
+      @include flex(column, stretch, flex-start);
+      gap: toRem(16);
+      .staffListItem{
+        @include flex(row, center, flex-start);
+        gap: toRem(8);
+        padding: toRem(16);
+        background-color: transparent;
+        border-radius: toRem(12);
+        .staffListItemSrc{
+          width: toRem(40);
+          height: toRem(40);
+          border-radius: toRem(8);
+          object-fit: cover;
+        }
+        .staffListItemContent{
+          @include flex(column, flex-start, flex-start);
+          gap: toRem(4);
+        }
+        .staffListItemTitle{
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-125;
+          color: $dark;
+        }
+        .staffListItemSubtitle{
+          font-size: $font-size-sm;
+          font-weight: $font-weight-normal;
+          line-height: $line-height-157;
+          color: $dark-50;
+        }
+        .staffListItemArrow{
+          margin-left: auto;
+          width: toRem(24);
+          height: toRem(24);
+          color: $dark;
+        }
+        &.active, &:hover{
+          background-color: $babyblue;
+          .staffListItemTitle{
+            color: $white;
+          }
+          .staffListItemSubtitle{
+            color: $dark-20;
+          }
+          .staffListItemArrow{
+            color: $white;
+          }
+        }
+      }
+    }
+    .staffListGroupsTitle{
+      font-size: $font-size-xl;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-129;
+      color: $dark;
+    }
+  }
+}
+
+//section Staff Detail
+.staffDetail{
+  @include flex(column, stretch, flex-start);
+  gap: toRem(24);
+  .staffDetailItem{
+    @include flex(column, stretch, flex-start);
+    gap: toRem(16);
+    .staffDetailItemTitle{
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      line-height: $line-height-122;
+      color: $dark;
+    }
+  }
+  .staffDetailProfile{
+    @include flex(row, center, flex-start);
+    gap: toRem(8);
+    padding: toRem(16);
+    background-color: transparent;
+    border-radius: toRem(12);
+    .staffDetailItemSrc{
+      width: toRem(100);
+      height: toRem(100);
+      border-radius: toRem(8);
+      object-fit: cover;
+    }
+    .staffDetailItemContent{
+      @include flex(column, flex-start, flex-start);
+      gap: toRem(4);
+    }
+    .staffDetailItemSubtitle{
+      font-size: $font-size-base;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-150;
+      color: $dark-50;
+    }
+    .staffDetailItemSettings{
+      @include flex(row, center, center);
+      margin-left: auto;
+      width: toRem(40);
+      height: toRem(40);
+      .staffDetailItemSettingsSrc{
+        width: toRem(24);
+        height: toRem(24);
+        color: $dark;
+      }
+    }
+  }
+  .divider{
+    width: 100%;
+    height: 1px;
+    background-color: $dark-20;
+  }
+  .specialization{
+    .specializationGroups {
+      @include flex(row, center, flex-start);
+      column-gap: toRem(8);
+      row-gap: toRem(16);
+      flex-wrap: wrap;
+
+      .specializationItems {
+        .specializationInput {
+          display: none;
+        }
+
+        .specializationLabel {
+          cursor: pointer;
+          padding: toRem(8) toRem(16);
+          width: 100%;
+          @include flex(row, center, center);
+          border: 1px solid $dark-20;
+          border-radius: toRem(40);
+          background: $white;
+          color: $dark;
+
+          font-size: $font-size-sm;
+          font-weight: $font-weight-normal;
+          line-height: $line-height-142;
+        }
+
+        .specializationInput:checked+.specializationLabel {
+          background: $babyblue-30;
+          border: 1px solid $babyblue;
+          font-weight: $font-weight-bold;
+          line-height: $line-height-129;
+          color: $babyblue;
+        }
+      }
+    }
+  }
+  .hourAvailability{
+    .hourAvailabilityGroup {
+      @include flex(column, flex-start, flex-start);
+      gap: toRem(16);
+    }
+    .hourAvailabilityItem {
+      @include flex(row, center, flex-start);
+      .hourAvailabilityItemName {
+        color: $babyblue;
+        width: toRem(64);
+      }
+      .hourAvailabilityItemValue {
+        color: $dark;
+      }
+      &.offDay {
+        .hourAvailabilityItemName {
+          color: $dark-50;
+        }
+        .hourAvailabilityItemValue {
+          color: $dark-50;
+        }
+      }
+    }
+    .hourAvailabilityFilterGroups {
+      @include flex(row, center, flex-start);
+      column-gap: toRem(8);
+      row-gap: toRem(16);
+      flex-wrap: wrap;
+
+      .hourAvailabilityFilterItems {
+        .hourAvailabilityFilterInput {
+          display: none;
+        }
+
+        .hourAvailabilityFilterLabel {
+          cursor: pointer;
+          padding: toRem(8) toRem(16);
+          width: 100%;
+          @include flex(row, center, center);
+          border: 1px solid $dark-20;
+          border-radius: toRem(40);
+          background: $white;
+          color: $dark;
+
+          font-size: $font-size-sm;
+          font-weight: $font-weight-normal;
+          line-height: $line-height-142;
+        }
+
+        .hourAvailabilityFilterInput:checked+.hourAvailabilityFilterLabel {
+          background: $babyblue-30;
+          border: 1px solid $babyblue;
+          font-weight: $font-weight-bold;
+          line-height: $line-height-129;
+          color: $babyblue;
+        }
+      }
+    }
+  }
+  .about{
+    .aboutDetail{
+      font-size: $font-size-base;
+      font-weight: $font-weight-base;
+      line-height: $line-height-150;
+      color: $dark-50;
+    }
+  }
+  .gallery{
+    @include flex(row, center, flex-start);
+    gap: toRem(16);
+    flex-wrap: wrap;
+    .gallerySrc{
+      border-radius: toRem(12);
+      object-fit: cover;
+    }
+  }
+  .review{
+    .reviewGroup {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: toRem(16);
+      width: 100%;
+      .reviewItem {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: toRem(16);
+        width: 100%;
+        .reviewProfile {
+          display: block;
+          width: toRem(48);
+          height: toRem(48);
+          border-radius: 100%;
+          overflow: hidden;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 100%;
+          }
+        }
+        .reviewContent {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: toRem(16);
+          width: 100%;
+          .reviewHeader {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: toRem(16);
+            width: 100%;
+            .reviewNameRating {
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              gap: toRem(6);
+              .reviewName {
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+              .reviewRating {
+                display: flex;
+                flex-direction: row;
+                align-items: flex-start;
+                gap: toRem(4);
+                .IconStar{
+                  color: $dark-20;
+                  width: toRem(12);
+                  height: toRem(12);
+                  &.active{
+                    color: $orange;
+                  }
+                }
+              }
+            }
+            .reviewDatesText {
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+          }
+          .reviewDetail {
+            display: inline-block;
+            width: 100%;
+
+            font-size: $font-size-base;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-150;
+            color: $dark;
+            .reviewDetailReadMore {
+              cursor: pointer;
+              display: inline;
+              color: $babyblue;
+            }
+            .reviewDetailText {
+              display: inline;
+              width: 100%;
+            }
+          }
+        }
+      }
+      .divider {
+        display: block;
+        width: 100%;
+        height: toRem(1);
+        background-color: $dark-20;
+      }
+    }
+    .showMore {
+      width: 100%;
+      text-align: center;
+
+      color: $babyblue;
+      font-size: $font-size-base;
+      font-weight: $font-weight-bold;
+      line-height: $line-height-125;
+    }
+  }
+}
+
+//Modal
+
+//Modal Style
+.modalBootstrap {
+  .modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .modalHeaderTitle {
+      @include flex(row, center, flex-start);
+      gap: toRem(16);
+
+      .modalHeaderTitleBack {
+        height: toRem(24);
+        width: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
+    }
+
+    .modalClose {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      display: flex;
+
+      .modalCloseSrc {
+        width: toRem(24);
+        height: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
+
+      &:hover {
+        .modalCloseSrc {
+          path {
+            stroke: $red;
+          }
+        }
+      }
+    }
+  }
+
+  .modalContent {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+
+    scrollbar-color: $babyblue $white;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 6px $white;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $babyblue;
+      border: 1px solid $white;
+    }
+
+    .modalContentSubmit {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+
+      .modalContentSubmitButton {
+        width: 100%;
+      }
+    }
+  }
+
+  &.modalAddStaff {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalAddStaffWrapper {
+      @include flex(column, stretch);
+      gap: toRem(24);
+      padding: toRem(32) toRem(24);
+
+      .modalContentAddStaff {
+        @include flex(column, stretch);
+        gap: toRem(24);
+        .addStaffProfile{
+          @include flex(column, center, center);
+          gap: toRem(16);
+          .addStaffProfileImage{
+            width: toRem(100);
+            height: toRem(99);
+            border-radius: toRem(8);
+            object-fit: cover;
+            &.empty{
+              padding: toRem(22) toRem(16.5) toRem(21) toRem(27.5);
+            }
+            .UserPlus{
+              width: toRem(56);
+              height: toRem(56);
+              color: $dark;
+            }
+          }
+          .addStaffProfileForm{
+            .addStaffProfileFormLabel{
+              @include flex(row, center, center);
+              gap: toRem(8);
+              cursor: pointer;
+
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-129;
+              color: $babyblue;
+              .addStaffProfileFormLabelSrc{
+                width: toRem(20);
+                height: toRem(20);
+                color: $babyblue;
+              }
+            }
+            .addStaffProfileFormInput{
+              display: none;
+            }
+          }
+        }
+        .addStaffForm{
+          @include flex(column, stretch);
+          gap: toRem(16);
+          .addStaffFormItem{
+            @include flex(column, stretch);
+            gap: toRem(12);
+            .addStaffFormLabel{
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-125;
+              color: $dark;
+            }
+            .addStaffFormInput{
+              border: 1px solid $dark-20;
+              outline: none;
+
+              padding: toRem(14) toRem(16);
+              border-radius: toRem(12);
+
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark;
+              &.addStaffFormInputSelect {
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right toRem(16) center;
+                option {
+                  background-color: $white;
+                  color: $dark;
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                }
+                option:hover {
+                  background-color: $babyblue;
+                  color: $white;
+                }
+              }
+              &:focus, &:focus-visible, &:focus-within{
+                border: 1px solid $dark;
+              }
+              &::placeholder{
+                color: $dark-50;
+              }
+            }
+          }
+          .hourAvailability{
+            .hourAvailabilityGroup {
+              @include flex(column, flex-start, flex-start);
+              gap: toRem(16);
+            }
+            .hourAvailabilityItem {
+              @include flex(row, center, flex-start);
+              gap: toRem(16);
+              width: 100%;
+              flex-grow: 1;
+              .hourAvailabilityItemInput{
+                display: none;
+              }
+              .hourAvailabilityItemLabel{
+                cursor: pointer;
+                @include flex(row, center, flex-start);
+                gap: toRem(16);
+                width: 100%;
+                flex-grow: 1;
+              }
+              .hourAvailabilityContent{
+                @include flex(row, center, flex-start);
+              }
+              .hourAvailabilityItemName {
+                color: $dark;
+                width: toRem(64);
+              }
+              .hourAvailabilityItemValue {
+                color: $dark;
+              }
+              .checkBox {
+                display: flex;
+                @include flex(row, center center);
+                width: toRem(24);
+                height: toRem(24);
+                border-radius: toRem(4);
+                border: 1px solid $dark-20;
+  
+                .checkBoxIcon {
+                  margin: auto;
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $white;
+                  opacity: 0;
+                  visibility: hidden;
+                }
+              }
+              .hourAvailabilityEdit{
+                @include flex(row, center, center);
+                margin-left: auto;
+                .hourAvailabilityEditIcon{
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $dark;
+                }
+              }
+              .hourAvailabilityItemInput:checked+.hourAvailabilityItemLabel {
+                .checkBox {
+                  background: $babyblue;
+                  border: 1px solid $babyblue;
+
+                  .checkBoxIcon {
+                    opacity: 1;
+                    visibility: visible;
+                  }
+                }
+              }
+            }
+          }
+          .specialization{
+            position: relative;
+            .specializationSelect{
+              @include flex(row, center, space-between);
+              position: relative;
+              padding: toRem(14) toRem(16);
+              gap: toRem(16);
+              background-color: $white;
+              border: 1px solid $dark-20;
+              border-radius: toRem(12);
+              cursor: pointer;
+              .specializationSelectValue{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark;       
+                &.empty{
+                  color: $dark-50;
+                }         
+              }
+              .specializationSelectIcon{
+                width: toRem(20);
+                height: toRem(20);
+                color: $dark;
+              }
+            }
+            .specializationSelectDropdown{
+              position: absolute;
+              top: calc(100% + toRem(12));
+              left: 0;right: 0;
+              width: 100%;
+              height: max-content;
+              max-height: toRem(120);
+              background-color: $white;  
+              box-shadow: 2px 8px 80px 0px rgba($black, 0.08);
+              overflow-y: auto;   
+              overflow-x: hidden;
+              border-radius: toRem(12);
+              z-index: 100;
+              /* hide scrollbar for IE, Edge and Firefox and chrome */
+              -ms-overflow-style: none;
+              scrollbar-width: none;
+              &::-webkit-scrollbar {
+                display: none;
+              }
+              &.none{
+                display: none;
+              }
+              .specializationSelectDropdownGroups {
+                @include flex(column, stretch, stretch);
+                .specializationSelectDropdownItems {
+                  padding: toRem(8) toRem(16);
+                  .specializationSelectDropdownInput {
+                    display: none;
+                  }      
+                  .specializationSelectDropdownLabel {
+                    @include flex(row, center, space-between);
+                    gap: toRem(16);
+                    cursor: pointer;
+      
+                    .specializationSelectDropdownLabelSpan {      
+                      font-size: $font-size-sm;
+                      font-weight: $font-weight-normal;
+                      line-height: $line-height-157;
+                      color: $dark;
+                    }      
+                    .checkBox {
+                      display: flex;
+                      @include flex(row, center center);
+                      width: toRem(24);
+                      height: toRem(24);
+                      border-radius: toRem(4);
+                      border: 1px solid $dark-20;      
+                      .checkBoxIcon {
+                        margin: auto;
+                        width: toRem(16);
+                        height: toRem(16);
+                        color: $white;
+                        opacity: 0;
+                        visibility: hidden;
+                      }
+                    }
+                  }
+      
+                  .specializationSelectDropdownInput:checked+.specializationSelectDropdownLabel {
+                    .specializationSelectDropdownLabelSpan{
+                      color: $babyblue;
+                    }
+                    .checkBox {
+                      background: $babyblue;
+                      border: 1px solid $babyblue;      
+                      .checkBoxIcon {
+                        opacity: 1;
+                        visibility: visible;
+                      }
+                    }
+                  }
+                }
+              }           
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.modalEditStaff {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalEditStaffWrapper {
+      @include flex(column, stretch);
+      gap: toRem(24);
+      padding: toRem(32) toRem(24);
+
+      .modalContentEditStaff {
+        @include flex(column, stretch);
+        gap: toRem(24);
+        .editStaffProfile{
+          @include flex(column, center, center);
+          gap: toRem(16);
+          .editStaffProfileImage{
+            width: toRem(100);
+            height: toRem(99);
+            border-radius: toRem(8);
+            object-fit: cover;
+            &.empty{
+              padding: toRem(22) toRem(16.5) toRem(21) toRem(27.5);
+            }
+            .editStaffProfileImageSrc{
+              width: toRem(100);
+              height: toRem(100);
+              border-radius: toRem(8);
+              object-fit: cover;
+            }
+            .UserPlus{
+              width: toRem(56);
+              height: toRem(56);
+              color: $dark;
+            }
+          }
+          .editStaffProfileForm{
+            .editStaffProfileFormLabel{
+              @include flex(row, center, center);
+              gap: toRem(8);
+              cursor: pointer;
+
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-129;
+              color: $babyblue;
+              .editStaffProfileFormLabelSrc{
+                width: toRem(20);
+                height: toRem(20);
+                color: $babyblue;
+              }
+            }
+            .editStaffProfileFormInput{
+              display: none;
+            }
+          }
+        }
+        .editStaffForm{
+          @include flex(column, stretch);
+          gap: toRem(16);
+          .editStaffFormItem{
+            @include flex(column, stretch);
+            gap: toRem(12);
+            .editStaffFormLabel{
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-125;
+              color: $dark;
+            }
+            .editStaffFormInput{
+              border: 1px solid $dark-20;
+              outline: none;
+
+              padding: toRem(14) toRem(16);
+              border-radius: toRem(12);
+
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark;
+              &.editStaffFormInputSelect {
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right toRem(16) center;
+                option {
+                  background-color: $white;
+                  color: $dark;
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                }
+                option:hover {
+                  background-color: $babyblue;
+                  color: $white;
+                }
+              }
+              &:focus, &:focus-visible, &:focus-within{
+                border: 1px solid $dark;
+              }
+              &::placeholder{
+                color: $dark-50;
+              }
+            }
+          }
+          .hourAvailability{
+            .hourAvailabilityGroup {
+              @include flex(column, flex-start, flex-start);
+              gap: toRem(16);
+            }
+            .hourAvailabilityItem {
+              @include flex(row, center, flex-start);
+              gap: toRem(16);
+              width: 100%;
+              flex-grow: 1;
+              .hourAvailabilityItemInput{
+                display: none;
+              }
+              .hourAvailabilityItemLabel{
+                cursor: pointer;
+                @include flex(row, center, flex-start);
+                gap: toRem(16);
+                width: 100%;
+                flex-grow: 1;
+              }
+              .hourAvailabilityContent{
+                @include flex(row, center, flex-start);
+              }
+              .hourAvailabilityItemName {
+                color: $dark;
+                width: toRem(64);
+              }
+              .hourAvailabilityItemValue {
+                color: $dark;
+              }
+              .checkBox {
+                display: flex;
+                @include flex(row, center center);
+                width: toRem(24);
+                height: toRem(24);
+                border-radius: toRem(4);
+                border: 1px solid $dark-20;
+  
+                .checkBoxIcon {
+                  margin: auto;
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $white;
+                  opacity: 0;
+                  visibility: hidden;
+                }
+              }
+              .hourAvailabilityEdit{
+                @include flex(row, center, center);
+                margin-left: auto;
+                .hourAvailabilityEditIcon{
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $dark;
+                }
+              }
+              .hourAvailabilityItemInput:checked+.hourAvailabilityItemLabel {
+                .checkBox {
+                  background: $babyblue;
+                  border: 1px solid $babyblue;
+
+                  .checkBoxIcon {
+                    opacity: 1;
+                    visibility: visible;
+                  }
+                }
+              }
+            }
+          }
+          .specialization{
+            position: relative;
+            .specializationSelect{
+              @include flex(row, center, space-between);
+              position: relative;
+              padding: toRem(14) toRem(16);
+              gap: toRem(16);
+              background-color: $white;
+              border: 1px solid $dark-20;
+              border-radius: toRem(12);
+              cursor: pointer;
+              .specializationSelectValue{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark;       
+                &.empty{
+                  color: $dark-50;
+                }         
+              }
+              .specializationSelectIcon{
+                width: toRem(20);
+                height: toRem(20);
+                color: $dark;
+              }
+            }
+            .specializationSelectDropdown{
+              position: absolute;
+              top: calc(100% + toRem(12));
+              left: 0;right: 0;
+              width: 100%;
+              height: max-content;
+              max-height: toRem(120);
+              background-color: $white;  
+              box-shadow: 2px 8px 80px 0px rgba($black, 0.08);
+              overflow-y: auto;   
+              overflow-x: hidden;
+              border-radius: toRem(12);
+              z-index: 100;
+              /* hide scrollbar for IE, Edge and Firefox and chrome */
+              -ms-overflow-style: none;
+              scrollbar-width: none;
+              &::-webkit-scrollbar {
+                display: none;
+              }
+              &.none{
+                display: none;
+              }
+              .specializationSelectDropdownGroups {
+                @include flex(column, stretch, stretch);
+                .specializationSelectDropdownItems {
+                  padding: toRem(8) toRem(16);
+                  .specializationSelectDropdownInput {
+                    display: none;
+                  }      
+                  .specializationSelectDropdownLabel {
+                    @include flex(row, center, space-between);
+                    gap: toRem(16);
+                    cursor: pointer;
+      
+                    .specializationSelectDropdownLabelSpan {      
+                      font-size: $font-size-sm;
+                      font-weight: $font-weight-normal;
+                      line-height: $line-height-157;
+                      color: $dark;
+                    }      
+                    .checkBox {
+                      display: flex;
+                      @include flex(row, center center);
+                      width: toRem(24);
+                      height: toRem(24);
+                      border-radius: toRem(4);
+                      border: 1px solid $dark-20;      
+                      .checkBoxIcon {
+                        margin: auto;
+                        width: toRem(16);
+                        height: toRem(16);
+                        color: $white;
+                        opacity: 0;
+                        visibility: hidden;
+                      }
+                    }
+                  }
+      
+                  .specializationSelectDropdownInput:checked+.specializationSelectDropdownLabel {
+                    .specializationSelectDropdownLabelSpan{
+                      color: $babyblue;
+                    }
+                    .checkBox {
+                      background: $babyblue;
+                      border: 1px solid $babyblue;      
+                      .checkBoxIcon {
+                        opacity: 1;
+                        visibility: visible;
+                      }
+                    }
+                  }
+                }
+              }           
+            }
+          }
+        }
+      }
+    }
+  }
+}
