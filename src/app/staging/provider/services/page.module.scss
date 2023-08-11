@@ -1,0 +1,1120 @@
+//booking section
+.main{
+  &.mainServiceProvider{
+    @include flex(column, stretch, flex-start);
+    height: 100%;
+    width: 100%;
+    flex-grow: 1;
+    padding: toRem(32) toRem(32);
+    background-color: $bg;
+    .mainWrapper{
+      @include flex(column, stretch, flex-start);
+      height: 100%;
+      flex-grow: 1;
+      overflow-y: hidden;
+      overflow-x: hidden;
+    }
+  }
+}
+
+//Services Section
+.service{
+  gap: toRem(32);
+  .serviceHeader{
+    @include flex(row, center, space-between);
+    .serviceHeaderLeft{
+      @include flex(column, flex-start, flex-start);
+      gap: toRem(8);
+    }
+    .serviceHeaderTitle{
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      line-height: $line-height-133;
+      color: $dark;
+    }
+    .serviceHeaderSubtitle{
+      font-size: $font-size-base;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-150;
+      color: $dark-50;
+    }
+    .serviceHeaderRight{
+      @include flex(row, center, center);
+    }
+  }
+  .serviceWrapper{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: toRem(24);
+  }
+  .serviceCard{
+    @include flex(column, stretch, flex-start);
+    height: max-content; 
+    padding: toRem(16) toRem(12);
+    border-radius: toRem(12);
+    gap: toRem(16);
+    background-color: $white;
+    .serviceCardHeader{
+      @include flex(row, center, space-between);
+      padding: toRem(12);
+      border-radius: toRem(12);
+      .serviceCardHeaderIcon{
+        width: toRem(24);
+        height: toRem(24);
+      }
+      .serviceCardHeaderTitle{
+        @include flex(row, center, flex-start);
+        gap: toRem(8);
+
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        line-height: $line-height-125;
+        color: $dark;
+      }
+      .serviceCardEdit{
+        .serviceCardEditIcon{
+          width: toRem(24);
+          height: toRem(24);
+          color: $dark;
+        }
+      }
+
+      &.babyblue{
+        background-color: rgba($babyblue, 0.1);
+      }
+      &.blue{
+        background-color: rgba($blue, 0.1);
+      }
+      &.red{
+        background-color: rgba($red, 0.1);
+      }
+      &.aquamarine{
+        background-color: rgba($aquamarine, 0.1);
+      }
+      &.orange{
+        background-color: rgba($orange, 0.1);
+      }
+      &.dark{
+        background-color: rgba($dark, 0.1);
+      }
+    }
+    .serviceCardGroup{
+      @include flex(column, stretch, flex-start);
+      gap: toRem(16);
+      .serviceCardItem{
+        @include flex(row, flex-start, space-between);
+        .serviceCardItemContent{
+          @include flex(column, flex-start, flex-start);
+          gap: toRem(4);
+        }
+        .serviceCardItemName{
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-125;
+          color: $dark;
+        }
+        .serviceCardItemPriceAndStaff{
+          position: relative;
+          @include flex(row, center, flex-start);
+          gap: toRem(8);
+          .serviceCardItemPrice{
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark-50;
+          }
+          .divider{
+            width: toRem(4);
+            height: toRem(4);
+            border-radius: 100%;
+            background-color: $dark-50;
+          }
+          .serviceCardItemStaff{
+            position: relative;
+            @include flex(row, center, flex-start);
+            .serviceCardItemStaffImage{
+              border-radius: toRem(8);
+              width: toRem(20);
+              height: toRem(20);
+              object-fit: cover;
+              border: 2px solid $white;
+              margin-left: toRem(-8);
+              &:first-child{
+                margin-left: 0;
+              }
+            }
+            .serviceCardItemStaffMore{
+              font-size: $font-size-xs;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-150;
+              color: $dark-50;
+              margin-left: toRem(4);
+            }
+          }
+        }
+        .serviceCardItemEdit{
+          .serviceCardItemEditIcon{
+            width: toRem(20);
+            height: toRem(20);
+            color: $dark;
+          }
+        }
+      }
+      .divider{
+        width: 100%;
+        height: toRem(1);
+        background-color: $dark-20;
+      }
+    }
+    .serviceCardAddService{
+      @include flex(row, center, center);
+      gap: toRem(8);
+      padding: toRem(8);
+
+      font-size: $font-size-base;
+      line-height: $line-height-125;
+      font-weight: $font-weight-bold;
+      color: $babyblue;
+      border-radius: toRem(8);
+      &:hover{
+        color: $babyblue-50;
+      }
+    }
+  }
+}
+
+
+//Modal Style
+.modalBootstrap {
+  .modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .modalHeaderTitle {
+      @include flex(row, center, flex-start);
+      gap: toRem(16);
+
+      .modalHeaderTitleBack {
+        height: toRem(24);
+        width: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
+    }
+
+    .modalClose {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      display: flex;
+
+      .modalCloseSrc {
+        width: toRem(24);
+        height: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
+
+      &:hover {
+        .modalCloseSrc {
+          path {
+            stroke: $red;
+          }
+        }
+      }
+    }
+  }
+
+  .modalContent {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+
+    scrollbar-color: $babyblue $white;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 6px $white;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $babyblue;
+      border: 1px solid $white;
+    }
+
+    .modalContentSubmit {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+
+      .modalContentSubmitButton {
+        width: 100%;
+      }
+    }
+  }
+
+  &.modalAddCategory {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalAddCategoryWrapper {
+      @include flex(column, stretch);
+      gap: toRem(24);
+      padding: toRem(32) toRem(24);
+
+      .modalContentAddCategory {
+        @include flex(column, stretch);
+        gap: toRem(24);
+        .addCategoryFormItem{
+          @include flex(column, stretch);
+          gap: toRem(12);
+          .addCategoryFormLabel{
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-125;
+            color: $dark;
+          }
+          .addCategoryFormInput{
+            border: 1px solid $dark-20;
+            outline: none;
+
+            padding: toRem(14) toRem(16);
+            border-radius: toRem(12);
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark;
+            &.addCategoryFormInputSelect {
+              appearance: none;
+              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+              background-repeat: no-repeat;
+              background-position: right toRem(16) center;
+              option {
+                background-color: $white;
+                color: $dark;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+              }
+              option:hover {
+                background-color: $babyblue;
+                color: $white;
+              }
+            }
+            &:focus, &:focus-visible, &:focus-within{
+              border: 1px solid $dark;
+            }
+            &::placeholder{
+              color: $dark-50;
+            }
+          }
+        }
+        .selectCategory{
+          position: relative;
+          .selectCategorySelect{
+            @include flex(row, center, space-between);
+            position: relative;
+            padding: toRem(14) toRem(16);
+            gap: toRem(16);
+            background-color: $white;
+            border: 1px solid $dark-20;
+            border-radius: toRem(12);
+            cursor: pointer;
+            .selectCategorySelectValue{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark;       
+              &.empty{
+                color: $dark-50;
+              }         
+            }
+            .selectCategorySelectIcon{
+              width: toRem(20);
+              height: toRem(20);
+              color: $dark;
+            }
+          }
+          .selectCategorySelectDropdown{
+            position: absolute;
+            top: calc(100% + toRem(12));
+            left: 0;right: 0;
+            width: 100%;
+            height: max-content;
+            max-height: toRem(242);
+            background-color: $white;  
+            box-shadow: 2px 8px 80px 0px rgba($black, 0.08);
+            overflow-y: auto;   
+            overflow-x: hidden;
+            border-radius: toRem(12);
+            z-index: 100;
+            /* hide scrollbar for IE, Edge and Firefox and chrome */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            &::-webkit-scrollbar {
+              display: none;
+            }
+            &.none{
+              display: none;
+            }
+            .selectCategorySelectDropdownGroups {
+              @include flex(column, stretch, stretch);
+              .selectCategorySelectDropdownItems {
+                padding: toRem(8) toRem(16);
+                .selectCategorySelectDropdownInput {
+                  display: none;
+                }      
+                .selectCategorySelectDropdownLabel {
+                  @include flex(row, center, space-between);
+                  gap: toRem(16);
+                  cursor: pointer;
+                  .selectCategorySelectDropdownBox{
+                    @include flex(row, center, flex-start);
+                    gap: toRem(8);
+
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-semibold;
+                    line-height: $line-height-129;
+                    color: $dark;
+                    .selectCategorySelectDropdownIcon{
+                      width: toRem(24);
+                      height: toRem(24);
+                    }
+                  }
+                  .selectCategorySelectDropdownLabelSpan {      
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-normal;
+                    line-height: $line-height-157;
+                    color: $dark;
+                  }      
+                  .radioChecks {
+                    position: relative;
+                    width: toRem(20);    
+                    height: toRem(20);
+                    border: 1px solid $dark;
+                    border-radius: 100%;
+                    &::after{
+                      content: "";
+                      position: absolute;
+                      top: 0;left: 0;right: 0;bottom: 0;
+                      margin: auto;
+                      width: toRem(8);
+                      height: toRem(8);
+                      border-radius: 100%;
+                      background-color: $dark;
+                      opacity: 0;
+                      visibility: hidden;
+                    }
+
+                  }
+                }
+    
+                .selectCategorySelectDropdownInput:checked+.selectCategorySelectDropdownLabel {
+                  .selectCategorySelectDropdownLabelSpan{
+                    color: $babyblue;
+                  }
+                  .radioChecks{
+                    border: 2px solid $dark;
+                    &::after{
+                      opacity: 1;
+                      visibility: visible;
+                    }
+                  }
+                }
+              }
+            }           
+          }
+        }
+        .categoryColor{
+          .categoryColorGroup{
+            @include flex(row, center, flex-start);
+            flex-wrap: wrap;
+            gap: toRem(16);
+            .categoryColorItem{
+              .categoryColorInput{
+                display: none;
+              }
+              .categoryColorLabel{
+                @include flex(row, center, center);
+                background-color: transparent;
+                border: 2px solid $white;
+                border-radius: 100%;
+                width: toRem(30);
+                height: toRem(30);
+                cursor: pointer;
+                .categoryColorLabelCheck{
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $white;
+                  opacity: 0;
+                }    
+              }
+              .categoryColorInput:checked+.categoryColorLabel{
+                .categoryColorLabelCheck{
+                  opacity: 1;
+                }
+              }
+
+              .categoryColorAddNew{
+                @include flex(row, center, center);
+                background-color: transparent;
+                border: 2px solid $white;
+                border-radius: 100%;
+                width: toRem(30);
+                height: toRem(30);
+                cursor: pointer;
+                .categoryColorAddNewIcon{
+                  width: toRem(20);
+                  height: toRem(20);
+                  color: $dark;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.modalEditCategory {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalEditCategoryWrapper {
+      @include flex(column, stretch);
+      gap: toRem(24);
+      padding: toRem(32) toRem(24);
+
+      .modalContentEditCategory {
+        @include flex(column, stretch);
+        gap: toRem(24);
+        .editCategoryFormItem{
+          @include flex(column, stretch);
+          gap: toRem(12);
+          .editCategoryFormLabel{
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-125;
+            color: $dark;
+          }
+          .editCategoryFormInput{
+            border: 1px solid $dark-20;
+            outline: none;
+
+            padding: toRem(14) toRem(16);
+            border-radius: toRem(12);
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark;
+            &.editCategoryFormInputSelect {
+              appearance: none;
+              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+              background-repeat: no-repeat;
+              background-position: right toRem(16) center;
+              option {
+                background-color: $white;
+                color: $dark;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+              }
+              option:hover {
+                background-color: $babyblue;
+                color: $white;
+              }
+            }
+            &:focus, &:focus-visible, &:focus-within{
+              border: 1px solid $dark;
+            }
+            &::placeholder{
+              color: $dark-50;
+            }
+          }
+        }
+        .selectCategory{
+          position: relative;
+          .selectCategorySelect{
+            @include flex(row, center, space-between);
+            position: relative;
+            padding: toRem(14) toRem(16);
+            gap: toRem(16);
+            background-color: $white;
+            border: 1px solid $dark-20;
+            border-radius: toRem(12);
+            cursor: pointer;
+            .selectCategorySelectValue{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark;       
+              &.empty{
+                color: $dark-50;
+              }         
+            }
+            .selectCategorySelectIcon{
+              width: toRem(20);
+              height: toRem(20);
+              color: $dark;
+            }
+          }
+          .selectCategorySelectDropdown{
+            position: absolute;
+            top: calc(100% + toRem(12));
+            left: 0;right: 0;
+            width: 100%;
+            height: max-content;
+            max-height: toRem(242);
+            background-color: $white;  
+            box-shadow: 2px 8px 80px 0px rgba($black, 0.08);
+            overflow-y: auto;   
+            overflow-x: hidden;
+            border-radius: toRem(12);
+            z-index: 100;
+            /* hide scrollbar for IE, Edge and Firefox and chrome */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            &::-webkit-scrollbar {
+              display: none;
+            }
+            &.none{
+              display: none;
+            }
+            .selectCategorySelectDropdownGroups {
+              @include flex(column, stretch, stretch);
+              .selectCategorySelectDropdownItems {
+                padding: toRem(8) toRem(16);
+                .selectCategorySelectDropdownInput {
+                  display: none;
+                }      
+                .selectCategorySelectDropdownLabel {
+                  @include flex(row, center, space-between);
+                  gap: toRem(16);
+                  cursor: pointer;
+                  .selectCategorySelectDropdownBox{
+                    @include flex(row, center, flex-start);
+                    gap: toRem(8);
+
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-semibold;
+                    line-height: $line-height-129;
+                    color: $dark;
+                    .selectCategorySelectDropdownIcon{
+                      width: toRem(24);
+                      height: toRem(24);
+                    }
+                  }
+                  .selectCategorySelectDropdownLabelSpan {      
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-normal;
+                    line-height: $line-height-157;
+                    color: $dark;
+                  }      
+                  .radioChecks {
+                    position: relative;
+                    width: toRem(20);    
+                    height: toRem(20);
+                    border: 1px solid $dark;
+                    border-radius: 100%;
+                    &::after{
+                      content: "";
+                      position: absolute;
+                      top: 0;left: 0;right: 0;bottom: 0;
+                      margin: auto;
+                      width: toRem(8);
+                      height: toRem(8);
+                      border-radius: 100%;
+                      background-color: $dark;
+                      opacity: 0;
+                      visibility: hidden;
+                    }
+
+                  }
+                }
+    
+                .selectCategorySelectDropdownInput:checked+.selectCategorySelectDropdownLabel {
+                  .selectCategorySelectDropdownLabelSpan{
+                    color: $babyblue;
+                  }
+                  .radioChecks{
+                    border: 2px solid $dark;
+                    &::after{
+                      opacity: 1;
+                      visibility: visible;
+                    }
+                  }
+                }
+              }
+            }           
+          }
+        }
+        .categoryColor{
+          .categoryColorGroup{
+            @include flex(row, center, flex-start);
+            flex-wrap: wrap;
+            gap: toRem(16);
+            .categoryColorItem{
+              .categoryColorInput{
+                display: none;
+              }
+              .categoryColorLabel{
+                @include flex(row, center, center);
+                background-color: transparent;
+                border: 2px solid $white;
+                border-radius: 100%;
+                width: toRem(30);
+                height: toRem(30);
+                cursor: pointer;
+                .categoryColorLabelCheck{
+                  width: toRem(16);
+                  height: toRem(16);
+                  color: $white;
+                  opacity: 0;
+                }    
+              }
+              .categoryColorInput:checked+.categoryColorLabel{
+                .categoryColorLabelCheck{
+                  opacity: 1;
+                }
+              }
+
+              .categoryColorAddNew{
+                @include flex(row, center, center);
+                background-color: transparent;
+                border: 2px solid $white;
+                border-radius: 100%;
+                width: toRem(30);
+                height: toRem(30);
+                cursor: pointer;
+                .categoryColorAddNewIcon{
+                  width: toRem(20);
+                  height: toRem(20);
+                  color: $dark;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.modalAddService {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalAddServiceWrapper {
+      @include flex(column, stretch);
+      gap: toRem(24);
+      padding: toRem(32) toRem(24);
+
+      .modalContentAddService {
+        @include flex(column, stretch);
+        gap: toRem(24);
+        .addServiceFormGroups{
+          @include flex(column, stretch);
+          gap: toRem(16);
+        }
+        .addServiceFormItem{
+          @include flex(column, stretch);
+          gap: toRem(12);
+          .addServiceFormLabel{
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-125;
+            color: $dark;
+          }
+          .addServiceFormInput{
+            border: 1px solid $dark-20;
+            outline: none;
+
+            padding: toRem(14) toRem(16);
+            border-radius: toRem(12);
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark;
+            &.addServiceFormInputSelect {
+              appearance: none;
+              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+              background-repeat: no-repeat;
+              background-position: right toRem(16) center;
+              option {
+                background-color: $white;
+                color: $dark;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+              }
+              option:hover {
+                background-color: $babyblue;
+                color: $white;
+              }
+            }
+            &:focus, &:focus-visible, &:focus-within{
+              border: 1px solid $dark;
+            }
+            &::placeholder{
+              color: $dark-50;
+            }
+          }
+        }
+        .selectEmployee{
+          position: relative;
+          .selectEmployeeSelect{
+            @include flex(row, center, space-between);
+            position: relative;
+            padding: toRem(14) toRem(16);
+            gap: toRem(16);
+            background-color: $white;
+            border: 1px solid $dark-20;
+            border-radius: toRem(12);
+            cursor: pointer;
+            .selectEmployeeSelectValue{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark;       
+              &.empty{
+                color: $dark-50;
+              }         
+            }
+            .selectEmployeeSelectIcon{
+              width: toRem(20);
+              height: toRem(20);
+              color: $dark;
+            }
+          }
+          .selectEmployeeSelectDropdown{
+            position: absolute;
+            top: calc(100% + toRem(12));
+            left: 0;right: 0;
+            width: 100%;
+            height: max-content;
+            max-height: toRem(242);
+            background-color: $white;  
+            box-shadow: 2px 8px 80px 0px rgba($black, 0.08);
+            overflow-y: auto;   
+            overflow-x: hidden;
+            border-radius: toRem(12);
+            z-index: 100;
+            /* hide scrollbar for IE, Edge and Firefox and chrome */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            &::-webkit-scrollbar {
+              display: none;
+            }
+            &.none{
+              display: none;
+            }
+            .selectEmployeeSelectDropdownGroups {
+              @include flex(column, stretch, stretch);
+              .selectEmployeeSelectDropdownItems {
+                padding: toRem(8) toRem(16);
+                .selectEmployeeSelectDropdownInput {
+                  display: none;
+                }      
+                .selectEmployeeSelectDropdownLabel {
+                  @include flex(row, center, space-between);
+                  gap: toRem(16);
+                  cursor: pointer;
+                  .selectEmployeeSelectDropdownBox{
+                    @include flex(row, center, flex-start);
+                    gap: toRem(8);
+
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-semibold;
+                    line-height: $line-height-129;
+                    color: $dark;
+                    .selectEmployeeSelectDropdownLabelProfile{
+                      width: toRem(24);
+                      height: toRem(24);
+                      border-radius: toRem(8);
+                    }
+                  }
+                  .selectEmployeeSelectDropdownLabelSpan {      
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-normal;
+                    line-height: $line-height-157;
+                    color: $dark;
+                  }       
+                  .checkBox {
+                    display: flex;
+                    @include flex(row, center center);
+                    width: toRem(24);
+                    height: toRem(24);
+                    border-radius: toRem(4);
+                    border: 1px solid $dark-20;      
+                    .checkBoxIcon {
+                      margin: auto;
+                      width: toRem(16);
+                      height: toRem(16);
+                      color: $white;
+                      opacity: 0;
+                      visibility: hidden;
+                    }
+                  }
+                }
+    
+                .selectEmployeeSelectDropdownInput:checked+.selectEmployeeSelectDropdownLabel {
+                  .selectEmployeeSelectDropdownLabelSpan{
+                    color: $babyblue;
+                  }
+                  .checkBox {
+                    background: $babyblue;
+                    border: 1px solid $babyblue;      
+                    .checkBoxIcon {
+                      opacity: 1;
+                      visibility: visible;
+                    }
+                  }
+                }
+              }
+            }           
+          }
+        }
+        .description{
+          .descriptionInput {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            .descriptionInputTextarea {
+              width: 100%;
+              height: toRem(124);
+              padding: toRem(12) toRem(16);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;
+              outline: none !important;
+              resize: none;
+            }
+
+            .descriptionInputCount {
+              position: absolute;
+              right: toRem(16);
+              bottom: toRem(12);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.modalEditService {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalEditServiceWrapper {
+      @include flex(column, stretch);
+      gap: toRem(24);
+      padding: toRem(32) toRem(24);
+
+      .modalContentEditService {
+        @include flex(column, stretch);
+        gap: toRem(24);
+        .editServiceFormGroups{
+          @include flex(column, stretch);
+          gap: toRem(16);
+        }
+        .editServiceFormItem{
+          @include flex(column, stretch);
+          gap: toRem(12);
+          .editServiceFormLabel{
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-125;
+            color: $dark;
+          }
+          .editServiceFormInput{
+            border: 1px solid $dark-20;
+            outline: none;
+
+            padding: toRem(14) toRem(16);
+            border-radius: toRem(12);
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark;
+            &.editServiceFormInputSelect {
+              appearance: none;
+              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+              background-repeat: no-repeat;
+              background-position: right toRem(16) center;
+              option {
+                background-color: $white;
+                color: $dark;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+              }
+              option:hover {
+                background-color: $babyblue;
+                color: $white;
+              }
+            }
+            &:focus, &:focus-visible, &:focus-within{
+              border: 1px solid $dark;
+            }
+            &::placeholder{
+              color: $dark-50;
+            }
+          }
+        }
+        .selectEmployee{
+          position: relative;
+          .selectEmployeeSelect{
+            @include flex(row, center, space-between);
+            position: relative;
+            padding: toRem(14) toRem(16);
+            gap: toRem(16);
+            background-color: $white;
+            border: 1px solid $dark-20;
+            border-radius: toRem(12);
+            cursor: pointer;
+            .selectEmployeeSelectValue{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark;       
+              &.empty{
+                color: $dark-50;
+              }         
+            }
+            .selectEmployeeSelectIcon{
+              width: toRem(20);
+              height: toRem(20);
+              color: $dark;
+            }
+          }
+          .selectEmployeeSelectDropdown{
+            position: absolute;
+            top: calc(100% + toRem(12));
+            left: 0;right: 0;
+            width: 100%;
+            height: max-content;
+            max-height: toRem(242);
+            background-color: $white;  
+            box-shadow: 2px 8px 80px 0px rgba($black, 0.08);
+            overflow-y: auto;   
+            overflow-x: hidden;
+            border-radius: toRem(12);
+            z-index: 100;
+            /* hide scrollbar for IE, Edge and Firefox and chrome */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            &::-webkit-scrollbar {
+              display: none;
+            }
+            &.none{
+              display: none;
+            }
+            .selectEmployeeSelectDropdownGroups {
+              @include flex(column, stretch, stretch);
+              .selectEmployeeSelectDropdownItems {
+                padding: toRem(8) toRem(16);
+                .selectEmployeeSelectDropdownInput {
+                  display: none;
+                }      
+                .selectEmployeeSelectDropdownLabel {
+                  @include flex(row, center, space-between);
+                  gap: toRem(16);
+                  cursor: pointer;
+                  .selectEmployeeSelectDropdownBox{
+                    @include flex(row, center, flex-start);
+                    gap: toRem(8);
+
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-semibold;
+                    line-height: $line-height-129;
+                    color: $dark;
+                    .selectEmployeeSelectDropdownLabelProfile{
+                      width: toRem(24);
+                      height: toRem(24);
+                      border-radius: toRem(8);
+                    }
+                  }
+                  .selectEmployeeSelectDropdownLabelSpan {      
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-normal;
+                    line-height: $line-height-157;
+                    color: $dark;
+                  }       
+                  .checkBox {
+                    display: flex;
+                    @include flex(row, center center);
+                    width: toRem(24);
+                    height: toRem(24);
+                    border-radius: toRem(4);
+                    border: 1px solid $dark-20;      
+                    .checkBoxIcon {
+                      margin: auto;
+                      width: toRem(16);
+                      height: toRem(16);
+                      color: $white;
+                      opacity: 0;
+                      visibility: hidden;
+                    }
+                  }
+                }
+    
+                .selectEmployeeSelectDropdownInput:checked+.selectEmployeeSelectDropdownLabel {
+                  .selectEmployeeSelectDropdownLabelSpan{
+                    color: $babyblue;
+                  }
+                  .checkBox {
+                    background: $babyblue;
+                    border: 1px solid $babyblue;      
+                    .checkBoxIcon {
+                      opacity: 1;
+                      visibility: visible;
+                    }
+                  }
+                }
+              }
+            }           
+          }
+        }
+        .description{
+          .descriptionInput {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            .descriptionInputTextarea {
+              width: 100%;
+              height: toRem(124);
+              padding: toRem(12) toRem(16);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;
+              outline: none !important;
+              resize: none;
+            }
+
+            .descriptionInputCount {
+              position: absolute;
+              right: toRem(16);
+              bottom: toRem(12);
+            }
+          }
+        }
+      }
+    }
+  }
+}
