@@ -1,0 +1,358 @@
+//booking section
+.main{
+  &.mainServiceProvider{
+    @include flex(column, stretch, flex-start);
+    height: 100%;
+    width: 100%;
+    flex-grow: 1;
+    padding: toRem(32) toRem(32);
+    background-color: $bg;
+    .mainWrapper{
+      @include flex(column, stretch, flex-start);
+      height: 100%;
+      flex-grow: 1;
+      overflow-y: hidden;
+      overflow-x: hidden;
+    }
+  }
+}
+
+//message section
+.messages{
+  @include flex(column, flex-start);
+  gap: toRem(32);
+  .messagesHeader{
+    @include flex(column, flex-start);
+    gap: toRem(4);
+    .messagesHeaderSubtitle{
+      font-size: $font-size-base;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-150;
+      color: $dark-50;
+    }
+  } 
+  .messagesBody{
+    display: grid;
+    width: 100%;
+    flex-grow: 1;
+    grid-template-columns: toRem(375) 1fr;
+    gap: toRem(32);
+    .messagesGroups{
+      @include flex(column, flex-start);
+      border-radius: toRem(12);
+      height: toRem(658);
+      overflow: hidden;
+      border-radius: toRem(12);
+      background-color: $white;
+      .messagesGroup{
+        width: 100%;
+        height: max-content;
+        overflow: auto;
+      }
+      .messagesItem{
+        cursor: pointer;
+        position: relative;
+        @include flex(row, flex-start, space-between);
+        width: 100%;
+        gap: toRem(16);
+        padding: toRem(24);
+        &::after{
+          content: '';
+          position: absolute;
+          bottom: 0;right: 0;left: 0;
+          margin: 0 auto;
+          width: calc(100% - toRem(48));
+          height: 1px;
+          background-color: $dark-20;
+        }
+        .messagesItemLeft{
+          @include flex(row, flex-start);
+          gap: toRem(8);
+          .messagesItemLeftImage{
+            width: toRem(40);
+            height: toRem(40);
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: $babyblue-20;
+            overflow: hidden;
+            .messagesItemAvatar{
+              width: toRem(40);
+              height: toRem(40);
+              object-fit: cover;
+              border-radius: 50%;
+              background-color: $babyblue-20;
+            }
+          }
+          .messagesItemLeftContent{
+            @include flex(column, flex-start, space-between);
+            gap: toRem(4);
+            .messagesItemLeftContentName{
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-125;
+              color: $dark;
+            }
+            .messagesItemLeftContentMessage{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+          }
+        }
+        .messagesItemRight{
+          @include flex(column, flex-end, center);
+          gap: toRem(4);
+          .messagesItemRightDateTime{
+            @include flex(row, center, flex-end);
+            gap: toRem(4);
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark-50;
+            .messagesItemIconSending{
+              width: toRem(20);
+              height: toRem(20);
+              color: $dark-50;
+              &.read{
+                color: $aquamarine;
+              }
+            }
+          }
+        }
+        &.active{
+          background-color: $babyblue-20;
+          .messagesItemLeft{
+            .messagesItemLeftContent{
+              .messagesItemLeftContentMessage{
+                color: $dark-80;
+              }
+            }
+          }
+        }
+      }
+    }
+    .messagesDetail{
+      @include flex(column, flex-start);
+      border-radius: toRem(12);
+      height: toRem(658);
+      overflow: hidden;
+      border-radius: toRem(12);
+      background-color: $dark-10;      
+      .messagesHeader{
+        background-color: $white;
+        @include flex(row, center, space-between);
+        gap: toRem(16);
+        padding: toRem(16) toRem(24);
+        width: 100%;
+        .messagesHeaderProfile{
+          @include flex(row, center, center);
+          gap: toRem(10);
+          .messagesHeaderProfileImage{
+            width: toRem(40);
+            height: toRem(40);
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: $babyblue-20;
+            overflow: hidden;
+            .messagesHeaderAvatar{
+              width: toRem(40);
+              height: toRem(40);
+              object-fit: cover;
+              border-radius: 50%;
+              background-color: $babyblue-20;
+            }
+          }
+          .messagesHeaderProfileContent{
+            @include flex(column, flex-start, space-between);
+            gap: toRem(4);
+            .messagesHeaderProfileName{
+              font-size: $font-size-base;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-125;
+              color: $dark;
+            }
+            .messagesHeaderProfileStatus{
+              @include flex(row, center, flex-start);
+              gap: toRem(4);
+              font-size: $font-size-xs;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-150;
+              color: $dark-50;
+            }
+          }
+        }
+        .messagesHeaderRight{
+          position: relative;
+          @include flex(row, center, center);
+          gap: toRem(16);
+          .messagesHeaderOption{
+            position: relative;
+            @include flex(column, center, center);
+            padding: toRem(8);
+            border-radius: toRem(12);
+            width: toRem(40);
+            height: toRem(40);
+            .messagesHeaderOptionSrc{
+              width: toRem(24);
+              height: toRem(24);
+              color: $dark;
+            }
+            &:hover{
+              background-color: $dark-10;
+            }
+          }
+          .messagesHeaderTrash{
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            transform: translateY(100%);
+
+            @include flex(row, center, flex-start);
+            background-color: $white;
+            gap: toRem(8);
+            width: toRem(136);
+            padding: toRem(8) toRem(12);
+            border-radius: toRem(6);
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $red;
+            .messagesHeaderTrashSrc{
+              width: toRem(24);
+              height: toRem(24);
+              color: $red;
+            }
+
+            &:hover{
+              background-color: $red;
+              color: $white;
+              .messagesHeaderTrashSrc{
+                color: $white;
+              }
+            }
+          }
+        }
+      }
+      .messagesContent{
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        flex-grow: 1;
+        .messagesContentWrapper{
+          padding: toRem(24) toRem(20);
+          width: 100%;
+          height: 100%;
+          overflow-y: scroll;
+          overflow-x: hidden;
+        }
+        .messagesContentGroup{
+          width: 100%;
+          height: max-content;
+          overflow-y: auto;
+          overflow-x: hidden;
+
+          
+          @include flex(column);
+          gap: toRem(16);
+          .messagesContentItem{
+            width: 100%;
+            @include flex(column,flex-start);
+            gap: toRem(4);
+            &.center{
+              @include flex(column,center);
+              text-align: center;
+            }
+            &.right{
+              @include flex(column,flex-end);
+            }
+
+            .messagesContentDate{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-129;
+              color: $dark-50;
+            }
+            .messagesContentChat{
+              padding: toRem(16);
+              border-radius: toRem(12);
+              background-color: $white;
+
+              font-size: $font-size-base;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-150;
+              color: $dark;
+              &.babyblue{
+                background-color: $babyblue;
+                color: $white;
+              }
+            }
+            .messagesContentChatTime{
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+          }
+        }
+      }
+      .messagesFooter{
+        background-color: $white;
+        @include flex(row, center, space-between);
+        gap: toRem(8);
+        padding: toRem(16) toRem(20);
+        width: 100%;
+        min-height: toRem(78);
+        .messagesFooterImage{
+          @include flex(column, center, center);
+          .messagesFooterImageInput{
+            display: none;
+          }
+          .messagesFooterImageLabel{
+            cursor: pointer;
+            .messagesFooterImageLabelSrc{
+              width: toRem(32);
+              height: toRem(32);
+              color: $dark;
+            }
+          }
+        }
+        .messagesFooterInput{
+          flex-grow: 1;
+          width: 100%;
+          .messagesFooterInputText{
+            padding: toRem(12) toRem(16);
+            border-radius: toRem(12);
+            border: 1px solid $dark-20;
+            width: 100%;
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark;
+            &:placeholder-shown, &::placeholder{
+              color: $dark-50;
+            }
+            &:focus, &:focus-visible, &:focus-within{
+              outline: none;
+              border-color: $dark;
+            }
+          }
+        }
+        .messagesFooterButton{
+          .messagesFooterButtonSend{
+            padding: toRem(12);
+            border-radius: toRem(8);
+            .messagesFooterButtonSendSrc{
+              width: toRem(20);
+              height: toRem(20);
+              color: $white;
+            }
+          }
+        }
+      }
+    }
+  }
+}

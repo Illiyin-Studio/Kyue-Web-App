@@ -31,37 +31,65 @@ const Layout = ({ children }: IProps) => {
       link: string
       label: string
       icon: React.ReactNode
+      titlePage : string
+      subtitlePage : string
     }
   } = {
     booking: {
       link: '/staging/provider',
       label: 'Booking Activity',
-      icon: <IconDateBlank className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconDateBlank}`} />
+      icon: <IconDateBlank className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconDateBlank}`} />,
+      titlePage: "Booking Activity",
+      subtitlePage: "You have 5 bookings today",
     },
     dashboard: {
       link: '/staging/provider/dashboard',
       label: 'Dashboard Analytics',
-      icon: <IconActivity className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconActivity}`} />
+      icon: <IconActivity className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconActivity}`} />,
+      titlePage: "Dashboard Analytics",
+      subtitlePage: "",
     },
     wallet: {
       link: '/staging/provider/wallet',
       label: 'Wallet',
-      icon: <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />
+      icon: <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />,
+      titlePage: "Wallet",
+      subtitlePage: "",
     },
     services: {
       link: '/staging/provider/services',
       label: 'Services',
-      icon: <IconScissors className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconScissors}`} />
+      icon: <IconScissors className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconScissors}`} />,
+      titlePage: "Service",
+      subtitlePage: "",
     },
     client: {
       link: '/staging/provider/client',
       label: 'Client',
-      icon: <IconUsersThree className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconUsersThree}`} />
+      icon: <IconUsersThree className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconUsersThree}`} />,
+      titlePage: "Client",
+      subtitlePage: "",
     },
     staff: {
       link: '/staging/provider/staff',
       label: 'Staff',
-      icon: <IconUsers className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconUsers}`} />
+      icon: <IconUsers className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconUsers}`} />,
+      titlePage: "Staff",
+      subtitlePage: "",
+    },
+    notifications: {
+      link: '/staging/provider/notifications',
+      label: 'Notifications',
+      icon: "",
+      titlePage: "Notifications",
+      subtitlePage: "",
+    },
+    messages: {
+      link: '/staging/provider/messages',
+      label: 'Messages',
+      icon: "",
+      titlePage: "Messages",
+      subtitlePage: "",
     },
   }
 
@@ -103,12 +131,25 @@ const Layout = ({ children }: IProps) => {
         <div className={styles.headerContainer}>
           <div className={styles.headerRow}>
             <div className={styles.headerLeft}>
-              <h3 className={styles.headerTitle}>Booking Activity</h3>
-              <p className={styles.headerSubtitle}>You have 5 bookings today</p>
+              {Object.keys(menu).map(key => {
+                const { link, label, icon, titlePage, subtitlePage } = menu[key]
+                const isActive = segment === key;
+
+                if (isActive) {
+                  return (
+                    <React.Fragment key={key}>
+                      <h3 className={styles.headerTitle}>{titlePage}</h3>
+                      <p className={styles.headerSubtitle}>{subtitlePage}</p>
+                    </React.Fragment>
+                  );
+                }
+
+                return null; // Return null for inactive items
+              })}
             </div>
             <div className={styles.headerRight}>
               <div className={styles.headerRightGroup}>
-                <Link href="" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
+                <Link href="/staging/provider/messages" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
                   <IconChat className={`svgr-icon ${styles.headerRightItemSrc} ${styles.IconChat}`} />
                   <span className={`${styles.notif} ${styles.chat}`}></span>
                 </Link>
