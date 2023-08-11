@@ -31,69 +31,91 @@ const Layout = ({ children }: IProps) => {
       link: string
       label: string
       icon: React.ReactNode
-      titlePage : string
-      subtitlePage : string
     }
   } = {
     booking: {
       link: '/staging/provider',
       label: 'Booking Activity',
       icon: <IconDateBlank className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconDateBlank}`} />,
-      titlePage: "Booking Activity",
-      subtitlePage: "You have 5 bookings today",
     },
     dashboard: {
       link: '/staging/provider/dashboard',
       label: 'Dashboard Analytics',
       icon: <IconActivity className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconActivity}`} />,
-      titlePage: "Dashboard Analytics",
-      subtitlePage: "",
     },
     wallet: {
       link: '/staging/provider/wallet',
       label: 'Wallet',
       icon: <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />,
-      titlePage: "Wallet",
-      subtitlePage: "",
     },
     services: {
       link: '/staging/provider/services',
       label: 'Services',
       icon: <IconScissors className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconScissors}`} />,
-      titlePage: "Service",
-      subtitlePage: "",
     },
     client: {
       link: '/staging/provider/client',
       label: 'Client',
       icon: <IconUsersThree className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconUsersThree}`} />,
-      titlePage: "Client",
-      subtitlePage: "",
     },
     staff: {
       link: '/staging/provider/staff',
       label: 'Staff',
       icon: <IconUsers className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconUsers}`} />,
+    },
+  }
+  
+  const header: {
+    [key: string]: {
+      link: string
+      titlePage : string
+      subtitlePage : string
+    }
+  } = {
+    booking: {
+      link: '/staging/provider',
+      titlePage: "Booking Activity",
+      subtitlePage: "You have 5 bookings today",
+    },
+    dashboard: {
+      link: '/staging/provider/dashboard',
+      titlePage: "Dashboard Analytics",
+      subtitlePage: "",
+    },
+    wallet: {
+      link: '/staging/provider/wallet',
+      titlePage: "Wallet",
+      subtitlePage: "",
+    },
+    services: {
+      link: '/staging/provider/services',
+      titlePage: "Service",
+      subtitlePage: "",
+    },
+    client: {
+      link: '/staging/provider/client',
+      titlePage: "Client",
+      subtitlePage: "",
+    },
+    staff: {
+      link: '/staging/provider/staff',
       titlePage: "Staff",
       subtitlePage: "",
     },
     notifications: {
       link: '/staging/provider/notifications',
-      label: 'Notifications',
-      icon: "",
       titlePage: "Notifications",
       subtitlePage: "",
     },
     messages: {
       link: '/staging/provider/messages',
-      label: 'Messages',
-      icon: "",
       titlePage: "Messages",
       subtitlePage: "",
     },
   }
 
   const segment = useSelectedLayoutSegment() || Object.keys(menu)[0]
+  const segmentHeader = useSelectedLayoutSegment() || Object.keys(header)[0]
 
   const noLayout = ['(auth)'].includes(segment)
 
@@ -131,9 +153,9 @@ const Layout = ({ children }: IProps) => {
         <div className={styles.headerContainer}>
           <div className={styles.headerRow}>
             <div className={styles.headerLeft}>
-              {Object.keys(menu).map(key => {
-                const { link, label, icon, titlePage, subtitlePage } = menu[key]
-                const isActive = segment === key;
+              {Object.keys(header).map(key => {
+                const { link, titlePage, subtitlePage } = header[key];
+                const isActive = segmentHeader === key;
 
                 if (isActive) {
                   return (
