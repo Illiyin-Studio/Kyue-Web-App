@@ -385,6 +385,23 @@
     }
   }
 
+  &.modalDatePicker {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalDatePickerWrapper {
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+
+      .modalContentDatePicker {
+        @include flex(column, stretch);
+        gap: toRem(32);
+      }
+    }
+  }
+
+
   &.modalReview {
     max-width: toRem(406);
     max-height: max-content;

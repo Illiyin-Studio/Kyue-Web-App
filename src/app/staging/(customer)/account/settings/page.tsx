@@ -5,8 +5,11 @@ import InnerLayout from '@/app/staging/(customer)/components/layout'
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
+
+  //DatePicker
+import { DateRange, DateRangeProps } from 'react-date-range';
+import 'react-date-range/dist/styles.css'; // main style file
+import 'react-date-range/dist/theme/default.css'; // theme css file
 
 import styles from './page.module.scss'
 import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
@@ -46,6 +49,15 @@ const Page = () => {
   const [ModalPassword, setModalPassword] = useState(false);
   const handleModalPasswordClose = () => setModalPassword(false);
   const handleModalPasswordShow = () => setModalPassword(true);
+
+  //for datepicker birth
+  const [selectedDate, setSelectedDate] = useState([
+    {
+      startDate: new Date(),
+      endDate: new Date(),
+      key: 'selection'
+    }
+  ]);
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={true} hideFooter={false}>
@@ -239,23 +251,33 @@ const Page = () => {
 
       {/* Start Of : Modal Birth  */}
       <Modal show={ModalBirth} onHide={handleModalBirthClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
-        contentClassName={`${styles.modalCancelContainer}`}>
-        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalDatePicker}`}
+        contentClassName={`${styles.modalDatePickerContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalDatePickerWrapper}`}>
           <div className={styles.modalHeader}>
-            <h4>Change Date of Birth</h4>
+            <h4>Calendar</h4>
             <button className={styles.modalClose} onClick={() => { handleModalBirthClose() }}>
-              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+             <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
-            <div className={`${styles.modalContentCancel}`}>
-              <div className={styles.formGroup}>
-                <label htmlFor="formUserEmail">Date of Birth</label>
-                <input type="number" name="userEmail" id="formUserEmail" placeholder='Your date of birth here' />
-              </div>
+            <div className={`${styles.modalContentDatePicker} ${"modalContentDate"}`}>
+              <DateRange
+                editableDateInputs={true}
+                onChange={item => setSelectedDate([{
+                  startDate: item.selection.startDate || new Date(),
+                  endDate: item.selection.endDate || new Date(),
+                  key: 'selection'
+                }])}
+                moveRangeOnFirstSelection={false}
+                ranges={selectedDate.map(date => ({
+                  startDate: date.startDate || new Date(),
+                  endDate: date.endDate,
+                  key: 'selection'
+                }))}
+              />
+              <Button href="#" variant="dark" onClick={() => { handleModalBirthClose() }} className={`${styles.rescheduleSubmit}`}>Save Changes</Button>
             </div>
-            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalBirthClose() }}>Save Changes</Button>
           </div>
         </div>
       </Modal>

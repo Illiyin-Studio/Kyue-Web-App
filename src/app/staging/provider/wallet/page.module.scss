@@ -653,6 +653,7 @@
   padding: toRem(32);
   @include flex(row, flex-start);
   gap: toRem(24);
+  
 
   .leftMainContent {
     @include flex(column);

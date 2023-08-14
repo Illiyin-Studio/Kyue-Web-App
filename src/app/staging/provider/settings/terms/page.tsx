@@ -29,6 +29,7 @@ const Page = () => {
   return (
     <div className={styles.mainSettings}>
       {/* -- Start Of : Section Sidebar Login  -- */}
+      
       <div className={styles.sidebarSettings}>
         <div className={styles.sidebarSettingsProfile}>
           <div className={styles.sidebarSettingsProfileImage}>
