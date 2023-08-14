@@ -19,7 +19,7 @@ const Page = () => {
       </div>
       <div className={styles.SignIn}>
         <Container className={styles.SignInContainer}>
-          <form action="#" className={styles.formWrapper}>
+          <form action="/staging/account/bookings" className={styles.formWrapper}>
             <h4>Login to your Account</h4>
             <div className={styles.formBody}>
               <div className={styles.formGroup}>
@@ -30,11 +30,11 @@ const Page = () => {
                 <label htmlFor="formUserPass">Password</label>
                 <input type="password" name="userPass" id="formUserPass" placeholder='Your Password' />
               </div>
-              <Link href={'#'} className={styles.formForgotPass}>Forgot Password?</Link>
+              <Link href={'/staging/forgot-password'} className={styles.formForgotPass}>Forgot Password?</Link>
             </div>
             <div className={styles.formFooter}>
               <Button variant="dark" className='' type='submit'>Login</Button>
-              <p className={styles.formFooterCta}>Don’t have an account? <Link href={'/staging/register'}>Create Now</Link></p>
+              <p className={styles.formFooterCta}>Don’t have an account? <Link href={'/staging/signup'}>Create Now</Link></p>
             </div>
           </form>
         </Container>

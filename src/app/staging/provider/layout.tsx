@@ -186,7 +186,7 @@ const Layout = ({ children }: IProps) => {
                 <p className={styles.headerRightWalletValue}>£7,812</p>
               </div>
               <div className={styles.headerRightProfile}>
-                <Link href="" className={`${styles.headerRightProfileItem}`}>
+                <Link href="/staging/provider/settings" className={`${styles.headerRightProfileItem}`}>
                   <Image className={`${styles.headerRightProfileItemSrc}`} src={ProfilePicture} priority={true} placeholder='empty' alt='' width={40} height={40} />
                 </Link>
               </div>

@@ -182,7 +182,7 @@ const Page = () => {
                       <p className={styles.successTextDetail}>Your account is now setup and ready for you to make your first booking.</p>
                     </div>
                   </div>
-                  <Button variant="dark" className='' type='button' href={'/staging/login'}>Go to Homepage</Button>
+                  <Button variant="dark" className='' type='button' href={'/staging/signin'}>Go to Homepage</Button>
                 </div>
               )}
             </form>

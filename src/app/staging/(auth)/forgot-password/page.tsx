@@ -109,7 +109,7 @@ const Page = () => {
                     <p className={styles.successTextDetail}>Your password has been successfully reset. Click below to login magically.</p>
                   </div>
                 </div>
-                <Button variant="dark" className='' type='button' href={'/staging/login'}>Go to Sign In</Button>
+                <Button variant="dark" className='' type='button' href={'/staging/signin'}>Go to Sign In</Button>
               </div>
             )}
           </form>
