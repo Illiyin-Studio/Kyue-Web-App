@@ -131,17 +131,17 @@ const Page = () => {
                 <div className={styles.sidebarLoginWrapper}>
                   <div className={styles.sidebarLoginGroup}>
                     <p className={styles.sidebarLoginGroupTitle}>Your Account</p>
-                    <Link href='#' className={styles.sidebarLoginItem}>
+                    <Link href='/staging/account/settings' className={styles.sidebarLoginItem}>
                       <IconAccount className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconAccount}`} />
                       <p className={styles.sidebarLoginItemName}>Account Settings</p>
                       <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
                     </Link>
-                    <Link href='#' className={`${styles.sidebarLoginItem} ${styles.active}`}>
+                    <Link href='/staging/account/bookings' className={`${styles.sidebarLoginItem} ${styles.active}`}>
                       <IconDate className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconDate}`} />
                       <p className={styles.sidebarLoginItemName}>My Bookings</p>
                       <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
                     </Link>
-                    <Link href='#' className={styles.sidebarLoginItem}>
+                    <Link href='/#' className={styles.sidebarLoginItem}>
                       <IconSaved className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconSaved}`} />
                       <p className={styles.sidebarLoginItemName}>Saved</p>
                       <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />

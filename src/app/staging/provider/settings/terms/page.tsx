@@ -43,12 +43,12 @@ const Page = () => {
         <div className={styles.sidebarSettingsWrapper}>
           <div className={styles.sidebarSettingsGroup}>
             <p className={styles.sidebarSettingsGroupTitle}>Your Account</p>
-            <Link href='#' className={`${styles.sidebarSettingsItem}`}>
+            <Link href='/staging/provider/settings' className={`${styles.sidebarSettingsItem}`}>
               <IconAccount className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.IconAccount}`} />
               <p className={styles.sidebarSettingsItemName}>Account Settings</p>
               <CaretRight className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.CaretRight}`} />
             </Link>
-            <Link href='#' className={`${styles.sidebarSettingsItem}`}>
+            <Link href='/staging/provider/notifications' className={`${styles.sidebarSettingsItem}`}>
               <IconBell className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.IconDate}`} />
               <p className={styles.sidebarSettingsItemName}>Notifications</p>
               <CaretRight className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.CaretRight}`} />
@@ -56,12 +56,12 @@ const Page = () => {
           </div>
           <div className={styles.sidebarSettingsGroup}>
             <p className={styles.sidebarSettingsGroupTitle}>Your Business</p>
-            <Link href='#' className={`${styles.sidebarSettingsItem}`}>
+            <Link href='/staging/provider/settings/business' className={`${styles.sidebarSettingsItem}`}>
               <IconBagSimple className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.IconFaq}`} />
               <p className={styles.sidebarSettingsItemName}>Business Settings</p>
               <CaretRight className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.CaretRight}`} />
             </Link>
-            <Link href='#' className={`${styles.sidebarSettingsItem}`}>
+            <Link href='/staging/provider/settings/availability' className={styles.sidebarSettingsItem}>
               <IconDate className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.IconShield}`} />
               <p className={styles.sidebarSettingsItemName}>Availability</p>
               <CaretRight className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.CaretRight}`} />
@@ -81,7 +81,7 @@ const Page = () => {
               <p className={styles.sidebarSettingsItemName}>Clients</p>
               <CaretRight className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.CaretRight}`} />
             </Link>
-            <Link href='#' className={`${styles.sidebarSettingsItem} ${styles.active}`}>
+            <Link href='/staging/provider/settings/terms' className={`${styles.sidebarSettingsItem} ${styles.active}`}>
               <IconCreditCard className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.IconShield}`} />
               <p className={styles.sidebarSettingsItemName}>Terms of Payment</p>
               <CaretRight className={`svgr-icon ${styles.sidebarSettingsItemSrc} ${styles.CaretRight}`} />

@@ -26,7 +26,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
               <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
             <span className={styles.divider}></span>
-            <Button href="#" variant="outline-warning" className={`${styles.btnListBusiness} ${styles.buttonWarning}`}>List Your Business</Button>
+            <Button href="/staging/provider" variant="outline-warning" className={`${styles.btnListBusiness} ${styles.buttonWarning}`}>List Your Business</Button>
           </Col>
           {isLoggedIn ? (
             <>
@@ -34,19 +34,19 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
               {isAdmin ? (
                 <Col xs={6} className={styles.headerMenuCol}>
                   <div className={styles.headerMenuWrapper}>
-                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                    <Link href="/staging/account/bookings" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
                       <IconDate className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconDate}`} />
                       <span>My Bookings</span>
                     </Link>
-                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                    <Link href="#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
                       <IconSaved className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconSaved}`} />
                       <span>Saved</span>
                     </Link>
-                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                    <Link href="/staging/account/messages" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
                       <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />
                       <span>Messages</span>
                     </Link>
-                    <Link href="/#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                    <Link href="/staging/account/settings" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
                       <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />
                       <span>Account</span>
                     </Link>
@@ -55,7 +55,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
               ) : (
                 <Col xs={6} className={styles.headerMenuCol}>
                   <div className={styles.headerMenuWrapper}>
-                    <Link href="/#" className={styles.headerMenuItem}>
+                    <Link href="/staging/account/bookings" className={styles.headerMenuItem}>
                       <IconDate className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconDate}`} />
                       <span>My Bookings</span>
                     </Link>
@@ -63,11 +63,11 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
                       <IconSaved className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconSaved}`} />
                       <span>Saved</span>
                     </Link>
-                    <Link href="/#" className={styles.headerMenuItem}>
+                    <Link href="/staging/account/messages" className={styles.headerMenuItem}>
                       <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />
                       <span>Messages</span>
                     </Link>
-                    <Link href="/#" className={styles.headerMenuItem}>
+                    <Link href="/staging/account/settings" className={styles.headerMenuItem}>
                       <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />
                       <span>Account</span>
                     </Link>
@@ -80,13 +80,13 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
               <div className={styles.headerButtonWrapper}>
                 {isAdmin ? (
                   <>
-                    <Button href="#" variant="link" className={styles.buttonLink}>Sign In</Button>
-                    <Button href="#" variant="dark" className={styles.buttonDark}>Sign Up</Button>
+                    <Button href="/staging/signin" variant="link" className={styles.buttonLink}>Sign In</Button>
+                    <Button href="/staging/signup" variant="dark" className={styles.buttonDark}>Sign Up</Button>
                   </>
                 ) : (
                   <>
-                    <Button href="#" variant="link" className={styles.buttonLink}>Login</Button>
-                    <Button href="#" variant="dark" className={styles.buttonDark}>Create Account</Button>
+                    <Button href="/staging/signin" variant="link" className={styles.buttonLink}>Login</Button>
+                    <Button href="/staging/signup" variant="dark" className={styles.buttonDark}>Create Account</Button>
                   </>
                 )}
               </div>

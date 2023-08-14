@@ -80,12 +80,12 @@ const Page = () => {
                 <div className={styles.sidebarLoginWrapper}>
                   <div className={styles.sidebarLoginGroup}>
                     <p className={styles.sidebarLoginGroupTitle}>Your Account</p>
-                    <Link href='#' className={`${styles.sidebarLoginItem} ${styles.active}`}>
+                    <Link href='/staging/account/settings' className={`${styles.sidebarLoginItem} ${styles.active}`}>
                       <IconAccount className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconAccount}`} />
                       <p className={styles.sidebarLoginItemName}>Account Settings</p>
                       <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
                     </Link>
-                    <Link href='/staging/my-bookings' className={`${styles.sidebarLoginItem}`}>
+                    <Link href='/staging/account/my-bookings' className={`${styles.sidebarLoginItem}`}>
                       <IconDate className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconDate}`} />
                       <p className={styles.sidebarLoginItemName}>My Bookings</p>
                       <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />

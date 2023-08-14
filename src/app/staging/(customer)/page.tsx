@@ -130,7 +130,7 @@ const Page = () => {
     ]
   };
   return (
-    <InnerLayout isAdmin={false} isLoggedIn={true}>
+    <InnerLayout isAdmin={false} isLoggedIn={false}>
       {/* -- Start Of : Section Hero  -- */}
       <section className={styles.hero}>
         <div className={styles.heroBackground}>

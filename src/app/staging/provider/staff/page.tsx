@@ -740,7 +740,7 @@ const Page = () => {
                   <textarea name="editStaffDescription" id="editStaffDescription" placeholder="Your Description" className={`${styles.editStaffFormInput} ${styles.editStaffFormInputTextarea}`}>A beauty salon is a business that deals with cosmetic, facial, and hair care for both men and women.</textarea>
                 </div>
               </div>
-              <Button href="#" variant="dark" className={`${styles.editStaffFormSubmit}`}>Save</Button>
+              <Button href="#" variant="dark" className={`${styles.editStaffFormSubmit}`}>Save Changes</Button>
             </div>
           </div>
         </div>
