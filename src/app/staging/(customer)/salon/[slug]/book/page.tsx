@@ -564,8 +564,8 @@ const Page = () => {
             <div className={`${styles.modalContentConfrim}`}>
               <h4>Create your account to continue the booking process</h4>
               <div className={`${styles.modalContentConfrimButtonWrapper}`}>
-                <Button href="#" variant="dark" className={`${styles.modalContentConfrimButtonCreate}`}>Create Account</Button>
-                <Button href="#" variant="link" className={`${styles.modalContentConfrimButtonLogin}`}>Login</Button>
+                <Button href="/staging/salon/nihala_beauty_salon/book/checkout" variant="dark" className={`${styles.modalContentConfrimButtonCreate}`}>Create Account</Button>
+                <Button href="/staging/salon/nihala_beauty_salon/book/checkout" variant="link" className={`${styles.modalContentConfrimButtonLogin}`}>Login</Button>
               </div>
             </div>
           </div>

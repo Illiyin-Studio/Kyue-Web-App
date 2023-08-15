@@ -375,7 +375,7 @@ const Page = () => {
                     <p className={`${styles.modalContentSuccessContentTotalValue}`}>£45.00</p>
                   </div>
                 </div>
-                <Button variant="dark" className={`${styles.modalContentSuccessButton} ${styles.modalContentSuccessButtonViewBookings}`}>View my Bookings</Button>
+                <Button href={"/staging/account/bookings"} variant="dark" className={`${styles.modalContentSuccessButton} ${styles.modalContentSuccessButtonViewBookings}`}>View my Bookings</Button>
                 <Link href="#" className={`${styles.modalContentSuccessDownloadInvoice}`}>
                   <IconDownloadSimple className={`svgr-icon ${styles.modalContentSuccessDownloadInvoiceIcon} ${styles.IconDownloadSimple}`} />
                   Get PDF Invoice
