@@ -108,7 +108,7 @@ const Page = () => {
                   </div>
                   <div className={styles.formFooter}>
                     <Button variant="dark" className='' type='submit'>Continue</Button>
-                    <p className={styles.formFooterCta}>Already have an account? <Link href={'/staging/signin'}>Login</Link></p>
+                    <p className={styles.formFooterCta}>Already have an account? <Link href={'/staging/provider/signin'}>Login</Link></p>
                   </div>
                 </div>
               )}
@@ -404,7 +404,7 @@ const Page = () => {
                       <p className={styles.successTextDetail}>Please continue to setup up your profile and services</p>
                     </div>
                   </div>
-                  <Button variant="dark" className='' type='button' href={'/staging/service-provider/login'}>Go to Homepage</Button>
+                  <Button variant="dark" className='' type='button' href={'/staging/provider/signin'}>Go to Homepage</Button>
                 </div>
               )}
             </form>
