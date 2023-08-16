@@ -633,6 +633,10 @@
           letter-spacing: -0.02em;
           color: $dark-50;
         }
+
+        a {
+          color: $dark;
+        }
       }
       .searchItemRatingLocation{
         display: flex;

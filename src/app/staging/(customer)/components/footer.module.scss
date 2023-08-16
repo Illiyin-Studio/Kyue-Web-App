@@ -53,6 +53,26 @@
           }
         }
       }
+
+      .footerBottom {
+        display: flex;
+        margin-top: toRem(91);
+        padding: toRem(24) toRem(8) 0 toRem(8);
+        border-top: toRem(1) solid $dark-20;
+        justify-content: space-between;
+        align-items: center;
+
+        .footerBottomLink {
+          display: flex;
+          flex-direction: row;
+          gap: toRem(16);
+
+          a {
+            color: $dark;
+          }
+        }
+
+      }
     }
   }
 }

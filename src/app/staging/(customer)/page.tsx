@@ -209,21 +209,21 @@ const Page = () => {
                   <div className={styles.inputTextDropdownVenue}>
                     <p className={styles.venueTitle}>Venue</p>
                     <div className={styles.venueGroups}>
-                      <Link href="#" className={styles.venueItems}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.venueItems}>
                         <Image className={styles.venueItemsImages} src={venueOne} priority={false} placeholder='empty' alt='' width={42} height={42} />
                         <div className={styles.venueItemsContent}>
                           <p className={styles.venueNames}>Kay Dream venue</p>
                           <p className={styles.venueLoct}>1-2, Brownroyd Park, 3 Duncombe St</p>
                         </div>
                       </Link>
-                      <Link href="#" className={styles.venueItems}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.venueItems}>
                         <Image className={styles.venueItemsImages} src={venueTwo} priority={false} placeholder='empty' alt='' width={42} height={42} />
                         <div className={styles.venueItemsContent}>
                           <p className={styles.venueNames}>Tennisha’s Beauty</p>
                           <p className={styles.venueLoct}>Greyhound Dr, Bradford BD7 1NQ</p>
                         </div>
                       </Link>
-                      <Link href="#" className={styles.venueItems}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.venueItems}>
                         <Image className={styles.venueItemsImages} src={venueThird} priority={false} placeholder='empty' alt='' width={42} height={42} />
                         <div className={styles.venueItemsContent}>
                           <p className={styles.venueNames}>The Glam Room</p>
@@ -379,7 +379,7 @@ const Page = () => {
               </div>
               <div className={`${"slickHomepage"} ${styles.popularSlideWrapper}`}>
                 <Slider {...sliderPopular}>
-                  <Link href="#" className={styles.popularSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
                     <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Nihala Beauty Salon</h4>
@@ -397,7 +397,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.popularSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
                     <Image className={styles.popularSlideItemImg} src={salonTwo} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Buzzy Salon</h4>
@@ -415,7 +415,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.popularSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
                     <Image className={styles.popularSlideItemImg} src={salonThree} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Nails Art NYC</h4>
@@ -433,7 +433,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.popularSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
                     <Image className={styles.popularSlideItemImg} src={salonFour} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Gergous SPA</h4>
@@ -451,7 +451,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.popularSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
                     <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Nihala Beauty Salon</h4>
@@ -469,7 +469,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.popularSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
                     <Image className={styles.popularSlideItemImg} src={salonTwo} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Buzzy Salon</h4>
@@ -487,7 +487,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.popularSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
                     <Image className={styles.popularSlideItemImg} src={salonThree} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Nails Art NYC</h4>
@@ -505,7 +505,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.popularSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
                     <Image className={styles.popularSlideItemImg} src={salonFour} priority={true} alt='' width={256} height={210} />
                     <div className={styles.slideItemContent}>
                       <h4>Gergous SPA</h4>
@@ -542,7 +542,7 @@ const Page = () => {
               </div>
               <div className={`${"slickHomepage"} ${styles.topRatedSlideWrapper}`}>
                 <Slider {...sliderTopRated}>
-                  <Link href="#" className={styles.topRatedSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.topRatedSlideItem}>
                     <Image src={salonFive} priority={true} alt='' width={100} height={100} />
                     <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
@@ -562,7 +562,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.topRatedSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.topRatedSlideItem}>
                     <Image src={salonOne} priority={true} alt='' width={100} height={100} />
                     <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
@@ -582,7 +582,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.topRatedSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.topRatedSlideItem}>
                     <Image src={salonSix} priority={true} alt='' width={100} height={100} />
                     <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
@@ -602,7 +602,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.topRatedSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.topRatedSlideItem}>
                     <Image src={salonFive} priority={true} alt='' width={100} height={100} />
                     <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
@@ -622,7 +622,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.topRatedSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.topRatedSlideItem}>
                     <Image src={salonOne} priority={true} alt='' width={100} height={100} />
                     <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
@@ -642,7 +642,7 @@ const Page = () => {
                       </div>
                     </div>
                   </Link>
-                  <Link href="#" className={styles.topRatedSlideItem}>
+                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.topRatedSlideItem}>
                     <Image src={salonSix} priority={true} alt='' width={100} height={100} />
                     <div className={styles.slideItemWrapper}>
                       <div className={styles.slideItemContent}>
@@ -679,7 +679,7 @@ const Page = () => {
                 <h3 className={styles.recentViewTitle}>Recently Viewed</h3>
               </div>
               <div className={styles.recentViewWrapper}>
-                <Link href="#" className={styles.recentViewItem}>
+                <Link href="/staging/salon/nihala_beauty_salon" className={styles.recentViewItem}>
                   <Image className={styles.recentViewItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
                   <div className={styles.ItemContent}>
                     <h4>Nihala Beauty Salon</h4>
@@ -697,7 +697,7 @@ const Page = () => {
                     </div>
                   </div>
                 </Link>
-                <Link href="#" className={styles.recentViewItem}>
+                <Link href="/staging/salon/nihala_beauty_salon" className={styles.recentViewItem}>
                   <Image className={styles.recentViewItemImg} src={salonTwo} priority={true} alt='' width={256} height={210} />
                   <div className={styles.ItemContent}>
                     <h4>Buzzy Salon</h4>
@@ -715,7 +715,7 @@ const Page = () => {
                     </div>
                   </div>
                 </Link>
-                <Link href="#" className={styles.recentViewItem}>
+                <Link href="/staging/salon/nihala_beauty_salon" className={styles.recentViewItem}>
                   <Image className={styles.recentViewItemImg} src={salonThree} priority={true} alt='' width={256} height={210} />
                   <div className={styles.ItemContent}>
                     <h4>Nails Art NYC</h4>
@@ -733,7 +733,7 @@ const Page = () => {
                     </div>
                   </div>
                 </Link>
-                <Link href="#" className={styles.recentViewItem}>
+                <Link href="/staging/salon/nihala_beauty_salon" className={styles.recentViewItem}>
                   <Image className={styles.recentViewItemImg} src={salonFour} priority={true} alt='' width={256} height={210} />
                   <div className={styles.ItemContent}>
                     <h4>Gergous SPA</h4>

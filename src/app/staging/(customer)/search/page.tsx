@@ -317,7 +317,7 @@ const Page = () => {
                     <Image className={styles.searchItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150} />
                     <div className={styles.searchItemWrapper}>
                       <div className={styles.searchItemContent}>
-                        <h4>Nihala Beauty Salon</h4>
+                        <h4><Link href={"/staging/salon/nihala_beauty_salon"}>Nihala Beauty Salon</Link></h4>
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.searchItemRatingLocation}>
@@ -331,7 +331,7 @@ const Page = () => {
                           <p>2.5 miles</p>
                         </div>
                       </div>
-                      <Link href="#" className={styles.searchItemLinks}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.searchItemLinks}>
                         View Details
                         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -344,7 +344,7 @@ const Page = () => {
                     <Image className={styles.searchItemThumbnails} src={salonOne} priority={true} alt='' width={150} height={150} />
                     <div className={styles.searchItemWrapper}>
                       <div className={styles.searchItemContent}>
-                        <h4>Buzzy Salon</h4>
+                        <h4><Link href={"/staging/salon/nihala_beauty_salon"}>Buzzy Salon</Link></h4>
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.searchItemRatingLocation}>
@@ -358,7 +358,7 @@ const Page = () => {
                           <p>2.5 miles</p>
                         </div>
                       </div>
-                      <Link href="#" className={styles.searchItemLinks}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.searchItemLinks}>
                         View Details
                         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -371,7 +371,7 @@ const Page = () => {
                     <Image className={styles.searchItemThumbnails} src={salonSix} priority={true} alt='' width={150} height={150} />
                     <div className={styles.searchItemWrapper}>
                       <div className={styles.searchItemContent}>
-                        <h4>Nails Art NYC</h4>
+                        <h4><Link href={"/staging/salon/nihala_beauty_salon"}>Nails Art NYC</Link></h4>
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.searchItemRatingLocation}>
@@ -385,7 +385,7 @@ const Page = () => {
                           <p>2.5 miles</p>
                         </div>
                       </div>
-                      <Link href="#" className={styles.searchItemLinks}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.searchItemLinks}>
                         View Details
                         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -398,7 +398,7 @@ const Page = () => {
                     <Image className={styles.searchItemThumbnails} src={salonFour} priority={true} alt='' width={150} height={150} />
                     <div className={styles.searchItemWrapper}>
                       <div className={styles.searchItemContent}>
-                        <h4>Gergous SPA</h4>
+                        <h4><Link href={"/staging/salon/nihala_beauty_salon"}>Gergous SPA</Link></h4>
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.searchItemRatingLocation}>
@@ -412,7 +412,7 @@ const Page = () => {
                           <p>2.5 miles</p>
                         </div>
                       </div>
-                      <Link href="#" className={styles.searchItemLinks}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.searchItemLinks}>
                         View Details
                         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -425,7 +425,7 @@ const Page = () => {
                     <Image className={styles.searchItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150} />
                     <div className={styles.searchItemWrapper}>
                       <div className={styles.searchItemContent}>
-                        <h4>Nihala Beauty Salon</h4>
+                        <h4><Link href={"/staging/salon/nihala_beauty_salon"}>Nihala Beauty Salon</Link></h4>
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.searchItemRatingLocation}>
@@ -439,7 +439,7 @@ const Page = () => {
                           <p>2.5 miles</p>
                         </div>
                       </div>
-                      <Link href="#" className={styles.searchItemLinks}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.searchItemLinks}>
                         View Details
                         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -452,7 +452,7 @@ const Page = () => {
                     <Image className={styles.searchItemThumbnails} src={salonOne} priority={true} alt='' width={150} height={150} />
                     <div className={styles.searchItemWrapper}>
                       <div className={styles.searchItemContent}>
-                        <h4>Buzzy Salon</h4>
+                        <h4><Link href={"/staging/salon/nihala_beauty_salon"}>Buzzy Salon</Link></h4>
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.searchItemRatingLocation}>
@@ -466,7 +466,7 @@ const Page = () => {
                           <p>2.5 miles</p>
                         </div>
                       </div>
-                      <Link href="#" className={styles.searchItemLinks}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.searchItemLinks}>
                         View Details
                         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -479,7 +479,7 @@ const Page = () => {
                     <Image className={styles.searchItemThumbnails} src={salonSix} priority={true} alt='' width={150} height={150} />
                     <div className={styles.searchItemWrapper}>
                       <div className={styles.searchItemContent}>
-                        <h4>Nails Art NYC</h4>
+                        <h4><Link href={"/staging/salon/nihala_beauty_salon"}>Nails Art NYC</Link></h4>
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.searchItemRatingLocation}>
@@ -493,7 +493,7 @@ const Page = () => {
                           <p>2.5 miles</p>
                         </div>
                       </div>
-                      <Link href="#" className={styles.searchItemLinks}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.searchItemLinks}>
                         View Details
                         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -506,7 +506,7 @@ const Page = () => {
                     <Image className={styles.searchItemThumbnails} src={salonFour} priority={true} alt='' width={150} height={150} />
                     <div className={styles.searchItemWrapper}>
                       <div className={styles.searchItemContent}>
-                        <h4>Gergous SPA</h4>
+                        <h4><Link href={"/staging/salon/nihala_beauty_salon"}>Gergous SPA</Link></h4>
                         <p>16 Newgate Street, United Kingdom</p>
                       </div>
                       <div className={styles.searchItemRatingLocation}>
@@ -520,7 +520,7 @@ const Page = () => {
                           <p>2.5 miles</p>
                         </div>
                       </div>
-                      <Link href="#" className={styles.searchItemLinks}>
+                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.searchItemLinks}>
                         View Details
                         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
