@@ -31,7 +31,7 @@ const Page = () => {
             <h4>Client List</h4>
             <p>You have 15 client</p>
           </div>
-          <Button variant="dark" className={`${styles.sidebarClientHeader} ${styles.sidebarClientHeaderButton}`}>Add New Staff</Button>
+          <Button variant="dark" className={`${styles.sidebarClientHeader} ${styles.sidebarClientHeaderButton}`}>Add New Client</Button>
         </div>
         <div className={styles.sidebarClientSearch}>
           <div className={styles.sidebarClientField}>

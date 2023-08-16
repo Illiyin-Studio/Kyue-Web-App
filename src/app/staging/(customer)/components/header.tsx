@@ -38,7 +38,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
                       <IconDate className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconDate}`} />
                       <span>My Bookings</span>
                     </Link>
-                    <Link href="#" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                    <Link href="/staging/account/saved" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
                       <IconSaved className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconSaved}`} />
                       <span>Saved</span>
                     </Link>

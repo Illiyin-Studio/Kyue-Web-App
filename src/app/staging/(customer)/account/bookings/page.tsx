@@ -141,7 +141,7 @@ const Page = () => {
                       <p className={styles.sidebarLoginItemName}>My Bookings</p>
                       <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
                     </Link>
-                    <Link href='/#' className={styles.sidebarLoginItem}>
+                    <Link href='/staging/account/saved' className={styles.sidebarLoginItem}>
                       <IconSaved className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconSaved}`} />
                       <p className={styles.sidebarLoginItemName}>Saved</p>
                       <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
