@@ -1,6 +1,6 @@
 'use client'
 import React, { useState } from "react"
-import InnerLayout from './components/layout'
+import InnerLayout from '../components/layout'
 import { Button, Container, Row, Col, Form } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -35,6 +35,7 @@ import salonSix from '@/assets/images/illustration/salon-6.png'
 import venueOne from '@/assets/images/illustration/venue-1.png'
 import venueTwo from '@/assets/images/illustration/venue-2.png'
 import venueThird from '@/assets/images/illustration/venue-3.png'
+import { Metadata } from "next"
 
 function NextArrow(props: {
   className?: string
@@ -62,6 +63,11 @@ function PrevArrow(props: {
       </svg>
     </div>
   );
+}
+
+export const metadata: Metadata = {
+  title: '...',
+  description: '...',
 }
 
 const Page = () => {
