@@ -111,496 +111,433 @@ const Page = () => {
   };
 
   return (
-    <InnerLayout isAdmin={true} isLoggedIn={true} hideFooter={false}>
-      {/* -- Start Of : Section Main  -- */}
-      <section className={styles.main}>
-        <Container className={styles.mainContainer}>
-          <Row className={styles.mainRow}>
-            <Col xs={12} className={`${styles.mainContentCol} ${styles.mainContentColDashboard}`}>
-              {/* -- Start Of : Section Sidebar Login  -- */}
-              <div className={styles.sidebarLogin}>
-                <div className={styles.sidebarLoginProfile}>
-                  <div className={styles.sidebarLoginProfileImage}>
-                    <Image src={ProfilePicture} priority={true} placeholder='empty' alt='Salon One' width={100} height={100} />
-                  </div>
-                  <div className={styles.sidebarLoginProfileContent}>
-                    <p className={styles.sidebarLoginProfileName}>Janneth Alexandra</p>
-                    <p className={styles.sidebarLoginProfileEmail}>janneth@gmail.com</p>
-                  </div>
-                </div>
-                <div className={styles.sidebarLoginWrapper}>
-                  <div className={styles.sidebarLoginGroup}>
-                    <p className={styles.sidebarLoginGroupTitle}>Your Account</p>
-                    <Link href='/staging/account/settings' className={styles.sidebarLoginItem}>
-                      <IconAccount className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconAccount}`} />
-                      <p className={styles.sidebarLoginItemName}>Account Settings</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                    <Link href='/staging/account/bookings' className={`${styles.sidebarLoginItem} ${styles.active}`}>
-                      <IconDate className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconDate}`} />
-                      <p className={styles.sidebarLoginItemName}>My Bookings</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                    <Link href='/staging/account/saved' className={styles.sidebarLoginItem}>
-                      <IconSaved className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconSaved}`} />
-                      <p className={styles.sidebarLoginItemName}>Saved</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                  </div>
-                  <div className={styles.sidebarLoginGroup}>
-                    <p className={styles.sidebarLoginGroupTitle}>General</p>
-                    <Link href='#' className={styles.sidebarLoginItem}>
-                      <IconFaq className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconFaq}`} />
-                      <p className={styles.sidebarLoginItemName}>FAQ</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                    <Link href='#' className={styles.sidebarLoginItem}>
-                      <IconShield className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconShield}`} />
-                      <p className={styles.sidebarLoginItemName}>Terms of Service</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                    <Link href='#' className={styles.sidebarLoginItem}>
-                      <IconShield className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconShield}`} />
-                      <p className={styles.sidebarLoginItemName}>Privacy Policy</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              {/* -- End Of : Section Sidebar Login  -- */}
-
-              {/* -- Start Of : Section My Bookings  -- */}
-              <div className={styles.myBookings}>
-                <div className={styles.myBookingsHeader}>
-                  <h1 className={styles.myBookingsTitle}>My Bookings</h1>
-                </div>
-                <Tab.Container id="myBookingsTab" defaultActiveKey={activeTab} onSelect={handleTabChange}>
-                  <Row>
-                    <Col>
-                      <Nav variant="pills" className={`${styles.myBookingsNavHeader} ${"flex-column"}`}>
-                        <Nav.Item className={`${styles.myBookingsNavHeaderItem} ${activeTab === "upcoming" ? styles.active : ""}`}>
-                          <Nav.Link eventKey="upcoming" className={`${styles.myBookingsNavHeaderItemLink}`}>
-                            Upcoming <span className={`${styles.myBookingsNavHeaderCount} ${styles.myBookingsNavHeaderCountUpcoming}`}>(2)</span>
-                          </Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item className={`${styles.myBookingsNavHeaderItem} ${activeTab === "previous" ? styles.active : ""}`}>
-                          <Nav.Link eventKey="previous" className={`${styles.myBookingsNavHeaderItemLink}`}>
-                            Previous <span className={`${styles.myBookingsNavHeaderCount} ${styles.myBookingsNavHeaderCountUpcoming}`}>(10)</span>
-                          </Nav.Link>
-                        </Nav.Item>
-                      </Nav>
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col>
-                      <Tab.Content className={styles.myBookingsTabContent}>
-                        <Tab.Pane className={`${styles.myBookingsTabPane} ${activeTab === "upcoming" ? styles.active : ""}`} eventKey="upcoming">
-                          {!isEmpty && (
-                            <div className={styles.myBookingsGroups}>
-                              <div className={styles.myBookingsItem}>
-                                <div className={styles.myBookingsItemHeader}>
-                                  <div className={styles.myBookingsItemHeaderLeft}>
-                                    <div className={styles.myBookingsItemHeaderDate}>
-                                      <p className={styles.myBookingsItemHeaderDateValue}>Today, 18 Jan 2023 at 10:00</p>
-                                    </div>
-                                    <div className={styles.myBookingsItemHeaderBookingRef}>
-                                      <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
-                                      <p className={styles.myBookingsItemHeaderBookingRefValue}>#123456789</p>
-                                    </div>
-                                  </div>
-                                  <div className={styles.myBookingsItemHeaderRight}>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) => { e.preventDefault(); handleModalRescheduledShow(); }}>
-                                      <IconDateV2 className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconDateV2}`} />
-                                    </Link>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
-                                      <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
-                                    </Link>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow(); }}>
-                                      <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
-                                    </Link>
-                                  </div>
-                                </div>
-                                <div className={styles.myBookingsItemDivider}></div>
-                                <div className={styles.myBookingsItemContent}>
-                                  <div className={styles.myBookingsItemContentLeft}>
-                                    <div className={styles.checkoutContent}>
-                                      <div className={styles.checkoutContentPlace}>
-                                        <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
-                                        <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
-                                        <span className={styles.checkoutContentStatus}>Confirmed</span>
-                                      </div>
-                                      <div className={styles.checkoutContentStaffDuration}>
-                                        <div className={styles.checkoutContentItem}>
-                                          <p className={styles.checkoutContentItemTitle}>Specialist</p>
-                                          <p className={styles.checkoutContentItemValue}>Jane</p>
-                                        </div>
-                                        <div className={styles.checkoutContentItem}>
-                                          <p className={styles.checkoutContentItemTitle}>Total Duration</p>
-                                          <p className={styles.checkoutContentItemValue}>1h 30m</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div className={styles.checkoutServices}>
-                                      <div className={styles.checkoutServicesItem}>
-                                        <div className={styles.checkoutServicesItemName}>
-                                          <p className={styles.checkoutServicesItemTitle}>Blow Dry</p>
-                                          <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                                        </div>
-                                        <div className={styles.checkoutServicesItemPrice}>
-                                          <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
-                                          <p className={styles.checkoutServicesItemPriceDiscount}>-£12.00</p>
-                                        </div>
-                                      </div>
-                                      <div className={styles.checkoutServicesItem}>
-                                        <div className={styles.checkoutServicesItemName}>
-                                          <p className={styles.checkoutServicesItemTitle}>Hair Cut</p>
-                                          <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                                        </div>
-                                        <div className={styles.checkoutServicesItemPrice}>
-                                          <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
-                                        </div>
-                                      </div>
-                                      <div className={styles.checkoutServicesItem}>
-                                        <div className={styles.checkoutServicesItemName}>
-                                          <p className={styles.checkoutServicesItemTitle}>Arm Waxing</p>
-                                          <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                                        </div>
-                                        <div className={styles.checkoutServicesItemPrice}>
-                                          <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  <div className={styles.myBookingsItemDivider}></div>
-                                  <div className={styles.myBookingsItemContentTotal}>
-                                    <div className={styles.myBookingsItemContentTotalContent}>
-                                      <div className={styles.myBookingsItemContentTotalContentHeader}>
-                                        <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
-                                        <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£45.00</p>
-                                      </div>
-                                      <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
-                                        <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
-                                        <p>Paid with Apple Pay</p>
-                                      </Link>
-                                      <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
-                                        <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
-                                        <p>Get PDF Invoice</p>
-                                      </Link>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                              <div className={styles.myBookingsItem}>
-                                <div className={styles.myBookingsItemHeader}>
-                                  <div className={styles.myBookingsItemHeaderLeft}>
-                                    <div className={styles.myBookingsItemHeaderDate}>
-                                      <p className={styles.myBookingsItemHeaderDateValue}>Today, 18 Jan 2023 at 10:00</p>
-                                    </div>
-                                    <div className={styles.myBookingsItemHeaderBookingRef}>
-                                      <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
-                                      <p className={styles.myBookingsItemHeaderBookingRefValue}>#123456789</p>
-                                    </div>
-                                  </div>
-                                  <div className={styles.myBookingsItemHeaderRight}>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) => { e.preventDefault(); handleModalRescheduledShow(); }}>
-                                      <IconDateV2 className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconDateV2}`} />
-                                    </Link>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
-                                      <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
-                                    </Link>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow(); }}>
-                                      <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
-                                    </Link>
-                                  </div>
-                                </div>
-                                <div className={styles.myBookingsItemDivider}></div>
-                                <div className={styles.myBookingsItemContent}>
-                                  <div className={styles.myBookingsItemContentLeft}>
-                                    <div className={styles.checkoutContent}>
-                                      <div className={styles.checkoutContentPlace}>
-                                        <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
-                                        <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
-                                        <span className={styles.checkoutContentStatus}>Confirmed</span>
-                                      </div>
-                                      <div className={styles.checkoutContentStaffDuration}>
-                                        <div className={styles.checkoutContentItem}>
-                                          <p className={styles.checkoutContentItemTitle}>Specialist</p>
-                                          <p className={styles.checkoutContentItemValue}>Jane</p>
-                                        </div>
-                                        <div className={styles.checkoutContentItem}>
-                                          <p className={styles.checkoutContentItemTitle}>Total Duration</p>
-                                          <p className={styles.checkoutContentItemValue}>1h 30m</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div className={styles.checkoutServices}>
-                                      <div className={styles.checkoutServicesItem}>
-                                        <div className={styles.checkoutServicesItemName}>
-                                          <p className={styles.checkoutServicesItemTitle}>Hair Cut</p>
-                                          <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                                        </div>
-                                        <div className={styles.checkoutServicesItemPrice}>
-                                          <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  <div className={styles.myBookingsItemDivider}></div>
-                                  <div className={styles.myBookingsItemContentTotal}>
-                                    <div className={styles.myBookingsItemContentTotalContent}>
-                                      <div className={styles.myBookingsItemContentTotalContentHeader}>
-                                        <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
-                                        <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£45.00</p>
-                                      </div>
-                                      <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
-                                        <IconMoney className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconMoney}`} />
-                                        <p>Paid at Venue</p>
-                                      </Link>
-                                      <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
-                                        <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
-                                        <p>Get PDF Invoice</p>
-                                      </Link>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-
-                          {isEmpty && (
-                            <div className={styles.EmptyWrapper}>
-                              <IllustrationEmptyDate className={`svgr-icon ${styles.EmptyWrapperSrc} ${styles.IllustrationEmptyDate}`} />
-                              <div className={styles.emptyWrapperContent}>
-                                <h4 className={styles.emptyWrapperContentTitle}>You don’t have any upcoming bookings</h4>
-                                <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
-                              </div>
-                              <Button href="#" variant="dark" className={styles.emptyWrapperButton}>Search Service</Button>
-                            </div>
-                          )}
-                        </Tab.Pane>
-                        <Tab.Pane className={`${styles.myBookingsTabPane} ${activeTab === "previous" ? styles.active : ""}`} eventKey="previous">
-                          {!isEmpty && (
-                            <div className={styles.myBookingsGroups}>
-                              <div className={styles.myBookingsItem}>
-                                <div className={styles.myBookingsItemHeader}>
-                                  <div className={styles.myBookingsItemHeaderLeft}>
-                                    <div className={styles.myBookingsItemHeaderDate}>
-                                      <p className={styles.myBookingsItemHeaderDateValue}>Today, 18 Jan 2023 at 10:00</p>
-                                    </div>
-                                    <div className={styles.myBookingsItemHeaderBookingRef}>
-                                      <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
-                                      <p className={styles.myBookingsItemHeaderBookingRefValue}>#123456789</p>
-                                    </div>
-                                  </div>
-                                  <div className={styles.myBookingsItemHeaderRight}>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReport}`}>
-                                      <IconWarning className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconWarning}`} />
-                                    </Link>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkDelete}`}>
-                                      <IconTrash className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconTrash}`} />
-                                    </Link>
-                                  </div>
-                                </div>
-                                <div className={styles.myBookingsItemDivider}></div>
-                                <div className={styles.myBookingsItemContent}>
-                                  <div className={styles.myBookingsItemContentLeft}>
-                                    <div className={styles.checkoutContent}>
-                                      <div className={styles.checkoutContentPlace}>
-                                        <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
-                                        <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
-                                        <span className={`${styles.checkoutContentStatus} ${styles.completed}`}>Completed</span>
-                                      </div>
-                                      <div className={styles.checkoutContentStaffDuration}>
-                                        <div className={styles.checkoutContentItem}>
-                                          <p className={styles.checkoutContentItemTitle}>Specialist</p>
-                                          <p className={styles.checkoutContentItemValue}>Jane</p>
-                                        </div>
-                                        <div className={styles.checkoutContentItem}>
-                                          <p className={styles.checkoutContentItemTitle}>Total Duration</p>
-                                          <p className={styles.checkoutContentItemValue}>1h 30m</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div className={styles.checkoutServices}>
-                                      <div className={styles.checkoutServicesItem}>
-                                        <div className={styles.checkoutServicesItemName}>
-                                          <p className={styles.checkoutServicesItemTitle}>Blow Dry</p>
-                                          <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                                        </div>
-                                        <div className={styles.checkoutServicesItemPrice}>
-                                          <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
-                                          <p className={styles.checkoutServicesItemPriceDiscount}>-£12.00</p>
-                                        </div>
-                                      </div>
-                                      <div className={styles.checkoutServicesItem}>
-                                        <div className={styles.checkoutServicesItemName}>
-                                          <p className={styles.checkoutServicesItemTitle}>Hair Cut</p>
-                                          <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                                        </div>
-                                        <div className={styles.checkoutServicesItemPrice}>
-                                          <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
-                                        </div>
-                                      </div>
-                                      <div className={styles.checkoutServicesItem}>
-                                        <div className={styles.checkoutServicesItemName}>
-                                          <p className={styles.checkoutServicesItemTitle}>Arm Waxing</p>
-                                          <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                                        </div>
-                                        <div className={styles.checkoutServicesItemPrice}>
-                                          <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  <div className={styles.myBookingsItemDivider}></div>
-                                  <div className={styles.myBookingsItemContentTotal}>
-                                    <div className={styles.myBookingsItemContentTotalContent}>
-                                      <div className={styles.myBookingsItemContentTotalContentHeader}>
-                                        <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
-                                        <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£45.00</p>
-                                      </div>
-                                      <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
-                                        <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
-                                        <p>Paid with Apple Pay</p>
-                                      </Link>
-                                      <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
-                                        <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
-                                        <p>Get PDF Invoice</p>
-                                      </Link>
-                                    </div>
-                                    <div className={styles.myBookingsItemContentTotalFooter}>
-                                      <Button href="#" variant="dark" className={styles.myBookingsItemContentTotalFooterBookAgain}>Book Again</Button>
-                                      <Button href="#" variant="link" className={styles.myBookingsItemContentTotalFooterReview} onClick={(e) => { e.preventDefault(); handleModalReviewShow(); }}>Leave a Review</Button>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className={`${styles.myBookingsItemReview} ${reviewState === true ? "" : "d-none"}`}>
-                                  <p className={styles.myBookingsItemReviewTitle}>Your Review</p>
-                                  <div className={styles.myBookingsItemReviewContent}>
-                                    <div className={styles.myBookingsItemReviewContentHeader}>
-                                      <div className={styles.myBookingsItemReviewContentHeaderImage}>
-                                        <Image className={styles.myBookingsItemReviewContentHeaderImageSrc} src={ProfilePicture} priority={true} placeholder='empty' alt='Salon One' />
-                                      </div>
-                                      <div className={styles.myBookingsItemReviewContentHeaderProfileWrapper}>
-                                        <p className={styles.myBookingsItemReviewContentHeaderProfileName}>Janneth Alexandra</p>
-                                        <div className={styles.myBookingsItemReviewContentHeaderProfileRating}>
-                                          <div className={styles.bookingRating}>
-                                            <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
-                                            <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
-                                            <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
-                                            <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
-                                            <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar} ${styles.disabled}`} />
-                                          </div>
-                                          <div className={styles.divider}></div>
-                                          <p className={styles.ratingDates}>Dec 27, 2023</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div className={styles.divider}></div>
-                                    <div className={styles.myBookingsItemReviewContentBody}>
-                                      I really love with this service
-                                    </div>
-                                    <div className={styles.myBookingsItemReviewContentFilesWrapper}>
-                                      <div className={styles.myBookingsItemReviewContentFilesGroup}>
-                                        <div className={styles.myBookingsItemReviewContentFilesItem}>
-                                          <Image className={styles.myBookingsItemReviewContentFilesItemSrc} src={salonFive} priority={true} placeholder='empty' alt='Salon One' width={80} height={80} />
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                              <div className={styles.myBookingsItem}>
-                                <div className={styles.myBookingsItemHeader}>
-                                  <div className={styles.myBookingsItemHeaderLeft}>
-                                    <div className={styles.myBookingsItemHeaderDate}>
-                                      <p className={styles.myBookingsItemHeaderDateValue}>Today, 18 Jan 2023 at 10:00</p>
-                                    </div>
-                                    <div className={styles.myBookingsItemHeaderBookingRef}>
-                                      <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
-                                      <p className={styles.myBookingsItemHeaderBookingRefValue}>#123456789</p>
-                                    </div>
-                                  </div>
-                                  <div className={styles.myBookingsItemHeaderRight}>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReport}`}>
-                                      <IconWarning className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconWarning}`} />
-                                    </Link>
-                                    <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkDelete}`}>
-                                      <IconTrash className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconTrash}`} />
-                                    </Link>
-                                  </div>
-                                </div>
-                                <div className={styles.myBookingsItemDivider}></div>
-                                <div className={styles.myBookingsItemContent}>
-                                  <div className={styles.myBookingsItemContentLeft}>
-                                    <div className={styles.checkoutContent}>
-                                      <div className={styles.checkoutContentPlace}>
-                                        <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
-                                        <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
-                                        <span className={`${styles.checkoutContentStatus} ${styles.canceled}`}>Canceled</span>
-                                      </div>
-                                      <div className={styles.checkoutContentStaffDuration}>
-                                        <div className={styles.checkoutContentItem}>
-                                          <p className={styles.checkoutContentItemTitle}>Specialist</p>
-                                          <p className={styles.checkoutContentItemValue}>Jane</p>
-                                        </div>
-                                        <div className={styles.checkoutContentItem}>
-                                          <p className={styles.checkoutContentItemTitle}>Total Duration</p>
-                                          <p className={styles.checkoutContentItemValue}>1h 30m</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div className={styles.checkoutServices}>
-                                      <div className={styles.checkoutServicesItem}>
-                                        <div className={styles.checkoutServicesItemName}>
-                                          <p className={styles.checkoutServicesItemTitle}>Hair Cut</p>
-                                          <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                                        </div>
-                                        <div className={styles.checkoutServicesItemPrice}>
-                                          <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  <div className={styles.myBookingsItemDivider}></div>
-                                  <div className={styles.myBookingsItemContentTotal}>
-                                    <div className={styles.myBookingsItemContentTotalContent}>
-                                      <div className={styles.myBookingsItemContentTotalContentHeader}>
-                                        <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
-                                        <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£45.00</p>
-                                      </div>
-                                    </div>
-                                    <div className={styles.myBookingsItemContentTotalFooter}>
-                                      <Button href="#" variant="dark" className={styles.myBookingsItemContentTotalFooterBookAgain}>Book Again</Button>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-
-                          {isEmpty && (
-                            <div className={styles.EmptyWrapper}>
-                              <IllustrationEmptyDate className={`svgr-icon ${styles.EmptyWrapperSrc} ${styles.IllustrationEmptyDate}`} />
-                              <div className={styles.emptyWrapperContent}>
-                                <h4 className={styles.emptyWrapperContentTitle}>You don’t have any previous bookings</h4>
-                                <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
-                              </div>
-                              <Button href="#" variant="dark" className={styles.emptyWrapperButton}>Search Service</Button>
-                            </div>
-                          )}
-                        </Tab.Pane>
-                      </Tab.Content>
-                    </Col>
-                  </Row>
-                </Tab.Container>
-              </div>
-              {/* -- End Of : Section My Bookings  -- */}
+    <>
+      <div className={styles.myBookings}>
+        <div className={styles.myBookingsHeader}>
+          <h1 className={styles.myBookingsTitle}>My Bookings</h1>
+        </div>
+        <Tab.Container id="myBookingsTab" defaultActiveKey={activeTab} onSelect={handleTabChange}>
+          <Row>
+            <Col>
+              <Nav variant="pills" className={`${styles.myBookingsNavHeader} ${"flex-column"}`}>
+                <Nav.Item className={`${styles.myBookingsNavHeaderItem} ${activeTab === "upcoming" ? styles.active : ""}`}>
+                  <Nav.Link eventKey="upcoming" className={`${styles.myBookingsNavHeaderItemLink}`}>
+                    Upcoming <span className={`${styles.myBookingsNavHeaderCount} ${styles.myBookingsNavHeaderCountUpcoming}`}>(2)</span>
+                  </Nav.Link>
+                </Nav.Item>
+                <Nav.Item className={`${styles.myBookingsNavHeaderItem} ${activeTab === "previous" ? styles.active : ""}`}>
+                  <Nav.Link eventKey="previous" className={`${styles.myBookingsNavHeaderItemLink}`}>
+                    Previous <span className={`${styles.myBookingsNavHeaderCount} ${styles.myBookingsNavHeaderCountUpcoming}`}>(10)</span>
+                  </Nav.Link>
+                </Nav.Item>
+              </Nav>
             </Col>
           </Row>
-        </Container>
-      </section>
-      {/* -- End Of : Section Main  -- */}
+          <Row>
+            <Col>
+              <Tab.Content className={styles.myBookingsTabContent}>
+                <Tab.Pane className={`${styles.myBookingsTabPane} ${activeTab === "upcoming" ? styles.active : ""}`} eventKey="upcoming">
+                  {!isEmpty && (
+                    <div className={styles.myBookingsGroups}>
+                      <div className={styles.myBookingsItem}>
+                        <div className={styles.myBookingsItemHeader}>
+                          <div className={styles.myBookingsItemHeaderLeft}>
+                            <div className={styles.myBookingsItemHeaderDate}>
+                              <p className={styles.myBookingsItemHeaderDateValue}>Today, 18 Jan 2023 at 10:00</p>
+                            </div>
+                            <div className={styles.myBookingsItemHeaderBookingRef}>
+                              <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
+                              <p className={styles.myBookingsItemHeaderBookingRefValue}>#123456789</p>
+                            </div>
+                          </div>
+                          <div className={styles.myBookingsItemHeaderRight}>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) => { e.preventDefault(); handleModalRescheduledShow(); }}>
+                              <IconDateV2 className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconDateV2}`} />
+                            </Link>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
+                              <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
+                            </Link>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow(); }}>
+                              <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
+                            </Link>
+                          </div>
+                        </div>
+                        <div className={styles.myBookingsItemDivider}></div>
+                        <div className={styles.myBookingsItemContent}>
+                          <div className={styles.myBookingsItemContentLeft}>
+                            <div className={styles.checkoutContent}>
+                              <div className={styles.checkoutContentPlace}>
+                                <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                                <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
+                                <span className={styles.checkoutContentStatus}>Confirmed</span>
+                              </div>
+                              <div className={styles.checkoutContentStaffDuration}>
+                                <div className={styles.checkoutContentItem}>
+                                  <p className={styles.checkoutContentItemTitle}>Specialist</p>
+                                  <p className={styles.checkoutContentItemValue}>Jane</p>
+                                </div>
+                                <div className={styles.checkoutContentItem}>
+                                  <p className={styles.checkoutContentItemTitle}>Total Duration</p>
+                                  <p className={styles.checkoutContentItemValue}>1h 30m</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className={styles.checkoutServices}>
+                              <div className={styles.checkoutServicesItem}>
+                                <div className={styles.checkoutServicesItemName}>
+                                  <p className={styles.checkoutServicesItemTitle}>Blow Dry</p>
+                                  <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                                </div>
+                                <div className={styles.checkoutServicesItemPrice}>
+                                  <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
+                                  <p className={styles.checkoutServicesItemPriceDiscount}>-£12.00</p>
+                                </div>
+                              </div>
+                              <div className={styles.checkoutServicesItem}>
+                                <div className={styles.checkoutServicesItemName}>
+                                  <p className={styles.checkoutServicesItemTitle}>Hair Cut</p>
+                                  <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                                </div>
+                                <div className={styles.checkoutServicesItemPrice}>
+                                  <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
+                                </div>
+                              </div>
+                              <div className={styles.checkoutServicesItem}>
+                                <div className={styles.checkoutServicesItemName}>
+                                  <p className={styles.checkoutServicesItemTitle}>Arm Waxing</p>
+                                  <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                                </div>
+                                <div className={styles.checkoutServicesItemPrice}>
+                                  <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className={styles.myBookingsItemDivider}></div>
+                          <div className={styles.myBookingsItemContentTotal}>
+                            <div className={styles.myBookingsItemContentTotalContent}>
+                              <div className={styles.myBookingsItemContentTotalContentHeader}>
+                                <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
+                                <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£45.00</p>
+                              </div>
+                              <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
+                                <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
+                                <p>Paid with Apple Pay</p>
+                              </Link>
+                              <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
+                                <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
+                                <p>Get PDF Invoice</p>
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className={styles.myBookingsItem}>
+                        <div className={styles.myBookingsItemHeader}>
+                          <div className={styles.myBookingsItemHeaderLeft}>
+                            <div className={styles.myBookingsItemHeaderDate}>
+                              <p className={styles.myBookingsItemHeaderDateValue}>Today, 18 Jan 2023 at 10:00</p>
+                            </div>
+                            <div className={styles.myBookingsItemHeaderBookingRef}>
+                              <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
+                              <p className={styles.myBookingsItemHeaderBookingRefValue}>#123456789</p>
+                            </div>
+                          </div>
+                          <div className={styles.myBookingsItemHeaderRight}>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) => { e.preventDefault(); handleModalRescheduledShow(); }}>
+                              <IconDateV2 className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconDateV2}`} />
+                            </Link>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
+                              <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
+                            </Link>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow(); }}>
+                              <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
+                            </Link>
+                          </div>
+                        </div>
+                        <div className={styles.myBookingsItemDivider}></div>
+                        <div className={styles.myBookingsItemContent}>
+                          <div className={styles.myBookingsItemContentLeft}>
+                            <div className={styles.checkoutContent}>
+                              <div className={styles.checkoutContentPlace}>
+                                <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                                <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
+                                <span className={styles.checkoutContentStatus}>Confirmed</span>
+                              </div>
+                              <div className={styles.checkoutContentStaffDuration}>
+                                <div className={styles.checkoutContentItem}>
+                                  <p className={styles.checkoutContentItemTitle}>Specialist</p>
+                                  <p className={styles.checkoutContentItemValue}>Jane</p>
+                                </div>
+                                <div className={styles.checkoutContentItem}>
+                                  <p className={styles.checkoutContentItemTitle}>Total Duration</p>
+                                  <p className={styles.checkoutContentItemValue}>1h 30m</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className={styles.checkoutServices}>
+                              <div className={styles.checkoutServicesItem}>
+                                <div className={styles.checkoutServicesItemName}>
+                                  <p className={styles.checkoutServicesItemTitle}>Hair Cut</p>
+                                  <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                                </div>
+                                <div className={styles.checkoutServicesItemPrice}>
+                                  <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className={styles.myBookingsItemDivider}></div>
+                          <div className={styles.myBookingsItemContentTotal}>
+                            <div className={styles.myBookingsItemContentTotalContent}>
+                              <div className={styles.myBookingsItemContentTotalContentHeader}>
+                                <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
+                                <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£45.00</p>
+                              </div>
+                              <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
+                                <IconMoney className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconMoney}`} />
+                                <p>Paid at Venue</p>
+                              </Link>
+                              <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
+                                <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
+                                <p>Get PDF Invoice</p>
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {isEmpty && (
+                    <div className={styles.EmptyWrapper}>
+                      <IllustrationEmptyDate className={`svgr-icon ${styles.EmptyWrapperSrc} ${styles.IllustrationEmptyDate}`} />
+                      <div className={styles.emptyWrapperContent}>
+                        <h4 className={styles.emptyWrapperContentTitle}>You don’t have any upcoming bookings</h4>
+                        <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
+                      </div>
+                      <Button href="#" variant="dark" className={styles.emptyWrapperButton}>Search Service</Button>
+                    </div>
+                  )}
+                </Tab.Pane>
+                <Tab.Pane className={`${styles.myBookingsTabPane} ${activeTab === "previous" ? styles.active : ""}`} eventKey="previous">
+                  {!isEmpty && (
+                    <div className={styles.myBookingsGroups}>
+                      <div className={styles.myBookingsItem}>
+                        <div className={styles.myBookingsItemHeader}>
+                          <div className={styles.myBookingsItemHeaderLeft}>
+                            <div className={styles.myBookingsItemHeaderDate}>
+                              <p className={styles.myBookingsItemHeaderDateValue}>Today, 18 Jan 2023 at 10:00</p>
+                            </div>
+                            <div className={styles.myBookingsItemHeaderBookingRef}>
+                              <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
+                              <p className={styles.myBookingsItemHeaderBookingRefValue}>#123456789</p>
+                            </div>
+                          </div>
+                          <div className={styles.myBookingsItemHeaderRight}>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReport}`}>
+                              <IconWarning className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconWarning}`} />
+                            </Link>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkDelete}`}>
+                              <IconTrash className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconTrash}`} />
+                            </Link>
+                          </div>
+                        </div>
+                        <div className={styles.myBookingsItemDivider}></div>
+                        <div className={styles.myBookingsItemContent}>
+                          <div className={styles.myBookingsItemContentLeft}>
+                            <div className={styles.checkoutContent}>
+                              <div className={styles.checkoutContentPlace}>
+                                <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                                <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
+                                <span className={`${styles.checkoutContentStatus} ${styles.completed}`}>Completed</span>
+                              </div>
+                              <div className={styles.checkoutContentStaffDuration}>
+                                <div className={styles.checkoutContentItem}>
+                                  <p className={styles.checkoutContentItemTitle}>Specialist</p>
+                                  <p className={styles.checkoutContentItemValue}>Jane</p>
+                                </div>
+                                <div className={styles.checkoutContentItem}>
+                                  <p className={styles.checkoutContentItemTitle}>Total Duration</p>
+                                  <p className={styles.checkoutContentItemValue}>1h 30m</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className={styles.checkoutServices}>
+                              <div className={styles.checkoutServicesItem}>
+                                <div className={styles.checkoutServicesItemName}>
+                                  <p className={styles.checkoutServicesItemTitle}>Blow Dry</p>
+                                  <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                                </div>
+                                <div className={styles.checkoutServicesItemPrice}>
+                                  <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
+                                  <p className={styles.checkoutServicesItemPriceDiscount}>-£12.00</p>
+                                </div>
+                              </div>
+                              <div className={styles.checkoutServicesItem}>
+                                <div className={styles.checkoutServicesItemName}>
+                                  <p className={styles.checkoutServicesItemTitle}>Hair Cut</p>
+                                  <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                                </div>
+                                <div className={styles.checkoutServicesItemPrice}>
+                                  <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
+                                </div>
+                              </div>
+                              <div className={styles.checkoutServicesItem}>
+                                <div className={styles.checkoutServicesItemName}>
+                                  <p className={styles.checkoutServicesItemTitle}>Arm Waxing</p>
+                                  <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                                </div>
+                                <div className={styles.checkoutServicesItemPrice}>
+                                  <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className={styles.myBookingsItemDivider}></div>
+                          <div className={styles.myBookingsItemContentTotal}>
+                            <div className={styles.myBookingsItemContentTotalContent}>
+                              <div className={styles.myBookingsItemContentTotalContentHeader}>
+                                <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
+                                <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£45.00</p>
+                              </div>
+                              <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
+                                <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
+                                <p>Paid with Apple Pay</p>
+                              </Link>
+                              <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
+                                <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
+                                <p>Get PDF Invoice</p>
+                              </Link>
+                            </div>
+                            <div className={styles.myBookingsItemContentTotalFooter}>
+                              <Button href="#" variant="dark" className={styles.myBookingsItemContentTotalFooterBookAgain}>Book Again</Button>
+                              <Button href="#" variant="link" className={styles.myBookingsItemContentTotalFooterReview} onClick={(e) => { e.preventDefault(); handleModalReviewShow(); }}>Leave a Review</Button>
+                            </div>
+                          </div>
+                        </div>
+                        <div className={`${styles.myBookingsItemReview} ${reviewState === true ? "" : "d-none"}`}>
+                          <p className={styles.myBookingsItemReviewTitle}>Your Review</p>
+                          <div className={styles.myBookingsItemReviewContent}>
+                            <div className={styles.myBookingsItemReviewContentHeader}>
+                              <div className={styles.myBookingsItemReviewContentHeaderImage}>
+                                <Image className={styles.myBookingsItemReviewContentHeaderImageSrc} src={ProfilePicture} priority={true} placeholder='empty' alt='Salon One' />
+                              </div>
+                              <div className={styles.myBookingsItemReviewContentHeaderProfileWrapper}>
+                                <p className={styles.myBookingsItemReviewContentHeaderProfileName}>Janneth Alexandra</p>
+                                <div className={styles.myBookingsItemReviewContentHeaderProfileRating}>
+                                  <div className={styles.bookingRating}>
+                                    <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                    <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                    <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                    <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                    <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar} ${styles.disabled}`} />
+                                  </div>
+                                  <div className={styles.divider}></div>
+                                  <p className={styles.ratingDates}>Dec 27, 2023</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className={styles.divider}></div>
+                            <div className={styles.myBookingsItemReviewContentBody}>
+                              I really love with this service
+                            </div>
+                            <div className={styles.myBookingsItemReviewContentFilesWrapper}>
+                              <div className={styles.myBookingsItemReviewContentFilesGroup}>
+                                <div className={styles.myBookingsItemReviewContentFilesItem}>
+                                  <Image className={styles.myBookingsItemReviewContentFilesItemSrc} src={salonFive} priority={true} placeholder='empty' alt='Salon One' width={80} height={80} />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className={styles.myBookingsItem}>
+                        <div className={styles.myBookingsItemHeader}>
+                          <div className={styles.myBookingsItemHeaderLeft}>
+                            <div className={styles.myBookingsItemHeaderDate}>
+                              <p className={styles.myBookingsItemHeaderDateValue}>Today, 18 Jan 2023 at 10:00</p>
+                            </div>
+                            <div className={styles.myBookingsItemHeaderBookingRef}>
+                              <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
+                              <p className={styles.myBookingsItemHeaderBookingRefValue}>#123456789</p>
+                            </div>
+                          </div>
+                          <div className={styles.myBookingsItemHeaderRight}>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReport}`}>
+                              <IconWarning className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconWarning}`} />
+                            </Link>
+                            <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkDelete}`}>
+                              <IconTrash className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconTrash}`} />
+                            </Link>
+                          </div>
+                        </div>
+                        <div className={styles.myBookingsItemDivider}></div>
+                        <div className={styles.myBookingsItemContent}>
+                          <div className={styles.myBookingsItemContentLeft}>
+                            <div className={styles.checkoutContent}>
+                              <div className={styles.checkoutContentPlace}>
+                                <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                                <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
+                                <span className={`${styles.checkoutContentStatus} ${styles.canceled}`}>Canceled</span>
+                              </div>
+                              <div className={styles.checkoutContentStaffDuration}>
+                                <div className={styles.checkoutContentItem}>
+                                  <p className={styles.checkoutContentItemTitle}>Specialist</p>
+                                  <p className={styles.checkoutContentItemValue}>Jane</p>
+                                </div>
+                                <div className={styles.checkoutContentItem}>
+                                  <p className={styles.checkoutContentItemTitle}>Total Duration</p>
+                                  <p className={styles.checkoutContentItemValue}>1h 30m</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className={styles.checkoutServices}>
+                              <div className={styles.checkoutServicesItem}>
+                                <div className={styles.checkoutServicesItemName}>
+                                  <p className={styles.checkoutServicesItemTitle}>Hair Cut</p>
+                                  <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                                </div>
+                                <div className={styles.checkoutServicesItemPrice}>
+                                  <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className={styles.myBookingsItemDivider}></div>
+                          <div className={styles.myBookingsItemContentTotal}>
+                            <div className={styles.myBookingsItemContentTotalContent}>
+                              <div className={styles.myBookingsItemContentTotalContentHeader}>
+                                <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
+                                <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£45.00</p>
+                              </div>
+                            </div>
+                            <div className={styles.myBookingsItemContentTotalFooter}>
+                              <Button href="#" variant="dark" className={styles.myBookingsItemContentTotalFooterBookAgain}>Book Again</Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {isEmpty && (
+                    <div className={styles.EmptyWrapper}>
+                      <IllustrationEmptyDate className={`svgr-icon ${styles.EmptyWrapperSrc} ${styles.IllustrationEmptyDate}`} />
+                      <div className={styles.emptyWrapperContent}>
+                        <h4 className={styles.emptyWrapperContentTitle}>You don’t have any previous bookings</h4>
+                        <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
+                      </div>
+                      <Button href="#" variant="dark" className={styles.emptyWrapperButton}>Search Service</Button>
+                    </div>
+                  )}
+                </Tab.Pane>
+              </Tab.Content>
+            </Col>
+          </Row>
+        </Tab.Container>
+      </div>
+
       {/* Start Of : Modal Cancel  */}
       <Modal show={ModalCancel} onHide={handleModalCancelClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
@@ -778,7 +715,7 @@ const Page = () => {
         </div>
       </Modal>
       {/* End Of : Modal Rescheduled  */}
-    </InnerLayout>
+    </>
   )
 }
 

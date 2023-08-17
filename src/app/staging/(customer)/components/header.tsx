@@ -46,7 +46,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
                       <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />
                       <span>Messages</span>
                     </Link>
-                    <Link href="/staging/account/settings" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                    <Link href="/staging/account" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
                       <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />
                       <span>Account</span>
                     </Link>
@@ -67,7 +67,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
                       <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />
                       <span>Messages</span>
                     </Link>
-                    <Link href="/staging/account/settings" className={styles.headerMenuItem}>
+                    <Link href="/staging/account" className={styles.headerMenuItem}>
                       <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />
                       <span>Account</span>
                     </Link>

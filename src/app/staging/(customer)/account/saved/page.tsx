@@ -56,133 +56,69 @@ const Page = () => {
   const handleModalPasswordShow = () => setModalPassword(true);
 
   return (
-    <InnerLayout isAdmin={true} isLoggedIn={true} hideFooter={false}>
-      {/* -- Start Of : Section Main  -- */}
-      <section className={styles.main}>
-        <Container className={styles.mainContainer}>
-          <Row className={styles.mainRow}>
-            <Col xs={12} className={`${styles.mainContentCol} ${styles.mainContentColDashboard}`}>
-              {/* -- Start Of : Section Sidebar Login  -- */}
-              <div className={styles.sidebarLogin}>
-                <div className={styles.sidebarLoginProfile}>
-                  <div className={styles.sidebarLoginProfileImage}>
-                    <Image src={ProfilePicture} priority={true} placeholder='empty' alt='Salon One' width={100} height={100} />
-                  </div>
-                  <div className={styles.sidebarLoginProfileContent}>
-                    <p className={styles.sidebarLoginProfileName}>Janneth Alexandra</p>
-                    <p className={styles.sidebarLoginProfileEmail}>janneth@gmail.com</p>
-                  </div>
-                </div>
-                <div className={styles.sidebarLoginWrapper}>
-                  <div className={styles.sidebarLoginGroup}>
-                    <p className={styles.sidebarLoginGroupTitle}>Your Account</p>
-                    <Link href='#' className={`${styles.sidebarLoginItem}`}>
-                      <IconAccount className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconAccount}`} />
-                      <p className={styles.sidebarLoginItemName}>Account Settings</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                    <Link href='/staging/my-bookings' className={`${styles.sidebarLoginItem}`}>
-                      <IconDate className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconDate}`} />
-                      <p className={styles.sidebarLoginItemName}>My Bookings</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                    <Link href='#' className={`${styles.sidebarLoginItem} ${styles.active}`}>
-                      <IconSaved className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconSaved}`} />
-                      <p className={styles.sidebarLoginItemName}>Saved</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                  </div>
-                  <div className={styles.sidebarLoginGroup}>
-                    <p className={styles.sidebarLoginGroupTitle}>General</p>
-                    <Link href='#' className={styles.sidebarLoginItem}>
-                      <IconFaq className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconFaq}`} />
-                      <p className={styles.sidebarLoginItemName}>FAQ</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                    <Link href='#' className={styles.sidebarLoginItem}>
-                      <IconShield className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconShield}`} />
-                      <p className={styles.sidebarLoginItemName}>Terms of Service</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                    <Link href='#' className={styles.sidebarLoginItem}>
-                      <IconShield className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.IconShield}`} />
-                      <p className={styles.sidebarLoginItemName}>Privacy Policy</p>
-                      <CaretRight className={`svgr-icon ${styles.sidebarLoginItemSrc} ${styles.CaretRight}`} />
-                    </Link>
-                  </div>
-                </div>
+    <>
+      <div className={styles.savedServicesContainer}>
+        <div className={styles.savedServicesHeader}>
+          <h2>Saved Services</h2>
+          <p className={styles.savedServicesHeaderDesc}>2 Saved services</p>
+        </div>
+        <div className={styles.popularSlideWrapper}>
+          <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
+            <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
+            <div className={styles.slideItemContent}>
+              <h4>Nihala Beauty Salon</h4>
+              <p>16 Newgate Street, United Kingdom</p>
+            </div>
+            <div className={styles.slideItemRatingLocation}>
+              <div className={styles.slideItemRating}>
+                <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                <p>5.0</p>
               </div>
-              {/* -- End Of : Section Sidebar Login  -- */}
-
-              {/* -- Start Of : Section account-settings  -- */}
-              <div className={styles.savedServicesContainer}>
-                <div className={styles.savedServicesHeader}>
-                  <h2>Saved Services</h2>
-                  <p className={styles.savedServicesHeaderDesc}>2 Saved services</p>
-                </div>
-                <div className={styles.popularSlideWrapper}>
-                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
-                    <div className={styles.slideItemContent}>
-                      <h4>Nihala Beauty Salon</h4>
-                      <p>16 Newgate Street, United Kingdom</p>
-                    </div>
-                    <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
-                        <p>5.0</p>
-                      </div>
-                      <span></span>
-                      <div className={styles.slideItemLocation}>
-                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                        <p>2.5 miles</p>
-                      </div>
-                    </div>
-                  </Link>
-                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
-                    <div className={styles.slideItemContent}>
-                      <h4>Nihala Beauty Salon</h4>
-                      <p>16 Newgate Street, United Kingdom</p>
-                    </div>
-                    <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
-                        <p>5.0</p>
-                      </div>
-                      <span></span>
-                      <div className={styles.slideItemLocation}>
-                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                        <p>2.5 miles</p>
-                      </div>
-                    </div>
-                  </Link>
-                  <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
-                    <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
-                    <div className={styles.slideItemContent}>
-                      <h4>Nihala Beauty Salon</h4>
-                      <p>16 Newgate Street, United Kingdom</p>
-                    </div>
-                    <div className={styles.slideItemRatingLocation}>
-                      <div className={styles.slideItemRating}>
-                        <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
-                        <p>5.0</p>
-                      </div>
-                      <span></span>
-                      <div className={styles.slideItemLocation}>
-                        <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                        <p>2.5 miles</p>
-                      </div>
-                    </div>
-                  </Link>
-                </div>
+              <span></span>
+              <div className={styles.slideItemLocation}>
+                <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                <p>2.5 miles</p>
               </div>
-              {/* -- End Of : Section account settings  -- */}
-            </Col>
-          </Row>
-        </Container>
-      </section>
-      {/* -- End Of : Section Main  -- */}
+            </div>
+          </Link>
+          <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
+            <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
+            <div className={styles.slideItemContent}>
+              <h4>Nihala Beauty Salon</h4>
+              <p>16 Newgate Street, United Kingdom</p>
+            </div>
+            <div className={styles.slideItemRatingLocation}>
+              <div className={styles.slideItemRating}>
+                <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                <p>5.0</p>
+              </div>
+              <span></span>
+              <div className={styles.slideItemLocation}>
+                <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                <p>2.5 miles</p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
+            <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
+            <div className={styles.slideItemContent}>
+              <h4>Nihala Beauty Salon</h4>
+              <p>16 Newgate Street, United Kingdom</p>
+            </div>
+            <div className={styles.slideItemRatingLocation}>
+              <div className={styles.slideItemRating}>
+                <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                <p>5.0</p>
+              </div>
+              <span></span>
+              <div className={styles.slideItemLocation}>
+                <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                <p>2.5 miles</p>
+              </div>
+            </div>
+          </Link>
+        </div>
+      </div>
 
       {/* Start Of : Modal Name  */}
       <Modal show={ModalName} onHide={handleModalNameClose} animation={true} centered={true}
@@ -308,7 +244,7 @@ const Page = () => {
       </Modal>
       {/* End Of : Modal Birth  */}
 
-    </InnerLayout>
+    </>
   )
 }
 

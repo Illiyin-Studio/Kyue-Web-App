@@ -1,0 +1,195 @@
+//main section
+.main {
+  position: relative;
+  padding: 0;
+  overflow-x: hidden;
+
+  .mainContainer {
+    position: relative;
+
+    .mainRow {
+      position: relative;
+
+      .mainContentCol {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(0);
+
+        &.mainContentColDashboard {
+          display: grid;
+          grid-template-columns: toRem(375) 1fr;
+          gap: toRem(32);
+          padding-top: toRem(32);
+        }
+      }
+    }
+  }
+
+  .bookingConfrimContainer {
+    position: relative;
+
+    .bookingConfrimRow {
+      position: relative;
+
+      .bookingConfrimContentCol {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(0);
+      }
+    }
+  }
+}
+
+//sidebar section
+.sidebar {
+  position: relative;
+  width: 100%;
+  padding: toRem(24);
+  background: $white;
+  border-radius: toRem(12);
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  gap: toRem(32);
+
+  .sidebarProfile {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    align-items: center;
+    justify-content: center;
+
+    .sidebarProfileImage {
+      width: toRem(100);
+      height: toRem(100);
+      border-radius: 100%;
+      overflow: hidden;
+      background-color: $babyblue-30;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .sidebarProfileContent {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(4);
+      align-items: center;
+      justify-content: center;
+
+      .sidebarProfileName {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-120;
+        color: $dark;
+      }
+
+      .sidebarProfileEmail {
+        font-size: toRem(14);
+        font-weight: $font-weight-normal;
+        line-height: $line-height-157;
+        color: $dark-50;
+      }
+    }
+  }
+
+  .sidebarWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+
+    .sidebarGroup {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+
+      .sidebarGroupTitle {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-122;
+        color: $dark;
+      }
+
+      .sidebarItem {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        gap: toRem(8);
+        padding: toRem(16);
+        border: 1px solid $dark-20;
+        border-radius: toRem(12);
+
+        .sidebarItemName {
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-125;
+          color: $dark;
+        }
+
+        .sidebarItemSrc {
+          width: toRem(20);
+          height: toRem(20);
+
+          path {
+            stroke: $babyblue;
+          }
+
+          &.CaretRight {
+            margin-left: auto;
+
+            path {
+              stroke: $dark;
+            }
+          }
+        }
+
+        &:hover {
+          border: 1px solid $babyblue;
+          background: $babyblue;
+
+          .sidebarItemName {
+            color: $white;
+          }
+
+          .sidebarItemSrc {
+            path {
+              stroke: $white;
+            }
+
+            &.CaretRight {
+              path {
+                stroke: $white;
+              }
+            }
+          }
+        }
+
+        &.active {
+          border: 1px solid $babyblue;
+          background: $babyblue;
+
+          .sidebarItemName {
+            color: $white;
+          }
+
+          .sidebarItemSrc {
+            path {
+              stroke: $white;
+            }
+
+            &.CaretRight {
+              path {
+                stroke: $white;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
