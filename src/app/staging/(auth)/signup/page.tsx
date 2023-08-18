@@ -3,7 +3,7 @@ import React from 'react'
 import { useState, useRef } from 'react'
 import styles from './page.module.scss'
 
-import { Button, Container, Row, Col, Form } from 'react-bootstrap'
+import { Button, Container, Row, Col, Form, Modal} from 'react-bootstrap'
 import FormCheckInput from 'react-bootstrap/FormCheckInput'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -19,7 +19,7 @@ import PhoneInput from 'react-phone-number-input'
 
 
 // Datepicker
-import { DateRange, DateRangeProps } from 'react-date-range';
+import { Calendar } from 'react-date-range';
 import 'react-date-range/dist/styles.css'; // main style file
 import 'react-date-range/dist/theme/default.css'; // theme css file
 
@@ -43,6 +43,7 @@ type wizardStep = 'form' | 'otp' | 'interest' | 'complete'
 
 const Page = () => {
 
+
   // Change Password
 
   const [password, setPassword] = useState('');
@@ -54,14 +55,32 @@ const Page = () => {
 
   // Format Date
 
-  function formatDate(inputDate: string): string {
-    const dateObj = new Date(inputDate);
-    const day = dateObj.getDate();
-    const month = dateObj.getMonth() + 1; // Months are 0-indexed
-    const year = dateObj.getFullYear() % 100; // Getting last two digits of the year
+  const formatDate = (date: Date): string => {
+    const options: Intl.DateTimeFormatOptions = {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    };
+    const formattedDate = date.toLocaleDateString(undefined, options);
+    const [month, day, year] = formattedDate.split(' ');
+    return `${day} ${month} ${year}`;
+  };
+
+   //for date picker and time pick
+    const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
+    const [selectedTime, setSelectedTime] = useState('');
   
-    return `${month}/${day}/${year}`;
-  }  
+    const handleDateChange = (item: Date) => {
+      setSelectedDate(item);
+    };
+  
+    const [isFilterActive, setisFilterActive] = useState(false);
+    
+  
+  //for modal pop up date
+    const [ModalDate, setModalDate] = useState(false);
+    const handleModalDateClose = () => setModalDate(false);
+    const handleModalDateShow = () => setisFilterActive(!isFilterActive);
 
   // Current Step
 
@@ -152,10 +171,25 @@ const Page = () => {
                     </a>
                     </div>
                     <div className={styles.formGroup}>
-                      <label htmlFor="formUserPassword">Date of Birth</label>
-                      {/* <DatePicker selected={startDate} onChange={(date: Date) => setStartDate(date)} name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Date of birth' /> */}
-                      <input type="text" name="userName" id="formUserName" placeholder='Your date birth' />
-                       <CaretDown className={`${styles.formIcon} ${styles.Caret}`} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                      <div className={styles.signUpDate}>
+                      <label htmlFor="">Date of Birth</label>
+                      <Link href="#" className={styles.signUpDateInput} onClick={(e) => { e.preventDefault(); handleModalDateShow(); }}>
+                        <div className={styles.signUpDateInputContent}>
+                          <p className={`${styles.signUpDateInputValue} ${selectedDate || selectedTime ? styles.filled : ''}`}>
+                            {selectedDate ? formatDate(selectedDate) : 'Your Date Birth'}
+                            {selectedTime ? ` ${selectedTime}` : ''}
+                          </p>
+                        </div>
+                        <div className={styles.signUpDateInputIcon}>
+                          <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                            <path d="M16.25 7.5L10 13.75L3.75 7.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </div>
+                        </Link>
+                        <div className={`${styles.dropdownDate} ${isFilterActive ? styles.active : styles.hidden}`}>
+                          <Calendar onChange={handleDateChange} date={selectedDate} />
+                        </div>
+                    </div>
                     </div>
                   </div>
                   <div className={styles.formFooter}>
@@ -265,6 +299,31 @@ const Page = () => {
           </section>
         </Container>
       </section>
+
+      <Modal show={ModalDate} onHide={handleModalDateClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalDate}`}
+        contentClassName={`${styles.ModalDateContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalDateWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Select Time and Date</h4>
+            <button className={styles.modalClose} onClick={() => { handleModalDateClose() }}>
+                close
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentDate} ${"modalContentDate"}`}>
+              {/* <DateRange ranges={selectedDate} onChange={handleSelect} /> */}
+              <Calendar onChange={handleDateChange} date={selectedDate} />
+
+              
+            </div>
+            <div className={styles.modalContentSubmit}>
+              <Button onClick={() => { handleModalDateClose() }} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
+            </div>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Dates  */}
     </>
   )
 }

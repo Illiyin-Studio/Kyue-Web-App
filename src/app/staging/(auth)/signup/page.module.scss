@@ -77,6 +77,83 @@
           gap: toRem(12);
           position: relative;
 
+          .signUpDate{
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: toRem(12);
+            width: 100%;
+            margin-bottom: toRem(24);
+            .signUpDateTitle{
+              font-size: $font-size-xl;
+              font-weight: $font-weight-semibold;
+              color: $dark;
+              line-height: $line-height-120;
+            }
+            .signUpDateInput{
+              display: flex;
+              justify-content: space-between;
+              width: 100%;
+              padding: toRem(14) toRem(16);
+              border-radius: toRem(12);
+              border: toRem(1) solid $dark-20;
+              background: $white;
+              flex: 1 1 auto;
+              appearance: none;
+
+              &::-webkit-outer-spin-button,
+              &::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+              }
+              .signUpDateInputContent{
+                display: flex;
+                align-items: center;
+                gap: toRem(8);
+              }
+              .signUpDateInputValue{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark-50;
+                &.filled{
+                  color: $dark;
+                  font-weight: $font-weight-semibold;
+                }
+              }
+            }
+
+            .dropdownDate{
+              position: absolute;
+              right: 0;
+              top: toRem(96);
+              transform: translateX(-5px);
+              width: 100%;
+              max-width: toRem(375);
+              background: $white;
+              border-radius: toRem(12);
+              padding: toRem(24) toRem(20);
+              z-index: 10;
+              box-shadow: toRem(2) toRem(8) toRem(80) toRem(0) rgba($black, 0.08);
+              
+              opacity: 0;
+              visibility: hidden;
+              display: none;
+        
+              &.active{
+                opacity: 1;
+                visibility: visible;
+                display: block;
+              }
+              .dropdownDateForm{
+                display: flex;
+                flex-direction: column;
+                gap: toRem(24);
+                width: 100%;
+              }
+            }
+          }
+
           .formIcon {
             position: absolute;
             bottom: 0;
