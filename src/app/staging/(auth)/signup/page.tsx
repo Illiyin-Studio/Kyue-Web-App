@@ -2,12 +2,26 @@
 import React from 'react'
 import { useState, useRef } from 'react'
 import styles from './page.module.scss'
+
 import { Button, Container, Row, Col, Form } from 'react-bootstrap'
 import FormCheckInput from 'react-bootstrap/FormCheckInput'
 import Link from 'next/link'
 import Image from 'next/image'
+import InputMask from 'react-input-mask';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+
+
+import { getCountries, getCountryCallingCode } from 'react-phone-number-input'
+import { CountryCode } from 'libphonenumber-js/types'
+import countryLabels from 'react-phone-number-input/locale/en.json'
+import PhoneInput from 'react-phone-number-input'
+
+
+// Datepicker
+import { DateRange, DateRangeProps } from 'react-date-range';
+import 'react-date-range/dist/styles.css'; // main style file
+import 'react-date-range/dist/theme/default.css'; // theme css file
 
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
 import IconHair from '@/assets/images/icons/icon-services-hair.svg'
@@ -17,6 +31,10 @@ import IconBeauty from '@/assets/images/icons/icon-services-beauty.svg'
 import IconBarber from '@/assets/images/icons/icon-services-barbershop.svg'
 import IconEyebrows from '@/assets/images/icons/icon-services-eyebrows.svg'
 import IconGym from '@/assets/images/icons/icon-services-gym.svg'
+import IconEye from '@/assets/images/icons/Eye.svg'
+import CaretDown from '@/assets/images/icons/icon-caret-down.svg'
+
+
 import CheckCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
 import CheckCircleCustom from '@/assets/images/illustration/icon-checkmark-circle-custom.svg'
 
@@ -24,6 +42,29 @@ import CheckCircleCustom from '@/assets/images/illustration/icon-checkmark-circl
 type wizardStep = 'form' | 'otp' | 'interest' | 'complete'
 
 const Page = () => {
+
+  // Change Password
+
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
+
+  // Format Date
+
+  function formatDate(inputDate: string): string {
+    const dateObj = new Date(inputDate);
+    const day = dateObj.getDate();
+    const month = dateObj.getMonth() + 1; // Months are 0-indexed
+    const year = dateObj.getFullYear() % 100; // Getting last two digits of the year
+  
+    return `${month}/${day}/${year}`;
+  }  
+
+  // Current Step
+
   const [currentStep, setCurrentStep] = useState<wizardStep>('form')
   const [startDate, setStartDate] = useState<Date>();
 
@@ -48,6 +89,14 @@ const Page = () => {
     return
   }
 
+  // For phone number
+
+  const [phoneCountry, setPhoneCountry] = useState<string>()
+  const [phone, setPhone] = useState<string>()
+  const [error, setError] = useState<string>()
+
+  const defaultPhoneCountry = 'US'
+
   return (
     <>
       <section className={styles.main}>
@@ -70,17 +119,43 @@ const Page = () => {
                       <input type="email" name="userEmail" id="formUserEmail" placeholder='Email address' />
                     </div>
                     <div className={styles.formGroup}>
-                      <label htmlFor="formUserPhone">Phone Number</label>
-                      <input type="number" name="userPhone" id="formUserPhone" placeholder='Phone Number' />
-
+                      <label htmlFor="formUserName">Phone Number</label>
+                      <div className={`PhoneInput ${styles.formControlWrapper}`}>
+                            <div className={`${styles.formControlField}`}>
+                              <div className={`PhoneInputCountry`}>
+                                <select
+                                  value={phoneCountry}
+                                  onChange={event => setPhoneCountry(event.target.value)}
+                                  name="phone-code">
+                                  {getCountries().map((country) => (
+                                    <option key={country} value={country}>
+                                      {countryLabels[country]} +{getCountryCallingCode(country)}
+                                    </option>
+                                  ))}
+                                </select>
+                                <div className={`phoneInputSelectedValue ${phoneCountry ? `HasValue` : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
+                              </div>
+                             <PhoneInput international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} placeholder="(888) 888-8888" />
+                            </div>
+                          </div>
                     </div>
                     <div className={styles.formGroup}>
-                      <label htmlFor="formUserPassword">Password</label>
-                      <input type="password" name="userPassword" id="formUserPassword" placeholder='Your Password' />
+                     <label>Password:</label>
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder='Your Password'
+                    />
+                    <a onClick={toggleShowPassword}>
+                        <IconEye className={`${styles.formIcon} ${styles.Eye}`} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                    </a>
                     </div>
                     <div className={styles.formGroup}>
                       <label htmlFor="formUserPassword">Date of Birth</label>
-                      <DatePicker selected={startDate} onChange={(date: Date) => setStartDate(date)} name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Date of birth' />
+                      {/* <DatePicker selected={startDate} onChange={(date: Date) => setStartDate(date)} name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Date of birth' /> */}
+                      <input type="text" name="userName" id="formUserName" placeholder='Your date birth' />
+                       <CaretDown className={`${styles.formIcon} ${styles.Caret}`} priority={false} placeholder='empty' alt='' width={32} height={32} />
                     </div>
                   </div>
                   <div className={styles.formFooter}>
@@ -104,7 +179,8 @@ const Page = () => {
                     </div>
                   </div>
                   <div className={styles.formFooter}>
-                    <Button variant="dark" className='' type='submit'>Sign Up</Button>
+                    <Button className={`${styles.formFooterButton} ${styles.Dark}`} variant="dark" type='submit'>Continue</Button>
+                    <Button className={`${styles.formFooterButton} ${styles.White}`} variant="white"  type='submit'>Resend Code</Button>
                   </div>
                 </div>
               )}

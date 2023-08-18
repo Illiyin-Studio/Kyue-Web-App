@@ -20,6 +20,7 @@
     "date-fns": "^2.30.0",
     "eslint": "8.42.0",
     "eslint-config-next": "13.4.5",
+    "libphonenumber-js": "^1.10.41",
     "moment": "^2.29.4",
     "next": "13.4.5",
     "next-auth": "^4.22.1",
@@ -31,6 +32,7 @@
     "react-dom": "18.2.0",
     "react-hook-form": "^7.44.3",
     "react-loading-skeleton": "^3.3.1",
+    "react-phone-number-input": "^3.3.3",
     "react-resize-detector": "^9.1.0",
     "react-slick": "^0.29.0",
     "react-svg": "^16.1.16",
@@ -45,6 +47,8 @@
     "@svgr/webpack": "^8.0.1",
     "@types/react-date-range": "^1.4.4",
     "@types/react-datepicker": "^4.11.2",
-    "@types/react-slick": "^0.23.10"
+    "@types/react-input-mask": "^3.0.2",
+    "@types/react-slick": "^0.23.10",
+    "react-input-mask": "^2.0.4"
   }
 }

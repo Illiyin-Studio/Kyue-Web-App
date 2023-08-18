@@ -8,11 +8,28 @@ import Image from 'next/image'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
 import CheckCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
 import CheckCircleCustom from '@/assets/images/illustration/icon-checkmark-circle-custom.svg'
+import IconEye from '@/assets/images/icons/Eye.svg'
 
 
 type wizardStep = 'sendEmail' | 'checkEmail' | 'setNewPass' | 'complete'
 
 const Page = () => {
+
+  // For password
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showConfirmPassword, setConfirmShowPassword] = useState(false);
+
+  const toggleShowConfirmPassword = () => {
+    setConfirmShowPassword(!showConfirmPassword);
+  };
+
   const [currentStep, setCurrentStep] = useState<wizardStep>('sendEmail')
 
   const handleNextStep = (event: React.FormEvent<HTMLFormElement>) => {
@@ -82,14 +99,28 @@ const Page = () => {
                 </div>
                 <div className={styles.formWrapper}>
                   <div className={styles.formBody}>
-                    <div className={styles.formGroup}>
-                      <label htmlFor="SetNewPassword">Create New Password</label>
-                      <input type="password" name="userNewPassword" id="SetNewPassword" placeholder='Your Password' />
-                    </div>
-                    <div className={styles.formGroup}>
-                      <label htmlFor="ConfirmNewPassword">Confirm New Password</label>
-                      <input type="password" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Your Password' />
-                    </div>
+                  <div className={styles.formGroup}>
+                     <label>Create New Password</label>
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <a onClick={toggleShowPassword}>
+                        <IconEye className={styles.formIconEye} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                    </a>
+                  </div>
+                  <div className={styles.formGroup}>
+                     <label>Confirm New Password</label>
+                    <input
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                    />
+                    <a onClick={toggleShowConfirmPassword}>
+                        <IconEye className={styles.formIconEye} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                    </a>
+                  </div>
                   </div>
                   <div className={styles.formFooter}>
                     <Button variant="dark" className='' type='submit'>Update Password</Button>

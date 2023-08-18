@@ -68,6 +68,14 @@
         .formGroup {
           @include flex(column, stretch);
           gap: toRem(12);
+          position: relative;
+
+          .formIconEye {
+            position: absolute;
+            bottom: 0;
+            transform: translateY(-50%);
+            right: 0;
+          }
 
           label {
             color: $dark;

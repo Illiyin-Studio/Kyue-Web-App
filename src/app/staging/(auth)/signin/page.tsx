@@ -5,12 +5,18 @@ import { Button, Container, Row, Col, Form, InputGroup } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
-
+import IconEye from '@/assets/images/icons/Eye.svg'
 
 import styles from './page.module.scss'
 
 const Page = () => {
 
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
 
   return (
     <section className={styles.main}>
@@ -27,8 +33,15 @@ const Page = () => {
                 <input type="email" name="userEmail" id="formUserEmail" placeholder='Your Email Address' />
               </div>
               <div className={styles.formGroup}>
-                <label htmlFor="formUserPass">Password</label>
-                <input type="password" name="userPass" id="formUserPass" placeholder='Your Password' />
+                     <label>Password:</label>
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <a onClick={toggleShowPassword}>
+                        <IconEye className={styles.formIconEye} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                    </a>
               </div>
               <Link href={'/staging/forgot-password'} className={styles.formForgotPass}>Forgot Password?</Link>
             </div>
