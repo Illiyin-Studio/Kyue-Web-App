@@ -79,7 +79,7 @@ const Page = () => {
 
               {/* -- Start Of : Section Search  -- */}
               <div className={`${styles.search} ${isMapVisible ? styles.mapsView : styles.listView}`}>
-                <div className={styles.searchHeader}>
+                <div className={`${styles.searchHeader} ${isMapVisible ? styles.listView : ''}`}>
                   <div className={styles.searchFormWrapper}>
                     <form className={styles.searchForm}>
                       <div className={styles.searchTextWrapper}>
