@@ -23,11 +23,26 @@ import IconNavArrow from '@/assets/images/icons/icon-navigation-arrow.svg'
 import IconCheck from '@/assets/images/icons/icon-check.svg'
 import CheckCircle from '@/assets/images/illustration/icon-checkmark-circle.svg'
 import CheckCircleCustom from '@/assets/images/illustration/icon-checkmark-circle-custom.svg'
+import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
+import { CountryCode } from 'libphonenumber-js/types'
+import countryLabels from 'react-phone-number-input/locale/en.json'
+import PhoneInput from 'react-phone-number-input'
+import ReactFlagsSelect from "react-flags-select";
+
+
 
 
 type wizardStep = 'form' | 'otp' | 'company' | 'personal' | 'interest' | 'heard' | 'complete'
 
 const Page = () => {
+
+  // For country dropdown
+  const [Country, setCountry] = useState("GB");
+  const onCountry = (code: any) => setCountry(code);
+  // console.log("Country", Country);
+
+  // For dropdown City
+
   const [isVisible, setIsVisible] = useState(false);
   const [isLocationVisible, setIsLocationVisible] = useState(false);
 
@@ -44,6 +59,17 @@ const Page = () => {
   const handleFormLocationBlur = function () {
     setIsLocationVisible(false);
   };
+
+  // For phone number
+
+  const [phoneCountry, setPhoneCountry] = useState<string>()
+  const [phone, setPhone] = useState<string>()
+  const [value, setValue] = useState()
+  const [error, setError] = useState<string>()
+
+  const defaultPhoneCountry = 'GB';
+
+  // For current step
 
   const [currentStep, setCurrentStep] = useState<wizardStep>('form')
   const [beforeStep, setBeforeStep] = useState<wizardStep>('heard')
@@ -204,8 +230,21 @@ const Page = () => {
                           </div>
                         </div>
                         <div className={styles.formGroup}>
-                          <label htmlFor="ConfirmNewPassword">Country</label>
-                          <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='United Kingdom' autoComplete="nope" />
+                          <label htmlFor="Country">Country</label>
+                          {/* <select name="Country" id="Country">
+                            <option value="volvo">Volvo</option>
+                            <option value="saab">Saab</option>
+                            <option value="mercedes">Mercedes</option>
+                            <option value="audi">Audi</option>
+                          </select> */}
+                          {/* Library */}
+                          <ReactFlagsSelect
+                            className="dropdownFlags"
+                            selected={Country}
+                            onSelect={onCountry}
+                            searchable={true}
+                            searchPlaceholder="Search countries"
+                          />
                         </div>
                       </div>
                       <div className={styles.formFooter}>
@@ -238,7 +277,13 @@ const Page = () => {
                         </div>
                         <div className={styles.formGroup}>
                           <label htmlFor="ConfirmNewPassword">Phone Number</label>
-                          <input type="text" name="userConfirmPassword" id="ConfirmNewPassword" placeholder='Phone Number' />
+                          <div className={`PhoneInput ${styles.formControlWrapper}`}>
+                            <div className={`${styles.formControlWrapper}`}>
+                              <div className={`PhoneInputDivider`}>
+                              </div>
+                              <PhoneInput className={'phoneInput'} international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} placeholder="Phone Number" />
+                            </div>
+                          </div>
                         </div>
                         <label className={styles.formCheck}>
                           <FormCheckInput type="checkbox" name="userInteresthair" id="userCheckbox" />

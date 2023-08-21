@@ -10,9 +10,9 @@ import IconEye from '@/assets/images/icons/Eye.svg'
 import styles from './page.module.scss'
 
 const Page = () => {
-  
+
   // Change Password
-  
+
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
@@ -35,15 +35,16 @@ const Page = () => {
                 <input type="email" name="userEmail" id="formUserEmail" placeholder='Your Email Address' />
               </div>
               <div className={styles.formGroup}>
-                     <label>Password:</label>
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
-                    <a onClick={toggleShowPassword}>
-                        <IconEye className={styles.formIconEye} priority={false} placeholder='empty' alt='' width={32} height={32} />
-                    </a>
+                <label>Password:</label>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder='Your Password'
+                />
+                <a onClick={toggleShowPassword}>
+                  <IconEye className={styles.formIconEye} priority={false} placeholder='empty' alt='' width={32} height={32} />
+                </a>
               </div>
               <Link href={'#'} className={styles.formForgotPass}>Forgot Password?</Link>
             </div>

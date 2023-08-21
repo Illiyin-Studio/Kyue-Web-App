@@ -143,7 +143,6 @@ const Page = () => {
                           <div className={`PhoneInputDivider`}>
                           </div>
                           <PhoneInput className={'phoneInput'} international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} placeholder="Phone Number" />
-
                         </div>
                       </div>
                     </div>

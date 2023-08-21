@@ -99,28 +99,30 @@ const Page = () => {
                 </div>
                 <div className={styles.formWrapper}>
                   <div className={styles.formBody}>
-                  <div className={styles.formGroup}>
-                     <label>Create New Password</label>
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
-                    <a onClick={toggleShowPassword}>
+                    <div className={styles.formGroup}>
+                      <label>Create New Password</label>
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder='Your Password'
+                      />
+                      <a onClick={toggleShowPassword}>
                         <IconEye className={styles.formIconEye} priority={false} placeholder='empty' alt='' width={32} height={32} />
-                    </a>
-                  </div>
-                  <div className={styles.formGroup}>
-                     <label>Confirm New Password</label>
-                    <input
-                      type={showConfirmPassword ? 'text' : 'password'}
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                    />
-                    <a onClick={toggleShowConfirmPassword}>
+                      </a>
+                    </div>
+                    <div className={styles.formGroup}>
+                      <label>Confirm New Password</label>
+                      <input
+                        type={showConfirmPassword ? 'text' : 'password'}
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder='Confirm Your Password'
+                      />
+                      <a onClick={toggleShowConfirmPassword}>
                         <IconEye className={styles.formIconEye} priority={false} placeholder='empty' alt='' width={32} height={32} />
-                    </a>
-                  </div>
+                      </a>
+                    </div>
                   </div>
                   <div className={styles.formFooter}>
                     <Button variant="dark" className='' type='submit'>Update Password</Button>
