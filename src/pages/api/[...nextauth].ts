@@ -12,7 +12,7 @@ export const authOptions: NextAuthOptions = {
     strategy: 'jwt',
     maxAge: 60 * 60 * 24 // 1 day
   },
-  // TODO: Disable unbranded authentication pages by NextAuth.js
+  // TODO: Disable unbranded authentication pages by NextAuth.js (Do this later, not priority)
   // pages: {
   //   signIn: '/auth/signin',
   //   signOut: '/auth/signout',
@@ -31,7 +31,7 @@ export const authOptions: NextAuthOptions = {
       },
       async authorize(credentials, req) {
         try {
-          const res = await fetch(`${BASE_URL}/signin`, {
+          const res = await fetch(`${BASE_URL}/customer/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
