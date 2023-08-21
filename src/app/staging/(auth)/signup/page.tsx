@@ -3,16 +3,12 @@ import React from 'react'
 import { useState, useRef } from 'react'
 import styles from './page.module.scss'
 
-import { Button, Container, Row, Col, Form, Modal} from 'react-bootstrap'
+import { Button, Container, Row, Col, Form, Modal } from 'react-bootstrap'
 import FormCheckInput from 'react-bootstrap/FormCheckInput'
 import Link from 'next/link'
 import Image from 'next/image'
-import InputMask from 'react-input-mask';
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
 
-
-import { getCountries, getCountryCallingCode } from 'react-phone-number-input'
+import { getCountries, getCountryCallingCode } from 'react-phone-number-input/input'
 import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input'
@@ -66,21 +62,23 @@ const Page = () => {
     return `${day} ${month} ${year}`;
   };
 
-   //for date picker and time pick
-    const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
-    const [selectedTime, setSelectedTime] = useState('');
-  
-    const handleDateChange = (item: Date) => {
-      setSelectedDate(item);
-    };
-  
-    const [isFilterActive, setisFilterActive] = useState(false);
-    
-  
-  //for modal pop up date
-    const [ModalDate, setModalDate] = useState(false);
-    const handleModalDateClose = () => setModalDate(false);
-    const handleModalDateShow = () => setisFilterActive(!isFilterActive);
+  //for date picker and time pick
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
+  const [selectedCloseDate, setSelectedCloseDate] = useState(false);
+  const [selectedTime, setSelectedTime] = useState('');
+
+  const handleDateChange = (item: Date) => {
+    setSelectedDate(item);
+  };
+
+  const handleDateClose = () => {
+    setSelectedCloseDate(true);
+  };
+
+
+  // Dropdown
+  const [isFilterActive, setisFilterActive] = useState(false);
+  const handleModalDateShow = () => setisFilterActive(!isFilterActive);
 
   // Current Step
 
@@ -112,9 +110,10 @@ const Page = () => {
 
   const [phoneCountry, setPhoneCountry] = useState<string>()
   const [phone, setPhone] = useState<string>()
+  const [value, setValue] = useState()
   const [error, setError] = useState<string>()
 
-  const defaultPhoneCountry = 'US'
+  const defaultPhoneCountry = 'GB';
 
   return (
     <>
@@ -140,44 +139,33 @@ const Page = () => {
                     <div className={styles.formGroup}>
                       <label htmlFor="formUserName">Phone Number</label>
                       <div className={`PhoneInput ${styles.formControlWrapper}`}>
-                            <div className={`${styles.formControlField}`}>
-                              <div className={`PhoneInputCountry`}>
-                                <select
-                                  value={phoneCountry}
-                                  onChange={event => setPhoneCountry(event.target.value)}
-                                  name="phone-code">
-                                  {getCountries().map((country) => (
-                                    <option key={country} value={country}>
-                                      {countryLabels[country]} +{getCountryCallingCode(country)}
-                                    </option>
-                                  ))}
-                                </select>
-                                <div className={`phoneInputSelectedValue ${phoneCountry ? `HasValue` : ''}`}>+{getCountryCallingCode((phoneCountry || defaultPhoneCountry) as CountryCode)}</div>
-                              </div>
-                             <PhoneInput international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} placeholder="(888) 888-8888" />
-                            </div>
+                        <div className={`${styles.formControlWrapper}`}>
+                          <div className={`PhoneInputDivider`}>
                           </div>
+                          <PhoneInput className={'phoneInput'} international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} placeholder="Phone Number" />
+
+                        </div>
+                      </div>
                     </div>
                     <div className={styles.formGroup}>
-                     <label>Password:</label>
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder='Your Password'
-                    />
-                    <a onClick={toggleShowPassword}>
+                      <label>Password:</label>
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder='Your Password'
+                      />
+                      <a onClick={toggleShowPassword}>
                         <IconEye className={`${styles.formIcon} ${styles.Eye}`} priority={false} placeholder='empty' alt='' width={32} height={32} />
-                    </a>
+                      </a>
                     </div>
-                    <div className={styles.formGroup}>
-                      <div className={styles.signUpDate}>
+                    <div className={styles.signUpDate}>
                       <label htmlFor="">Date of Birth</label>
                       <Link href="#" className={styles.signUpDateInput} onClick={(e) => { e.preventDefault(); handleModalDateShow(); }}>
                         <div className={styles.signUpDateInputContent}>
                           <p className={`${styles.signUpDateInputValue} ${selectedDate || selectedTime ? styles.filled : ''}`}>
-                            {selectedDate ? formatDate(selectedDate) : 'Your Date Birth'}
-                            {selectedTime ? ` ${selectedTime}` : ''}
+                            {selectedDate ? formatDate(selectedDate) : 'Date of Birth'}
+                            {/* {selectedTime ? ` ${selectedTime}` : ''} */}
                           </p>
                         </div>
                         <div className={styles.signUpDateInputIcon}>
@@ -185,11 +173,10 @@ const Page = () => {
                             <path d="M16.25 7.5L10 13.75L3.75 7.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
                         </div>
-                        </Link>
-                        <div className={`${styles.dropdownDate} ${isFilterActive ? styles.active : styles.hidden}`}>
-                          <Calendar onChange={handleDateChange} date={selectedDate} />
-                        </div>
-                    </div>
+                      </Link>
+                      <div className={`${styles.dropdownDate} ${isFilterActive ? styles.active : styles.hidden}`}>
+                        <Calendar onChange={handleDateChange} date={selectedDate} />
+                      </div>
                     </div>
                   </div>
                   <div className={styles.formFooter}>
@@ -214,7 +201,7 @@ const Page = () => {
                   </div>
                   <div className={styles.formFooter}>
                     <Button className={`${styles.formFooterButton} ${styles.Dark}`} variant="dark" type='submit'>Continue</Button>
-                    <Button className={`${styles.formFooterButton} ${styles.White}`} variant="white"  type='submit'>Resend Code</Button>
+                    <Button className={`${styles.formFooterButton} ${styles.White}`} variant="white" type='submit'>Resend Code</Button>
                   </div>
                 </div>
               )}
@@ -300,30 +287,10 @@ const Page = () => {
         </Container>
       </section>
 
-      <Modal show={ModalDate} onHide={handleModalDateClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.ModalDate}`}
-        contentClassName={`${styles.ModalDateContainer}`}>
-        <div className={`${styles.modalWrapper} ${styles.ModalDateWrapper}`}>
-          <div className={styles.modalHeader}>
-            <h4>Select Time and Date</h4>
-            <button className={styles.modalClose} onClick={() => { handleModalDateClose() }}>
-                close
-            </button>
-          </div>
-          <div className={styles.modalContent}>
-            <div className={`${styles.modalContentDate} ${"modalContentDate"}`}>
-              {/* <DateRange ranges={selectedDate} onChange={handleSelect} /> */}
-              <Calendar onChange={handleDateChange} date={selectedDate} />
-
-              
-            </div>
-            <div className={styles.modalContentSubmit}>
-              <Button onClick={() => { handleModalDateClose() }} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
-            </div>
-          </div>
-        </div>
-      </Modal>
       {/* End Of : Modal Dates  */}
+
+      {console.log(phoneCountry)}
+
     </>
   )
 }

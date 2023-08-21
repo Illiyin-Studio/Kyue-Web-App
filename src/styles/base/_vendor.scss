@@ -439,7 +439,7 @@
   // Phone input style
   .PhoneInput {
     position: relative;
-
+    
     .PhoneInputCountry {
       position: absolute;
       width: toRem(64);
@@ -470,32 +470,16 @@
         }
       }
 
-      .phoneInputSelectedValue {
-        position: absolute;
-        width: 100%;
-        top: 50%;
-        left: 0;
-        transform: translateY(-50%);
-        user-select: none;
-        pointer-events: none;
-        color: $dark;
-        border-right: 1px solid $dark-30;
-
-        &.HasValue {
-          color: $dark;
-        }
-
-      }
-
       .PhoneInputCountryIcon {
         display: block !important;
         position: absolute;
         right: 0;
         top: 0;
-        transform: translate(-16px,5px);
-        width: 20px;
+        transform: translate(-32px,5px);
+        width: 22px;
         height: 100%;
       }
+
 
     }
 
@@ -503,4 +487,13 @@
       padding-left: toRem(92) !important;
     }
 
+    .PhoneInputDivider {
+      height: 20px;
+      left: 0;
+      transform: translate(70px,16px);
+      position: absolute;
+      z-index: 10;
+      border-right: 1px solid #C8CDD8;
+    }
+    
   }
