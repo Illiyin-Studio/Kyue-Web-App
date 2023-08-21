@@ -537,6 +537,11 @@
             letter-spacing: -0.02em;
             color: $dark-50;
           }
+          .itemIconSrc{
+            width: toRem(24);
+            height: toRem(24);
+            color: $orange;
+          }
         }
         span{
           display: block;
@@ -645,6 +650,7 @@
             letter-spacing: -0.02em;
             color: $dark-50;
           }
+          
         }
         span{
           display: block;
@@ -726,6 +732,11 @@
             line-height: 1.5;
             letter-spacing: -0.02em;
             color: $dark-50;
+          }
+          .itemIconSrc{
+            width: toRem(24);
+            height: toRem(24);
+            color: $orange;
           }
         }
         span{

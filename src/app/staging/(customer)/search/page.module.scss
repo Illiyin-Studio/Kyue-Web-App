@@ -68,6 +68,11 @@
     gap: toRem(24);
     max-width: toRem(624);
     margin: 0 auto;
+
+    &.listView{
+      max-width: unset;
+      margin: unset;
+    }
   }
   &.listView{
     width: 100%;
@@ -656,6 +661,11 @@
             line-height: 1.5;
             letter-spacing: -0.02em;
             color: $dark-50;
+          }
+          .itemIconSrc{
+            width: toRem(24);
+            height: toRem(24);
+            color: $orange;
           }
         }
         span{
