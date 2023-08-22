@@ -78,6 +78,8 @@
 
       .formWrapper {
         width: 100%;
+
+        
       }
     }
 
@@ -171,7 +173,6 @@
           @include flex(column, stretch);
           gap: toRem(12);
 
-          
 
           .heroFormDropdownLocation {
             position: absolute;
@@ -407,6 +408,10 @@
             padding: toRem(4);
             border-radius: toRem(4);
           }
+          
+          .textBlue {
+            color: $babyblue;
+          }
 
         }
 
@@ -511,6 +516,10 @@
           a {
             color: $dark;
           }
+        }
+
+        &.disable {
+          cursor: not-allowed !important;
         }
       }
 

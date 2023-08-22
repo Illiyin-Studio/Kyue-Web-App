@@ -28,7 +28,7 @@ import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input'
 import ReactFlagsSelect from "react-flags-select";
-
+import IconMassage from '@/assets/images/icons/icon-massage.svg'
 
 
 
@@ -64,9 +64,6 @@ const Page = () => {
 
   const [phoneCountry, setPhoneCountry] = useState<string>()
   const [phone, setPhone] = useState<string>()
-  const [value, setValue] = useState()
-  const [error, setError] = useState<string>()
-
   const defaultPhoneCountry = 'GB';
 
   // For current step
@@ -114,12 +111,92 @@ const Page = () => {
     return
   }
 
+  // For checkbox
+
+  type categoryType = {
+    icon: React.ReactNode,
+    label: string
+    name: string,
+    id: string,
+    htmlFor: string
+    status: boolean,
+  }
+
+  const mainCategory: categoryType[] = [
+    {
+      icon: <IconHair />,
+      label: 'Hair',
+      name: 'userInterestHair',
+      id: 'userInterestHair',
+      htmlFor: 'userInterestHair',
+      status: false
+    },
+    {
+      icon: <IconNails />,
+      label: 'Nails',
+      name: 'userInterestNails',
+      id: 'userInterestNails',
+      htmlFor: 'userInterestNails',
+      status: false
+    },
+    {
+      icon: <IconWax />,
+      label: 'Waxing',
+      name: 'userInterestWax',
+      id: 'userInterestWax',
+      htmlFor: 'userInterestWax',
+      status: false
+    },
+    {
+      icon: <IconBeauty />,
+      label: 'Beauty',
+      name: 'userInterestBeauty',
+      id: 'userInterestBeauty',
+      htmlFor: 'userInterestBeauty',
+      status: false
+    },
+    {
+      icon: <IconBarber />,
+      label: 'Barbershop',
+      name: 'userInterestBarber',
+      id: 'userInterestBarber',
+      htmlFor: 'userInterestBarber',
+      status: false
+    },
+    {
+      icon: <IconEyebrows />,
+      label: 'Eyebrows',
+      name: 'userInterestEyebrows',
+      id: 'userInterestEyebrows',
+      htmlFor: 'userInterestEyebrows',
+      status: false
+    },
+    {
+      icon: <IconMassage />,
+      label: 'Massage',
+      name: 'userInterestMassage',
+      id: 'userInterestMassage',
+      htmlFor: 'userInterestMassage',
+      status: false
+    },
+  ]
+
+  const [selectedCheck, setSelectedCheck] = useState<number[]>([])
+  const onChecked = (index: number) => {
+    if (!selectedCheck.includes(index)) {
+      setSelectedCheck(state => [...state, index])
+    } else {
+      setSelectedCheck(prevState => prevState.filter(cat => cat !== index))
+    }
+  }
+
   return (
     <>
       <section className={styles.main}>
         <div className={styles.SignInLogo}>
           <Image className="" src={kyueLogo} priority={false} placeholder='empty' alt='' width={129} height={56} />
         </div>
+
         <Container className={styles.signUp}>
           <section className={styles.signUpContainer}>
             <form onSubmit={handleNextStep}>
@@ -315,58 +392,23 @@ const Page = () => {
                       </div>
                       <div className={styles.formBody}>
                         <div className={styles.formInterest}>
-                          <label htmlFor='userInterestHair' className={styles.formInterestItem}>
-                            <div className={styles.formInterestContent}>
-                              <IconHair priority={false} placeholder='empty' alt='' width={32} height={32} />
-                              <p>Hair</p>
-                            </div>
-                            <FormCheckInput type="checkbox" name="userInteresthair" id="userInterestHair" />
-                          </label>
-                          <label htmlFor='userInterestNails' className={styles.formInterestItem}>
-                            <div className={styles.formInterestContent}>
-                              <IconNails priority={false} placeholder='empty' alt='' width={32} height={32} />
-                              <p>Nails</p>
-                            </div>
-                            <FormCheckInput type="checkbox" name="userInterestNails" id="userInterestNails" />
-                          </label>
-                          <label htmlFor='userInterestWax' className={styles.formInterestItem}>
-                            <div className={styles.formInterestContent}>
-                              <IconWax priority={false} placeholder='empty' alt='' width={32} height={32} />
-                              <p>Waxing</p>
-                            </div>
-                            <FormCheckInput type="checkbox" name="userInterestWax" id="userInterestWax" />
-                          </label>
-                          <label htmlFor='userInterestBeauty' className={styles.formInterestItem}>
-                            <div className={styles.formInterestContent}>
-                              <IconBeauty priority={false} placeholder='empty' alt='' width={32} height={32} />
-                              <p>Beauty</p>
-                            </div>
-                            <FormCheckInput type="checkbox" name="userInterestBeauty" id="userInterestBeauty" />
-                          </label>
-                          <label htmlFor='userInterestBarber' className={styles.formInterestItem}>
-                            <div className={styles.formInterestContent}>
-                              <IconBarber priority={false} placeholder='empty' alt='' width={32} height={32} />
-                              <p>Barbershop</p>
-                            </div>
-                            <FormCheckInput type="checkbox" name="userInterestBarber" id="userInterestBarber" />
-                          </label>
-                          <label htmlFor='userInterestEyebrows' className={styles.formInterestItem}>
-                            <div className={styles.formInterestContent}>
-                              <IconEyebrows priority={false} placeholder='empty' alt='' width={32} height={32} />
-                              <p>eyebrows</p>
-                            </div>
-                            <FormCheckInput type="checkbox" name="userInterestEyebrows" id="userInterestEyebrows" />
-                          </label>
-                          <label htmlFor='userInterestGym' className={styles.formInterestItem}>
-                            <div className={styles.formInterestContent}>
-                              <IconGym priority={false} placeholder='empty' alt='' width={32} height={32} />
-                              <p>Gym</p>
-                            </div>
-                            <FormCheckInput type="checkbox" name="userInterestGym" id="userInterestGym" />
-                          </label>
+                          {mainCategory.map((item, index) => (
+                            <label key={`${index}`} htmlFor={`${item.htmlFor}`} className={styles.formInterestItem}>
+                              <div className={styles.formInterestContent}>
+                                {item.icon}
+                                <p className={selectedCheck.includes(index) ? styles.textBlue : ''}>{item.label}</p>
+                              </div>
+                              <FormCheckInput type="checkbox" name={`${item.name}`} id={`${item.id}`}
+                                onClick={() => {
+                                  onChecked(index)
+                                  // console.log(selectedCheck.includes(index))
+                                }}
+                              />
+                            </label>
+                          ))}
                         </div>
                       </div>
-                      <div className={styles.formFooter}>
+                      <div className={`${styles.formFooter}`} >
                         <Button variant="dark" className='' type='submit'>Save & Continue</Button>
                       </div>
                     </div>
