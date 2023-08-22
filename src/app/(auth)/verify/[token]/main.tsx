@@ -8,14 +8,16 @@ import moment from 'moment'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
 import { useRouter } from 'next/navigation'
 import { callAPI } from '@/lib/axiosHelper'
+import { signIn } from 'next-auth/react'
 
 interface Props {
   data: {
-    email: string
+    token: string,
+    email: string,
   }
 }
 
-const Page = ({ data: { email } }: Props) => {
+const Page = ({ data: { email, token } }: Props) => {
   const router = useRouter()
 
   // Our input box refs
@@ -36,7 +38,7 @@ const Page = ({ data: { email } }: Props) => {
   // Our custom timer
   const [resendCodeCountdown, setResendCodeCountdown] = useState<number>(0)
   const intervalIDRef = React.useRef<NodeJS.Timer | null>(null)
-  
+
   const stopTimer = useCallback(() => {
     intervalIDRef.current && clearInterval(intervalIDRef.current)
     intervalIDRef.current = null
@@ -44,14 +46,14 @@ const Page = ({ data: { email } }: Props) => {
 
   const startTimer = useCallback(() => {
     let waitingTime = 60 // in seconds
-    
+
     stopTimer()
     setResendCodeCountdown(waitingTime)
-    
+
     intervalIDRef.current = setInterval(() => {
       let time = waitingTime--
       setResendCodeCountdown(time)
-      
+
       if (time <= 0) stopTimer()
     }, 1000)
   }, [])
@@ -75,7 +77,7 @@ const Page = ({ data: { email } }: Props) => {
 
     // Prepare our payload
     const payload = {
-      email,
+      token,
       code: input1Ref.current?.value + input2Ref.current?.value + input3Ref.current?.value + input4Ref.current?.value
     }
 
@@ -83,15 +85,9 @@ const Page = ({ data: { email } }: Props) => {
     setLoading(true)
 
     // Let's hit the API
-    const { status, data: result, ok, error } = await callAPI('/customer/email-verification/verify', 'POST', payload)
-
-    // You just need the 'ok' indicator to detect is it success or not
-    if (ok) {
-      // TODO: signing in the user and redirect to setup page
-      // router.push('/setup')
-    } else {
-      setError(error || 'Unknown error')
-    }
+    await signIn('verify', {
+      ...payload, callbackUrl: '/setup'
+    })
 
     // Disable our loading indicator
     setLoading(false)

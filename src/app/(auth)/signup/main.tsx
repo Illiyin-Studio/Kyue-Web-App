@@ -56,7 +56,7 @@ const Page = () => {
     // You just need the 'ok' indicator to detect is it success or not
     if (ok) {
       // TODO: Get the token from the API result and redirect to verify page
-      // router.push(`/verify/${data.token}`)
+      router.push(`/verify/${result.token}`)
     } else {
       setError(error || 'Unknown error')
     }

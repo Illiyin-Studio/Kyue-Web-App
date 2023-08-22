@@ -1,16 +1,16 @@
-import NextAuth, { NextAuthOptions } from 'next-auth'
-import CredentialsProvider from 'next-auth/providers/credentials'
+import NextAuth, { NextAuthOptions } from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
+const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN;
 
 // For more information on each option (and a full list of options) go to
 // https://next-auth.js.org/configuration/options
 export const authOptions: NextAuthOptions = {
-  debug: process.env.NODE_ENV !== 'production',
+  debug: process.env.NODE_ENV !== "production",
   secret: process.env.NEXTAUTH_SECRET,
   session: {
-    strategy: 'jwt',
-    maxAge: 60 * 60 * 24 // 1 day
+    strategy: "jwt",
+    maxAge: 60 * 60 * 24, // 1 day
   },
   // TODO: Disable unbranded authentication pages by NextAuth.js (Do this later, not priority)
   // pages: {
@@ -22,35 +22,68 @@ export const authOptions: NextAuthOptions = {
   // },
   providers: [
     CredentialsProvider({
-      id: 'credentials',
-      name: 'Credentials',
-      type: 'credentials',
+      id: "credentials",
+      name: "Credentials",
+      type: "credentials",
       credentials: {
-        email: { label: 'Email Address', type: 'email' },
-        password: { label: 'Password', type: 'password' }
+        email: { label: "Email Address", type: "email" },
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials, req) {
         try {
           const res = await fetch(`${BASE_URL}/customer/login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               email: credentials?.email,
-              password: credentials?.password
+              password: credentials?.password,
             }),
-          })
+          });
 
-          const { data, errors } = await res.json()
+          const { data, errors } = await res.json();
 
-          if (errors) throw errors
+          if (errors) throw errors;
 
           if (res.ok && data) {
-            return data
+            return data;
           }
 
-          throw 'User not found'
+          throw "User not found";
         } catch (error) {
-          throw error
+          throw error;
+        }
+      },
+    }),
+    CredentialsProvider({
+      id: "verify",
+      name: "Verify",
+      type: "credentials",
+      credentials: {
+        token: { label: "Token", type: "text" },
+        code: { label: "Code", type: "text" },
+      },
+      async authorize(credentials, req) {
+        try {
+          const res = await fetch(`${BASE_URL}/customer/login-by-verify`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              token: credentials?.token,
+              code: credentials?.code,
+            }),
+          });
+
+          const { data, errors } = await res.json();
+
+          if (errors) throw errors;
+
+          if (res.ok && data) {
+            return data;
+          }
+
+          throw "User not found";
+        } catch (error) {
+          throw error;
         }
       },
     }),
@@ -58,15 +91,18 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ token, user, account, profile, isNewUser }) {
       if (user) {
-        token.accessToken = user.token
+        token.accessToken = user.token;
       }
 
-      return token
+      return token;
     },
     async session({ session, token }) {
-      return { user: { ...session.user, accessToken: token.accessToken }, expires: session.expires }
+      return {
+        user: { ...session.user, accessToken: token.accessToken },
+        expires: session.expires,
+      };
     },
-  }
-}
+  },
+};
 
-export default NextAuth(authOptions)
+export default NextAuth(authOptions);
