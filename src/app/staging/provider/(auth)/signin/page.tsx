@@ -12,7 +12,6 @@ import styles from './page.module.scss'
 const Page = () => {
 
   // Change Password
-
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
