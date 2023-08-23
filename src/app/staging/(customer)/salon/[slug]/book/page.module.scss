@@ -122,6 +122,11 @@
           letter-spacing: -0.02em;
           color: $dark-50;
         }
+        svg{
+          width: toRem(24);
+          height: toRem(24);
+          color: $orange;
+        }
       }
       span{
         display: block;
@@ -242,6 +247,12 @@
             flex-direction: row;
             align-items: center;
             gap: toRem(4);
+
+            svg{
+              width: toRem(16);
+              height: toRem(16);
+              color: $orange;
+            }
           }
         }
       }

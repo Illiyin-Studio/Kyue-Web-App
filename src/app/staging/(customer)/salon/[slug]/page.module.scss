@@ -251,25 +251,26 @@
       line-height: $line-height-120;
     }
     .bookingServicesTabsWrapper {
-      display: grid;
-      grid-template-columns: toRem(271) 1fr;
+      @include flex(column, stretch);
       gap: toRem(24);
       width: 100%;
       .bookingServicesTabs {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         gap: toRem(8);
+        border: none;
         li {
+          flex: 1 1 auto;
           button {
             display: flex;
             align-items: center;
             justify-content: center;
             width: 100%;
             padding: toRem(8) toRem(16);
-            border-radius: toRem(8);
-            border: 1px solid $dark-20;
-            &.active {
-              background: $babyblue;
+            border-radius: toRem(8);  
+            
+            &[aria-selected='true']{
+              background-color: $dark;
             }
           }
         }
