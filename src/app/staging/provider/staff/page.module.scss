@@ -75,6 +75,8 @@
         padding: toRem(16);
         background-color: transparent;
         border-radius: toRem(12);
+        background-color: $white;
+
         .staffListItemSrc{
           width: toRem(40);
           height: toRem(40);
@@ -487,11 +489,13 @@
     max-height: max-content;
 
     .modalAddStaffWrapper {
+      max-height: toRem(624);
       @include flex(column, stretch);
       gap: toRem(24);
-      padding: toRem(32) toRem(24);
+      padding: toRem(32) toRem(24);      
 
       .modalContentAddStaff {
+        position: relative;
         @include flex(column, stretch);
         gap: toRem(24);
         .addStaffProfile{
@@ -751,7 +755,34 @@
             }
           }
         }
+        
       }
+      .modalContent{
+        overflow: auto;
+        position: relative;
+
+        &::-webkit-scrollbar{
+          display: none;
+        }        
+      }
+    }
+    .modalAddStaffBlurTop{
+      position: absolute;
+      top: toRem(88);
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: toRem(88);
+      background: linear-gradient(0deg, rgba(255, 255, 255, 0.00) 0%, $white 100%);
+    }
+    .modalAddStaffBlurBottom{
+      position: absolute;
+      bottom: toRem(32);
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: toRem(88);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, $white 100%);          
     }
   }
 

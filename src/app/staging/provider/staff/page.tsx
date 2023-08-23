@@ -540,6 +540,8 @@ const Page = () => {
               <Button href="#" variant="dark" className={`${styles.addStaffFormSubmit}`}>Submit</Button>
             </div>
           </div>
+          {/* <div className={styles.modalAddStaffBlurTop}></div>
+          <div className={styles.modalAddStaffBlurBottom}></div> */}
         </div>
       </Modal>
       {/* End Of : Modal Add New Staff */}
