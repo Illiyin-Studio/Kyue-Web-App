@@ -1,6 +1,9 @@
 import { Metadata } from 'next'
 import { Outfit } from 'next/font/google'
-import ResizeDetector from './components/resizeDetector'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/app/api/auth/[...nextauth]/route'
+import Provider from '@/app/context/clientProvider'
+import ResizeDetector from '@/app/components/resizeDetector'
 import '@/styles/globals.scss'
 
 export const metadata: Metadata = {
@@ -15,15 +18,19 @@ const outfit = Outfit({
   display: 'swap',
 })
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const session = await getServerSession(authOptions)
+
   return (
     <html lang='en' className={outfit.className}>
       <body className={outfit.className}>
-        {children}
+        <Provider session={session}>
+          {children}
+        </Provider>
 
         <ResizeDetector redirect={process.env.MOBILE_APP_LINK} />
       </body>

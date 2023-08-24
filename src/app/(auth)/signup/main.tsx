@@ -53,16 +53,15 @@ const Page = () => {
     // Let's hit the API
     const { status, data: result, ok, error } = await callAPI('/customer/store', 'POST', payload)
 
+    // Disable our loading indicator
+    setLoading(false)
+
     // You just need the 'ok' indicator to detect is it success or not
-    if (ok) {
-      // TODO: Get the token from the API result and redirect to verify page
+    if (ok && result?.token) {
       router.push(`/verify/${result.token}`)
     } else {
       setError(error || 'Unknown error')
     }
-
-    // Disable our loading indicator
-    setLoading(false)
   }
 
   return (

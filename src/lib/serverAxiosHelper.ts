@@ -1,8 +1,8 @@
 /** Import packages */
 import axios, { AxiosHeaders } from "axios"
-import https from "https";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/pages/api/[...nextauth]";
+import https from "https"
+import { getServerSession } from "next-auth"
+import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 
 /** Create an HTTPS agent to disable verify the first certificate */
 const httpsAgent = new https.Agent({
@@ -53,7 +53,7 @@ export const callAPIFromServer = async (url: string, method: string, data?: any,
       error: null
     }
   }).catch((error) => {
-    if (error?.response?.data?.status_code == 401 && (error?.response?.data?.error == 'tokenNotFound' || error?.response?.data?.error == 'tokenExpired' || error?.response?.data?.error == 'tokenInvalid')) {
+    if (error?.response?.data?.status_code == 401 && ['tokenNotFound', 'tokenExpired', 'tokenInvalid'].includes(error?.response?.data?.error)) {
       error.status = 'Unauthorized'
     }
 

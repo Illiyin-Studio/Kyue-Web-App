@@ -67,12 +67,13 @@ const Page = ({ data: { email, token } }: Props) => {
 
   // Our form submit handler
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    // Turn off form default event
     e.preventDefault()
 
     // Reset the error message
     setError('')
 
-    // Our otp code validation
+    // Our OTP code validation
     if (!input1Ref.current?.value || !input2Ref.current?.value || !input3Ref.current?.value || !input4Ref.current?.value) return setError('Please fill out all fields')
 
     // Prepare our payload
@@ -85,17 +86,27 @@ const Page = ({ data: { email, token } }: Props) => {
     setLoading(true)
 
     // Let's hit the API
-    await signIn('verify', {
-      ...payload, callbackUrl: '/setup'
+    const result = await signIn('verify', {
+      ...payload,
+      redirect: false
     })
 
     // Disable our loading indicator
     setLoading(false)
+
+    if (result?.error) {
+      return setError(result?.error || 'Unknown error')
+    }
+
+    router.replace('/setup')
   }
 
+  // TODO: Continue this code to resend the OTP code
   // Our resend code function handler
   const onResendCode = async () => {
-    return startTimer()
+    // Reset the error message
+    setError('')
+
     // Prepare our payload
     const payload = {
       email
@@ -105,17 +116,17 @@ const Page = ({ data: { email, token } }: Props) => {
     setResendCodeLoading(true)
 
     // Let's hit the API
-    const { status, data: result, ok, error } = await callAPI('/customer/email-verification/resend', 'POST', payload)
-
-    // You just need the 'ok' indicator to detect is it success or not
-    if (ok) {
-
-    } else {
-      setError(error || 'Unknown error')
-    }
+    const { status, data, ok, error } = await callAPI('/customer/email-verification/resend', 'POST', payload)
 
     // Disable our loading indicator
     setResendCodeLoading(false)
+
+    // You just need the 'ok' indicator to detect is it success or not
+    if (ok) {
+      startTimer()
+    } else {
+      setError(error || 'Unknown error')
+    }
   }
 
   return (
@@ -139,18 +150,21 @@ const Page = ({ data: { email, token } }: Props) => {
                     <input ref={input3Ref} onChange={(e) => e.target.value ? input4Ref.current?.focus() : input2Ref.current?.focus()} type="text" name="otp-3" maxLength={1} />
                     <input ref={input4Ref} onChange={(e) => e.target.value ? input4Ref.current?.blur() : input3Ref.current?.focus()} type="text" name="otp-4" maxLength={1} />
                   </div>
+                  {error && (
+                    <div className={styles.formError}>{error}</div>
+                  )}
                 </div>
                 <div className={styles.formFooter}>
-                  <Button disabled={loading} type="submit" variant="dark">{!loading ? 'Continue' : 'Please wait...'}</Button>
+                  <Button disabled={loading || resendCodeLoading} type="submit" variant="dark">{!loading ? 'Continue' : 'Please wait...'}</Button>
                   {/* TODO: Add resend code button here */}
                   <Button
                     onClick={onResendCode}
-                    disabled={loading} type="button" variant="link">{
+                    disabled={loading || resendCodeLoading} type="button" variant="link">{
                       resendCodeCountdown > 0 ? (() => {
                         const minutes = moment.duration(resendCodeCountdown, 'seconds').minutes()
                         const seconds = moment.duration(resendCodeCountdown, 'seconds').seconds()
                         return `Wait ${minutes > 0 ? `${minutes} minute${minutes > 1 ? 's' : ''}` : ''} ${seconds > 0 ? `${seconds} second${seconds > 1 ? 's' : ''}` : ''} before requesting a new code`
-                      })() : (!loading ? 'Resend Code' : 'Please wait...')
+                      })() : (!resendCodeLoading ? 'Resend Code' : 'Please wait...')
                     }</Button>
                 </div>
               </div>

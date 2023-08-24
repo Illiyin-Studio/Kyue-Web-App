@@ -1,7 +1,7 @@
-import NextAuth, { NextAuthOptions } from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
+import NextAuth, { NextAuthOptions } from "next-auth"
+import CredentialsProvider from "next-auth/providers/credentials"
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN;
+const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
 
 // For more information on each option (and a full list of options) go to
 // https://next-auth.js.org/configuration/options
@@ -13,13 +13,12 @@ export const authOptions: NextAuthOptions = {
     maxAge: 60 * 60 * 24, // 1 day
   },
   // TODO: Disable unbranded authentication pages by NextAuth.js (Do this later, not priority)
-  // pages: {
-  //   signIn: '/auth/signin',
-  //   signOut: '/auth/signout',
-  //   error: '/auth/error', // Error code passed in query string as ?error=
-  //   verifyRequest: '/auth/verify-request', // (used for check email message)
-  //   newUser: '/?new-user=true' // New users will be directed here on first sign in (leave the property out if not of interest)
-  // },
+  pages: {
+    signIn: '/signin',
+    signOut: '/',
+    error: '/auth/error', // Error code passed in query string as ?error=
+    verifyRequest: '/', // (used for check email message)
+  },
   providers: [
     CredentialsProvider({
       id: "credentials",
@@ -36,21 +35,21 @@ export const authOptions: NextAuthOptions = {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               email: credentials?.email,
-              password: credentials?.password,
+              password: credentials?.password
             }),
-          });
+          })
 
-          const { data, errors } = await res.json();
+          const { data, errors } = await res.json()
 
-          if (errors) throw errors;
+          if (errors) throw errors
 
           if (res.ok && data) {
-            return data;
+            return { ...data, role: 'user' }
           }
 
-          throw "User not found";
+          throw "User not found"
         } catch (error) {
-          throw error;
+          throw new Error(typeof error === 'string' ? error : JSON.stringify(error))
         }
       },
     }),
@@ -64,26 +63,26 @@ export const authOptions: NextAuthOptions = {
       },
       async authorize(credentials, req) {
         try {
-          const res = await fetch(`${BASE_URL}/customer/login-by-verify`, {
+          const res = await fetch(`${BASE_URL}/customer/email-verification/verify`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               token: credentials?.token,
               code: credentials?.code,
             }),
-          });
+          })
 
-          const { data, errors } = await res.json();
+          const { data, errors } = await res.json()
 
-          if (errors) throw errors;
+          if (errors) throw errors
 
           if (res.ok && data) {
-            return data;
+            return { ...data, role: 'user' }
           }
 
-          throw "User not found";
+          throw "User not found"
         } catch (error) {
-          throw error;
+          throw new Error(typeof error === 'string' ? error : JSON.stringify(error))
         }
       },
     }),
@@ -91,18 +90,29 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ token, user, account, profile, isNewUser }) {
       if (user) {
-        token.accessToken = user.token;
+        token.id = user.id_customer
+        token.accessToken = user.token
+        token.role = user.role
+        token.newUser = user.new_user
       }
 
-      return token;
+      return token
     },
     async session({ session, token }) {
       return {
-        user: { ...session.user, accessToken: token.accessToken },
+        user: {
+          ...session.user,
+          accessToken: token.accessToken,
+          id: token.id,
+          role: token.role,
+          newUser: token.newUser
+        },
         expires: session.expires,
-      };
+      }
     },
   },
-};
+}
 
-export default NextAuth(authOptions);
+const handler = NextAuth(authOptions)
+
+export { handler as GET, handler as POST }

@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   description: 'Your complete booking solution to find and book appointments for beauty, wellness & fitness services.',
 }
 
-async function getData(token: string) {
+async function validateEncryptedEmailToken(token: string) {
+  // Prepare our payload
   const payload = {
     token
   }
@@ -17,18 +18,19 @@ async function getData(token: string) {
   const { status, data, ok, error } = await callAPIFromServer('/customer/check-token', 'POST', payload)
 
   // You just need the 'ok' indicator to detect is it success or not
-  return ok ? data : null
+  return ok && data?.email ? data.email : null
 }
 
-// TODO: Add a middleware for this page. Get token params and validate on the API, return not found if invalid
 const Page = async ({ params: { token } }: { params: { token: string } }) => {
-  const result = await getData(token)
-  if (!result) return notFound()
+  const email = await validateEncryptedEmailToken(token)
+
+  if (!email) return notFound()
 
   const data = {
-    email: result.email,
+    email,
     token
   }
+
   return <Main data={data} />
 }
 

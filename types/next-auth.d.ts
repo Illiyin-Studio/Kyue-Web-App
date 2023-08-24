@@ -16,6 +16,9 @@ declare module "next-auth" {
    */
   interface User {
     token?: any
+    id_customer?: string | number
+    role?: 'user' | 'admin' | 'provider'
+    new_user?: boolean
   }
 }
 

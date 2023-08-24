@@ -1,51 +1,27 @@
-import { getToken } from 'next-auth/jwt'
-import { withAuth } from 'next-auth/middleware'
-import { NextFetchEvent, NextRequest, NextResponse } from 'next/server'
+import { withAuth } from "next-auth/middleware"
 
-export default async function middleware(req: NextRequest, event: NextFetchEvent) {
-  const token = await getToken({ req })
-  const isAuthenticated = !!token
+// middleware is applied to all routes, use conditionals to select
 
-  // if (req.nextUrl.pathname.startsWith('/api/auth/signin') || req.nextUrl.pathname.startsWith('/api/auth/signout') || req.nextUrl.pathname.startsWith('/api/auth/verify-request')) {
-  //   return NextResponse.redirect(new URL('/', req.url))
-  // }
+// TODO: Add custom redirection for admin and provider. Example: admin redirected to '/admin/signin' and provider redirected to '/provider/signin'
 
-  if (req.nextUrl.pathname.startsWith('/signin') && isAuthenticated) {
-    return NextResponse.redirect(new URL(['admin', 'provider'].includes(token.role || '') ? token.role || '/' : '/', req.url))
-  }
-
-  const authMiddleware = await withAuth({
-    pages: {
-      signIn: '/signin',
-    },
+export default withAuth(
+  async function middleware(req) {
+    // const token = await getToken({ req })
+  },
+  {
     callbacks: {
-      authorized({ req, token }) {
-        // `/provider` requires provider role
-        if (req.nextUrl.pathname === '/provider') {
-          return token?.role === 'provider'
-        }
-
+      authorized: ({ req, token }) => {
         // `/admin` requires admin role
-        if (req.nextUrl.pathname === '/admin') {
-          return token?.role === 'admin'
-        }
+        if (req.nextUrl.pathname.startsWith('/admin/signin')) return !token
+        if (req.nextUrl.pathname.startsWith('/admin')) return token?.role === 'admin'
 
-        return !!token
-      },
-    },
-  })
 
-  // @ts-expect-error
-  return authMiddleware(req, event)
-}
+        // `/provider` requires provider role
+        if (req.nextUrl.pathname.startsWith('/provider/signin')) return !token
+        if (req.nextUrl.pathname.startsWith('/provider')) return token?.role === 'provider'
 
-export const config = {
-  matcher: [
-    '/admin',
-    '/provider',
-    '/user',
-    // '/api/auth/signin',
-    // '/api/auth/signout',
-    // '/api/auth/verify-request'
-  ]
-}
+        return true
+      }
+    }
+  }
+)
