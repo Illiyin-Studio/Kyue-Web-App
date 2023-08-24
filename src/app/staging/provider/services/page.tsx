@@ -335,7 +335,7 @@ const Page = () => {
         <div className={`${styles.modalWrapper} ${styles.modalAddCategoryWrapper}`}>
           <div className={styles.modalHeader}>
             <div className={styles.modalHeaderTitle}>
-              <h4>Add Category</h4>
+              <h4>Add New Category</h4>
             </div>
             <button className={styles.modalClose} onClick={() => { handleModalAddCategoryClose() }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
