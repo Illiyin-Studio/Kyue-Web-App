@@ -27,6 +27,7 @@ const Page = ({ data: { email, token } }: Props) => {
   const input4Ref = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
+    checkStorage('resendCodeCountdown')
     input1Ref.current?.focus()
   }, [])
 
@@ -39,13 +40,20 @@ const Page = ({ data: { email, token } }: Props) => {
   const [resendCodeCountdown, setResendCodeCountdown] = useState<number>(0)
   const intervalIDRef = React.useRef<NodeJS.Timer | null>(null)
 
+  const checkStorage = (key: string) => {
+    const storedData = localStorage.getItem(key);
+    console.log(storedData);
+
+    if (storedData) startTimer(parseInt(storedData))
+  }
+
   const stopTimer = useCallback(() => {
     intervalIDRef.current && clearInterval(intervalIDRef.current)
     intervalIDRef.current = null
   }, [])
 
-  const startTimer = useCallback(() => {
-    let waitingTime = 60 // in seconds
+  const startTimer = useCallback((totalWaiting: number) => {
+    let waitingTime = totalWaiting
 
     stopTimer()
     setResendCodeCountdown(waitingTime)
@@ -53,15 +61,17 @@ const Page = ({ data: { email, token } }: Props) => {
     intervalIDRef.current = setInterval(() => {
       let time = waitingTime--
       setResendCodeCountdown(time)
+      console.log(time);
+
 
       if (time <= 0) stopTimer()
     }, 1000)
   }, [])
 
-  // TODO: Set and load the countdown on localstorage
   useEffect(() => {
     if (resendCodeCountdown > 0) localStorage.setItem('resendCodeCountdown', resendCodeCountdown?.toString())
     else localStorage.removeItem('resendCodeCountdown')
+
   }, [resendCodeCountdown])
 
 
@@ -101,7 +111,6 @@ const Page = ({ data: { email, token } }: Props) => {
     router.replace('/setup')
   }
 
-  // TODO: Continue this code to resend the OTP code
   // Our resend code function handler
   const onResendCode = async () => {
     // Reset the error message
@@ -123,8 +132,9 @@ const Page = ({ data: { email, token } }: Props) => {
 
     // You just need the 'ok' indicator to detect is it success or not
     if (ok) {
-      startTimer()
+      startTimer(300)
     } else {
+      setResendCodeCountdown(300)
       setError(error || 'Unknown error')
     }
   }
@@ -156,7 +166,6 @@ const Page = ({ data: { email, token } }: Props) => {
                 </div>
                 <div className={styles.formFooter}>
                   <Button disabled={loading || resendCodeLoading} type="submit" variant="dark">{!loading ? 'Continue' : 'Please wait...'}</Button>
-                  {/* TODO: Add resend code button here */}
                   <Button
                     onClick={onResendCode}
                     disabled={loading || resendCodeLoading} type="button" variant="link">{

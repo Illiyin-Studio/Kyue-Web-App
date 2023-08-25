@@ -31,8 +31,7 @@
   }
 }
 
-
-// Sign up section 
+// Sign up section
 
 .signUp {
   position: relative;
@@ -47,7 +46,6 @@
     padding: toRem(32);
     max-width: toRem(450);
     border-radius: toRem(12);
-
 
     .signUpHeader {
       @include flex(row, center, space-between);
@@ -90,6 +88,10 @@
               -webkit-appearance: none;
               margin: 0;
             }
+
+            &.error {
+              border-color: $danger;
+            }
           }
 
           label {
@@ -123,8 +125,6 @@
             border-radius: toRem(12);
             border: toRem(1) solid $dark-20;
           }
-
-
         }
 
         .formInterest {
@@ -148,12 +148,11 @@
             color: $black;
           }
 
-          input[type='checkbox'] {
+          input[type="checkbox"] {
             cursor: pointer;
             padding: toRem(4);
             border-radius: toRem(4);
           }
-
         }
 
         .formForgotPass {
@@ -176,7 +175,6 @@
           border-radius: 24px;
           background: $dark-30;
         }
-
       }
 
       .formFooter {
@@ -189,7 +187,7 @@
 
           a {
             color: $black;
-            font-weight: $font-weight-semibold
+            font-weight: $font-weight-semibold;
           }
         }
       }
@@ -211,7 +209,7 @@
         position: relative;
 
         svg {
-          animation: showIcon .5s;
+          animation: showIcon 0.5s;
         }
       }
 
@@ -244,7 +242,6 @@
 }
 
 @keyframes showSuccess {
-
   0% {
     opacity: 0;
     transform: scale(0);
@@ -259,7 +256,6 @@
     opacity: 1;
     transform: scale(1.2);
   }
-
 }
 
 @keyframes showIcon {
