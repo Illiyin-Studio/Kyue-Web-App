@@ -1,27 +1,25 @@
-import { withAuth } from "next-auth/middleware"
+import { getToken } from 'next-auth/jwt'
+import { NextRequest, NextResponse } from 'next/server'
 
-// middleware is applied to all routes, use conditionals to select
+export { default } from 'next-auth/middleware'
 
-// TODO: Add custom redirection for admin and provider. Example: admin redirected to '/admin/signin' and provider redirected to '/provider/signin'
+export const config = { matcher: ['/user/:path*', '/provider/:path*', '/admin/:path*'] }
 
-export default withAuth(
-  async function middleware(req) {
-    // const token = await getToken({ req })
-  },
-  {
-    callbacks: {
-      authorized: ({ req, token }) => {
-        // `/admin` requires admin role
-        if (req.nextUrl.pathname.startsWith('/admin/signin')) return !token
-        if (req.nextUrl.pathname.startsWith('/admin')) return token?.role === 'admin'
+export async function middleware(req: NextRequest) {
+  const token = await getToken({ req })
+  const origin = req.nextUrl.origin
+  const isUser = token?.role === 'user'
+  const isProvider = token?.role === 'provider'
+  const isAdmin = token?.role === 'admin'
 
+  // TODO: Enable and update these middlewares when slicing phase is done
 
-        // `/provider` requires provider role
-        if (req.nextUrl.pathname.startsWith('/provider/signin')) return !token
-        if (req.nextUrl.pathname.startsWith('/provider')) return token?.role === 'provider'
+  // // Customer
+  // if (req.nextUrl.pathname.startsWith('/user') && !isUser) return NextResponse.redirect(origin + '/signin')
 
-        return true
-      }
-    }
-  }
-)
+  // // Provider
+  // if (req.nextUrl.pathname.startsWith('/provider') && !['/provider/signin'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isProvider) return NextResponse.redirect(origin + '/provider/signin')
+
+  // // Administrator
+  // if (req.nextUrl.pathname.startsWith('/admin') && !['/admin/signin'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isAdmin) return NextResponse.redirect(origin + '/admin/signin')
+}
