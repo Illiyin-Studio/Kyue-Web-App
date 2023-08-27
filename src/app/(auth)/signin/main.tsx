@@ -39,8 +39,6 @@ const Page = () => {
             redirect: false
         })
 
-        setLoading(false)
-
         if (result?.error) {
             return setError(result?.error || 'Unknown error')
         }
