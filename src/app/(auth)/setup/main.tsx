@@ -12,14 +12,10 @@ import useFetch from '@/hooks/useFetch'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { callAPI } from '@/lib/axiosHelper'
-import { getSession } from 'next-auth/react'
+import { useSession } from 'next-auth/react'
 
 type Inputs = {
   id_category: string,
-}
-
-type Customer = {
-  user: any,
 }
 
 const Page = () => {
@@ -28,27 +24,17 @@ const Page = () => {
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
-  const [customer, setCustomer] = useState<Customer>()
 
   const { register, handleSubmit, formState: { errors } } = useForm<Inputs>()
 
+  const { data: session, status } = useSession()
   const { ok: categoriesOk, loading: isCategoriesLoading, data: categories } = useFetch('/categories/show', 'POST', null, true)
-
-  useEffect(() => {
-    retrieveUser()
-  }, [])
-
-  const retrieveUser = async () => {
-    const userProfile: any = await getSession()
-    !userProfile && router.push('signin')
-    setCustomer(userProfile)
-  }
 
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
     setError('')
 
     const payload = {
-      id_customer: customer?.user.id,
+      id_customer: session?.user.id,
       ...data,
     }
 
@@ -110,7 +96,7 @@ const Page = () => {
                       <CheckCircleCustom alt='' width={100} height={100} />
                     </div>
                     <div className={styles.successText}>
-                      <h4>Welcome, {customer?.user.email ?? 'New User'}!</h4>
+                      <h4>Welcome, {session?.user.email ?? 'New User'}!</h4>
                       <p className={styles.successTextDetail}>Your account is now setup and ready for you to make your first booking.</p>
                     </div>
                   </div>

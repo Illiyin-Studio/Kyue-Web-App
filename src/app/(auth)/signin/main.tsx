@@ -7,7 +7,7 @@ import kyueLogo from '@/assets/images/logo-kyue-small.png'
 
 import styles from './page.module.scss'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { getSession, signIn } from 'next-auth/react'
+import { signIn, useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 
 type Inputs = {
@@ -15,12 +15,15 @@ type Inputs = {
     password: string,
 }
 
+
 const Page = () => {
     const router = useRouter()
 
     const [loading, setLoading] = useState<boolean>(false)
     const [error, setError] = useState<string>('')
     const { register, handleSubmit, formState: { errors } } = useForm<Inputs>()
+
+    const { data: session, status } = useSession()
 
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         setError('')
@@ -42,9 +45,9 @@ const Page = () => {
 
         setLoading(false)
 
-        const userProfile: any = await getSession()
-        if (userProfile?.user.newUser == true) router.push('setup')
-        else router.push('setup')
+        if (session?.user.newUser == true) router.push('setup')
+        else router.push('/')
+
     }
 
     return (
