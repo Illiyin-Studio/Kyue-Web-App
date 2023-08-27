@@ -15,15 +15,12 @@ type Inputs = {
     password: string,
 }
 
-
 const Page = () => {
     const router = useRouter()
 
     const [loading, setLoading] = useState<boolean>(false)
     const [error, setError] = useState<string>('')
     const { register, handleSubmit, formState: { errors } } = useForm<Inputs>()
-
-    const { data: session, status } = useSession()
 
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         setError('')
@@ -39,11 +36,11 @@ const Page = () => {
             redirect: false
         })
 
+        setLoading(false)
+
         if (result?.error) {
             return setError(result?.error || 'Unknown error')
         }
-
-        setLoading(false)
 
         const session = await getSession()
         router.push(session?.user?.newUser ? '/setup' : '/')
