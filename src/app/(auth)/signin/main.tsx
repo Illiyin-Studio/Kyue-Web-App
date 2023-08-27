@@ -36,15 +36,14 @@ const Page = () => {
             redirect: false
         })
 
+        setLoading(false)
+
         if (result?.error) {
             return setError(result?.error || 'Unknown error')
         }
 
-        setLoading(false)
-
-        const userProfile: any = await getSession()
-        if (userProfile?.user.newUser == true) router.push('setup')
-        else router.push('setup')
+        const session = await getSession()
+        router.push(session?.user?.newUser ? '/setup' : '/')
     }
 
     return (
