@@ -78,7 +78,7 @@ const Page = () => {
                                     autoComplete="off"
                                 />
                             </div>
-                            <Link href={'/staging/forgot-password'} className={styles.formForgotPass}>Forgot Password?</Link>
+                            <Link href={'/forgot-password'} className={styles.formForgotPass}>Forgot Password?</Link>
 
                             {error && (
                                 <div className={styles.formError}>{error}</div>
@@ -86,7 +86,7 @@ const Page = () => {
                         </div>
                         <div className={styles.formFooter}>
                             <Button disabled={loading} variant="dark" className='' type='submit'>{!loading ? 'Login' : 'Please wait...'}</Button>
-                            <p className={styles.formFooterCta}>Don’t have an account? <Link href={'/staging/signup'}>Create Now</Link></p>
+                            <p className={styles.formFooterCta}>Don’t have an account? <Link href={'/signup'}>Create Now</Link></p>
                         </div>
                     </form>
                 </Container>

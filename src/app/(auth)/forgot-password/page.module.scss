@@ -77,6 +77,11 @@
       @include flex(column, stretch);
       gap: toRem(16);
 
+      .formError {
+        text-align: center;
+        color: $danger;
+      }
+
       .formGroup {
         @include flex(column, stretch);
         gap: toRem(12);
