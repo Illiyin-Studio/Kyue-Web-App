@@ -38,7 +38,7 @@ const useFetch = (url: string, method: string, payload?: any, authorized?: boole
     return () => {
       abortController.abort()
     }
-  }, [url, method, payload, authorized])
+  }, [])
 
   return { error, ok, data, loading }
 }
