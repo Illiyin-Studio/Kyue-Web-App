@@ -1,51 +1,25 @@
 import { getToken } from 'next-auth/jwt'
-import { withAuth } from 'next-auth/middleware'
-import { NextFetchEvent, NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 
-export default async function middleware(req: NextRequest, event: NextFetchEvent) {
+export { default } from 'next-auth/middleware'
+
+export const config = { matcher: ['/user/:path*', '/provider/:path*', '/admin/:path*'] }
+
+export async function middleware(req: NextRequest) {
   const token = await getToken({ req })
-  const isAuthenticated = !!token
+  const origin = req.nextUrl.origin
+  const isUser = token?.role === 'user'
+  const isProvider = token?.role === 'provider'
+  const isAdmin = token?.role === 'admin'
 
-  // if (req.nextUrl.pathname.startsWith('/api/auth/signin') || req.nextUrl.pathname.startsWith('/api/auth/signout') || req.nextUrl.pathname.startsWith('/api/auth/verify-request')) {
-  //   return NextResponse.redirect(new URL('/', req.url))
-  // }
+  // TODO: Enable and update these middlewares when slicing phase is done
 
-  if (req.nextUrl.pathname.startsWith('/signin') && isAuthenticated) {
-    return NextResponse.redirect(new URL(['admin', 'provider'].includes(token.role || '') ? token.role || '/' : '/', req.url))
-  }
+  // // Customer
+  // if (req.nextUrl.pathname.startsWith('/user') && !isUser) return NextResponse.redirect(origin + '/signin')
 
-  const authMiddleware = await withAuth({
-    pages: {
-      signIn: '/signin',
-    },
-    callbacks: {
-      authorized({ req, token }) {
-        // `/provider` requires provider role
-        if (req.nextUrl.pathname === '/provider') {
-          return token?.role === 'provider'
-        }
+  // // Provider
+  // if (req.nextUrl.pathname.startsWith('/provider') && !['/provider/signin'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isProvider) return NextResponse.redirect(origin + '/provider/signin')
 
-        // `/admin` requires admin role
-        if (req.nextUrl.pathname === '/admin') {
-          return token?.role === 'admin'
-        }
-
-        return !!token
-      },
-    },
-  })
-
-  // @ts-expect-error
-  return authMiddleware(req, event)
-}
-
-export const config = {
-  matcher: [
-    '/admin',
-    '/provider',
-    '/user',
-    // '/api/auth/signin',
-    // '/api/auth/signout',
-    // '/api/auth/verify-request'
-  ]
+  // // Administrator
+  // if (req.nextUrl.pathname.startsWith('/admin') && !['/admin/signin'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isAdmin) return NextResponse.redirect(origin + '/admin/signin')
 }

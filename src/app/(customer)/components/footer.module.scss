@@ -1,0 +1,78 @@
+.footer{
+  position: relative;
+  z-index: 10;
+  margin-top: toRem(64);
+  padding-top: toRem(64);
+  padding-bottom: toRem(48);
+  border-top: 1px solid $dark-20;
+  
+  .footerContainer{
+    .footerRow{
+      .footerMainCol{
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        text-align: left;
+        gap: toRem(32);
+        .footerContent{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(48);
+        }
+        .footerDownloadApp{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(16);
+
+          .DownloadAppTitle{
+            font-style: normal;
+            font-weight: 500;
+            font-size: toRem(20);
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: $black;
+          }
+          .DownloadAppWrapper{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(16);
+          }
+        }
+        .footerSocialMedia{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(24);
+          .socmedItem{
+            &:hover{
+              opacity: .8;
+            }
+          }
+        }
+      }
+
+      .footerBottom {
+        display: flex;
+        margin-top: toRem(91);
+        padding: toRem(24) toRem(8) 0 toRem(8);
+        border-top: toRem(1) solid $dark-20;
+        justify-content: space-between;
+        align-items: center;
+
+        .footerBottomLink {
+          display: flex;
+          flex-direction: row;
+          gap: toRem(16);
+
+          a {
+            color: $dark;
+          }
+        }
+
+      }
+    }
+  }
+}

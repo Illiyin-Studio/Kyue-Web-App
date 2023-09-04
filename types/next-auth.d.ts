@@ -6,8 +6,12 @@ declare module "next-auth" {
   */
   interface Session {
     user: {
+      /** The user's role */
+      role?: 'user' | 'admin' | 'provider'
       /** The user's access token */
       accessToken?: any
+      /** Indicator of new user */
+      newUser?: boolean
     } & DefaultUser
   }
 
@@ -16,6 +20,9 @@ declare module "next-auth" {
    */
   interface User {
     token?: any
+    id_customer?: string | number
+    role?: 'user' | 'admin' | 'provider'
+    new_user?: boolean
   }
 }
 
@@ -26,5 +33,7 @@ declare module "next-auth/jwt" {
     role?: 'user' | 'admin' | 'provider'
     /** The user's access token */
     accessToken?: any
+    /** Indicator of new user */
+    newUser?: boolean
   }
 }

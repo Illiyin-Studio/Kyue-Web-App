@@ -1,10 +1,11 @@
-import React from 'react'
-import styles from './page.module.scss'
+import { Metadata } from "next";
+import Main from "./main";
 
-const Page = () => {
-  return (
-    <div>Forgot Password</div>
-  )
+export const metadata: Metadata = {
+  title: 'Forgot Password | Kyue - The Complete Booking Solution',
+  description: 'Your complete booking solution to find and book appointments for beauty, wellness & fitness services.',
 }
+
+const Page = () => <Main />
 
 export default Page
