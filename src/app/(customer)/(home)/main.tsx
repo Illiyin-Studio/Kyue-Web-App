@@ -19,9 +19,6 @@ import IconStar16 from '@/assets/images/icons/icon-star-16.svg'
 import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg'
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
 import salonOne from '@/assets/images/illustration/salon-1.png'
-import salonTwo from '@/assets/images/illustration/salon-2.png'
-import salonThree from '@/assets/images/illustration/salon-3.png'
-import salonFour from '@/assets/images/illustration/salon-4.png'
 import venueOne from '@/assets/images/illustration/venue-1.png'
 import venueTwo from '@/assets/images/illustration/venue-2.png'
 import venueThird from '@/assets/images/illustration/venue-3.png'
@@ -488,7 +485,7 @@ const Page = () => {
               </div>
               <div className={`${"slickHomepage"} ${styles.topRatedSlideWrapper}`}>
                 <Slider {...sliderTopRated}>
-                  {popularNearYou && popularNearYou.map((item: any, index: number) => (
+                  {topRated && topRated.map((item: any, index: number) => (
                     <Link onClick={() => saveRecentlyViewed(item.id_partner)} href='#!' className={styles.topRatedSlideItem} key={index}>
                       <Image src={item.profile_icon ?? salonOne} priority={true} alt='' width={100} height={100} />
                       <div className={styles.slideItemWrapper}>
