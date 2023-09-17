@@ -5,9 +5,9 @@ import { Button, Container, Row, Col, Form } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import Slider, { Settings } from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import Slider, { Settings } from "react-slick"
+import "slick-carousel/slick/slick.css"
+import "slick-carousel/slick/slick-theme.css"
 
 import styles from './page.module.scss'
 import titlePattern from '@/assets/images/pattern/homepage-hero-pattern-4.png'
@@ -32,28 +32,28 @@ function NextArrow(props: {
   className?: string
   onClick?: () => void
 }) {
-  const { className, onClick } = props;
+  const { className, onClick } = props
   return (
     <div className={`${className} ${styles.slickArrow} ${styles.slickNext}`} onClick={onClick}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M9 4.5L16.5 12L9 19.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
       </svg>
     </div>
-  );
+  )
 }
 
 function PrevArrow(props: {
   className?: string
   onClick?: () => void
 }) {
-  const { className, onClick } = props;
+  const { className, onClick } = props
   return (
     <div className={`${className} ${styles.slickArrow} ${styles.slickPrev}`} onClick={onClick}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M15 19.5L7.5 12L15 4.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
       </svg>
     </div>
-  );
+  )
 }
 
 export const metadata: Metadata = {
@@ -66,14 +66,14 @@ const Page = () => {
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
 
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-  const [isLocationVisible, setIsLocationVisible] = useState<boolean>(false);
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [location, setLocation] = useState<any>();
-  const [popularNearYou, setPopularNearYou] = useState<any>();
-  const [topRated, setTopRated] = useState<any>();
-  const [recentlyViewed, setRecentlyViewed] = useState<any>([]);
-  const [recentlyViewedStorage, setRecentlyViewedStorage] = useState<any>([]);
+  const [isVisible, setIsVisible] = useState<boolean>(false)
+  const [isLocationVisible, setIsLocationVisible] = useState<boolean>(false)
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
+  const [location, setLocation] = useState<any>()
+  const [popularNearYou, setPopularNearYou] = useState<any>()
+  const [topRated, setTopRated] = useState<any>()
+  const [recentlyViewed, setRecentlyViewed] = useState<any>([])
+  const [recentlyViewedStorage, setRecentlyViewedStorage] = useState<any>([])
 
   const { data: session, status } = useSession()
   useEffect(() => {
@@ -85,8 +85,9 @@ const Page = () => {
     if ('geolocation' in navigator) {
       // Retrieve latitude & longitude coordinates from `navigator.geolocation` Web API
       navigator.geolocation.getCurrentPosition(({ coords }) => {
-        const { latitude, longitude } = coords;
-        setLocation({ latitude, longitude });
+        const { latitude, longitude } = coords
+        setLocation({ latitude, longitude })
+        localStorage.setItem('location', JSON.stringify({ latitude, longitude }))
       })
     }
 
@@ -117,7 +118,7 @@ const Page = () => {
 
     result && setPopularNearYou(result)
 
-    console.log(result, "resultPopular");
+    console.log(result, "resultPopular")
   }
 
   const retrieveTopRated = async (loc: any) => {
@@ -131,7 +132,7 @@ const Page = () => {
 
     result && setTopRated(result)
 
-    console.log(result, "resultTopRated");
+    console.log(result, "resultTopRated")
   }
 
   const retrieveRecentlyViewed = async (loc: any, rec: any) => {
@@ -145,7 +146,7 @@ const Page = () => {
 
     result && setRecentlyViewed(result)
 
-    console.log(result, "resultRecentlyViewed");
+    console.log(result, "resultRecentlyViewed")
   }
 
   const saveRecentlyViewed = (newViewed: number = 0) => {
@@ -156,11 +157,11 @@ const Page = () => {
 
     if (newViewed !== 0) {
       if (!storageRecentlyViewed) {
-        let arrayStorageRecent = [newViewed];
+        let arrayStorageRecent = [newViewed]
         localStorage.setItem('recentlyViewed', JSON.stringify(arrayStorageRecent))
         setRecentlyViewedStorage(arrayStorageRecent)
       } else {
-        let arrayStorageRecent = JSON.parse(storageRecentlyViewed);
+        let arrayStorageRecent = JSON.parse(storageRecentlyViewed)
         const indexRecentViewed = arrayStorageRecent.indexOf(newViewed)
         indexRecentViewed != -1 && arrayStorageRecent.splice(newViewed, 1)
         arrayStorageRecent = [newViewed].concat(arrayStorageRecent)
@@ -171,18 +172,18 @@ const Page = () => {
   }
 
   const handleFormFocus = function () {
-    setIsVisible(true);
-  };
+    setIsVisible(true)
+  }
   const handleFormBlur = function () {
-    setIsVisible(false);
-  };
+    setIsVisible(false)
+  }
 
   const handleFormLocationFocus = function () {
-    setIsLocationVisible(true);
-  };
+    setIsLocationVisible(true)
+  }
   const handleFormLocationBlur = function () {
-    setIsLocationVisible(false);
-  };
+    setIsLocationVisible(false)
+  }
 
   const sliderPopular: Settings = {
     arrows: true,
@@ -206,7 +207,7 @@ const Page = () => {
         }
       }
     ]
-  };
+  }
   const sliderTopRated: Settings = {
     arrows: true,
     infinite: true,
@@ -229,7 +230,7 @@ const Page = () => {
         }
       }
     ]
-  };
+  }
   return (
     <InnerLayout isAdmin={false} isLoggedIn={isLoggedIn}>
       {/* -- Start Of : Section Hero  -- */}
@@ -447,7 +448,7 @@ const Page = () => {
               <div className={`${"slickHomepage"} ${styles.popularSlideWrapper}`}>
                 <Slider {...sliderPopular}>
                   {popularNearYou && popularNearYou.map((item: any, index: number) => (
-                    <Link onClick={() => saveRecentlyViewed(item.id_partner)} href='#!' className={styles.popularSlideItem} key={index}>
+                    <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.popularSlideItem} key={index}>
                       <Image className={styles.popularSlideItemImg} src={item.profile_icon ?? salonOne} priority={true} alt='' width={256} height={210} />
                       <div className={styles.slideItemContent}>
                         <h4>{item.company_name}</h4>
@@ -486,7 +487,7 @@ const Page = () => {
               <div className={`${"slickHomepage"} ${styles.topRatedSlideWrapper}`}>
                 <Slider {...sliderTopRated}>
                   {topRated && topRated.map((item: any, index: number) => (
-                    <Link onClick={() => saveRecentlyViewed(item.id_partner)} href='#!' className={styles.topRatedSlideItem} key={index}>
+                    <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.topRatedSlideItem} key={index}>
                       <Image src={item.profile_icon ?? salonOne} priority={true} alt='' width={100} height={100} />
                       <div className={styles.slideItemWrapper}>
                         <div className={styles.slideItemContent}>
@@ -527,7 +528,7 @@ const Page = () => {
                 {recentlyViewed && recentlyViewed.map((item: any, index: number) => {
                   if (index < 4)
                     return (
-                      <Link onClick={() => saveRecentlyViewed(item.id_partner)} href='#!' className={styles.recentViewItem} key={index}>
+                      <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.recentViewItem} key={index}>
                         <Image className={styles.recentViewItemImg} src={item.profile_icon ?? salonOne} priority={true} alt='' width={256} height={210} />
                         <div className={styles.ItemContent}>
                           <h4>{item.company_name}</h4>

@@ -21,7 +21,7 @@ const Footer = () => {
         <Row className={styles.footerRow}>
           <Col xs={12} className={styles.footerMainCol}>
             <div className={styles.footerContent}>
-              <Link href="/staging" className={styles.footerImageWrapper}>
+              <Link href="/" className={styles.footerImageWrapper}>
                 <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' width={166} height={72}/>              
               </Link>
               <div className={styles.footerSocialMedia}>
@@ -42,10 +42,10 @@ const Footer = () => {
             <div className={styles.footerDownloadApp}>
               <p className={styles.DownloadAppTitle}>Get the app on :</p>
               <div className={styles.DownloadAppWrapper}>
-                <Link href="/staging" className={styles.DownloadAppItem}>
+                <Link href="/" className={styles.DownloadAppItem}>
                   <AppStore className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.AppStore}`} />     
                 </Link>
-                <Link href="/staging" className={styles.DownloadAppItem}>
+                <Link href="/" className={styles.DownloadAppItem}>
                   <GooglePlay className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.GooglePlay}`} />
                 </Link>
               </div>

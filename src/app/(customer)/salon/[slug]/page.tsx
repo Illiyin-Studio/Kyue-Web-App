@@ -1,53 +1,32 @@
-import { Metadata, ResolvingMetadata } from 'next'
-import React from 'react'
-import styles from './page.module.scss'
+import { Metadata } from "next"
+import Main from "./main"
+import { callAPIFromServer } from "@/lib/serverAxiosHelper"
+import { notFound } from "next/navigation"
 
-interface IProps {
-  params: { slug: string }
-  searchParams: { [key: string]: string | string[] | undefined }
+export const metadata: Metadata = {
+  title: 'Salon | Kyue - The Complete Booking Solution',
+  description: 'Your complete booking solution to find and book appointments for beauty, wellness & fitness services.',
 }
 
-// export async function generateMetadata(
-//   { params, searchParams }: IProps,
-//   parent: ResolvingMetadata
-// ): Promise<Metadata> {
-//   // read route params
-//   const id = params.id
-
-//   // fetch data
-//   const product = await fetch(`https://.../${id}`).then((res) => res.json())
-
-//   // optionally access and extend (rather than replace) parent metadata
-//   const previousImages = (await parent).openGraph?.images || []
-
-//   return {
-//     title: product.title,
-//     openGraph: {
-//       images: ['/some-specific-page-image.jpg', ...previousImages],
-//     },
-//   }
-// }
-
-async function getData() {
-  const res = await fetch('https://api.example.com/...')
-  // The return value is *not* serialized
-  // You can return Date, Map, Set, etc.
-
-  // Recommendation: handle errors
-  if (!res.ok) {
-    // This will activate the closest `error.js` Error Boundary
-    throw new Error('Failed to fetch data')
+async function validateSalon(slug: string) {
+  // Prepare our payload
+  const payload = {
+    uuid: slug
   }
 
-  return res.json()
+  // Let's hit the API
+  const { status, data, ok, error } = await callAPIFromServer('/partner/check', 'POST', payload)
+
+  // You just need the 'ok' indicator to detect is it success or not
+  return ok && data ? data : null
 }
 
-const Page = async ({ params, searchParams }: IProps) => {
-  const data = await getData()
+const Page = async ({ params: { slug } }: { params: { slug: string } }) => {
+  const salon = await validateSalon(slug)
 
-  return (
-    <div>Salon Details</div>
-  )
+  // if (!salon) return notFound()
+
+  return <Main data={salon} />
 }
 
 export default Page
