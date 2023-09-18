@@ -135,6 +135,8 @@ const Page = () => {
   //Selected State and function
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [isActiveSelected, setisActiveSelected] = useState(false);
+  const [isBookmarked, setisBookmarked] = useState(false);
+  const [isMoreReview, setisMoreReview] = useState(false);
 
   const handleSelectButtonClick = (itemName: string) => {
     const updatedItems = [...selectedItems];
@@ -199,7 +201,7 @@ const Page = () => {
                             <path className={styles.bookingDetailBookmarkIconFillPath} d="M10 17.25C10.6904 17.25 11.25 16.6904 11.25 16C11.25 15.3096 10.6904 14.75 10 14.75C9.30964 14.75 8.75 15.3096 8.75 16C8.75 16.6904 9.30964 17.25 10 17.25Z" fill="#162238" />
                           </svg>
                         </Link>
-                        <Link href="#" className={styles.bookingDetailBookmarkLink}>
+                        <Link href="#" className={`${styles.bookingDetailBookmarkLink} ${isBookmarked ? styles.active : `` }`}>
                           <svg width={32} height={32} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path className={styles.bookingDetailBookmarkIconStrokePath} d="M24 28L15.9991 23L8 28V6C8 5.73478 8.10536 5.48043 8.29289 5.29289C8.48043 5.10536 8.73478 5 9 5H23C23.2652 5 23.5196 5.10536 23.7071 5.29289C23.8946 5.48043 24 5.73478 24 6V28Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
@@ -416,7 +418,96 @@ const Page = () => {
                         </div>
                       </div>
                       <div className={styles.divider}></div>
-                      <Link href="#" className={styles.showMore}>Show More</Link>
+                      {isMoreReview && 
+                      (
+                        <>
+                          <div className={styles.bookingReviewItem}>
+                        <div className={styles.reviewProfile}>
+                          <Image className={styles.reviewProfileSrc} src={bookingReviewOne} alt='' />
+                        </div>
+                        <div className={styles.reviewContent}>
+                          <div className={styles.reviewHeader}>
+                            <div className={styles.reviewNameRating}>
+                              <p className={styles.reviewName}>Jennie Whang</p>
+                              <div className={styles.reviewRating}>
+                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
+                              </div>
+                            </div>
+                            <div className={styles.reviewDates}>
+                              <p className={styles.reviewDatesText}>2 days ago</p>
+                            </div>
+                          </div>
+                          <div className={styles.reviewDetail}>
+                            <p className={styles.reviewDetailText}>The place was clean, great serivce, stall are friendly. I will certainly recommend to my friends and visit again! ;)</p>
+                          </div>
+                        </div>
+                          </div>
+                          <div className={styles.divider}></div>
+                          <div className={styles.bookingReviewItem}>
+                            <div className={styles.reviewProfile}>
+                              <Image className={styles.reviewProfileSrc} src={bookingReviewTwo} alt='' />
+                            </div>
+                            <div className={styles.reviewContent}>
+                              <div className={styles.reviewHeader}>
+                                <div className={styles.reviewNameRating}>
+                                  <p className={styles.reviewName}>Mandy Pierce</p>
+                                  <div className={styles.reviewRating}>
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
+                                  </div>
+                                </div>
+                                <div className={styles.reviewDates}>
+                                  <p className={styles.reviewDatesText}>2 days ago</p>
+                                </div>
+                              </div>
+                              <div className={styles.reviewDetail}>
+                                <p className={styles.reviewDetailText}>The price seemed decent. I paid 488 for 1 year package of lash lift and semi permanent mascara.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div className={styles.divider}></div>
+                          <div className={styles.bookingReviewItem}>
+                            <div className={styles.reviewProfile}>
+                              <Image className={styles.reviewProfileSrc} src={bookingReviewThree} alt='' />
+                            </div>
+                            <div className={styles.reviewContent}>
+                              <div className={styles.reviewHeader}>
+                                <div className={styles.reviewNameRating}>
+                                  <p className={styles.reviewName}>Clayton Bridges</p>
+                                  <div className={styles.reviewRating}>
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
+                                  </div>
+                                </div>
+                                <div className={styles.reviewDates}>
+                                  <p className={styles.reviewDatesText}>2 days ago</p>
+                                </div>
+                              </div>
+                              <div className={styles.reviewDetail}>
+                                <p className={`${styles.reviewDetailText}`}>I made my appointment on the day but was late due to work. But Kylie accommodated to me and was very courteous{readMore ? '' : '...'}  {readMore && <span> Additional text goes here Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum congue tempus massa, tempor suscipit mi laoreet id. Suspendisse mi arcu, ultricies ac tempor a, maximus nec enim. In facilisis ullamcorper ligula dapibus lobortis. Aliquam erat volutpat. Suspendisse tortor arcu, sagittis ut tellus vel, pharetra pellentesque tellus.</span>} <span onClick={toggleReadMore} className={styles.reviewDetailReadMore}>{readMore ? 'Read Less' : 'Read More'} </span></p>
+                              </div>
+                            </div>
+                          </div>
+                        </>
+                      )}
+                      <div className={styles.showMore}>
+                        {isMoreReview && (
+                          <button type="button" onClick={() => setisMoreReview(false)} className={styles.showMoreButton}>Show Less</button>
+                        )}
+                        {!isMoreReview && (
+                          <button type="button" onClick={() => setisMoreReview(true)} className={styles.showMoreButton}>Show More</button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

@@ -122,6 +122,17 @@
               }
             }
           }
+          &.active{
+            border-color: $babyblue;
+            svg {
+              .bookingDetailBookmarkIconFillPath {
+                fill: $babyblue;
+              }
+              .bookingDetailBookmarkIconStrokePath {
+                stroke: $babyblue;
+              }
+            }
+          }
         }
       }
     }
@@ -474,11 +485,21 @@
     .showMore {
       width: 100%;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
-      color: $babyblue;
-      font-size: $font-size-base;
-      font-weight: $font-weight-bold;
-      line-height: $line-height-125;
+      
+      .showMoreButton{
+        text-align: center;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: $babyblue;
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-125;
+      }
     }
   }
   .bookingHours {
