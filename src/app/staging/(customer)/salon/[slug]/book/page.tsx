@@ -32,6 +32,13 @@ import IconAfternoon from '@/assets/images/icons/icon-afternoon.svg'
 import IconEvening from '@/assets/images/icons/icon-evening.svg'
 import { usePathname, useRouter } from "next/navigation"
 
+type DummyService = {
+  name: string,
+  durationInHour: number,
+  price: number,
+  discount?: number
+}
+
 const Page = () => {
   const router = useRouter()
   const pathName = usePathname()
@@ -125,38 +132,21 @@ const Page = () => {
   };
 
   //for selected services and function
-  const [selectedItems, setSelectedItems] = useState<string[]>([]);
-  const [isActiveSelected, setisActiveSelected] = useState(false);
-
-  const handleSelectButtonClick = (itemName: string) => {
-    const updatedItems = [...selectedItems];
-    const itemIndex = updatedItems.indexOf(itemName);
-
-    if (itemIndex !== -1) {
-      updatedItems.splice(itemIndex, 1);
-    } else {
-      updatedItems.push(itemName);
-    }
-
-    setSelectedItems(updatedItems);
-
-    if (updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
-      setisActiveSelected(false);
-    } else {
-      setisActiveSelected(true);
-    }
-  };
-
-  const resetState = () => {
-    setSelectedItems([]);
-    setisActiveSelected(false);
-  };
-
-  useEffect(() => {
-    if (selectedItems.includes('blow-dry')) {
-      setisActiveSelected(true);
-    }
-  }, []);
+  const dummyServices: DummyService[] = [
+    {
+      name: 'Blow Dry',
+      durationInHour: 1,
+      price: 45,
+      discount: 12
+    },
+    {
+      name: 'Hair Cut',
+      durationInHour: 1,
+      price: 25
+    },
+  ]
+  const [selectedServices, setSelectedServices] = useState<number[]>(dummyServices.length ? [] : [])
+  const isServiceSelected = selectedServices.length > 0
 
   //for choose staff / professional
   const [selectedStaff, setSelectedStaff] = useState('');
@@ -193,7 +183,7 @@ const Page = () => {
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true} hideHeader={false}>
       {/* -- Start Of : Section Main  -- */}
-      <section className={styles.main}>
+      <form method="POST" action={''} className={styles.main}>
         <Container className={styles.mainContainer}>
           <Row className={styles.mainRow}>
             <Col xs={12} className={styles.mainContentCol}>
@@ -313,26 +303,29 @@ const Page = () => {
                 <div className={styles.bookingServices}>
                   <p className={styles.bookingServicesTitle}>Choose a Service</p>
                   <div className={styles.bookingServicesGroups}>
-                    <div className={`${styles.bookingServicesItem}`}>
-                      <div className={styles.bookingServicesLeft}>
-                        <p className={styles.bookingServicesName}>Blow Dry</p>
-                        <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
-                      </div>
-                      <div className={styles.bookingServicesRight}>
-                        <div className={styles.bookingServicesPriceWrapper}>
-                          <p className={styles.bookingServicesPrice}>£45.00</p>
+                    {!!selectedServices.length && (selectedServices.map(index => (
+                      <div key={`service-item-${index}`} className={`${styles.bookingServicesItem}`}>
+                        <div className={styles.bookingServicesLeft}>
+                          <p className={styles.bookingServicesName}>{dummyServices[index].name}</p>
+                          <p className={styles.bookingServicesDuration}>Duration : {dummyServices[index].durationInHour} hr</p>
                         </div>
-                        <button className={styles.bookingServicesItemDelete}>
-                          <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
-                            <path d="M15.625 4.375L4.375 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M15.625 15.625L4.375 4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </button>
+                        <div className={styles.bookingServicesRight}>
+                          <div className={styles.bookingServicesPriceWrapper}>
+                            <p className={styles.bookingServicesPrice}>£{(dummyServices[index].price).toFixed(2)}</p>
+                            {dummyServices[index].discount && <p className={styles.bookingServicesDiscount}>-£{(dummyServices[index].discount || 0).toFixed(2)}</p>}
+                          </div>
+                          <button className={styles.bookingServicesItemDelete} onClick={() => {setSelectedServices(prevState => prevState.filter(services => services !== index))}}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                              <path d="M15.625 4.375L4.375 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                              <path d="M15.625 15.625L4.375 4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          </button>
+                        </div>
                       </div>
-                    </div>
+                    )))}                    
                   </div>
                   <div className={styles.bookingServicesAdd}>
-                    <Button href="#" variant="link" onClick={(e) => { e.preventDefault(); handleModalServicesShow(); }} className={styles.bookingServicesAddLink}>+ Add Service</Button>
+                    <Button variant="link" onClick={(e) => { e.preventDefault(); handleModalServicesShow(); }} className={styles.bookingServicesAddLink}>+ Add Service</Button>
                   </div>
                 </div>
                 <div className={styles.bookingDate}>
@@ -374,13 +367,13 @@ const Page = () => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                <Button variant="dark" className={`${styles.bookingConfrimButton} ${!(selectedDate && selectedTime && selectedStaff) ? styles.disabled : ''}`} onClick={(e) => { e.preventDefault(); handleModalConfrimShow(); }}>Process to confirmation</Button>
+                <Button type="submit" variant="dark" className={`${styles.bookingConfrimButton} ${!(selectedDate && selectedTime && selectedStaff && isServiceSelected) ? styles.disabled : ''}`} onClick={(e) => { e.preventDefault(); handleModalConfrimShow(); }}>Process to confirmation</Button>
               </Col>
             </Row>
           </Container>
         </div>
         {/* -- End Of : Section Booking Confrim  -- */}
-      </section>
+      </form>
       {/* -- End Of : Section Main  -- */}
       {/* Start Of : Modal Dates  */}
       <Modal show={ModalDate} onHide={handleModalDateClose} animation={true} centered={true}
@@ -512,34 +505,28 @@ const Page = () => {
             </button>
           </div>
           <div className={styles.modalContent}>
-            <div className={`${styles.modalContentServices}`}>
-              <div className={`${styles.modalContentServicesItem} ${selectedItems.includes('blow-dry') && styles.active}`}>
-                <div className={styles.bookingServicesLeft}>
-                  <p className={styles.bookingServicesName}>Blow Dry</p>
-                  <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
-                </div>
-                <div className={styles.bookingServicesRight}>
-                  <div className={styles.bookingServicesPriceWrapper}>
-                    <p className={styles.bookingServicesPrice}>£45.00</p>
+            <div className={`${styles.modalContentServices}`}>              
+              {dummyServices.map(({ name, durationInHour, price, discount }, index) => (
+                <div key={`select-service-${index}`} className={`${styles.modalContentServicesItem} ${selectedServices.includes(index) && styles.active}`}>
+                  <div className={styles.bookingServicesLeft}>
+                    <p className={styles.bookingServicesName}>{name}</p>
+                    <p className={styles.bookingServicesDuration}>Duration : {durationInHour} hr</p>
                   </div>
-                  <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('blow-dry') ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick('blow-dry') }}
-                  > {selectedItems.includes('blow-dry') ? 'Selected' : 'Select'} </Button>
-                </div>
-              </div>
-              <div className={`${styles.modalContentServicesItem} ${selectedItems.includes('hair-cut') && styles.active}`}>
-                <div className={styles.bookingServicesLeft}>
-                  <p className={styles.bookingServicesName}>Hair cut</p>
-                  <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
-                </div>
-                <div className={styles.bookingServicesRight}>
-                  <div className={styles.bookingServicesPriceWrapper}>
-                    <p className={styles.bookingServicesPrice}>£45.00</p>
-                    <p className={styles.bookingServicesDiscount}>-£12.00</p>
+                  <div className={styles.bookingServicesRight}>
+                    <div className={styles.bookingServicesPriceWrapper}>
+                      <p className={styles.bookingServicesPrice}>£{price}.00</p>
+                      {discount && <p className={styles.bookingServicesDiscount}>-£{discount}</p>}                      
+                    </div>
+                    <Button className={`${styles.bookingServicesSelectBtn} ${selectedServices.includes(index) ? styles.active : ''}`} 
+                    onClick={() => {
+                      const isAlreadySelected = selectedServices.includes(index)
+                      if (isAlreadySelected) setSelectedServices(prevState => prevState.filter(value => value !== index))
+                      else setSelectedServices(prevState => [...prevState, index])
+                    }}
+                    > {selectedServices.includes(index) ? 'Selected' : 'Select'} </Button>
                   </div>
-                  <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('hair-cut') ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick('hair-cut') }}
-                  > {selectedItems.includes('hair-cut') ? 'Selected' : 'Select'} </Button>
                 </div>
-              </div>
+              ))}              
             </div>
             <div className={styles.modalContentSubmit}>
               <Button onClick={() => { handleModalServicesClose() }} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
