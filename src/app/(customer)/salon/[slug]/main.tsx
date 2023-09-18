@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from "react"
+import React, { useState, useEffect, useRef, Fragment } from "react"
 import InnerLayout from '@/app/(customer)/components/layout'
 import { Button, Container, Row, Col, Tab, Tabs, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
@@ -60,12 +60,12 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     const [partnerImages, setPartnerImages] = useState<any[]>([])
     const [companyName, setCompanyName] = useState<string>('')
     const [starRating, setStarRating] = useState<number>(0)
-    const [review, setReview] = useState<any[]>([])
     const [address, setAddress] = useState<string>('')
     const [distance, setDistance] = useState<number>(0)
     const [staff, setStaff] = useState<any[]>([])
     const [partnerCategory, setPartnerCategory] = useState<any[]>([])
     const [partnerAvailability, setPartnerAvailability] = useState<any[]>([])
+    const [review, setReview] = useState<any[]>([])
 
     const dummyItems: { url: string | StaticImageData }[] = [{ url: featuredImageOne }, { url: featuredImageTwo }, { url: featuredImageThree }, { url: featuredImageOne }]
 
@@ -169,7 +169,9 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     const [selectedItems, setSelectedItems] = useState<string[]>([])
     const [selectedPrice, setSelectedPrice] = useState<number[]>([])
     const [totalPrice, setTotalPrice] = useState<number>(0)
-    const [isActiveSelected, setisActiveSelected] = useState(false)
+    const [isActiveSelected, setisActiveSelected] = useState<Boolean>(false)
+    const [isMoreReview, setisMoreReview] = useState<Boolean>(false)
+    const [isBookmarked, setisBookmarked] = useState<Boolean>(false)
 
     const handleSelectButtonClick = (itemName: string, price: number) => {
         const updatedItems = [...selectedItems]
@@ -206,6 +208,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
         let getLocationStorage: any = localStorage.getItem('location')
         let locationStorage = JSON.parse(getLocationStorage)
         locationStorage && setLocation(locationStorage)
+        console.log(locationStorage, 'locationStorage')
+
     }, [])
 
     useEffect(() => {
@@ -213,8 +217,6 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     }, [location])
 
     useEffect(() => {
-        console.log(data)
-
         data?.company_name && setCompanyName(data.company_name)
         data?.star_rating && setStarRating(data.star_rating)
         data?.review && setReview(data.review)
@@ -223,9 +225,44 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
         data?.partner_images && setPartnerImages(data.partner_images)
         data?.partner_category && setPartnerCategory(data.partner_category)
         data?.partner_availability && setPartnerAvailability(data.partner_availability)
-        // data?.partner_availability && setPartnerAvailability(data.partner_availability)
+
+        location && session && (async () => {
+            const bookmark_payload = {
+                lat: location?.latitude,
+                lng: location?.longitude,
+                id_customer: session?.user.id
+            }
+            const { ok: bookmarkOk, data: bookmarkData } = await callAPI('/search/show-saved-service', 'POST', bookmark_payload)
+
+            bookmarkOk && (() => {
+                bookmarkData.map((item: any, index: number) => {
+                    if (item.id_partner == data?.id_partner) setisBookmarked(true)
+                })
+            })()
+        })()
 
     }, [data])
+
+    const onChangeBookmark = async (el: any) => {
+        if (isBookmarked) {
+            setisBookmarked(false)
+            const payload = {
+                id_customer: session?.user.id,
+                id_partner: data?.id_partner,
+            }
+
+            const { ok, status, data: result } = await callAPI('/search/remove-service', 'POST', payload, true)
+
+        } else {
+            setisBookmarked(true)
+            const payload = {
+                id_customer: session?.user.id,
+                id_partner: data?.id_partner,
+            }
+
+            const { ok, status, data: result } = await callAPI('/search/save-service', 'POST', payload, true)
+        }
+    }
 
     const retrievePartner = async () => {
         setError('')
@@ -238,7 +275,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
         setLoading(true)
 
-        const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload, true)
+        const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload)
 
         setLoading(false)
 
@@ -302,7 +339,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                             <path className={styles.bookingDetailBookmarkIconFillPath} d="M10 17.25C10.6904 17.25 11.25 16.6904 11.25 16C11.25 15.3096 10.6904 14.75 10 14.75C9.30964 14.75 8.75 15.3096 8.75 16C8.75 16.6904 9.30964 17.25 10 17.25Z" fill="#162238" />
                                                         </svg>
                                                     </Link>
-                                                    <div className={styles.bookingDetailBookmarkLink}>
+                                                    <div onClick={onChangeBookmark} className={`${styles.bookingDetailBookmarkLink} ${isBookmarked ? styles.active : ``}`}>
                                                         <svg width={32} height={32} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                             <path className={styles.bookingDetailBookmarkIconStrokePath} d="M24 28L15.9991 23L8 28V6C8 5.73478 8.10536 5.48043 8.29289 5.29289C8.48043 5.10536 8.73478 5 9 5H23C23.2652 5 23.5196 5.10536 23.7071 5.29289C23.8946 5.48043 24 5.73478 24 6V28Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                                         </svg>
@@ -329,29 +366,26 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                     <div className={styles.bookingStaff}>
                                         <p className={styles.bookingStaffTitle}>Our Professional</p>
                                         <div className={styles.bookingStaffGroup}>
-                                            {staff.map((item: any, index: number) => {
-                                                return (
-                                                    <div className={styles.bookingStaffItem} key={index}>
-                                                        <div className={styles.staffProfile}>
-                                                            <Image className={styles.staffProfileSrc} src={item.profile_icon ?? bookingStaffOne} width={100} height={100} alt='' />
-                                                        </div>
-                                                        <div className={styles.staffDetail}>
-                                                            <p className={styles.staffName}>{item.name}</p>
-                                                            <div className={styles.staffRating}>
-                                                                <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
-                                                                <p className={styles.staffRatingValue}>{item.star_rating}</p>
-                                                            </div>
+                                            {staff.map((item: any, index: number) => (
+                                                <div className={styles.bookingStaffItem} key={index}>
+                                                    <div className={styles.staffProfile}>
+                                                        <Image className={styles.staffProfileSrc} src={item.profile_icon ?? bookingStaffOne} width={100} height={100} alt='' />
+                                                    </div>
+                                                    <div className={styles.staffDetail}>
+                                                        <p className={styles.staffName}>{item.name}</p>
+                                                        <div className={styles.staffRating}>
+                                                            <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
+                                                            <p className={styles.staffRatingValue}>{item.star_rating}</p>
                                                         </div>
                                                     </div>
-                                                )
-                                            })}
+                                                </div>
+                                            ))}
                                         </div>
                                     </div>
                                     <div className={styles.bookingServices}>
                                         <p className={styles.bookingServicesTitle}>Our Service</p>
                                         <div className={`${styles.bookingServicesTabsWrapper} ${'kyueNavTab'}`}>
                                             <Tabs defaultActiveKey="0" id="ourServices" className={styles.bookingServicesTabs}>
-                                                {/* <Tabs defaultActiveKey={partnerCategory.length > 0 ? partnerCategory[0].id_partner_category : ''} id="ourServices" className={styles.bookingServicesTabs}> */}
                                                 {partnerCategory.map((item: any, index: number) => (
                                                     <Tab eventKey={index} title={item.categories.category} key={index}>
                                                         {item.partner_service.map((item_service: any, index_service: number) => (
@@ -362,7 +396,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                                 </div>
                                                                 <div className={styles.bookingServicesRight}>
                                                                     <div className={styles.bookingServicesPriceWrapper}>
-                                                                        <p className={styles.bookingServicesPrice}>£{item_service.price}</p>
+                                                                        <p className={styles.bookingServicesPrice}>£{item_service.price.toFixed(2)}</p>
                                                                     </div>
                                                                     <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes(item_service.id_partner_service) ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick(item_service.id_partner_service, item_service.price) }}
                                                                     > {selectedItems.includes(item_service.id_partner_service) ? 'Selected' : 'Select'} </Button>
@@ -377,85 +411,79 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                     <div className={styles.bookingReview}>
                                         <p className={styles.bookingReviewTitle}>Reviews</p>
                                         <div className={styles.bookingReviewGroup}>
-                                            <div className={styles.bookingReviewItem}>
-                                                <div className={styles.reviewProfile}>
-                                                    <Image className={styles.reviewProfileSrc} src={bookingReviewOne} alt='' />
-                                                </div>
-                                                <div className={styles.reviewContent}>
-                                                    <div className={styles.reviewHeader}>
-                                                        <div className={styles.reviewNameRating}>
-                                                            <p className={styles.reviewName}>Jennie Whang</p>
-                                                            <div className={styles.reviewRating}>
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
+                                            {review.length != 0 && review.filter((_, index) => index < 3).map((item: any, index_item: number) => (
+                                                <Fragment key={index_item}>
+                                                    <div className={styles.bookingReviewItem} key={index_item}>
+                                                        <div className={styles.reviewProfile}>
+                                                            {item.customer.profile_icon != null ? (<Image className={styles.reviewProfileSrc} src={item.customer.profile_icon} alt='' />) : (<span className={styles.reviewProfileSrc}>{item.customer.fullname[0] ?? 'A'}</span>)}
+                                                        </div>
+                                                        <div className={styles.reviewContent}>
+                                                            <div className={styles.reviewHeader}>
+                                                                <div className={styles.reviewNameRating}>
+                                                                    <p className={styles.reviewName}>{item.customer.fullname ?? 'Anonymous'}</p>
+                                                                    <div className={styles.reviewRating}>
+                                                                        {Array.from(Array(Math.floor(item.star_rating)).keys()).map((star: any, star_index: number) => (
+                                                                            <IconStarSM key={star_index} className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                                                        ))}
+                                                                        {Array.from(Array(5 - Math.floor(item.star_rating)).keys()).map((star: any, star_index: number) => (
+                                                                            <IconStarSM key={star_index} className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
+                                                                        ))}
+                                                                    </div>
+                                                                </div>
+                                                                <div className={styles.reviewDates}>
+                                                                    <p className={styles.reviewDatesText}>{item.comment_date}</p>
+                                                                </div>
+                                                            </div>
+                                                            <div className={styles.reviewDetail}>
+                                                                <p className={styles.reviewDetailText}>{item.comment}</p>
                                                             </div>
                                                         </div>
-                                                        <div className={styles.reviewDates}>
-                                                            <p className={styles.reviewDatesText}>2 days ago</p>
+                                                    </div>
+                                                    <div className={styles.divider}></div>
+                                                </Fragment>
+                                            ))}
+                                            {isMoreReview && review.length > 3 && review.filter((_, index) => index >= 3).map((item: any, index_item: number) => (
+                                                <Fragment key={index_item}>
+                                                    <div className={styles.bookingReviewItem} key={index_item}>
+                                                        <div className={styles.reviewProfile}>
+                                                            {/* <Image className={styles.reviewProfileSrc} src={bookingReviewOne} alt='' /> */}
+                                                            <span className={styles.reviewProfileSrc}>S</span>
                                                         </div>
-                                                    </div>
-                                                    <div className={styles.reviewDetail}>
-                                                        <p className={styles.reviewDetailText}>The place was clean, great serivce, stall are friendly. I will certainly recommend to my friends and visit again! ;)</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className={styles.divider}></div>
-                                            <div className={styles.bookingReviewItem}>
-                                                <div className={styles.reviewProfile}>
-                                                    <Image className={styles.reviewProfileSrc} src={bookingReviewTwo} alt='' />
-                                                </div>
-                                                <div className={styles.reviewContent}>
-                                                    <div className={styles.reviewHeader}>
-                                                        <div className={styles.reviewNameRating}>
-                                                            <p className={styles.reviewName}>Mandy Pierce</p>
-                                                            <div className={styles.reviewRating}>
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
+                                                        <div className={styles.reviewContent}>
+                                                            <div className={styles.reviewHeader}>
+                                                                <div className={styles.reviewNameRating}>
+                                                                    <p className={styles.reviewName}>{item.customer.fullname ?? 'Anonymous'}</p>
+                                                                    <div className={styles.reviewRating}>
+                                                                        {Array.from(Array(Math.floor(item.star_rating)).keys()).map((star: any, star_index: number) => (
+                                                                            <IconStarSM key={star_index} className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                                                        ))}
+                                                                        {Array.from(Array(5 - Math.floor(item.star_rating)).keys()).map((star: any, star_index: number) => (
+                                                                            <IconStarSM key={star_index} className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
+                                                                        ))}
+                                                                    </div>
+                                                                </div>
+                                                                <div className={styles.reviewDates}>
+                                                                    <p className={styles.reviewDatesText}>{item.comment_date}</p>
+                                                                </div>
+                                                            </div>
+                                                            <div className={styles.reviewDetail}>
+                                                                <p className={styles.reviewDetailText}>{item.comment}</p>
                                                             </div>
                                                         </div>
-                                                        <div className={styles.reviewDates}>
-                                                            <p className={styles.reviewDatesText}>2 days ago</p>
-                                                        </div>
                                                     </div>
-                                                    <div className={styles.reviewDetail}>
-                                                        <p className={styles.reviewDetailText}>The price seemed decent. I paid 488 for 1 year package of lash lift and semi permanent mascara.</p>
-                                                    </div>
+                                                    <div className={styles.divider}></div>
+                                                </Fragment>
+                                            ))}
+                                            {review.length > 3 && (
+                                                <div className={styles.showMore}>
+                                                    {isMoreReview && (
+                                                        <button type="button" onClick={() => setisMoreReview(false)} className={styles.showMoreButton}>Show Less</button>
+                                                    )}
+                                                    {!isMoreReview && (
+                                                        <button type="button" onClick={() => setisMoreReview(true)} className={styles.showMoreButton}>Show More</button>
+                                                    )}
                                                 </div>
-                                            </div>
-                                            <div className={styles.divider}></div>
-                                            <div className={styles.bookingReviewItem}>
-                                                <div className={styles.reviewProfile}>
-                                                    <Image className={styles.reviewProfileSrc} src={bookingReviewThree} alt='' />
-                                                </div>
-                                                <div className={styles.reviewContent}>
-                                                    <div className={styles.reviewHeader}>
-                                                        <div className={styles.reviewNameRating}>
-                                                            <p className={styles.reviewName}>Clayton Bridges</p>
-                                                            <div className={styles.reviewRating}>
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
-                                                            </div>
-                                                        </div>
-                                                        <div className={styles.reviewDates}>
-                                                            <p className={styles.reviewDatesText}>2 days ago</p>
-                                                        </div>
-                                                    </div>
-                                                    <div className={styles.reviewDetail}>
-                                                        <p className={`${styles.reviewDetailText}`}>I made my appointment on the day but was late due to work. But Kylie accommodated to me and was very courteous{readMore ? '' : '...'}  {readMore && <span> Additional text goes here Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum congue tempus massa, tempor suscipit mi laoreet id. Suspendisse mi arcu, ultricies ac tempor a, maximus nec enim. In facilisis ullamcorper ligula dapibus lobortis. Aliquam erat volutpat. Suspendisse tortor arcu, sagittis ut tellus vel, pharetra pellentesque tellus.</span>} <span onClick={toggleReadMore} className={styles.reviewDetailReadMore}>{readMore ? 'Read Less' : 'Read More'} </span></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className={styles.divider}></div>
-                                            <Link href="#" className={styles.showMore}>Show More</Link>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
@@ -479,7 +507,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                         <p className={styles.bookingTotalPriceContentDetail}>{selectedItems.length} services</p>
                                                     </div>
                                                     <div className={styles.bookingTotalPriceValue}>
-                                                        <p className={styles.bookingTotalPriceValueText}>£{totalPrice}</p>
+                                                        <p className={styles.bookingTotalPriceValueText}>£{totalPrice.toFixed(2)}</p>
                                                     </div>
                                                 </div>
                                                 <Button onClick={() => isActiveSelected && router.push(pathName + '/book')} variant="primary" className={`${styles.bookingHoursSubmit} ${isActiveSelected ? styles.active : styles.disabled}`}>Book Now</Button>
@@ -532,7 +560,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                 </div>
             </Modal>
             {/* End Of : Modal Slider  */}
-        </InnerLayout>
+        </InnerLayout >
     )
 }
 
