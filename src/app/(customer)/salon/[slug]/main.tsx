@@ -189,6 +189,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
         setSelectedItems(updatedItems)
         setSelectedPrice(updatedPrice)
 
+        localStorage.setItem('selectedService', JSON.stringify(updatedItems))
+
         const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0)
         setTotalPrice(sumPrice)
 
@@ -208,8 +210,6 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
         let getLocationStorage: any = localStorage.getItem('location')
         let locationStorage = JSON.parse(getLocationStorage)
         locationStorage && setLocation(locationStorage)
-        console.log(locationStorage, 'locationStorage')
-
     }, [])
 
     useEffect(() => {
@@ -325,8 +325,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                 <h2>{companyName}</h2>
                                                 <div className={styles.bookingDetailRating}>
                                                     <IconStar20 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar20}`} />
-                                                    <p className={styles.bookingDetailRatingValue}>{starRating}</p>
-                                                    <Link href="#" className={styles.bookingDetailRatingReview}>({review.length} Reviews)</Link>
+                                                    <p className={styles.bookingDetailRatingValue}>{starRating.toFixed(1) ?? 0.0}</p>
+                                                    <Link href="#" className={styles.bookingDetailRatingReview}>({review.length ?? 0} Reviews)</Link>
                                                 </div>
                                             </div>
                                             {session && (
@@ -369,13 +369,17 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                             {staff.map((item: any, index: number) => (
                                                 <div className={styles.bookingStaffItem} key={index}>
                                                     <div className={styles.staffProfile}>
-                                                        <Image className={styles.staffProfileSrc} src={item.profile_icon ?? bookingStaffOne} width={100} height={100} alt='' />
+                                                        {item.profile_icon != null ? (<Image className={styles.staffProfileSrc} src={item.profile_icon ?? bookingStaffOne} width={100} height={100} alt='' />) : (
+                                                            <div className={styles.staffProfileSpan}>
+                                                                <span>{item.name.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                                                            </div>
+                                                        )}
                                                     </div>
                                                     <div className={styles.staffDetail}>
                                                         <p className={styles.staffName}>{item.name}</p>
                                                         <div className={styles.staffRating}>
                                                             <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
-                                                            <p className={styles.staffRatingValue}>{item.star_rating}</p>
+                                                            <p className={styles.staffRatingValue}>{item.star_rating.toFixed(2)}</p>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -415,7 +419,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                 <Fragment key={index_item}>
                                                     <div className={styles.bookingReviewItem} key={index_item}>
                                                         <div className={styles.reviewProfile}>
-                                                            {item.customer.profile_icon != null ? (<Image className={styles.reviewProfileSrc} src={item.customer.profile_icon} alt='' />) : (<span className={styles.reviewProfileSrc}>{item.customer.fullname[0] ?? 'A'}</span>)}
+                                                            {item.customer.profile_icon != null ? (<Image className={styles.reviewProfileSrc} src={item.customer.profile_icon} alt='' />) : (<span className={styles.reviewProfileSrc}>{item.customer.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>)}
                                                         </div>
                                                         <div className={styles.reviewContent}>
                                                             <div className={styles.reviewHeader}>
@@ -446,8 +450,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                 <Fragment key={index_item}>
                                                     <div className={styles.bookingReviewItem} key={index_item}>
                                                         <div className={styles.reviewProfile}>
-                                                            {/* <Image className={styles.reviewProfileSrc} src={bookingReviewOne} alt='' /> */}
-                                                            <span className={styles.reviewProfileSrc}>S</span>
+                                                            {item.customer.profile_icon != null ? (<Image className={styles.reviewProfileSrc} src={item.customer.profile_icon} alt='' />) : (<span className={styles.reviewProfileSrc}>{item.customer.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>)}
                                                         </div>
                                                         <div className={styles.reviewContent}>
                                                             <div className={styles.reviewHeader}>
