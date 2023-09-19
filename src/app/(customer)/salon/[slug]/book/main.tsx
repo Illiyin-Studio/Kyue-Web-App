@@ -176,6 +176,31 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     }
   }
 
+  const handleRemoveButtonClick = (itemName: string) => {
+    const updatedItems = [...selectedItems]
+    const updatedPrice = [...selectedPrice]
+    const itemIndex = updatedItems.indexOf(itemName)
+
+    if (itemIndex !== -1) {
+      updatedItems.splice(itemIndex, 1)
+      updatedPrice.splice(itemIndex, 1)
+    }
+
+    setSelectedItems(updatedItems)
+    setSelectedPrice(updatedPrice)
+
+    localStorage.setItem('selectedService', JSON.stringify(updatedItems))
+
+    const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0)
+    setTotalPrice(sumPrice)
+
+    if (updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
+      setisActiveSelected(false)
+    } else {
+      setisActiveSelected(true)
+    }
+  }
+
   const resetState = () => {
     setSelectedItems([])
     setisActiveSelected(false)
@@ -188,13 +213,13 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   }, [])
 
   //for choose staff / professional
-  const [selectedStaff, setSelectedStaff] = useState('')
+  const [selectedStaff, setSelectedStaff] = useState<string>('')
 
-  const handleStaffItemClick = (staffName: any) => {
-    if (selectedStaff === staffName) {
+  const handleStaffItemClick = (staff: string) => {
+    if (selectedStaff === staff) {
       setSelectedStaff('')
     } else {
-      setSelectedStaff(staffName)
+      setSelectedStaff(staff)
     }
   }
 
@@ -211,7 +236,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   //for modal pop up confrim
   const [ModalConfrim, setModalConfrim] = useState(false)
   const handleModalConfrimClose = () => setModalConfrim(false)
-  const handleModalConfrimShow = () => setModalConfrim(true)
+  const handleModalConfrimShow = () => !isLoggedIn ? setModalConfrim(true) : router.push(pathName + '/checkout')
 
   //Active NavTab
   const [activeTab, setActiveTab] = useState('morning')
@@ -239,6 +264,10 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     let getLocationStorage: any = localStorage.getItem('location')
     let locationStorage = JSON.parse(getLocationStorage)
     locationStorage && setLocation(locationStorage)
+
+    let getSelectedService: any = localStorage.getItem('selectedService')
+    let serviceStorage = JSON.parse(getSelectedService)
+    serviceStorage && setSelectedItems(serviceStorage)
   }, [])
 
   useEffect(() => {
@@ -374,43 +403,32 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                 <div className={styles.bookingServices}>
                   <p className={styles.bookingServicesTitle}>Choose a Service</p>
                   <div className={styles.bookingServicesGroups}>
-                    <div className={`${styles.bookingServicesItem}`}>
-                      <div className={styles.bookingServicesLeft}>
-                        <p className={styles.bookingServicesName}>Blow Dry</p>
-                        <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
-                      </div>
-                      <div className={styles.bookingServicesRight}>
-                        <div className={styles.bookingServicesPriceWrapper}>
-                          <p className={styles.bookingServicesPrice}>£45.00</p>
+                    {allService.length > 0 && selectedItems.map((item: any, index: number) => {
+                      const dataService = allService.find(el => el.id_partner_service === item)
+                      return (
+                        <div className={`${styles.bookingServicesItem}`} key={index}>
+                          <div className={styles.bookingServicesLeft}>
+                            <p className={styles.bookingServicesName}>{dataService.name_service}</p>
+                            <p className={styles.bookingServicesDuration}>Duration : {durationFormatter(dataService.duration)}</p>
+                          </div>
+                          <div className={styles.bookingServicesRight}>
+                            <div className={styles.bookingServicesPriceWrapper}>
+                              <p className={styles.bookingServicesPrice}>£{dataService.price.toFixed(2)}</p>
+                            </div>
+                            <button className={styles.bookingServicesItemDelete} onClick={() => { handleRemoveButtonClick(dataService.id_partner_service) }}>
+                              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                                <path d="M15.625 4.375L4.375 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                <path d="M15.625 15.625L4.375 4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                            </button>
+                          </div>
                         </div>
-                        <button className={styles.bookingServicesItemDelete}>
-                          <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
-                            <path d="M15.625 4.375L4.375 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M15.625 15.625L4.375 4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                    <div className={`${styles.bookingServicesItem}`}>
-                      <div className={styles.bookingServicesLeft}>
-                        <p className={styles.bookingServicesName}>Blow Dry</p>
-                        <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
-                      </div>
-                      <div className={styles.bookingServicesRight}>
-                        <div className={styles.bookingServicesPriceWrapper}>
-                          <p className={styles.bookingServicesPrice}>£45.00</p>
-                        </div>
-                        <button className={styles.bookingServicesItemDelete}>
-                          <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
-                            <path d="M15.625 4.375L4.375 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M15.625 15.625L4.375 4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
+                      )
+                    })}
+
                   </div>
                   <div className={styles.bookingServicesAdd}>
-                    <Button href="#" variant="link" onClick={(e) => { e.preventDefault(); handleModalServicesShow() }} className={styles.bookingServicesAddLink}>+ Add Service</Button>
+                    <Button variant="link" onClick={(e) => { e.preventDefault(); handleModalServicesShow() }} className={styles.bookingServicesAddLink}>+ Add Service</Button>
                   </div>
                 </div>
                 <div className={styles.bookingDate}>
@@ -591,34 +609,21 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
           </div>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentServices}`}>
-
-              <div className={`${styles.modalContentServicesItem} ${selectedItems.includes('blow-dry') && styles.active}`}>
-                <div className={styles.bookingServicesLeft}>
-                  <p className={styles.bookingServicesName}>Blow Dry</p>
-                  <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
-                </div>
-                <div className={styles.bookingServicesRight}>
-                  <div className={styles.bookingServicesPriceWrapper}>
-                    <p className={styles.bookingServicesPrice}>£45.00</p>
+              {allService.map((item: any, index: number) => (
+                <div className={`${styles.modalContentServicesItem} ${selectedItems.includes(item.id_partner_service) && styles.active}`} key={index}>
+                  <div className={styles.bookingServicesLeft}>
+                    <p className={styles.bookingServicesName}>{item.name_service}</p>
+                    <p className={styles.bookingServicesDuration}>Duration : {durationFormatter(item.duration)}</p>
                   </div>
-                  <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('blow-dry') ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick(item_service.id_partner_service, item_service.price) }}
-                  > {selectedItems.includes('blow-dry') ? 'Selected' : 'Select'} </Button>
-                </div>
-              </div>
-              <div className={`${styles.modalContentServicesItem} ${selectedItems.includes('hair-cut') && styles.active}`}>
-                <div className={styles.bookingServicesLeft}>
-                  <p className={styles.bookingServicesName}>Hair cut</p>
-                  <p className={styles.bookingServicesDuration}>Duration : 1 hr</p>
-                </div>
-                <div className={styles.bookingServicesRight}>
-                  <div className={styles.bookingServicesPriceWrapper}>
-                    <p className={styles.bookingServicesPrice}>£45.00</p>
-                    <p className={styles.bookingServicesDiscount}>-£12.00</p>
+                  <div className={styles.bookingServicesRight}>
+                    <div className={styles.bookingServicesPriceWrapper}>
+                      <p className={styles.bookingServicesPrice}>£{item.price.toFixed(2)}</p>
+                    </div>
+                    <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes(item.id_partner_service) ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick(item.id_partner_service, item.price) }}
+                    > {selectedItems.includes(item.id_partner_service) ? 'Selected' : 'Select'} </Button>
                   </div>
-                  <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('hair-cut') ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick(item_service.id_partner_service, item_service.price) }}
-                  > {selectedItems.includes('hair-cut') ? 'Selected' : 'Select'} </Button>
                 </div>
-              </div>
+              ))}
             </div>
             <div className={styles.modalContentSubmit}>
               <Button onClick={() => { handleModalServicesClose() }} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
@@ -643,8 +648,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
             <div className={`${styles.modalContentConfrim}`}>
               <h4>Create your account to continue the booking process</h4>
               <div className={`${styles.modalContentConfrimButtonWrapper}`}>
-                <Button href="/staging/salon/nihala_beauty_salon/book/checkout" variant="dark" className={`${styles.modalContentConfrimButtonCreate}`}>Create Account</Button>
-                <Button href="/staging/salon/nihala_beauty_salon/book/checkout" variant="link" className={`${styles.modalContentConfrimButtonLogin}`}>Login</Button>
+                <Button href="/signup" variant="dark" className={`${styles.modalContentConfrimButtonCreate}`}>Create Account</Button>
+                <Button href="/signin" variant="link" className={`${styles.modalContentConfrimButtonLogin}`}>Login</Button>
               </div>
             </div>
           </div>
