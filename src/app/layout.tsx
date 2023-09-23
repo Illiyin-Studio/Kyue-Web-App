@@ -24,6 +24,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const session = await getServerSession(authOptions)
+  const isProduction = process.env.NODE_ENV === 'production'
 
   return (
     <html lang='en' className={outfit.className}>
@@ -32,7 +33,9 @@ export default async function RootLayout({
           {children}
         </Provider>
 
-        <ResizeDetector redirect={process.env.MOBILE_APP_LINK} />
+        {isProduction && (
+          <ResizeDetector redirect={process.env.MOBILE_APP_LINK} />
+        )}
       </body>
     </html>
   )

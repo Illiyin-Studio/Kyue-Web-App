@@ -168,7 +168,7 @@ const Page = ({ data: { email, token } }: Props) => {
                   <Button disabled={loading || resendCodeLoading} type="submit" variant="dark">{!loading ? 'Continue' : 'Please wait...'}</Button>
                   <Button
                     onClick={onResendCode}
-                    disabled={loading || resendCodeLoading} type="button" variant="link">{
+                    disabled={loading || resendCodeLoading || resendCodeCountdown > 0} type="button" variant="link">{
                       resendCodeCountdown > 0 ? (() => {
                         const minutes = moment.duration(resendCodeCountdown, 'seconds').minutes()
                         const seconds = moment.duration(resendCodeCountdown, 'seconds').seconds()

@@ -17,8 +17,8 @@ export async function middleware(req: NextRequest) {
   // // Customer
   // if (req.nextUrl.pathname.startsWith('/user') && !isUser) return NextResponse.redirect(origin + '/signin')
 
-  // // Provider
-  // if (req.nextUrl.pathname.startsWith('/provider') && !['/provider/signin'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isProvider) return NextResponse.redirect(origin + '/provider/signin')
+  // Provider
+  if (req.nextUrl.pathname.startsWith('/provider') && !['/provider/signin', '/provider/signup', '/provider/verify', '/provider/setup', '/provider/forgot-password', '/provider/reset-password'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isProvider) return NextResponse.redirect(origin + '/provider/signin')
 
   // // Administrator
   // if (req.nextUrl.pathname.startsWith('/admin') && !['/admin/signin'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isAdmin) return NextResponse.redirect(origin + '/admin/signin')
