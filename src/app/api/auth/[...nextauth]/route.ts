@@ -27,10 +27,11 @@ export const authOptions: NextAuthOptions = {
       credentials: {
         email: { label: "Email Address", type: "email" },
         password: { label: "Password", type: "password" },
+        role: { label: "Role", type: "text" },
       },
       async authorize(credentials, req) {
         try {
-          const res = await fetch(`${BASE_URL}/customer/login`, {
+          const res = await fetch(`${BASE_URL}/${credentials?.role === 'provider' ? 'partner' : 'customer'}/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -44,7 +45,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            return { ...data, role: 'user' }
+            return { ...data, id: data?.id, name: data?.fullname, role: credentials?.role === 'provider' ? 'provider' : 'user' }
           }
 
           throw "User not found"
@@ -77,7 +78,54 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            return { ...data, role: 'user' }
+            return { ...data, id: data?.id, name: data?.fullname, role: 'user' }
+          }
+
+          throw "User not found"
+        } catch (error) {
+          throw new Error(typeof error === 'string' ? error : JSON.stringify(error))
+        }
+      },
+    }),
+    CredentialsProvider({
+      id: "providerStore",
+      name: "Provider Sign Up",
+      type: "credentials",
+      credentials: {
+        email: { label: 'Email Address', type: 'text' },
+        company_name: { label: 'Company Name', type: 'text' },
+        address: { label: 'Company Address', type: 'text' },
+        postcode: { label: 'Postcode', type: 'text' },
+        city: { label: 'City', type: 'text' },
+        country: { label: 'Country', type: 'text' },
+        fullname: { label: 'Full Name', type: 'text' },
+        phone: { label: 'Phone', type: 'text' },
+        password: { label: 'Password', type: 'text' },
+      },
+      async authorize(credentials, req) {
+        try {
+          const res = await fetch(`${BASE_URL}/partner/store`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: credentials?.email,
+              company_name: credentials?.company_name,
+              address: credentials?.address,
+              postcode: credentials?.postcode,
+              city: credentials?.city,
+              country: credentials?.country,
+              fullname: credentials?.fullname,
+              phone: credentials?.phone,
+              password: credentials?.password,
+            }),
+          })
+
+          const { data, errors } = await res.json()
+
+          if (errors) throw errors
+
+          if (res.ok && data) {
+            return { ...data, id: data?.id, name: data?.fullname, role: 'provider' }
           }
 
           throw "User not found"
@@ -90,10 +138,11 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ token, user, account, profile, isNewUser }) {
       if (user) {
-        token.id = user.id_customer
+        token.id = user.id
         token.accessToken = user.token
         token.role = user.role
         token.newUser = user.new_user
+        token.fillHearAbout = user.fill_hear_about
       }
 
       return token
@@ -105,7 +154,8 @@ export const authOptions: NextAuthOptions = {
           accessToken: token.accessToken,
           id: token.id,
           role: token.role,
-          newUser: token.newUser
+          newUser: token.newUser,
+          fillHearAbout: token.fillHearAbout
         },
         expires: session.expires,
       }
