@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import styles from '../page.module.scss'
+import styles from '../../page.module.scss'
 import { Button } from 'react-bootstrap'
 import Link from 'next/link'
 import { SubmitHandler, useForm } from 'react-hook-form'

@@ -8,8 +8,8 @@ import Image from 'next/image'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
 import IconArrowLeft from '@/assets/images/icons/icon-arrow-left.svg'
 import { useRouter } from 'next/navigation'
-import Step1 from './steps/1'
-import Step2 from './steps/2'
+import Step1 from './components/steps/1'
+import Step2 from './components/steps/2'
 import { signIn } from 'next-auth/react'
 
 interface Props {

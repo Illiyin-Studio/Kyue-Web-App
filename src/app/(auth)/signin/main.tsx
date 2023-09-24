@@ -73,7 +73,7 @@ const Page = () => {
                                     {...register('password')}
                                     required
                                     type="password"
-                                    className={errors.email && styles.error}
+                                    className={errors.password && styles.error}
                                     placeholder="Your Password"
                                     autoComplete="off"
                                 />

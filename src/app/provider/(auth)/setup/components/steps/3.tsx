@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import styles from '../page.module.scss'
+import styles from '../../page.module.scss'
 import { Button } from 'react-bootstrap'
 import Image from 'next/image'
 import FormCheckInput from 'react-bootstrap/esm/FormCheckInput'

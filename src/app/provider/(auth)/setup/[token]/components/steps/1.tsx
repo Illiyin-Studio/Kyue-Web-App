@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
-import styles from '../page.module.scss'
+import styles from '../../page.module.scss'
 import { Button } from 'react-bootstrap'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import ReactFlagsSelect from "react-flags-select";
@@ -14,7 +14,7 @@ import IconNavArrow from '@/assets/images/icons/icon-navigation-arrow.svg'
 import IconCheck from '@/assets/images/icons/icon-check.svg'
 
 import _countriesAndCities from '@/db/countries+cities.json'
-import { CountriesAndCities } from '../../../../../../../types/types'
+import { CountriesAndCities } from '../../../../../../../../types/types'
 const countriesAndCities = _countriesAndCities as CountriesAndCities[]
 const modifiedCities: { id: string, city: string, country: string }[] = []
 countriesAndCities.map(({ id: countryID, name: country, cities }) => {
