@@ -48,6 +48,8 @@ const Page = () => {
     } else {
       // Disable our loading indicator
       setLoading(false)
+
+      // Set our error state
       setError(error || 'Unknown error')
     }
   }
