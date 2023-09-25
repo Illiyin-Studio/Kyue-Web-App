@@ -82,7 +82,7 @@ const Page = () => {
                   )}
                 </div>
                 <div className={styles.formFooter}>
-                  <Button disabled={loading} type="submit" variant="dark">{!loading ? 'Continue' : 'Please wait...'}</Button>
+                  <Button disabled={loading} type="submit" variant="dark">{!loading ? 'Sign Up' : 'Please wait...'}</Button>
                   <p className={styles.formFooterCta}>Already have an account? <Link href={'/provider/signin'}>Login</Link></p>
                 </div>
               </div>

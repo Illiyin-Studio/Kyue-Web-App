@@ -135,6 +135,11 @@ const Page = ({ email, token }: Props) => {
     }
   }
 
+  const maskedMail = (mail: string) => {
+    const maskedEmail = mail.replace(/^(.{4})(.*)@/, (_, firstThreeChars, rest) => firstThreeChars + '*'.repeat(rest.length) + '@')
+    return maskedEmail
+  }
+
   return (
     <>
       <section className={styles.main}>
@@ -147,7 +152,7 @@ const Page = ({ email, token }: Props) => {
               <div className={styles.formWrapper}>
                 <div className={styles.formHeader}>
                   <h4>Enter OTP Code</h4>
-                  <p className={styles.formHeaderText}>We Already have sent you verification code to {email}, please check it!</p>
+                  <p className={styles.formHeaderText}>We Already have sent you verification code to {maskedMail(email)}, please check it!</p>
                 </div>
                 <div className={styles.formBody}>
                   <div className={styles.formOtp}>
