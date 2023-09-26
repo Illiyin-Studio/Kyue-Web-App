@@ -232,7 +232,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                 lng: location?.longitude,
                 id_customer: session?.user.id
             }
-            const { ok: bookmarkOk, data: bookmarkData } = await callAPI('/search/show-saved-service', 'POST', bookmark_payload)
+            const { ok: bookmarkOk, data: bookmarkData } = await callAPI('/search/show-saved-service', 'POST', bookmark_payload, true)
 
             bookmarkOk && (() => {
                 bookmarkData.map((item: any, index: number) => {
@@ -275,7 +275,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
         setLoading(true)
 
-        const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload)
+        const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload, true)
 
         setLoading(false)
 

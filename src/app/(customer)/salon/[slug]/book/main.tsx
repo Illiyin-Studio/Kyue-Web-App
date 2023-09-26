@@ -305,7 +305,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
     setLoading(true)
 
-    const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload)
+    const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload, true)
 
     setLoading(false)
 
