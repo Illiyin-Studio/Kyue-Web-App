@@ -76,7 +76,6 @@ const Page = ({ categories, session }: Props) => {
 
     if (!submitError) {
       setIsSuccess(true)
-      router.replace(`/provider`)
     } else {
       setError(submitError || 'Unknown error')
     }
@@ -148,7 +147,7 @@ const Page = ({ categories, session }: Props) => {
                     <p className={styles.successTextDetail}>Please continue to setup up your profile and services</p>
                   </div>
                 </div>
-                <Button variant="dark" className='' type='button' href={'/provider'}>Go to Homepage</Button>
+                <Button onClick={() => router.replace(`/provider`)} variant="dark" className='' type='button'>Go to Homepage</Button>
               </div>
             )}
           </section>
