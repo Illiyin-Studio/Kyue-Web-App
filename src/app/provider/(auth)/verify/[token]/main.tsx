@@ -97,13 +97,12 @@ const Page = ({ email, token }: Props) => {
     // Let's hit the API
     const { status, data: result, ok, error } = await callAPI('/partner/email-verification/verify', 'POST', payload)
 
-    // Disable our loading indicator
-    setLoading(false)
-
     // You just need the 'ok' indicator to detect is it success or not
     if (ok && result?.token) {
       router.push(`/provider/setup/${result.token}`)
     } else {
+      // Disable our loading indicator
+      setLoading(false)
       setError(error || 'Unknown error')
     }
   }
