@@ -23,8 +23,7 @@ async function validateSalon(slug: string) {
 
 const Page = async ({ params: { slug } }: { params: { slug: string } }) => {
   const salon = await validateSalon(slug)
-
-  // if (!salon) return notFound()
+  if (!salon) return notFound()
 
   return <Main data={salon} />
 }
