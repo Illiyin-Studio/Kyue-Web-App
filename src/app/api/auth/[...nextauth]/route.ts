@@ -125,7 +125,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            return { ...data, id: data?.id, name: data?.fullname, role: 'provider' }
+            return { ...data, id: data?.id_partner, name: data?.fullname, role: 'provider' }
           }
 
           throw "User not found"
