@@ -6,6 +6,8 @@ import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal } from 'react-bootst
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 
+import { createMollieClient, PaymentMethod } from '@mollie/api-client';
+
 import styles from './page.module.scss'
 import salonOne from '@/assets/images/illustration/salon-1.png'
 import salonFive from '@/assets/images/illustration/salon-5.png'
@@ -45,6 +47,54 @@ const Page = () => {
   const [ModalSuccess, setModalSuccess] = useState(false);
   const handleModalSuccessClose = () => setModalSuccess(false);
   const handleModalSuccessShow = () => setModalSuccess(true);
+
+  // for mollie payment
+  const mollieClient = createMollieClient({ apiKey: 'test_wmbWQ6rsckz7B9bnSqjTw7hfvdCmTj' });
+  const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
+  const [creditCardData, setCreditCardData] = useState({
+    number: '',
+    name: '',
+    expiry: '',
+    cvc: '',
+  });
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setCreditCardData({
+      ...creditCardData,
+      [name]: value,
+    });
+  };
+  const handleCreditCardPayment = async () => {
+    try {
+      const cardToken = JSON.stringify({
+        holderName: creditCardData.name,
+        number: creditCardData.number,
+        expiryMonth: creditCardData.expiry.split('/')[0],
+        expiryYear: creditCardData.expiry.split('/')[1],
+        cvc: creditCardData.cvc,
+      });
+      // Create a payment using Mollie API with Credit Card method
+      const payment = await mollieClient.payments.get('tr_8WhJKGmgBy');
+      // const payment = await mollieClient.payments.create({
+      //   amount: {
+      //     currency: 'EUR',
+      //     value: '10.00', // Change this to the desired amount
+      //   },
+      //   description: 'Payment for your order',
+      //   redirectUrl: 'http://example.com/success', // Change this to your success URL
+      //   webhookUrl: 'http://example.com/webhook', // Change this to your webhook URL
+      //   method: PaymentMethod.creditcard,
+      //   cardToken: cardToken,
+      // });
+
+      // Get the payment URL and redirect the user
+      setPaymentUrl(payment.getPaymentUrl());
+    } catch (error) {
+      console.error('Error creating credit card payment:', error);
+    }
+  };
+
+  
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
@@ -282,7 +332,7 @@ const Page = () => {
                 <div className={`${styles.modalContentCreditCardGroups}`}>
                   <div className={`${styles.modalContentCreditCardItem}`}>
                     <label className={styles.modalContentCreditCardItemLabel} htmlFor="NameCard">Name on Card</label>
-                    <input className={styles.modalContentCreditCardItemInput} type="text" id="NameCard" name="NameCard" placeholder="Your name on card" autoComplete="off" />
+                    <input className={styles.modalContentCreditCardItemInput} type="text" id="NameCard" name="name" placeholder="Your name on card" autoComplete="off" required />
                   </div>
                   <div className={`${styles.modalContentCreditCardItem}`}>
                     <label className={styles.modalContentCreditCardItemLabel} htmlFor="CardInformation">Card Information
@@ -291,15 +341,18 @@ const Page = () => {
                         <IconMasterCard className={`svgr-icon ${styles.IconMasterCard}`} />
                       </div>
                     </label>
-                    <input className={styles.modalContentCreditCardItemInput} type="text" id="CardInformation" name="CardInformation" placeholder="1234 1234 1234 1234" autoComplete="off" />
+                    <input className={styles.modalContentCreditCardItemInput} type="text" id="CardInformation" name="number" placeholder="1234 1234 1234 1234" autoComplete="off" required />
                     <div className={styles.modalContentCreditCardItemMonthCVC}>
-                      <input className={styles.modalContentCreditCardItemInput} type="text" id="MMYY" name="MMYY" placeholder="MM/YY" autoComplete="off" />
-                      <input className={styles.modalContentCreditCardItemInput} type="text" id="CVC" name="CVC" placeholder="CVC" autoComplete="off" />
+                      <input className={styles.modalContentCreditCardItemInput} type="text" id="MMYY" name="expiry" placeholder="MM/YY" autoComplete="off" required />
+                      <input className={styles.modalContentCreditCardItemInput} type="text" id="CVC" name="cvc" placeholder="CVC" autoComplete="off" required />
                     </div>
                   </div>
                   <div className={`${styles.modalContentCreditCardItem}`}>
                     <label className={styles.modalContentCreditCardItemLabel} htmlFor="CountryRegion">Country or Region</label>
                     <input className={styles.modalContentCreditCardItemInput} type="text" id="CountryRegion" name="CountryRegion" placeholder="United Kingdom" autoComplete="off" />
+                  </div>
+                  <div className={`${styles.modalContentCreditCardItem}`}>
+                    <button type="submit"></button>
                   </div>
                 </div>
               </div>
