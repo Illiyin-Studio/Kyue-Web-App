@@ -34,81 +34,81 @@ const Layout = ({ children }: IProps) => {
     }
   } = {
     booking: {
-      link: '/staging/provider',
+      link: '/provider',
       label: 'Booking Activity',
       icon: <IconDateBlank className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconDateBlank}`} />,
     },
     dashboard: {
-      link: '/staging/provider/dashboard',
+      link: '/provider/dashboard',
       label: 'Dashboard Analytics',
       icon: <IconActivity className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconActivity}`} />,
     },
     wallet: {
-      link: '/staging/provider/wallet',
+      link: '/provider/wallet',
       label: 'Wallet',
       icon: <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />,
     },
     services: {
-      link: '/staging/provider/services',
+      link: '/provider/services',
       label: 'Services',
       icon: <IconScissors className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconScissors}`} />,
     },
     client: {
-      link: '/staging/provider/client',
+      link: '/provider/client',
       label: 'Client',
       icon: <IconUsersThree className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconUsersThree}`} />,
     },
     staff: {
-      link: '/staging/provider/staff',
+      link: '/provider/staff',
       label: 'Staff',
       icon: <IconUsers className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconUsers}`} />,
     },
   }
-  
+
   const header: {
     [key: string]: {
       link: string
-      titlePage : string
-      subtitlePage : string
+      titlePage: string
+      subtitlePage: string
     }
   } = {
     booking: {
-      link: '/staging/provider',
+      link: '/provider',
       titlePage: "Booking Activity",
       subtitlePage: "You have 5 bookings today",
     },
     dashboard: {
-      link: '/staging/provider/dashboard',
+      link: '/provider/dashboard',
       titlePage: "Dashboard Analytics",
       subtitlePage: "",
     },
     wallet: {
-      link: '/staging/provider/wallet',
+      link: '/provider/wallet',
       titlePage: "Wallet",
       subtitlePage: "",
     },
     services: {
-      link: '/staging/provider/services',
+      link: '/provider/services',
       titlePage: "Service",
       subtitlePage: "",
     },
     client: {
-      link: '/staging/provider/client',
+      link: '/provider/client',
       titlePage: "Client",
       subtitlePage: "",
     },
     staff: {
-      link: '/staging/provider/staff',
+      link: '/provider/staff',
       titlePage: "Staff",
       subtitlePage: "",
     },
     notifications: {
-      link: '/staging/provider/notifications',
+      link: '/provider/notifications',
       titlePage: "Notifications",
       subtitlePage: "",
     },
     messages: {
-      link: '/staging/provider/messages',
+      link: '/provider/messages',
       titlePage: "Messages",
       subtitlePage: "",
     },
@@ -140,7 +140,7 @@ const Layout = ({ children }: IProps) => {
           })}
         </div>
         <div className={styles.sidebarMenuFooter}>
-          <Link href="/staging/provider/settings" className={`${styles.sidebarMenuItem} ${segment === 'settings' && styles.active}`}>
+          <Link href="/provider/settings" className={`${styles.sidebarMenuItem} ${segment === 'settings' && styles.active}`}>
             <IconGear className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconGear}`} />
             <span className={styles.sidebarMenuItemLabel}>Settings</span>
           </Link>
@@ -171,22 +171,22 @@ const Layout = ({ children }: IProps) => {
             </div>
             <div className={styles.headerRight}>
               <div className={styles.headerRightGroup}>
-                <Link href="/staging/provider/messages" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
+                <Link href="/provider/messages" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
                   <IconChat className={`svgr-icon ${styles.headerRightItemSrc} ${styles.IconChat}`} />
                   <span className={`${styles.notif} ${styles.chat}`}></span>
                 </Link>
-                <Link href="/staging/provider/notifications" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
+                <Link href="/provider/notifications" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
                   <IconBell className={`svgr-icon ${styles.headerRightItemSrc} ${styles.IconBell}`} />
                   <span className={`${styles.notif} ${styles.bell}`}></span>
                 </Link>
               </div>
               <div className={styles.headerRightDivider}></div>
-              <Link href={"/staging/provider/wallet"} className={styles.headerRightWallet}>
+              <Link href={"/provider/wallet"} className={styles.headerRightWallet}>
                 <IconWallet className={`svgr-icon ${styles.headerRightWalletSrc} ${styles.IconWallet}`} />
                 <p className={styles.headerRightWalletValue}>£7,812</p>
               </Link>
               <div className={styles.headerRightProfile}>
-                <Link href="/staging/provider/settings" className={`${styles.headerRightProfileItem}`}>
+                <Link href="/provider/settings" className={`${styles.headerRightProfileItem}`}>
                   <Image className={`${styles.headerRightProfileItemSrc}`} src={ProfilePicture} priority={true} placeholder='empty' alt='' width={40} height={40} />
                 </Link>
               </div>

@@ -77,6 +77,9 @@ interface FiltersData {
   }[]
 }
 
+const BOOKING_STATUS = ['Unknown Status', 'Need Acc From Partner', 'Accepted ', 'Completed', 'Cancelled']
+const BOOKING_STATUS_STYLE = ['unknown', 'pending', 'accepted ', 'completed', 'cancelled']
+
 const Page = ({ session }: Props) => {
   // Mapping selected date
   const getMappedSelectedDate: (selectedDate: Range) => Date[] = (selectedDate) => {
@@ -190,31 +193,6 @@ const Page = ({ session }: Props) => {
   const currentHour = now.getHours();
   const currentMinute = now.getMinutes();
 
-  //use effect to scroll hour now
-  useEffect(() => {
-    const currentHourMinus1 = currentHour - 1;
-    const currentHourElement = document.getElementById(`hour${currentHourMinus1}`);
-    if (currentHourElement) {
-      const wrapper = document.getElementById(`bookingDateTableView`);
-      if (wrapper) {
-        const targetScrollTop = currentHourElement.offsetTop - wrapper.offsetTop;
-        const duration = 500; // milliseconds
-        let start: number | null = null;
-        const step = (timestamp: number) => {
-          if (!start) start = timestamp;
-          const progress = timestamp - start;
-          const percent = Math.min(progress / duration, 1);
-          wrapper.scrollTop = wrapper.scrollTop + (targetScrollTop - wrapper.scrollTop) * percent;
-          if (progress < duration) {
-            window.requestAnimationFrame(step);
-          }
-        };
-        window.requestAnimationFrame(step);
-      }
-    }
-    setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`);
-  }, [mappedSelectedDate]);
-
   //for update line hour now every minute
   useEffect(() => {
     const intervalId = setInterval(() => {
@@ -243,7 +221,35 @@ const Page = ({ session }: Props) => {
     setTemporaryFilterEmployee(filterEmployee)
   }, [filterEmployee])
 
-  const { loading: filtersLoading, data: filtersData, ok: filtersOK, error: filtersError }: { loading: boolean, data: FiltersData, ok: boolean, error: string } = useFetch('/partner-homepage/filters', 'POST', { id_partner: session.user.id }, true)
+
+  //use effect to scroll hour now
+  useEffect(() => {
+    const currentHourMinus1 = currentHour - 1;
+    const currentHourElement = document.getElementById(`hour${currentHourMinus1}`);
+    if (currentHourElement) {
+      const wrapper = document.getElementById(`bookingDateTableView`);
+      if (wrapper) {
+        const targetScrollTop = currentHourElement.offsetTop - wrapper.offsetTop;
+        const duration = 500; // milliseconds
+        let start: number | null = null;
+        const step = (timestamp: number) => {
+          if (!start) start = timestamp;
+          const progress = timestamp - start;
+          const percent = Math.min(progress / duration, 1);
+          wrapper.scrollTop = wrapper.scrollTop + (targetScrollTop - wrapper.scrollTop) * percent;
+          if (progress < duration) {
+            window.requestAnimationFrame(step);
+          }
+        };
+        window.requestAnimationFrame(step);
+      }
+    }
+    setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`);
+  }, [mappedSelectedDate, showDateTable, filterEmployee, filterServices]);
+
+
+  // Fetch data for employee and service filter
+  const { loading: filtersLoading, data: filtersData, error: filtersError }: { loading: boolean, data: FiltersData, ok: boolean, error: string } = useFetch('/partner-homepage/filters', 'POST', { id_partner: session.user.id }, true)
 
   // Fetch the data on date changes
   useEffect(() => {
@@ -277,6 +283,10 @@ const Page = ({ session }: Props) => {
     })()
   }, [selectedDate])
 
+  // Filtered data from employee and service filter 
+  const filteredData = data
+    .filter((item) => filterServices.length ? !!item?.many_booking_service?.filter((service: any) => filterServices.includes(service?.id_partner_service))?.length : true)
+    .filter((item) => filterEmployee.length ? filterEmployee.includes(item?.staff?.id_staff) : true)
 
 
   return (
@@ -452,7 +462,7 @@ const Page = ({ session }: Props) => {
                       </div>
                     </>
                   ) : (
-                    data.length ? (
+                    !!data.length ? (!!filteredData.length ? (
                       <>
                         {/* Is data loaded for table view */}
                         <div className={`${styles.bookingBodyDateTableContentWrapper}`} id="bookingDateTableView">
@@ -474,16 +484,12 @@ const Page = ({ session }: Props) => {
                                   <p className={`${styles.bookingBodyDateTableContentItemHour}`}>{hour}</p>
                                 </div>
                                 {mappedSelectedDate.map((date, dateIndex) => {
+                                  const dataInThisDate = filteredData.filter((item) => moment(item?.datetime).isSame(date, 'day') && moment(data[0]?.datetime).hour() == index)
                                   const startColorStylesIndex = dateIndex % colorStyles.length
-
-                                  const filteredData = data
-                                    .filter((item) => moment(item?.datetime).isSame(date, 'day') && moment(data[0]?.datetime).hour() == index)
-                                    .filter((item) => filterServices.length ? !!item?.many_booking_service?.filter((service: any) => filterServices.includes(service?.id_partner_service))?.length : true)
-                                    .filter((item) => filterEmployee.length ? filterEmployee.includes(item?.staff?.id_staff) : true)
 
                                   return (
                                     <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem}`}>
-                                      {!!filteredData.length && filteredData.map((item, activityIndex) => (
+                                      {dataInThisDate.map((item, activityIndex) => (
                                         <div key={`activity-${index}-${dateIndex}-${activityIndex}`} onClick={(e) => {
                                           e.preventDefault()
                                           handleModalBookingDetailShow(item)
@@ -501,7 +507,7 @@ const Page = ({ session }: Props) => {
                                               <div key={`activity-${index}-${dateIndex}-${activityIndex}-${serviceIndex}`} className={`${styles.bookingServices}`}>
                                                 <p className={`${styles.bookingServicesName}`}>{service?.one_partner_service?.name_service || 'Unknown Service'}</p>
                                                 <span className={styles.divider}></span>
-                                                <p className={`${styles.bookingServicesDuration}`}>{service?.range_time || ''}</p>
+                                                <p className={`${styles.bookingServicesDuration}`}>{service?.range_time || '-'}</p>
                                               </div>
                                             ))}
                                           </div>
@@ -521,6 +527,40 @@ const Page = ({ session }: Props) => {
                         </div>
                       </>
                     ) : (
+                      <>
+                        {/* Is filtered data empty */}
+                        <div className={`${styles.bookingBodyDateTableContentWrapper}`} id="bookingDateTableView">
+                          {[...Array(24)].map((_, index) => {
+                            const hour = index.toString().padStart(2, '0') + ':00';
+                            const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`;
+                            const isCurrentHour = index === new Date().getHours();
+
+                            return (
+                              <div className={className} key={hour} id={`hour${index}`} ref={index === new Date().getHours() ? hourRef : null}>
+                                <div className={`${styles.bookingBodyDateTableContentItem}`}>
+                                  <p className={`${styles.bookingBodyDateTableContentItemHour}`}>{hour}</p>
+                                </div>
+                                {mappedSelectedDate.map((date, dateIndex) => (
+                                  <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem24}`} />
+                                ))}
+                                {isCurrentHour && (
+                                  <div className={`${styles.bookingNowTime}`} style={{ marginTop: `${(currentMinute / 60) * 102}px` }}>
+                                    <p className={styles.bookingNowTimeValue}>{bookingNowTimeValue}</p>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className={`${styles.bookingBodyDateTableContentEmpty}`}>
+                          <IllustrationDateEmpty className={`svgr-icon ${styles.bookingBodyDateTableContentEmptyIllustration} ${styles.IllustrationDateEmpty}`} />
+                          <div className={`${styles.bookingBodyDateTableContentEmptyContent}`}>
+                            <h4 className={`${styles.bookingBodyDateTableContentEmptyContentTitle}`}>Oops! No Results Found</h4>
+                            <p className={`${styles.bookingBodyDateTableContentEmptyContentSubtitle}`}>No matching bookings found. Please refine your filters or try a different search.</p>
+                          </div>
+                        </div>
+                      </>
+                    )) : (
                       <>
                         {/* Is empty for table view */}
                         <div className={`${styles.bookingBodyDateTableContentWrapper}`} id="bookingDateTableView">
@@ -583,157 +623,66 @@ const Page = ({ session }: Props) => {
                     </div>
                   </div>
                 </>
-              ) : (data.length ? (
+              ) : (!!data.length ? (!!filteredData.length ? (
                 <>
                   {/* Is data loaded for list view */}
                   <div className={`${styles.bookingBodyListViewWrapper}`}>
-                    <div className={`${styles.bookingBodyListViewItem} ${styles.babyblue}`}>
-                      <div className={`${styles.bookingClientWrapper}`}>
-                        <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
-                          <p className={`${styles.bookingClientName}`}>Anneth Rebecca</p>
+                    {filteredData.map((item, index) => {
+                      const colorStyles = [
+                        styles.green,
+                        styles.orange,
+                        styles.babyblue,
+                        styles.blue,
+                        styles.red,
+                      ]
+
+                      const colorStylesIndex = index % colorStyles.length
+
+                      return (
+                        <div key={`list-view-activity-${index}`} onClick={(e) => {
+                          e.preventDefault()
+                          handleModalBookingDetailShow(item)
+                        }} className={`${styles.bookingBodyListViewItem} ${colorStyles[colorStylesIndex]}`} style={{ cursor: 'pointer' }}>
+                          <div className={`${styles.bookingClientWrapper}`}>
+                            <div className={`${styles.bookingClient}`}>
+                              <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
+                              <p className={`${styles.bookingClientName}`}>{item?.customer?.fullname || 'Anonymous'}</p>
+                            </div>
+                            <div>
+                              {!!item?.many_booking_service?.length && item.many_booking_service.map((service: any, serviceIndex: number) => (
+                                <div key={`list-view-activity-${index}-${serviceIndex}`} className={`${styles.bookingServices}`}>
+                                  <p className={`${styles.bookingServicesName}`}>{service?.one_partner_service?.name_service || 'Unknown Service'}</p>
+                                  <span className={styles.divider}></span>
+                                  <p className={`${styles.bookingServicesDuration}`}>{service?.range_time || '-'}</p>
+                                </div>
+                              ))}
+                            </div>
+                            {item?.datetime && (
+                              <div className={`${styles.bookingClient}`}>
+                                <div className={`${styles.bookingClientName}`}>Scheduled for {moment(item.datetime).format('MMM D, YYYY')}</div>
+                              </div>
+                            )}
+                          </div>
+                          <div className={`${styles.bookingClientStatus}`}>
+                            <p className={`${styles.bookingClientStatusLabel} ${styles[BOOKING_STATUS_STYLE[item?.status || 0]]}`}>{BOOKING_STATUS[item?.status || 0]}</p>
+                          </div>
                         </div>
-                        <div className={`${styles.bookingServices}`}>
-                          <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                          <span className={styles.divider}></span>
-                          <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                        </div>
-                      </div>
-                      <div className={`${styles.bookingClientStatus}`}>
-                        <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                      </div>
-                    </div>
-                    <div className={`${styles.bookingBodyListViewItem} ${styles.orange}`}>
-                      <div className={`${styles.bookingClientWrapper}`}>
-                        <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
-                          <p className={`${styles.bookingClientName}`}>Angelia</p>
-                        </div>
-                        <div className={`${styles.bookingServices}`}>
-                          <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                          <span className={styles.divider}></span>
-                          <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                        </div>
-                      </div>
-                      <div className={`${styles.bookingClientStatus}`}>
-                        <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                      </div>
-                    </div>
-                    <div className={`${styles.bookingBodyListViewItem} ${styles.green}`}>
-                      <div className={`${styles.bookingClientWrapper}`}>
-                        <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
-                          <p className={`${styles.bookingClientName}`}>Angelia</p>
-                        </div>
-                        <div className={`${styles.bookingServices}`}>
-                          <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                          <span className={styles.divider}></span>
-                          <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                        </div>
-                      </div>
-                      <div className={`${styles.bookingClientStatus}`}>
-                        <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                      </div>
-                    </div>
-                    <div className={`${styles.bookingBodyListViewItem} ${styles.babyblue}`}>
-                      <div className={`${styles.bookingClientWrapper}`}>
-                        <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
-                          <p className={`${styles.bookingClientName}`}>Anneth Rebecca</p>
-                        </div>
-                        <div className={`${styles.bookingServices}`}>
-                          <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                          <span className={styles.divider}></span>
-                          <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                        </div>
-                      </div>
-                      <div className={`${styles.bookingClientStatus}`}>
-                        <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                      </div>
-                    </div>
-                    <div className={`${styles.bookingBodyListViewItem} ${styles.red}`}>
-                      <div className={`${styles.bookingClientWrapper}`}>
-                        <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
-                          <p className={`${styles.bookingClientName}`}>Angelia</p>
-                        </div>
-                        <div className={`${styles.bookingServices}`}>
-                          <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                          <span className={styles.divider}></span>
-                          <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                        </div>
-                      </div>
-                      <div className={`${styles.bookingClientStatus}`}>
-                        <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                      </div>
-                    </div>
-                    <div className={`${styles.bookingBodyListViewItem} ${styles.blue}`}>
-                      <div className={`${styles.bookingClientWrapper}`}>
-                        <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
-                          <p className={`${styles.bookingClientName}`}>Angelia</p>
-                        </div>
-                        <div className={`${styles.bookingServices}`}>
-                          <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                          <span className={styles.divider}></span>
-                          <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                        </div>
-                      </div>
-                      <div className={`${styles.bookingClientStatus}`}>
-                        <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                      </div>
-                    </div>
-                    <div className={`${styles.bookingBodyListViewItem} ${styles.babyblue}`}>
-                      <div className={`${styles.bookingClientWrapper}`}>
-                        <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP1} placeholder='empty' alt='' />
-                          <p className={`${styles.bookingClientName}`}>Anneth Rebecca</p>
-                        </div>
-                        <div className={`${styles.bookingServices}`}>
-                          <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                          <span className={styles.divider}></span>
-                          <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                        </div>
-                      </div>
-                      <div className={`${styles.bookingClientStatus}`}>
-                        <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                      </div>
-                    </div>
-                    <div className={`${styles.bookingBodyListViewItem} ${styles.green}`}>
-                      <div className={`${styles.bookingClientWrapper}`}>
-                        <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP2} placeholder='empty' alt='' />
-                          <p className={`${styles.bookingClientName}`}>Angelia</p>
-                        </div>
-                        <div className={`${styles.bookingServices}`}>
-                          <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                          <span className={styles.divider}></span>
-                          <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                        </div>
-                      </div>
-                      <div className={`${styles.bookingClientStatus}`}>
-                        <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                      </div>
-                    </div>
-                    <div className={`${styles.bookingBodyListViewItem} ${styles.orange}`}>
-                      <div className={`${styles.bookingClientWrapper}`}>
-                        <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={ProfileBookingSP7} placeholder='empty' alt='' />
-                          <p className={`${styles.bookingClientName}`}>Angelia</p>
-                        </div>
-                        <div className={`${styles.bookingServices}`}>
-                          <p className={`${styles.bookingServicesName}`}>Hair Cut</p>
-                          <span className={styles.divider}></span>
-                          <p className={`${styles.bookingServicesDuration}`}>10.00-11.30</p>
-                        </div>
-                      </div>
-                      <div className={`${styles.bookingClientStatus}`}>
-                        <p className={`${styles.bookingClientStatusLabel} ${styles.confrimed}`}>Confrimed</p>
-                      </div>
-                    </div>
+                      )
+                    })}
                   </div>
                 </>
               ) : (
+                <>
+                  {/* Is filtered data empty */}
+                  <div className={`${styles.bookingBodyListViewEmpty}`}>
+                    <IllustrationDateEmpty className={`svgr-icon ${styles.bookingBodyListViewEmptyIllustration} ${styles.IllustrationDateEmpty}`} />
+                    <div className={`${styles.bookingBodyListViewEmptyContent}`}>
+                      <h4 className={`${styles.bookingBodyListViewEmptyContentTitle}`}>Oops! No Results Found</h4>
+                      <p className={`${styles.bookingBodyListViewEmptyContentSubtitle}`}>No matching bookings found. Please refine your filters or try a different search.</p>
+                    </div>
+                  </div>
+                </>
+              )) : (
                 <>
                   {/* Is empty for list view */}
                   <div className={`${styles.bookingBodyListViewEmpty}`}>
@@ -752,7 +701,7 @@ const Page = ({ session }: Props) => {
       </div>
       {/* End of : Booking Section Service Provider */}
 
-      {/* Start Of : Modal Rescheduled  */}
+      {/* Start Of : Modal Datepicker  */}
       <Modal show={ModalDatePicker} onHide={handleModalDatePickerClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.modalDatePicker}`}
         contentClassName={`${styles.modalDatePickerContainer}`}>
@@ -783,7 +732,7 @@ const Page = ({ session }: Props) => {
           </div>
         </div>
       </Modal>
-      {/* End Of : Modal Rescheduled  */}
+      {/* End Of : Modal Datepicker  */}
 
       {/* Start Of : Modal Filter  */}
       {(!!data.length && filtersData?.partner_service && filtersData?.staff) && (
@@ -914,7 +863,6 @@ const Page = ({ session }: Props) => {
                         }} />
                       <label htmlFor={`filter-service-${index}`} className={styles.filterServicesLabel}>
                         <span className={styles.filterEmployeeLabelBox}>
-                          <IconHaircut className={`svgr-icon ${styles.filterEmployeeLabelIcon} ${styles.IconHaircut}`} />
                           {name_service}
                         </span>
                         <span className={styles.checkBox}>
@@ -1015,7 +963,7 @@ const Page = ({ session }: Props) => {
                 <div className={styles.bookingDetailProfile}>
                   <div className={styles.bookingDetailProfileHeader}>
                     <p className={styles.bookingDetailProfileDate}>{moment(modalBookingDetailData?.datetime).format('dddd, d MMMM YYYY')}</p>
-                    <p className={`${styles.bookingDetailProfileLabel} ${styles.confrimed}`}>{modalBookingDetailData?.status || 'Unknown'}</p>
+                    <p className={`${styles.bookingDetailProfileLabel} ${styles[BOOKING_STATUS_STYLE[modalBookingDetailData?.status || 0]]}`}>{BOOKING_STATUS[modalBookingDetailData?.status || 0]}</p>
                   </div>
                   <div className={styles.bookingDetailProfileBody}>
                     <div className={styles.bookingDetailProfileBodyLeft}>
@@ -1054,7 +1002,7 @@ const Page = ({ session }: Props) => {
                       </div>
                     </div>
                   ))}
-                  {modalBookingDetailData?.many_booking_service?.length > 1 && (
+                  {!!(modalBookingDetailData?.many_booking_service?.length > 1) && (
                     <div className={`${styles.bookingServicesItem}`}>
                       <div className={styles.bookingServicesLeft}>
                         <p className={styles.bookingServicesName}>Total</p>
@@ -1067,23 +1015,25 @@ const Page = ({ session }: Props) => {
                     </div>
                   )}
                 </div>
-                <div className={styles.bookingNotes}>
-                  <p className={styles.bookingNotesDetail}>A beauty salon is a business that deals with cosmetic, facial, and hair care for both men and women.</p>
-                </div>
+                {!!modalBookingDetailData?.comment && (
+                  <div className={styles.bookingNotes}>
+                    <p className={styles.bookingNotesDetail}>{modalBookingDetailData.comment}</p>
+                  </div>
+                )}
                 <div className={styles.divider}></div>
                 <div className={styles.bookingDetailFooter}>
-                  <Link href="#" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailCancel}`}>
+                  <Button type="button" variant="" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailCancel}`}>
                     <span>
                       <IconXMark className={`svgr-icon ${styles.bookingDetailFooterLinkIcon} ${styles.IconXMark}`} />
                     </span>
                     <p className={styles.bookingDetailFooterLinkText}>Cancel</p>
-                  </Link>
-                  <Link href="#" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailReschedule}`}>
+                  </Button>
+                  <Button type="button" variant="" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailReschedule}`}>
                     <span>
                       <IconDateBlank className={`svgr-icon ${styles.bookingDetailFooterLinkIcon} ${styles.IconDateBlank}`} />
                     </span>
                     <p className={styles.bookingDetailFooterLinkText}>Reschedule</p>
-                  </Link>
+                  </Button>
                 </div>
               </div>
             </div>

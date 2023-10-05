@@ -595,9 +595,26 @@
               font-weight: $font-weight-semibold;
               line-height: $line-height-129;
               color: $white;
+              background-color: $babyblue;
 
-              &.confrimed {
+              &.unknown {
+                background-color: $dark;
+              }
+
+              &.pending {
+                background-color: $orange;
+              }
+
+              &.accepted {
                 background-color: $babyblue;
+              }
+
+              &.completed {
+                background-color: $aquamarine;
+              }
+
+              &.cancelled {
+                background-color: $red;
               }
             }
           }
@@ -1077,9 +1094,26 @@
               font-weight: $font-weight-semibold;
               line-height: $line-height-129;
               color: $white;
+              background-color: $babyblue;
 
-              &.confrimed {
+              &.unknown {
+                background-color: $dark;
+              }
+
+              &.pending {
+                background-color: $orange;
+              }
+
+              &.accepted {
                 background-color: $babyblue;
+              }
+
+              &.completed {
+                background-color: $aquamarine;
+              }
+
+              &.cancelled {
+                background-color: $red;
               }
             }
           }
