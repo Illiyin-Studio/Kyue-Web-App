@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -19,6 +19,9 @@ import IconUsers from '@/assets/images/icons/IconUsers.svg'
 import IconUsersThree from '@/assets/images/icons/IconUsersThree.svg'
 import IconGear from '@/assets/images/icons/IconGear.svg'
 import { useSelectedLayoutSegment } from 'next/navigation'
+import { callAPI } from '@/lib/axiosHelper'
+import { useSession } from 'next-auth/react'
+import moment from 'moment'
 
 
 interface IProps {
@@ -26,6 +29,8 @@ interface IProps {
 }
 
 const Layout = ({ children }: IProps) => {
+  const { data: session, status } = useSession()
+
   const menu: {
     [key: string]: {
       link: string
@@ -72,7 +77,7 @@ const Layout = ({ children }: IProps) => {
       subtitlePage: string
     }
   } = {
-    booking: {
+    '(booking-activity)': {
       link: '/provider',
       titlePage: "Booking Activity",
       subtitlePage: "You have 5 bookings today",
@@ -119,6 +124,29 @@ const Layout = ({ children }: IProps) => {
 
   const noLayout = ['(auth)'].includes(segment)
 
+  const [subtitlePage, setSubtitlePage] = useState<string>('')
+
+  useEffect(() => {
+    (async () => {
+      if (segmentHeader === Object.keys(header)[0] && status === 'authenticated') {
+        // Prepare our payload
+        const payload = {
+          id_partner: session.user.id,
+          start_date: moment(new Date()).format('YYYY-MM-DD'),
+          end_date: moment(new Date()).format('YYYY-MM-DD')
+        }
+
+        // Let's hit the API
+        const { data: result, ok } = await callAPI('/partner-homepage/booking', 'POST', payload, true)
+
+        if (ok && result) {
+          setSubtitlePage(`You have ${!!result?.length ? result.length : 'no'} booking${result?.length > 0 ? 's' : ''} today`)
+        }
+      }
+    })()
+  }, [segmentHeader, session, status])
+
+
   return noLayout ? children : (
     <section className={styles.serviceProviderLayout}>
       {/* Start of : Sidebar */}
@@ -154,7 +182,7 @@ const Layout = ({ children }: IProps) => {
           <div className={styles.headerRow}>
             <div className={styles.headerLeft}>
               {Object.keys(header).map(key => {
-                const { link, titlePage, subtitlePage } = header[key];
+                const { link, titlePage } = header[key];
                 const isActive = segmentHeader === key;
 
                 if (isActive) {
