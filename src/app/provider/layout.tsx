@@ -38,7 +38,7 @@ const Layout = ({ children }: IProps) => {
       icon: React.ReactNode
     }
   } = {
-    booking: {
+    '(booking-activity)': {
       link: '/provider',
       label: 'Booking Activity',
       icon: <IconDateBlank className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconDateBlank}`} />,
@@ -125,6 +125,9 @@ const Layout = ({ children }: IProps) => {
   const noLayout = ['(auth)'].includes(segment)
 
   const [subtitlePage, setSubtitlePage] = useState<string>('')
+
+  console.log({ segment, segmentHeader });
+
 
   useEffect(() => {
     (async () => {
