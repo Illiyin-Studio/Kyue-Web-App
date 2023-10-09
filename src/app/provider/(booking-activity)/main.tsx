@@ -410,7 +410,7 @@ const Page = ({ session }: Props) => {
                                 <p className={`${styles.bookingBodyDateTableContentItemHour}`}>{hour}</p>
                               </div>
                               {mappedSelectedDate.map((date, dateIndex) => (
-                                <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem24}`} />
+                                <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem}`} />
                               ))}
                               {isCurrentHour && (
                                 <div className={`${styles.bookingNowTime}`} style={{ marginTop: `${(currentMinute / 60) * 102}px` }}>
@@ -444,7 +444,7 @@ const Page = ({ session }: Props) => {
                                 <p className={`${styles.bookingBodyDateTableContentItemHour}`}>{hour}</p>
                               </div>
                               {mappedSelectedDate.map((date, dateIndex) => (
-                                <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem24}`} />
+                                <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem}`} />
                               ))}
                               {isCurrentHour && (
                                 <div className={`${styles.bookingNowTime}`} style={{ marginTop: `${(currentMinute / 60) * 102}px` }}>
@@ -495,7 +495,7 @@ const Page = ({ session }: Props) => {
                                         <div key={`activity-${index}-${dateIndex}-${activityIndex}`} onClick={(e) => {
                                           e.preventDefault()
                                           handleModalBookingDetailShow(item)
-                                        }} className={`${styles.bookingBodyDateTableContentItemDetails} ${colorStyles[((activityIndex + startColorStylesIndex) % colorStyles.length)]}`} style={{ height: `${(calculateDuration(moment(item?.datetime).format('HH.mm'), moment(item?.end_datetime).format('HH.mm')) / 60) * 102}px`, marginTop: `${(moment(item?.end_datetime).minute() / 60) * 102}px`, overflowY: 'auto' }}>
+                                        }} className={`${styles.bookingBodyDateTableContentItemDetails} ${colorStyles[((activityIndex + startColorStylesIndex) % colorStyles.length)]}`} style={{ height: `${(calculateDuration(moment(item?.datetime).format('HH.mm'), moment(item?.end_datetime).format('HH.mm')) / 60) * 102}px`, marginTop: `${((moment(item?.end_datetime).minute() || 1) / 60) * 102}px`, overflowY: 'auto' }}>
                                           <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' style={{ width: '100%', height: '100%' }} />
                                           <div className={`${styles.bookingClient}`}>
                                             <Image className={`${styles.bookingClientProfile}`} src={item?.customer?.profile_icon || defaultProfileImage} placeholder='empty' alt={item?.customer?.fullname} />
@@ -543,7 +543,7 @@ const Page = ({ session }: Props) => {
                                   <p className={`${styles.bookingBodyDateTableContentItemHour}`}>{hour}</p>
                                 </div>
                                 {mappedSelectedDate.map((date, dateIndex) => (
-                                  <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem24}`} />
+                                  <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem}`} />
                                 ))}
                                 {isCurrentHour && (
                                   <div className={`${styles.bookingNowTime}`} style={{ marginTop: `${(currentMinute / 60) * 102}px` }}>
@@ -577,7 +577,7 @@ const Page = ({ session }: Props) => {
                                   <p className={`${styles.bookingBodyDateTableContentItemHour}`}>{hour}</p>
                                 </div>
                                 {mappedSelectedDate.map((date, dateIndex) => (
-                                  <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem} ${styles.bookingBodyDateTableContentItem24}`} />
+                                  <div key={`activity-${index}-${dateIndex}`} className={`${styles.bookingBodyDateTableContentItem}`} />
                                 ))}
                                 {isCurrentHour && (
                                   <div className={`${styles.bookingNowTime}`} style={{ marginTop: `${(currentMinute / 60) * 102}px` }}>
