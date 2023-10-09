@@ -220,6 +220,36 @@ const Page = ({ session }: Props) => {
   }, [mappedSelectedDate, showDateTable, filterEmployee, filterServices]);
 
 
+  // Handle cancel booking
+  const [loadingCancel, setLoadingCancel] = useState<boolean>(false)
+  const handleCancel = async (id_booking: number) => {
+    // Reset the error message
+    setError('')
+
+    // Prepare our payload
+    const payload = {
+      id_booking
+    }
+
+    // Enable our loading indicator
+    setLoadingCancel(true)
+
+    // Let's hit the API
+    const { ok, error } = await callAPI('/partner-homepage/cancel', 'POST', payload, true)
+
+    // You just need the 'ok' indicator to detect is it success or not
+    if (ok) {
+      setModalBookingDetailData((prevState: any) => ({ ...prevState, status: 4 }))
+    } else {
+      // Set our error state
+      setError(error || 'Unknown error')
+    }
+
+    // Disable our loading indicator
+    setLoadingCancel(false)
+  }
+
+
   // Fetch data for employee and service filter
   const { loading: filtersLoading, data: filtersData, error: filtersError }: { loading: boolean, data: FiltersData, ok: boolean, error: string } = useFetch('/partner-homepage/filters', 'POST', { id_partner: session.user.id }, true)
 
@@ -994,7 +1024,10 @@ const Page = ({ session }: Props) => {
                 )}
                 <div className={styles.divider}></div>
                 <div className={styles.bookingDetailFooter}>
-                  <Button type="button" variant="" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailCancel}`}>
+                  <Button
+                    disabled={modalBookingDetailData?.status === 4 || loadingCancel}
+                    onClick={() => modalBookingDetailData?.id_booking && handleCancel(modalBookingDetailData.id_booking)}
+                    type="button" variant="" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailCancel}`}>
                     <span>
                       <IconXMark className={`svgr-icon ${styles.bookingDetailFooterLinkIcon} ${styles.IconXMark}`} />
                     </span>

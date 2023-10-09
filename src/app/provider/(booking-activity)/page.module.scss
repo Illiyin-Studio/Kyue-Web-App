@@ -1282,6 +1282,15 @@
             font-weight: $font-weight-normal;
             line-height: $line-height-157;
             color: $dark;
+            box-shadow: none;
+            border: none;
+            outline: none;
+
+            &:disabled {
+              span {
+                opacity: 0.5;
+              }
+            }
 
             span {
               @include flex(row, center, center);
