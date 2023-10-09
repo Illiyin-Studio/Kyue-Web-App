@@ -1,0 +1,165 @@
+//booking section
+.main {
+  &.mainServiceProvider {
+    @include flex(column, stretch, flex-start);
+    height: 100%;
+    width: 100%;
+    flex-grow: 1;
+    padding: toRem(32) toRem(32) toRem(0);
+
+    .mainWrapper {
+      @include flex(column, stretch, flex-start);
+      height: 100%;
+      flex-grow: 1;
+      background-color: $white;
+      border-top-left-radius: toRem(12);
+      border-top-right-radius: toRem(12);
+      overflow-y: auto;
+      overflow-x: hidden;
+
+      &.notifications {
+        flex-grow: 0;
+        @include flex(column, stretch, stretch);
+        gap: toRem(24);
+        padding: toRem(24);
+        border-radius: toRem(12);
+        height: max-content;
+
+        .notificationsItem {
+          padding-bottom: toRem(24);
+          border-bottom: 1px solid $dark-20;
+
+          &.notificationsItemBooking {
+            @include flex(row, flex-start, flex-start);
+            gap: toRem(24);
+
+            .notificationsItemBookingProfile {
+              @include flex(row, flex-start, flex-start);
+              gap: toRem(16);
+              flex-grow: 1;
+              width: 100%;
+
+              .notificationsItemBookingProfileSrc {
+                border-radius: toRem(8);
+              }
+
+              .notificationsItemBookingProfileContent {
+                @include flex(column, flex-start, flex-start);
+                gap: toRem(8);
+                flex-grow: 1;
+                width: 100%;
+
+                p {
+                  font-size: $font-size-lg;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-122;
+                  color: $dark;
+                }
+
+                span {
+                  // font-size: $font-size-sm;
+                  // font-weight: $font-weight-normal;
+                  // line-height: $line-height-157;
+                  // color: $dark-50;
+                  text-transform: capitalize;
+                }
+              }
+
+              .notificationsItemNew {
+                width: toRem(12);
+                height: toRem(12);
+                background-color: $red;
+                border-radius: 100%;
+              }
+            }
+
+            .notificationsItemBookingAction {
+              @include flex(row, center);
+              gap: toRem(8);
+
+              .notificationsItemBookingActionButton {
+                width: max-content;
+                padding: toRem(8) toRem(16);
+              }
+            }
+          }
+
+          &.notificationsItemNotif {
+            @include flex(column, flex-start, flex-start);
+            gap: toRem(8);
+
+            .notificationsItemNotifTitle {
+              font-size: $font-size-lg;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-122;
+              color: $dark-50;
+            }
+
+            .notificationsItemNotifSubitle {
+              font-size: $font-size-base;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-150;
+              color: $dark-50;
+            }
+
+            .notificationsItemNotifDate {
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+          }
+        }
+
+        .divider {
+          width: 100%;
+          height: 1px;
+          background-color: $dark-20;
+        }
+      }
+    }
+  }
+
+  .empty {
+    position: relative;
+    @include flex(column, center center);
+    gap: toRem(16);
+    padding: toRem(24);
+    background-color: $white;
+    text-align: center;
+
+    .emptyIllustration {
+      width: toRem(80);
+      height: toRem(80);
+      margin: 0 auto;
+    }
+
+    .emptyContent {
+      margin: 0 auto;
+      width: 100%;
+      @include flex(column, center center);
+      text-align: center;
+      gap: toRem(8);
+
+      .emptyContentTitle {
+        max-width: toRem(244);
+        margin: 0 auto;
+      }
+
+      .emptyContentSubtitle {
+        max-width: toRem(276);
+        margin: 0 auto;
+        font-size: $font-size-base;
+        font-weight: $font-weight-normal;
+        line-height: $line-height-150;
+        color: $dark-40;
+      }
+    }
+
+    .emptyButton {
+      margin: 0 auto;
+      padding: toRem(14) toRem(32);
+      width: max-content;
+    }
+  }
+}

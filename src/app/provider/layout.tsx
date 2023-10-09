@@ -73,49 +73,40 @@ const Layout = ({ children }: IProps) => {
   const header: {
     [key: string]: {
       link: string
-      titlePage: string
-      subtitlePage: string
+      pageTitle: string
     }
   } = {
     '(booking-activity)': {
       link: '/provider',
-      titlePage: "Booking Activity",
-      subtitlePage: "You have 5 bookings today",
+      pageTitle: "Booking Activity"
     },
     dashboard: {
       link: '/provider/dashboard',
-      titlePage: "Dashboard Analytics",
-      subtitlePage: "",
+      pageTitle: "Dashboard Analytics"
     },
     wallet: {
       link: '/provider/wallet',
-      titlePage: "Wallet",
-      subtitlePage: "",
+      pageTitle: "Wallet"
     },
     services: {
       link: '/provider/services',
-      titlePage: "Service",
-      subtitlePage: "",
+      pageTitle: "Service"
     },
     client: {
       link: '/provider/client',
-      titlePage: "Client",
-      subtitlePage: "",
+      pageTitle: "Client"
     },
     staff: {
       link: '/provider/staff',
-      titlePage: "Staff",
-      subtitlePage: "",
+      pageTitle: "Staff"
     },
     notifications: {
       link: '/provider/notifications',
-      titlePage: "Notifications",
-      subtitlePage: "",
+      pageTitle: "Notifications"
     },
     messages: {
       link: '/provider/messages',
-      titlePage: "Messages",
-      subtitlePage: "",
+      pageTitle: "Messages"
     },
   }
 
@@ -124,11 +115,9 @@ const Layout = ({ children }: IProps) => {
 
   const noLayout = ['(auth)'].includes(segment)
 
-  const [subtitlePage, setSubtitlePage] = useState<string>('')
 
-  console.log({ segment, segmentHeader });
-
-
+  // Page subtitle for booking-activity page
+  const [pageSubtitle, setPageSubtitle] = useState<string>('')
   useEffect(() => {
     (async () => {
       if (segmentHeader === Object.keys(header)[0] && status === 'authenticated') {
@@ -143,7 +132,36 @@ const Layout = ({ children }: IProps) => {
         const { data: result, ok } = await callAPI('/partner-homepage/booking', 'POST', payload, true)
 
         if (ok && result) {
-          setSubtitlePage(`You have ${!!result?.length ? result.length : 'no'} booking${result?.length > 0 ? 's' : ''} today`)
+          setPageSubtitle(`You have ${!!result?.length ? result.length : 'no'} booking${result?.length > 0 ? 's' : ''} today`)
+        }
+      }
+    })()
+  }, [segmentHeader, session, status])
+
+
+  // Indicator for notifications page
+  const [newNotifications, setNewNotifications] = useState<boolean>(false)
+  useEffect(() => {
+    (async () => {
+      if (status === 'authenticated') {
+        if (segmentHeader === 'notifications') {
+          // TODO: Hit the API to read all notifications and set newNotifications indicator to false
+
+          setNewNotifications(false)
+        } else {
+          // Prepare our payload
+          const payload = {
+            id_partner: session.user.id,
+          }
+
+          // Let's hit the API
+          const { data: result, ok } = await callAPI('/partner-homepage/notification', 'POST', payload, true)
+
+          if (ok && result?.length) {
+            if (!!result.filter((item: any) => item?.notification !== 2)?.length) return setNewNotifications(true)
+          }
+
+          setNewNotifications(false)
         }
       }
     })()
@@ -185,14 +203,14 @@ const Layout = ({ children }: IProps) => {
           <div className={styles.headerRow}>
             <div className={styles.headerLeft}>
               {Object.keys(header).map(key => {
-                const { link, titlePage } = header[key];
+                const { link, pageTitle } = header[key];
                 const isActive = segmentHeader === key;
 
                 if (isActive) {
                   return (
                     <React.Fragment key={key}>
-                      <h3 className={styles.headerTitle}>{titlePage}</h3>
-                      <p className={styles.headerSubtitle}>{subtitlePage}</p>
+                      <h3 className={styles.headerTitle}>{pageTitle}</h3>
+                      <p className={styles.headerSubtitle}>{pageSubtitle}</p>
                     </React.Fragment>
                   );
                 }
@@ -208,7 +226,9 @@ const Layout = ({ children }: IProps) => {
                 </Link>
                 <Link href="/provider/notifications" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
                   <IconBell className={`svgr-icon ${styles.headerRightItemSrc} ${styles.IconBell}`} />
-                  <span className={`${styles.notif} ${styles.bell}`}></span>
+                  {newNotifications && (
+                    <span className={`${styles.notif} ${styles.bell}`}></span>
+                  )}
                 </Link>
               </div>
               <div className={styles.headerRightDivider}></div>
