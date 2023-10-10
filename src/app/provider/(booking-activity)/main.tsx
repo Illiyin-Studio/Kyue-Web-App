@@ -76,10 +76,6 @@ const Page = ({ session }: Props) => {
   const [error, setError] = useState<string>('')
   const [data, setData] = useState<any[]>([])
 
-  //handle 'empty' query string
-  const searchParams = useSearchParams()
-  const [isEmpty, setIsEmpty] = useState(!!(searchParams && (searchParams.get('empty') || '') == 'true'));
-
   //for datepicker
   const initialSelectedDate: Range = {
     startDate: moment().subtract(3, 'days').toDate(),
@@ -360,14 +356,14 @@ const Page = ({ session }: Props) => {
             </div>
             <div className={`${styles.bookingHeaderDateFilter}`}>
               <div className={`${styles.bookingHeaderFilter}`}>
-                <Link href="#" className={`${styles.bookingHeaderFilterItem} ${styles.viewList}`} onClick={toggleView}>
+                <Button type="button" variant="" className={`${styles.bookingHeaderFilterItem} ${styles.viewList}`} onClick={toggleView}>
                   {showDateTable ? (
                     <IconRows className={`svgr-icon ${styles.bookingHeaderFilterItemIcon} ${styles.IconRows}`} />
                   ) : (
                     <IconDateBlank className={`svgr-icon ${styles.bookingHeaderFilterItemIcon} ${styles.IconRows}`} />
                   )}
                   <span className={styles.bookingHeaderFilterItemLabel}>{showDateTable ? 'View as list' : 'View as data table'}</span>
-                </Link>
+                </Button>
                 <Button disabled={!(data.length && filtersData?.partner_service && filtersData?.staff)} type="button" variant="" className={`${styles.bookingHeaderFilterItem}`} onClick={(e) => { e.preventDefault(); handleModalFilterShow(); }}>
                   <IconFilter className={`svgr-icon ${styles.bookingHeaderFilterItemIcon} ${styles.IconFilter}`} />
                   <span className={styles.bookingHeaderFilterItemLabel}>Filter</span>
@@ -486,7 +482,7 @@ const Page = ({ session }: Props) => {
                                   <p className={`${styles.bookingBodyDateTableContentItemHour}`}>{hour}</p>
                                 </div>
                                 {mappedSelectedDate.map((date, dateIndex) => {
-                                  const dataInThisDate = filteredData.filter((item) => moment(item?.datetime).isSame(date, 'day') && moment(data[0]?.datetime).hour() == index)
+                                  const dataInThisDate = filteredData.filter((item) => moment(item?.datetime).isSame(date, 'day') && moment(item?.datetime).hour() == index)
                                   const startColorStylesIndex = dateIndex % colorStyles.length
 
                                   return (
