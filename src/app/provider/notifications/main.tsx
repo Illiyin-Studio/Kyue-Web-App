@@ -1,6 +1,6 @@
 'use client'
 
-import React from "react"
+import React, { useEffect } from "react"
 import { Button } from 'react-bootstrap'
 import Image from 'next/image'
 
@@ -12,12 +12,26 @@ import { Session } from "next-auth"
 import useFetch from "@/hooks/useFetch"
 import { NotificationItem } from "./types"
 import moment from "moment"
+import { callAPI } from "@/lib/axiosHelper"
 
 interface Props {
   session: Session
 }
 
 const Page = ({ session }: Props) => {
+  useEffect(() => {
+    (async () => {
+      // Prepare our payload
+      const payload = {
+        id_partner: session.user.id,
+      }
+
+      // Let's hit the API
+      await callAPI('/partner-homepage/read-all-notification', 'POST', payload, true)
+    })()
+  }, [])
+
+
   // Fetch states
   const { loading, data, error }: { loading: boolean, data: NotificationItem[], ok: boolean, error: string } = useFetch('/partner-homepage/notification', 'POST', { id_partner: session.user.id }, true)
 
