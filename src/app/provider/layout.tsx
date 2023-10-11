@@ -134,6 +134,8 @@ const Layout = ({ children }: IProps) => {
         if (ok && result) {
           setPageSubtitle(`You have ${!!result?.length ? result.length : 'no'} booking${result?.length > 0 ? 's' : ''} today`)
         }
+      } else {
+        setPageSubtitle('')
       }
     })()
   }, [segmentHeader, session, status])
