@@ -499,7 +499,7 @@ const Page = ({ session }: Props) => {
                                           <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' style={{ width: '100%', height: '100%' }} />
                                           <div className={`${styles.bookingClient}`}>
                                             <Image className={`${styles.bookingClientProfile}`} src={item?.customer?.profile_icon || defaultProfileImage} placeholder='empty' alt={item?.customer?.fullname} />
-                                            <p className={`${styles.bookingClientName}`}>{item?.customer?.fullname || 'Anonymous'}</p>
+                                            <p className={`${styles.bookingClientName}`} style={{ textTransform: 'capitalize' }}>{item?.customer?.fullname || 'Anonymous'}</p>
                                             <Link href="#" className={`${styles.bookingDetail}`}>
                                               <DotsThreeOutline className={`svgr-icon ${styles.bookingDetailIcon} ${styles.DotsThreeOutline}`} />
                                             </Link>
@@ -648,7 +648,7 @@ const Page = ({ session }: Props) => {
                           <div className={`${styles.bookingClientWrapper}`}>
                             <div className={`${styles.bookingClient}`}>
                               <Image className={`${styles.bookingClientProfile}`} src={item?.customer?.profile_icon || defaultProfileImage} placeholder='empty' alt={item?.customer?.fullname} />
-                              <p className={`${styles.bookingClientName}`}>{item?.customer?.fullname || 'Anonymous'}</p>
+                              <p className={`${styles.bookingClientName}`} style={{ textTransform: 'capitalize' }}>{item?.customer?.fullname || 'Anonymous'}</p>
                             </div>
                             <div>
                               {!!item?.many_booking_service?.length && item.many_booking_service.map((service: any, serviceIndex: number) => (
@@ -972,7 +972,7 @@ const Page = ({ session }: Props) => {
                       <Image className={`${styles.bookingDetailProfileBodyLeftProfile}`} src={modalBookingDetailData?.customer?.profile_icon || defaultProfileImage} placeholder='empty' alt={modalBookingDetailData?.customer?.fullname || ''} />
                     </div>
                     <div className={styles.bookingDetailProfileBodyRight}>
-                      <p className={styles.bookingDetailProfileBodyRightName}>{modalBookingDetailData?.customer?.fullname}</p>
+                      <p className={styles.bookingDetailProfileBodyRightName} style={{ textTransform: 'capitalize' }}>{modalBookingDetailData?.customer?.fullname}</p>
                       <p className={styles.bookingDetailProfileBodyRightContact}>{modalBookingDetailData?.customer?.phone}</p>
                     </div>
                   </div>
