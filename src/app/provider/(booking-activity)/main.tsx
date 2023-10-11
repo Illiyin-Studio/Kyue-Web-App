@@ -30,6 +30,7 @@ import moment from "moment"
 import { Session } from "next-auth"
 import { callAPI } from "@/lib/axiosHelper"
 import useFetch from "@/hooks/useFetch"
+import { BookingItem } from "./types"
 
 interface Props {
   session: Session
@@ -74,7 +75,7 @@ const Page = ({ session }: Props) => {
   //fetch state
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
-  const [data, setData] = useState<any[]>([])
+  const [data, setData] = useState<BookingItem[]>([])
 
   //for datepicker
   const initialSelectedDate: Range = {
@@ -273,10 +274,13 @@ const Page = ({ session }: Props) => {
 
       // You just need the 'ok' indicator to detect is it success or not
       if (ok && result?.length >= 0) {
-        setData(result)
+        setData(result as BookingItem[])
       } else {
         // Set our error state
         setError(error || 'Unknown error')
+
+        // Reset data
+        setData([])
       }
     })()
   }, [selectedDate])
@@ -364,7 +368,7 @@ const Page = ({ session }: Props) => {
                   )}
                   <span className={styles.bookingHeaderFilterItemLabel}>{showDateTable ? 'View as list' : 'View as data table'}</span>
                 </Button>
-                <Button disabled={!(data.length && filtersData?.partner_service && filtersData?.staff)} type="button" variant="" className={`${styles.bookingHeaderFilterItem}`} onClick={(e) => { e.preventDefault(); handleModalFilterShow(); }}>
+                <Button disabled={loading || !data.length || !(filtersData?.partner_service && filtersData?.staff)} type="button" variant="" className={`${styles.bookingHeaderFilterItem}`} onClick={(e) => { e.preventDefault(); handleModalFilterShow(); }}>
                   <IconFilter className={`svgr-icon ${styles.bookingHeaderFilterItemIcon} ${styles.IconFilter}`} />
                   <span className={styles.bookingHeaderFilterItemLabel}>Filter</span>
                 </Button>
@@ -812,7 +816,7 @@ const Page = ({ session }: Props) => {
                     </div>
                   </div>
                 </div>
-                <Button href="#" variant="dark" onClick={() => {
+                <Button type="button" variant="dark" onClick={() => {
                   setModalFilter(false)
 
                   setFilterServices(temporaryFilterServices)
