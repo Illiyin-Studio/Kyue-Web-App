@@ -145,8 +145,6 @@ const Layout = ({ children }: IProps) => {
     (async () => {
       if (status === 'authenticated') {
         if (segmentHeader === 'notifications') {
-          // TODO: Hit the API to read all notifications and set newNotifications indicator to false
-
           setNewNotifications(false)
         } else {
           // Prepare our payload
