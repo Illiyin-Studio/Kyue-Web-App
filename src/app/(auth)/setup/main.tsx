@@ -70,7 +70,10 @@ const Page = () => {
                       {(categoriesOk && !isCategoriesLoading) && (categories.map((item: any, index: number) => (
                         <label className={styles.formInterestItem} key={index}>
                           <div className={styles.formInterestContent}>
-                            <Image className="" src={item.icon} placeholder='empty' alt='' width={32} height={32} />
+                            {item.icon !== null ? (<Image className="" src={item.icon ?? ''} placeholder='empty' alt='' width={32} height={32} />) : (
+                              <div className={styles.formInterestIcon}>
+                                <span>{item.category.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                              </div>)}
                             <p>{item.category}</p>
                           </div>
                           <FormCheckInput

@@ -14,6 +14,7 @@ declare module "next-auth" {
       newUser?: boolean
       /** Indicator of new provider (step 4) */
       fillHearAbout?: boolean
+      uuid?: string
     } & DefaultUser
   }
 
@@ -23,6 +24,7 @@ declare module "next-auth" {
   interface User {
     token?: any
     id?: string | number
+    uuid?: string
     role?: 'user' | 'admin' | 'provider'
     new_user?: boolean
     fill_hear_about?: boolean

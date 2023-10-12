@@ -1,9 +1,250 @@
-import React from 'react'
+'use client'
+
+import React, { useState, useEffect, useRef } from "react"
+import InnerLayout from '@/app/staging/(customer)/components/layout'
+import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react-bootstrap'
+import Image, { StaticImageData } from 'next/image'
+import Link from 'next/link'
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+
 import styles from './page.module.scss'
+import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
+import IconAccount from '@/assets/images/icons/icon-account.svg'
+import IconDate from '@/assets/images/icons/icon-date--white.svg'
+import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
+import IconSaved from '@/assets/images/icons/icon-saved.svg'
+import IconFaq from '@/assets/images/icons/icon-faq.svg'
+import IconShield from '@/assets/images/icons/icon-shield.svg'
+import CaretRight from '@/assets/images/icons/icon-caret-right.svg'
+import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
+import IconStar from '@/assets/images/icons/icon-star.svg'
+import salonOne from '@/assets/images/illustration/salon-1.png'
+import salonTwo from '@/assets/images/illustration/salon-2.png'
+import salonThree from '@/assets/images/illustration/salon-3.png'
+import salonFour from '@/assets/images/illustration/salon-4.png'
+import salonFive from '@/assets/images/illustration/salon-5.png'
+import salonSix from '@/assets/images/illustration/salon-6.png'
+import IconPencil from '@/assets/images/icons/icon-pencil.svg'
+
 
 const Page = () => {
+
+  //for modal name pop up 
+  const [ModalName, setModalName] = useState(false);
+  const handleModalNameClose = () => setModalName(false);
+  const handleModalNameShow = () => setModalName(true);
+
+  //for modal email pop up 
+  const [ModalEmail, setModalEmail] = useState(false);
+  const handleModalEmailClose = () => setModalEmail(false);
+  const handleModalEmailShow = () => setModalEmail(true);
+
+  //for modal phone pop up 
+  const [ModalPhone, setModalPhone] = useState(false);
+  const handleModalPhoneClose = () => setModalPhone(false);
+  const handleModalPhoneShow = () => setModalPhone(true);
+
+  //for modal birth pop up 
+  const [ModalBirth, setModalBirth] = useState(false);
+  const handleModalBirthClose = () => setModalBirth(false);
+  const handleModalBirthShow = () => setModalBirth(true);
+
+  //for modal password pop up 
+  const [ModalPassword, setModalPassword] = useState(false);
+  const handleModalPasswordClose = () => setModalPassword(false);
+  const handleModalPasswordShow = () => setModalPassword(true);
+
   return (
-    <div>Account / Saved</div>
+    <>
+      <div className={styles.savedServicesContainer}>
+        <div className={styles.savedServicesHeader}>
+          <h2>Saved Services</h2>
+          <p className={styles.savedServicesHeaderDesc}>2 Saved services</p>
+        </div>
+        <div className={styles.popularSlideWrapper}>
+          <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
+            <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
+            <div className={styles.slideItemContent}>
+              <h4>Nihala Beauty Salon</h4>
+              <p>16 Newgate Street, United Kingdom</p>
+            </div>
+            <div className={styles.slideItemRatingLocation}>
+              <div className={styles.slideItemRating}>
+                <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                <p>5.0</p>
+              </div>
+              <span></span>
+              <div className={styles.slideItemLocation}>
+                <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                <p>2.5 miles</p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
+            <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
+            <div className={styles.slideItemContent}>
+              <h4>Nihala Beauty Salon</h4>
+              <p>16 Newgate Street, United Kingdom</p>
+            </div>
+            <div className={styles.slideItemRatingLocation}>
+              <div className={styles.slideItemRating}>
+                <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                <p>5.0</p>
+              </div>
+              <span></span>
+              <div className={styles.slideItemLocation}>
+                <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                <p>2.5 miles</p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/staging/salon/nihala_beauty_salon" className={styles.popularSlideItem}>
+            <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
+            <div className={styles.slideItemContent}>
+              <h4>Nihala Beauty Salon</h4>
+              <p>16 Newgate Street, United Kingdom</p>
+            </div>
+            <div className={styles.slideItemRatingLocation}>
+              <div className={styles.slideItemRating}>
+                <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                <p>5.0</p>
+              </div>
+              <span></span>
+              <div className={styles.slideItemLocation}>
+                <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                <p>2.5 miles</p>
+              </div>
+            </div>
+          </Link>
+        </div>
+      </div>
+
+      {/* Start Of : Modal Name  */}
+      <Modal show={ModalName} onHide={handleModalNameClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+        contentClassName={`${styles.modalCancelContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Change Full Name</h4>
+            <button className={styles.modalClose} onClick={() => { handleModalNameClose() }}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentCancel}`}>
+              <div className={styles.formGroup}>
+                <label htmlFor="formUserEmail">Full Name</label>
+                <input type="email" name="userEmail" id="formUserEmail" placeholder='Your full name' />
+              </div>
+            </div>
+            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalNameClose() }}>Save Changes</Button>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Name  */}
+
+      {/* Start Of : Modal Email  */}
+      <Modal show={ModalEmail} onHide={handleModalEmailClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+        contentClassName={`${styles.modalCancelContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Change Email Address</h4>
+            <button className={styles.modalClose} onClick={() => { handleModalEmailClose() }}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentCancel}`}>
+              <div className={styles.formGroup}>
+                <label htmlFor="formUserEmail">Email Address</label>
+                <input type="email" name="userEmail" id="formUserEmail" placeholder='Your email here' />
+              </div>
+            </div>
+            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalEmailClose() }}>Save Changes</Button>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Email  */}
+
+      {/* Start Of : Modal Phone  */}
+      <Modal show={ModalPhone} onHide={handleModalPhoneClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+        contentClassName={`${styles.modalCancelContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Change Phone Number</h4>
+            <button className={styles.modalClose} onClick={() => { handleModalPhoneClose() }}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentCancel}`}>
+              <div className={styles.formGroup}>
+                <label htmlFor="formUserEmail">Phone Number</label>
+                <input type="number" name="userEmail" id="formUserEmail" placeholder='Your phone number here' />
+              </div>
+            </div>
+            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalPhoneClose() }}>Save Changes</Button>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Phone  */}
+
+      {/* Start Of : Modal Birth  */}
+      <Modal show={ModalBirth} onHide={handleModalBirthClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+        contentClassName={`${styles.modalCancelContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Change Date of Birth</h4>
+            <button className={styles.modalClose} onClick={() => { handleModalBirthClose() }}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentCancel}`}>
+              <div className={styles.formGroup}>
+                <label htmlFor="formUserEmail">Date of Birth</label>
+                <input type="number" name="userEmail" id="formUserEmail" placeholder='Your date of birth here' />
+              </div>
+            </div>
+            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalBirthClose() }}>Save Changes</Button>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Birth  */}
+
+      {/* Start Of : Modal Password  */}
+      <Modal show={ModalPassword} onHide={handleModalPasswordClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+        contentClassName={`${styles.modalCancelContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Change Password</h4>
+            <button className={styles.modalClose} onClick={() => { handleModalPasswordClose() }}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentCancel}`}>
+              <div className={styles.formGroup}>
+                <label htmlFor="formUserEmail">Change Password</label>
+                <input type="password" name="userEmail" id="formUserEmail" placeholder='Your password' />
+              </div>
+              <div className={styles.formGroup}>
+                <label htmlFor="formUserEmail">Confirm New Password</label>
+                <input type="password" name="userEmail" id="formUserEmail" placeholder='Your password' />
+              </div>
+            </div>
+            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalPasswordClose() }}>Save Changes</Button>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Birth  */}
+
+    </>
   )
 }
 
