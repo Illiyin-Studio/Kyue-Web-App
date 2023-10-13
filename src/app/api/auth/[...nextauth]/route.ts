@@ -143,6 +143,7 @@ export const authOptions: NextAuthOptions = {
         token.role = user.role
         token.newUser = user.new_user
         token.fillHearAbout = user.fill_hear_about
+        token.uuid = user.uuid
       }
 
       return token
@@ -153,6 +154,7 @@ export const authOptions: NextAuthOptions = {
           ...session.user,
           accessToken: token.accessToken,
           id: token.id,
+          uuid: token.uuid,
           role: token.role,
           newUser: token.newUser,
           fillHearAbout: token.fillHearAbout
