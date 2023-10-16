@@ -42,13 +42,14 @@ const Page = () => {
     // Let's hit the API
     const { status, data: result, ok, error } = await callAPI('/partner/email-verification/request', 'POST', payload)
 
-    // Disable our loading indicator
-    setLoading(false)
-
     // You just need the 'ok' indicator to detect is it success or not
     if (ok && result?.token) {
       router.push(`/provider/verify/${result.token}`)
     } else {
+      // Disable our loading indicator
+      setLoading(false)
+
+      // Set our error state
       setError(error || 'Unknown error')
     }
   }
@@ -82,7 +83,7 @@ const Page = () => {
                   )}
                 </div>
                 <div className={styles.formFooter}>
-                  <Button disabled={loading} type="submit" variant="dark">{!loading ? 'Continue' : 'Please wait...'}</Button>
+                  <Button disabled={loading} type="submit" variant="dark">{!loading ? 'Sign Up' : 'Please wait...'}</Button>
                   <p className={styles.formFooterCta}>Already have an account? <Link href={'/provider/signin'}>Login</Link></p>
                 </div>
               </div>

@@ -78,7 +78,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            return { ...data, id: data?.id, name: data?.fullname, role: 'user' }
+            return { ...data, id: data?.id_customer, name: data?.fullname, role: 'user' }
           }
 
           throw "User not found"
@@ -125,7 +125,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            return { ...data, id: data?.id, name: data?.fullname, role: 'provider' }
+            return { ...data, id: data?.id_partner, name: data?.fullname, role: 'provider' }
           }
 
           throw "User not found"
@@ -143,6 +143,7 @@ export const authOptions: NextAuthOptions = {
         token.role = user.role
         token.newUser = user.new_user
         token.fillHearAbout = user.fill_hear_about
+        token.uuid = user.uuid
       }
 
       return token
@@ -153,6 +154,7 @@ export const authOptions: NextAuthOptions = {
           ...session.user,
           accessToken: token.accessToken,
           id: token.id,
+          uuid: token.uuid,
           role: token.role,
           newUser: token.newUser,
           fillHearAbout: token.fillHearAbout

@@ -49,6 +49,7 @@ const Page = ({ email, token }: Props) => {
     if (currentStep === 2) {
       const payload = { email, ...formData, ...data }
 
+      setError('')
       setLoading(true)
 
       const result = await signIn('providerStore', {

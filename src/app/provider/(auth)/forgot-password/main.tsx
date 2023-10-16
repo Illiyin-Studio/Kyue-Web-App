@@ -162,7 +162,7 @@ const Page = () => {
                                                 const seconds = moment.duration(resendCodeCountdown, 'seconds').seconds()
                                                 return `Wait ${minutes > 0 ? `${minutes} minute${minutes > 1 ? 's' : ''}` : ''} ${seconds > 0 ? `${seconds} second${seconds > 1 ? 's' : ''}` : ''} before requesting a new code`
                                             })() : ('Didn’t receive the email?')}
-                                            {resendCodeCountdown > 0 ? '' : (<a type="button" onClick={() => !resendCodeLoading && onResendCode()}>{!resendCodeLoading ? ' Resend It' : ' Please wait...'}</a>)}
+                                            {' '}{resendCodeCountdown > 0 ? '' : (<a type="button" onClick={() => !resendCodeLoading && onResendCode()}>{!resendCodeLoading ? ' Resend It' : ' Please wait...'}</a>)}
                                         </p>
                                     </div>
                                 </div>

@@ -146,6 +146,21 @@
             font-size: $font-size-lg;
             font-weight: $font-weight-semibold;
             color: $black;
+
+            .formInterestIcon {
+              width: toRem(32);
+              height: toRem(32);
+              border: toRem(1) solid $dark-20;
+              border-radius: toRem(4);
+              text-align: center;
+              display: flex;
+              
+              span {
+                text-transform: uppercase;
+                color: $babyblue;
+                margin: auto;
+              }
+            }
           }
 
           input[type="checkbox"] {
