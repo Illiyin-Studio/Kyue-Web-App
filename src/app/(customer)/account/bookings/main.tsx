@@ -135,7 +135,6 @@ const Page = () => {
     }
     const { status, data: result, ok, error } = await callAPI('/my-booking/show', 'POST', payload, true)
 
-    console.log(result)
     result.upcoming.length > 0 ? setUpcomingEmpty(false) : setUpcomingEmpty(true)
     result.previous.length > 0 ? setPreviousEmpty(false) : setPreviousEmpty(true)
     setMyBookings(result)
@@ -189,7 +188,7 @@ const Page = () => {
                         const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
 
                         return (
-                          <div className={styles.myBookingsItem}>
+                          <div className={styles.myBookingsItem} key={index}>
                             <div className={styles.myBookingsItemHeader}>
                               <div className={styles.myBookingsItemHeaderLeft}>
                                 <div className={styles.myBookingsItemHeaderDate}>
@@ -234,7 +233,7 @@ const Page = () => {
                                 </div>
                                 <div className={styles.checkoutServices}>
                                   {item.booking_service.map((item_service: any, index_service: number) => (
-                                    <div className={styles.checkoutServicesItem}>
+                                    <div className={styles.checkoutServicesItem} key={index}>
                                       <div className={styles.checkoutServicesItemName}>
                                         <p className={styles.checkoutServicesItemTitle}>{item_service.name_service}</p>
                                         <p className={styles.checkoutServicesItemDuration}>{item_service.range_time} <span className={styles.divider}></span> {durationFormatter(item_service.duration)}</p>
@@ -285,7 +284,6 @@ const Page = () => {
                   {!previousEmpty && (
                     <div className={styles.myBookingsGroups}>
                       {myBookings?.previous.length > 0 && myBookings?.previous.map((item: any, index: number) => {
-                        console.log(item)
                         const datetimeCalendar = moment(item.datetime).calendar().split(' at ')
                         const dateCalendar = moment(item.datetime).format('DD MMM YYYY')
                         const mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
@@ -293,7 +291,7 @@ const Page = () => {
                         const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
 
                         return (
-                          <div className={styles.myBookingsItem} >
+                          <div className={styles.myBookingsItem} key={index}>
                             <div className={styles.myBookingsItemHeader}>
                               <div className={styles.myBookingsItemHeaderLeft}>
                                 <div className={styles.myBookingsItemHeaderDate}>
@@ -335,7 +333,7 @@ const Page = () => {
                                 </div>
                                 <div className={styles.checkoutServices}>
                                   {item.booking_service.map((item_service: any, index_service: number) => (
-                                    <div className={styles.checkoutServicesItem}>
+                                    <div className={styles.checkoutServicesItem} key={index}>
                                       <div className={styles.checkoutServicesItemName}>
                                         <p className={styles.checkoutServicesItemTitle}>{item_service.name_service}</p>
                                         <p className={styles.checkoutServicesItemDuration}>{item_service.range_time} <span className={styles.divider}></span> {durationFormatter(item_service.duration)}</p>
