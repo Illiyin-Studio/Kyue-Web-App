@@ -19,21 +19,22 @@ interface Props {
 }
 
 const Page = ({ session }: Props) => {
-  useEffect(() => {
-    (async () => {
-      // Prepare our payload
-      const payload = {
-        id_partner: session.user.id,
-      }
-
-      // Let's hit the API
-      await callAPI('/partner-homepage/read-all-notification', 'POST', payload, true)
-    })()
-  }, [])
-
-
   // Fetch states
-  const { loading, data, error }: { loading: boolean, data: NotificationItem[], ok: boolean, error: string } = useFetch('/partner-homepage/notification', 'POST', { id_partner: session.user.id }, true)
+  const { ok, loading, data, error }: { loading: boolean, data: NotificationItem[], ok: boolean, error: string } = useFetch('/partner-homepage/notification', 'POST', { id_partner: session.user.id }, true)
+
+  useEffect(() => {
+    if (ok) {
+      (async () => {
+        // Prepare our payload
+        const payload = {
+          id_partner: session.user.id,
+        }
+
+        // Let's hit the API
+        await callAPI('/partner-homepage/read-all-notification', 'POST', payload, true)
+      })()
+    }
+  }, [ok])
 
   return (
     <div className={`${styles.main} ${styles.mainServiceProvider}`}>
