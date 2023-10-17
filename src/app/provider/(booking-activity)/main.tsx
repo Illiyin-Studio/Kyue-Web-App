@@ -1004,6 +1004,18 @@ const Page = ({ session }: Props) => {
                       </div>
                     </div>
                   ))}
+                  {!!(modalBookingDetailData?.total_discount > 0) && (
+                    <div className={`${styles.bookingServicesItem}`}>
+                      <div className={styles.bookingServicesLeft}>
+                        <p className={styles.bookingServicesName}>Discount</p>
+                      </div>
+                      <div className={styles.bookingServicesRight}>
+                        <div className={styles.bookingServicesPriceWrapper}>
+                          <p className={styles.bookingServicesPrice}>£{parseFloat(modalBookingDetailData?.total_discount || 0).toFixed(2)}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   {!!(modalBookingDetailData?.many_booking_service?.length > 1) && (
                     <div className={`${styles.bookingServicesItem}`}>
                       <div className={styles.bookingServicesLeft}>

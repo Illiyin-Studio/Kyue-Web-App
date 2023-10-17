@@ -5,6 +5,7 @@ export interface BookingItem {
   datetime: string,
   end_datetime: string,
   comment: string,
+  total_discount: number,
   total_payment: number,
   status: number,
   booking_code: string,
