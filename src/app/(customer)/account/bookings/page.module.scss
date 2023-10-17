@@ -201,6 +201,23 @@
               object-fit: cover;
             }
 
+            .checkoutContentPlaceImageHandler{
+              background-color: $dark-40;
+              width: toRem(24);
+              height: toRem(24);
+              border-radius: toRem(8);
+              display: flex;
+              justify-content: center;
+
+              span{
+                font-size: $font-size-xs;
+                font-weight: $font-weight-normal;
+                color: white;
+                height: auto;
+                margin: auto;
+              }
+            }
+
             .checkoutContentPlaceName {
               font-size: $font-size-base;
               font-weight: $font-weight-semibold;
@@ -454,6 +471,18 @@
                 width: toRem(32);
                 height: toRem(32);
                 object-fit: cover;
+              }
+
+              .myBookingsItemReviewContentHeaderImageHandler {
+                width: toRem(32);
+                height: toRem(32);
+                text-align: center;
+
+                span {
+                  color: black;
+                  font-size: $font-size-lg;
+                  font-weight: $font-weight-normal;
+                }
               }
             }
 
@@ -746,6 +775,23 @@
               color: $dark-50;
             }
           }
+
+          .modalContentReviewContentImageHandler {
+            background-color: $dark-40;
+            width: toRem(80);
+            height: toRem(80);
+            border-radius: toRem(12);
+            display: flex;
+            justify-content: center;
+
+            span{
+              font-size: $font-size-xl;
+              font-weight: $font-weight-normal;
+              color: white;
+              height: auto;
+              margin: auto;
+            }
+          }
         }
 
         .modalContentReviewRating {
@@ -880,19 +926,16 @@
               align-items: center;
               justify-content: center;
               overflow: hidden;
+              cursor: pointer;
 
               .fileInput {
                 display: none;
               }
 
-              .fileInputLabel {
-                cursor: pointer;
-
-                .fileInputLabelSrc {
-                  height: toRem(20);
-                  width: toRem(20);
-                  color: $dark;
-                }
+              .fileInputLabelSrc {
+                height: toRem(20);
+                width: toRem(20);
+                color: $dark;
               }
 
               .filePreview {
