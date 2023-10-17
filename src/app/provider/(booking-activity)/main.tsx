@@ -1011,7 +1011,7 @@ const Page = ({ session }: Props) => {
                       </div>
                       <div className={styles.bookingServicesRight}>
                         <div className={styles.bookingServicesPriceWrapper}>
-                          <p className={styles.bookingServicesPrice}>£{parseFloat(modalBookingDetailData?.total_discount || 0).toFixed(2)}</p>
+                          <p className={styles.bookingServicesPrice}>-£{parseFloat(modalBookingDetailData?.total_discount || 0).toFixed(2)}</p>
                         </div>
                       </div>
                     </div>
