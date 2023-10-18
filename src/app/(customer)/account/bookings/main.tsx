@@ -70,7 +70,10 @@ const Page = () => {
 
   const [ModalCancel, setModalCancel] = useState(false)
   const handleModalCancelClose = () => setModalCancel(false)
-  const handleModalCancelShow = () => setModalCancel(true)
+  const handleModalCancelShow = (idBooking: number) => {
+    setIdBookingModal(idBooking)
+    setModalCancel(true)
+  }
 
   const [ModalReview, setModalReview] = useState(false)
   const handleModalReviewClose = () => setModalReview(false)
@@ -191,6 +194,25 @@ const Page = () => {
     }
   }
 
+  const onCancel = async (e: any) => {
+    setError('')
+
+    const payload = {
+      id_booking: idBookingModal,
+    }
+
+    setLoading(true)
+
+    const { status, data: result, ok, error } = await callAPI('/my-booking/cancel', 'POST', payload, true)
+    await retrieveMyBookings()
+
+    setLoading(false)
+
+    if (ok) {
+      setModalCancel(false)
+    }
+  }
+
   return (
     <>
       <div className={styles.myBookings}>
@@ -245,7 +267,7 @@ const Page = () => {
                                 <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
                                   <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
                                 </Link>
-                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow() }}>
+                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow(item.id_booking) }}>
                                   <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
                                 </Link>
                               </div>
@@ -418,7 +440,7 @@ const Page = () => {
                                 </div>
                                 <div className={styles.myBookingsItemContentTotalFooter}>
                                   <Button type="button" variant="dark" className={styles.myBookingsItemContentTotalFooterBookAgain}>Book Again</Button>
-                                  {item.my_review === null && (
+                                  {(item.my_review === null && item.status !== 4) && (
                                     <Button type="button" variant="link" className={styles.myBookingsItemContentTotalFooterReview} onClick={(e) => { e.preventDefault(); handleModalReviewShow(item.partner, item.id_booking) }}>Leave a Review</Button>
                                   )}
                                 </div>
@@ -507,8 +529,8 @@ const Page = () => {
               <h4 className={`${styles.modalContentCancelTitle}`}>Are you sure you want to cancel?</h4>
               <p className={`${styles.modalContentCancelSubtitle}`}>If you want to change the appointment time, you can reschedule your appointment.</p>
               <div className={`${styles.modalContentCancelButtonWrapper}`}>
-                <Button href="#" variant="dark" className={`${styles.modalContentCancelButtonReschedule}`}>Reschedule</Button>
-                <Button href="#" variant="link" className={`${styles.modalContentCancelButtonCancel}`}>Cancel</Button>
+                <Button type="button" variant="dark" disabled={loading} className={`${styles.modalContentCancelButtonReschedule}`}>Reschedule</Button>
+                <Button type="button" variant="link" onClick={onCancel} disabled={loading} className={`${styles.modalContentCancelButtonCancel}`}>{loading ? 'Loading...' : 'Cancel'}</Button>
               </div>
             </div>
           </div>
