@@ -9,6 +9,10 @@ import Link from 'next/link'
 import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css"
 
+import { Calendar } from 'react-date-range';
+import 'react-date-range/dist/styles.css'; // main style file
+import 'react-date-range/dist/theme/default.css'; // theme css file
+
 import styles from './page.module.scss'
 import salonOne from '@/assets/images/illustration/salon-1.png'
 import salonFive from '@/assets/images/illustration/salon-5.png'
@@ -33,6 +37,9 @@ import IconStar32 from '@/assets/images/icons/icon-star-32.svg'
 import IconPlus from '@/assets/images/icons/icon-plus.svg'
 import IconXDelete from '@/assets/images/icons/icon-x-mark.svg'
 import IllustrationEmptyDate from '@/assets/images/icons/icon-date-success.svg'
+import IconMorning from '@/assets/images/icons/icon-morning.svg'
+import IconAfternoon from '@/assets/images/icons/icon-afternoon.svg'
+import IconEvening from '@/assets/images/icons/icon-evening.svg'
 import { useSession } from "next-auth/react"
 import useFetch from "@/hooks/useFetch"
 import { callAPI } from "@/lib/axiosHelper"
@@ -47,6 +54,28 @@ const Page = () => {
 
   //Datepicker
   const [startDate, setStartDate] = useState<Date>()
+
+  // For date & time picker
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
+  const [selectedTime, setSelectedTime] = useState('');
+  const handleDateChange = (item: Date) => {
+    setSelectedDate(item);
+  };
+
+  const handleTimeChange = (event: React.MouseEvent<HTMLInputElement, MouseEvent>) => {
+    const selectedTime = event.currentTarget.value.slice(-5);
+    setSelectedTime(selectedTime);
+  };
+  const formatDate = (date: Date): string => {
+    const options: Intl.DateTimeFormatOptions = {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    };
+    const formattedDate = date.toLocaleDateString(undefined, options);
+    const [month, day, year] = formattedDate.split(' ');
+    return `${day} ${month} ${year}`;
+  };
 
   //Active NavTab
   const [activeTab, setActiveTab] = useState('upcoming')
@@ -86,6 +115,10 @@ const Page = () => {
 
     setModalReview(true)
   }
+
+  const [ModalDate, setModalDate] = useState(false);
+  const handleModalDateClose = () => setModalDate(false);
+  const handleModalDateShow = () => setModalDate(true);
 
   //For Review Star
   const [hoverStar, setHoverStar] = useState<number | null>(null)
@@ -676,7 +709,26 @@ const Page = () => {
                 <div className={styles.formGroup}>
                   <label htmlFor="formUserPassword" className={styles.formGroupLabel}>Select Date and Time</label>
                   <div className={styles.formGroupDatepicker}>
-                    <DatePicker className={styles.formGroupDatepickerInput} selected={startDate} onChange={(date: Date) => setStartDate(date)} dateFormat="d MMMM yyyy" name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Rescheduled Date' />
+                    {/* <DatePicker className={styles.formGroupDatepickerInput} selected={startDate} onChange={(date: Date) => setStartDate(date)} dateFormat="d MMMM yyyy" name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Rescheduled Date' /> */}
+                    <Link href="#" className={styles.bookingDateInput} onClick={(e) => { e.preventDefault(); handleModalDateShow(); }}>
+                      <div className={styles.bookingDateInputContent}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                          <path d="M16.25 3.125H3.75C3.40482 3.125 3.125 3.40482 3.125 3.75V16.25C3.125 16.5952 3.40482 16.875 3.75 16.875H16.25C16.5952 16.875 16.875 16.5952 16.875 16.25V3.75C16.875 3.40482 16.5952 3.125 16.25 3.125Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M13.75 1.875V4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M6.25 1.875V4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M3.125 6.875H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        <p className={`${styles.bookingDateInputValue} ${selectedDate || selectedTime ? styles.filled : ''}`}>
+                          {selectedDate ? formatDate(selectedDate) : 'Date'}
+                          {selectedTime ? ` ${selectedTime}` : ' and Time'}
+                        </p>
+                      </div>
+                      <div className={styles.bookingDateInputIcon}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                          <path d="M16.25 7.5L10 13.75L3.75 7.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+                    </Link>
                   </div>
                 </div>
                 <div className={styles.formGroup}>
@@ -693,6 +745,123 @@ const Page = () => {
         </div>
       </Modal>
       {/* End Of : Modal Rescheduled  */}
+      {/* Start Of : Modal Dates  */}
+      <Modal show={ModalDate} onHide={handleModalDateClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalDate}`}
+        contentClassName={`${styles.ModalDateContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalDateWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Select Time and Date</h4>
+            <button className={styles.modalClose} onClick={() => { handleModalDateClose() }}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentDate} ${"modalContentDate"}`}>
+              {/* <DateRange ranges={selectedDate} onChange={handleSelect} /> */}
+              <Calendar onChange={handleDateChange} date={selectedDate} />
+
+              <div className={styles.divider}></div>
+              <Tab.Container id="bookingTimes" defaultActiveKey={activeTab} onSelect={handleTabChange}>
+                <Row>
+                  <Col>
+                    <Nav variant="pills" className={`${styles.timesNavHeader} ${"flex-column"}`}>
+                      <Nav.Item className={`${styles.timesNavHeaderItem} ${activeTab === "morning" ? styles.active : ""}`}>
+                        <Nav.Link eventKey="morning">
+                          <IconMorning className={`svgr-icon ${styles.timesNavHeaderIcon} ${styles.IconMorning}`} />
+                          Morning
+                        </Nav.Link>
+                      </Nav.Item>
+                      <Nav.Item className={`${styles.timesNavHeaderItem} ${activeTab === "afternoon" ? styles.active : ""}`}>
+                        <Nav.Link eventKey="afternoon">
+                          <IconAfternoon className={`svgr-icon ${styles.timesNavHeaderIcon} ${styles.IconAfternoon}`} />
+                          Afternoon
+                        </Nav.Link>
+                      </Nav.Item>
+                      <Nav.Item className={`${styles.timesNavHeaderItem} ${activeTab === "evening" ? styles.active : ""}`}>
+                        <Nav.Link eventKey="evening">
+                          <IconEvening className={`svgr-icon ${styles.timesNavHeaderIcon} ${styles.IconEvening}`} />
+                          Evening
+                        </Nav.Link>
+                      </Nav.Item>
+                    </Nav>
+                  </Col>
+                </Row>
+                <Row>
+                  <Col>
+                    <Tab.Content className={styles.bookingTimesTabContent}>
+                      <Tab.Pane className={styles.bookingTimesTabPane} eventKey="morning">
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-09:30" name="bookingTimesRadio" value="morning-09:30" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-09:30" className={styles.bookingTimesRadioLabel}>09:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-09:45" name="bookingTimesRadio" value="morning-09:45" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-09:45" className={styles.bookingTimesRadioLabel}>09:45</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-10:00" name="bookingTimesRadio" value="morning-10:00" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-10:00" className={styles.bookingTimesRadioLabel}>10:00</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-10:30" name="bookingTimesRadio" value="morning-10:30" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-10:30" className={styles.bookingTimesRadioLabel}>10:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-10:45" name="bookingTimesRadio" value="morning-10:45" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-10:45" className={styles.bookingTimesRadioLabel}>10:45</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-11:00" name="bookingTimesRadio" value="morning-11:00" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-11:00" className={styles.bookingTimesRadioLabel}>11:00</label>
+                        </div>
+                      </Tab.Pane>
+                      <Tab.Pane className={styles.bookingTimesTabPane} eventKey="afternoon">
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-12:45" name="bookingTimesRadio" value="afternoon-12:45" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-12:45" className={styles.bookingTimesRadioLabel}>12:45</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-13:15" name="bookingTimesRadio" value="afternoon-13:15" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-13:15" className={styles.bookingTimesRadioLabel}>13:15</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-13:30" name="bookingTimesRadio" value="afternoon-13:30" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-13:30" className={styles.bookingTimesRadioLabel}>13:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-14:00" name="bookingTimesRadio" value="afternoon-14:00" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-14:00" className={styles.bookingTimesRadioLabel}>14:00</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-14:15" name="bookingTimesRadio" value="afternoon-14:15" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-14:15" className={styles.bookingTimesRadioLabel}>14:15</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-14:30" name="bookingTimesRadio" value="afternoon-14:30" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-14:30" className={styles.bookingTimesRadioLabel}>14:30</label>
+                        </div>
+                      </Tab.Pane>
+                      <Tab.Pane className={styles.bookingTimesTabPane} eventKey="evening">
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-16:30" name="bookingTimesRadio" value="evening-16:30" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-16:30" className={styles.bookingTimesRadioLabel}>16:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-16:50" name="bookingTimesRadio" value="evening-16:50" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-16:50" className={styles.bookingTimesRadioLabel}>16:50</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-17:30" name="bookingTimesRadio" value="evening-17:30" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-17:30" className={styles.bookingTimesRadioLabel}>17:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-17:55" name="bookingTimesRadio" value="evening-17:55" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-17:55" className={styles.bookingTimesRadioLabel}>17:55</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-18:25" name="bookingTimesRadio" value="evening-18:25" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-18:25" className={styles.bookingTimesRadioLabel}>18:25</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-18:45" name="bookingTimesRadio" value="evening-18:45" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-18:45" className={styles.bookingTimesRadioLabel}>18:45</label>
+                        </div>
+                      </Tab.Pane>
+                    </Tab.Content>
+                  </Col>
+                </Row>
+              </Tab.Container>
+            </div>
+            <div className={styles.modalContentSubmit}>
+              <Button onClick={() => { handleModalDateClose() }} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
+            </div>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Dates  */}
     </>
   )
 }
