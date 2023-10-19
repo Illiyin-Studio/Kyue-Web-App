@@ -22,6 +22,9 @@ import { useSelectedLayoutSegment } from 'next/navigation'
 import { callAPI } from '@/lib/axiosHelper'
 import { useSession } from 'next-auth/react'
 import moment from 'moment'
+import { ProviderAccount } from './types'
+import defaultProfileImage from '@/assets/images/default-profile.jpg'
+import { euroFormatter } from '@/lib/currencyHelper'
 
 
 interface IProps {
@@ -167,6 +170,26 @@ const Layout = ({ children }: IProps) => {
     })()
   }, [segmentHeader, session, status])
 
+  // Fetch user data
+  const [userData, setUserData] = useState<ProviderAccount | null>(null)
+  useEffect(() => {
+    (async () => {
+      if (status === 'authenticated') {
+        // Prepare our payload
+        const payload = {
+          id_partner: session.user.id,
+        }
+
+        // Let's hit the API
+        const { data: result, ok } = await callAPI('/partner/show', 'POST', payload, true)
+
+        if (ok && result) {
+          setUserData(result as ProviderAccount)
+        }
+      }
+    })()
+  }, [session, status])
+
 
   return noLayout ? children : (
     <section className={styles.serviceProviderLayout}>
@@ -232,13 +255,15 @@ const Layout = ({ children }: IProps) => {
                 </Link>
               </div>
               <div className={styles.headerRightDivider}></div>
-              <Link href={"/provider/wallet"} className={styles.headerRightWallet}>
-                <IconWallet className={`svgr-icon ${styles.headerRightWalletSrc} ${styles.IconWallet}`} />
-                <p className={styles.headerRightWalletValue}>£7,812</p>
-              </Link>
+              {!!userData && (
+                <Link href={"/provider/wallet"} className={styles.headerRightWallet}>
+                  <IconWallet className={`svgr-icon ${styles.headerRightWalletSrc} ${styles.IconWallet}`} />
+                  <p className={styles.headerRightWalletValue}>£{euroFormatter(userData.balance || 0)}</p>
+                </Link>
+              )}
               <div className={styles.headerRightProfile}>
                 <Link href="/provider/settings" className={`${styles.headerRightProfileItem}`}>
-                  <Image className={`${styles.headerRightProfileItemSrc}`} src={ProfilePicture} priority={true} placeholder='empty' alt='' width={40} height={40} />
+                  <Image className={`${styles.headerRightProfileItemSrc}`} src={userData?.profile_icon || defaultProfileImage} priority={true} placeholder='empty' alt={userData?.fullname || ''} width={40} height={40} />
                 </Link>
               </div>
             </div>
