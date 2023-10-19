@@ -141,13 +141,15 @@ const AppointmentAnalytics = ({ session }: Props) => {
     barThickness: 24,
   }
 
+  const highestValueOfData = data?.appointment_per_day.length ? Math.max(...data.appointment_per_day.map(({ appointment }) => appointment)) : null
+
   const cartData = {
     labels: data?.appointment_per_day.length ? data?.appointment_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ formatted_date }) => formatted_date) : [],
     datasets: [
       {
         label: 'Total Appointments',
         data: data?.appointment_per_day.length ? data?.appointment_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ appointment }) => appointment) : [],
-        backgroundColor: '#66C1EE',
+        backgroundColor: data?.appointment_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ appointment }) => appointment === highestValueOfData ? '#66C1EE' : '#A6E1FF'),
       }
     ],
   }
