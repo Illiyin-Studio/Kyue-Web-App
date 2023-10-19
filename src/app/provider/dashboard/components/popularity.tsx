@@ -204,7 +204,7 @@ const ServicesPopularity = ({ session }: Props) => {
                   <div className={styles.servicePopularityChartWrapperChart}>
                     <Doughnut options={cartOptions} data={cartData} height={190} className={styles.servicePopularityChartContent} />
                     <div className={styles.servicePopularityChartContentBox}>
-                      <p className={styles.servicePopularityChartContentTitle}>{data && data.total_service >= 0 ? `${data?.total_service}` : '-'}</p>
+                      <p className={styles.servicePopularityChartContentTitle}>{data && totalServicesOfLimitedData >= 0 ? `${totalServicesOfLimitedData}` : '-'}</p>
                       <p className={styles.servicePopularityChartContentSubitle}>Total Services</p>
                     </div>
                   </div>
