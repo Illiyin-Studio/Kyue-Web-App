@@ -1,0 +1,875 @@
+//booking section
+.main {
+  &.mainServiceProvider {
+    @include flex(column, stretch, flex-start);
+    height: 100%;
+    width: 100%;
+    flex-grow: 1;
+    padding: toRem(32) toRem(32);
+    background-color: $bg;
+
+    .mainWrapper {
+      @include flex(column, stretch, flex-start);
+      height: 100%;
+      flex-grow: 1;
+      overflow-y: hidden;
+      overflow-x: hidden;
+
+      &.dashboard {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr) 23.30882352941176%;
+        grid-row-gap: toRem(24);
+        grid-column-gap: toRem(32);
+
+        .dashboardCard {
+          @include flex(column, stretch, flex-start);
+          gap: toRem(16);
+          width: 100%;
+          flex-grow: 1;
+          overflow: hidden;
+
+          .dashboardCardTitle {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-122;
+            color: $dark;
+          }
+
+          .dashboardCardContent {
+            @include flex(column, stretch, flex-start);
+            width: 100%;
+            flex-grow: 1;
+            height: max-content;
+            padding: toRem(24);
+            gap: toRem(24);
+            background-color: $white;
+            border-radius: toRem(12);
+            overflow: hidden;
+          }
+        }
+
+        //Cashflow Analytics
+        .cashflowAnalytics {
+          height: toRem(430);
+
+          .cashflowAnalyticsWrapper {
+            @include flex(column, flex-start);
+            border-radius: $border-radius-lg;
+            background: $white;
+            align-self: stretch;
+            padding: toRem(24);
+            gap: toRem(24);
+
+            .cashflowAnalyticsWallet {
+              @include flex(row, center, space-between);
+              width: 100%;
+            }
+
+            .cashflowAnalyticsEarned {
+              @include flex(row, center);
+              gap: toRem(8);
+            }
+
+            .cashflowAnalyticsEarnedValue {
+              color: $dark;
+              text-align: center;
+              font-size: 24px;
+              font-weight: 600;
+            }
+
+            .cashflowAnalyticsButton {
+              @include flex(row);
+              color: $babyblue;
+              font-size: $font-size-xs;
+              font-weight: $font-weight-semibold;
+              padding: toRem(4) toRem(16);
+              gap: toRem(8);
+              border-radius: toRem(40);
+            }
+
+            .cashflowAnalyticsChart {
+              @include flex(column, flex-start);
+              gap: toRem(16);
+              align-self: stretch;
+
+              .cashflowAnalyticsChartHeader {
+                @include flex(row, flex-start, space-between);
+                width: 100%;
+
+                .cashflowAnalyticsChartDropwdown {
+                  @include flex(row, center);
+                  gap: toRem(8);
+
+                  .cashflowAnalyticsChartToggle {
+                    button {
+                      @include flex(row, center, center);
+                      padding: toRem(4) toRem(8);
+                      font-size: $font-size-xs;
+                      border-radius: toRem(80);
+                      border: toRem(1) solid $dark-20;
+                      background: $white;
+                      color: $dark;
+                      font-weight: $font-weight-semibold;
+
+                      &:after {
+                        width: toRem(12);
+                        height: toRem(12);
+                        border: 0;
+                        margin-left: 0;
+                        background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.75 4.5L6 8.25L2.25 4.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+                      }
+                    }
+                  }
+
+                  p {
+                    font-size: $font-size-xs;
+                  }
+                }
+
+              }
+
+
+              .cashflowAnalyticsChartType {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 16px;
+                align-self: stretch;
+
+                .cashflowAnalyticsChartItem1 {
+                  display: flex;
+                  align-items: center;
+                  gap: toRem(4);
+                  color: $babyblue;
+                  font-size: $font-size-xs;
+
+                  .cashflowAnalyticsChartItemRounded1 {
+                    width: toRem(6);
+                    height: toRem(6);
+                    border-radius: 50%;
+                    background-color: $babyblue;
+                  }
+                }
+
+                .cashflowAnalyticsChartItem2 {
+                  display: flex;
+                  align-items: center;
+                  gap: toRem(4);
+                  color: $blue;
+                  font-size: $font-size-xs;
+
+                  .cashflowAnalyticsChartItemRounded2 {
+                    width: toRem(6);
+                    height: toRem(6);
+                    border-radius: 50%;
+                    background-color: $blue;
+                  }
+                }
+
+                .cashflowAnalyticsChartItem3 {
+                  display: flex;
+                  align-items: center;
+                  gap: toRem(4);
+                  color: $orange;
+                  font-size: $font-size-xs;
+
+                  .cashflowAnalyticsChartItemRounded3 {
+                    width: toRem(6);
+                    height: toRem(6);
+                    border-radius: 50%;
+                    background-color: $orange;
+                  }
+                }
+
+                .cashflowAnalyticsChartItem4 {
+                  display: flex;
+                  align-items: center;
+                  gap: toRem(4);
+                  color: $aquamarine;
+                  font-size: $font-size-xs;
+
+                  .cashflowAnalyticsChartItemRounded4 {
+                    width: toRem(6);
+                    height: toRem(6);
+                    border-radius: 50%;
+                    background-color: $aquamarine;
+                  }
+                }
+              }
+
+            }
+          }
+
+          .cashflowAnalyticsChartContent {
+            max-height: toRem(212);
+          }
+        }
+
+        //Appointment Analytics
+        .appointmentAnalytics {
+          height: toRem(430);
+
+          .appointmentAnalyticsWrapper {
+            @include flex(column, flex-start);
+            border-radius: $border-radius-lg;
+            background: $white;
+            align-self: stretch;
+            padding: toRem(24);
+            gap: toRem(24);
+
+            .appointmentAnalyticsWallet {
+              @include flex(row, center, space-between);
+              width: 100%;
+            }
+
+            .appointmentAnalyticsEarned {
+              @include flex(row, center);
+              gap: toRem(8);
+            }
+
+            .appointmentAnalyticsEarnedValue {
+              color: $dark;
+              text-align: center;
+              font-size: 24px;
+              font-weight: 600;
+            }
+
+            .appointmentAnalyticsButton {
+              @include flex(row);
+              color: $babyblue;
+              font-size: $font-size-xs;
+              font-weight: $font-weight-semibold;
+              padding: toRem(4) toRem(16);
+              gap: toRem(8);
+              border-radius: toRem(40);
+            }
+
+            .appointmentAnalyticsChart {
+              @include flex(column, flex-start);
+              gap: toRem(16);
+              align-self: stretch;
+
+              .appointmentAnalyticsChartHeader {
+                @include flex(row, flex-start, space-between);
+                width: 100%;
+
+                .appointmentAnalyticsChartDropwdown {
+                  @include flex(row, center);
+                  gap: toRem(8);
+
+                  .appointmentAnalyticsChartToggle {
+                    button {
+                      @include flex(row, center, center);
+                      padding: toRem(4) toRem(8);
+                      font-size: $font-size-xs;
+                      border-radius: toRem(80);
+                      border: toRem(1) solid $dark-20;
+                      background: $white;
+                      color: $dark;
+                      font-weight: $font-weight-semibold;
+
+                      &:after {
+                        width: toRem(12);
+                        height: toRem(12);
+                        border: 0;
+                        margin-left: 0;
+                        background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.75 4.5L6 8.25L2.25 4.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+                      }
+                    }
+                  }
+
+                  p {
+                    font-size: $font-size-xs;
+                  }
+                }
+
+              }
+
+
+              .appointmentAnalyticsChartType {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 16px;
+                align-self: stretch;
+
+                .appointmentAnalyticsChartItem1 {
+                  display: flex;
+                  align-items: center;
+                  gap: toRem(4);
+                  color: $babyblue;
+                  font-size: $font-size-xs;
+
+                  .appointmentAnalyticsChartItemRounded1 {
+                    width: toRem(6);
+                    height: toRem(6);
+                    border-radius: 50%;
+                    background-color: $babyblue;
+                  }
+                }
+
+                .appointmentAnalyticsChartItem2 {
+                  display: flex;
+                  align-items: center;
+                  gap: toRem(4);
+                  color: $blue;
+                  font-size: $font-size-xs;
+
+                  .appointmentAnalyticsChartItemRounded2 {
+                    width: toRem(6);
+                    height: toRem(6);
+                    border-radius: 50%;
+                    background-color: $blue;
+                  }
+                }
+
+                .appointmentAnalyticsChartItem3 {
+                  display: flex;
+                  align-items: center;
+                  gap: toRem(4);
+                  color: $orange;
+                  font-size: $font-size-xs;
+
+                  .appointmentAnalyticsChartItemRounded3 {
+                    width: toRem(6);
+                    height: toRem(6);
+                    border-radius: 50%;
+                    background-color: $orange;
+                  }
+                }
+
+                .appointmentAnalyticsChartItem4 {
+                  display: flex;
+                  align-items: center;
+                  gap: toRem(4);
+                  color: $aquamarine;
+                  font-size: $font-size-xs;
+
+                  .appointmentAnalyticsChartItemRounded4 {
+                    width: toRem(6);
+                    height: toRem(6);
+                    border-radius: 50%;
+                    background-color: $aquamarine;
+                  }
+                }
+              }
+
+            }
+          }
+
+          .appointmentAnalyticsChartContent {
+            max-height: toRem(212);
+          }
+
+        }
+
+        //Recent Transaction
+        .recentTransaction {
+          grid-column: 3/4;
+          grid-row: 1/3;
+          height: calc(toRem(430) + toRem(334) + toRem(32));
+          overflow: hidden;
+
+          .recentTransactionWrapper {
+            @include flex(column, stretch, flex-start);
+            width: 100%;
+            height: 100%;
+            padding: toRem(0);
+            overflow: hidden;
+          }
+
+          .recentTransactionGroup {
+            @include flex(column, stretch, flex-start);
+            padding: toRem(16);
+            gap: toRem(24);
+            width: 100%;
+            overflow-x: hidden;
+            overflow-y: scroll;
+
+            .recentTransactionDateTitle {
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-125;
+              color: $dark-50;
+            }
+
+            .recentTransactionItem {
+              @include flex(row, flex-start, space-between);
+              gap: toRem(16);
+
+              .recentTransactionItemLeft {
+                @include flex(row, center, center);
+                gap: toRem(8);
+
+                .recentTransactionItemImage {
+                  @include flex(column, center, center);
+                  padding: toRem(8);
+                  width: toRem(40);
+                  height: toRem(40);
+                  border-radius: toRem(12);
+                  background-color: $babyblue-10;
+
+                  .recentTransactionItemImageSrc {
+                    width: toRem(24);
+                    height: toRem(24);
+                  }
+
+                  .recentTransactionItemImagePhoto {
+                    width: toRem(40);
+                    height: toRem(40);
+                    border-radius: toRem(12);
+                    object-fit: cover;
+                  }
+                }
+
+                .recentTransactionItemContent {
+                  @include flex(column, flex-start, flex-start);
+                  gap: toRem(4);
+
+                  .recentTransactionItemContentTitle {
+                    font-size: $font-size-base;
+                    font-weight: $font-weight-semibold;
+                    line-height: $line-height-125;
+                    color: $dark;
+                  }
+                }
+              }
+
+              .recentTransactionItemRight {
+                .recentTransactionItemRightValue {
+                  font-size: $font-size-base;
+                  font-weight: $font-weight-semibold;
+                  color: $dark;
+                  line-height: $line-height-125;
+
+                  &.deposit {
+                    color: $aquamarine;
+                  }
+                }
+              }
+
+              .recentTransactionItemContentDateHour {
+                @include flex(row, center, flex-start);
+                gap: toRem(8);
+
+                .recentTransactionItemContentDateValue {
+                  text-transform: capitalize;
+                }
+
+                .recentTransactionItemContentDateValue,
+                .recentTransactionItemContentHourValue {
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                  color: $dark-50;
+                }
+
+                .divider {
+                  width: toRem(4);
+                  height: toRem(4);
+                  background: $dark-50;
+                  border-radius: 100%;
+                }
+              }
+            }
+
+            .divider {
+              width: 100%;
+              height: 1px;
+              background: $dark-20;
+            }
+          }
+        }
+
+        //Service Popularity 
+        .servicePopularity {
+          height: toRem(334);
+
+          .servicePopularityChart {
+            @include flex(column, flex-start);
+            gap: toRem(32);
+            align-self: stretch;
+
+            .servicePopularityChartHeader {
+              @include flex(row, flex-start, space-between);
+              width: 100%;
+
+              .servicePopularityChartDropwdown {
+                @include flex(row, center);
+                gap: toRem(8);
+
+                .servicePopularityChartToggle {
+                  button {
+                    @include flex(row, center, center);
+                    padding: toRem(4) toRem(8);
+                    font-size: $font-size-xs;
+                    border-radius: toRem(80);
+                    border: toRem(1) solid $dark-20;
+                    background: $white;
+                    color: $dark;
+                    font-weight: $font-weight-semibold;
+
+                    &:after {
+                      width: toRem(12);
+                      height: toRem(12);
+                      border: 0;
+                      margin-left: 0;
+                      background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.75 4.5L6 8.25L2.25 4.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+                    }
+                  }
+                }
+
+                p {
+                  font-size: $font-size-xs;
+                }
+              }
+
+            }
+
+            .servicePopularityChartType {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 16px;
+              align-self: stretch;
+
+              .servicePopularityChartItem1 {
+                display: flex;
+                align-items: center;
+                gap: toRem(4);
+                color: $babyblue;
+                font-size: $font-size-xs;
+
+                .servicePopularityChartItemRounded1 {
+                  width: toRem(6);
+                  height: toRem(6);
+                  border-radius: 50%;
+                  background-color: $babyblue;
+                }
+              }
+
+              .servicePopularityChartItem2 {
+                display: flex;
+                align-items: center;
+                gap: toRem(4);
+                color: $blue;
+                font-size: $font-size-xs;
+
+                .servicePopularityChartItemRounded2 {
+                  width: toRem(6);
+                  height: toRem(6);
+                  border-radius: 50%;
+                  background-color: $blue;
+                }
+              }
+
+              .servicePopularityChartItem3 {
+                display: flex;
+                align-items: center;
+                gap: toRem(4);
+                color: $orange;
+                font-size: $font-size-xs;
+
+                .servicePopularityChartItemRounded3 {
+                  width: toRem(6);
+                  height: toRem(6);
+                  border-radius: 50%;
+                  background-color: $orange;
+                }
+              }
+
+              .servicePopularityChartItem4 {
+                display: flex;
+                align-items: center;
+                gap: toRem(4);
+                color: $aquamarine;
+                font-size: $font-size-xs;
+
+                .servicePopularityChartItemRounded4 {
+                  width: toRem(6);
+                  height: toRem(6);
+                  border-radius: 50%;
+                  background-color: $aquamarine;
+                }
+              }
+            }
+
+            .servicePopularityChartWrapper {
+              position: relative;
+              @include flex(row, center);
+              gap: toRem(40);
+
+              .servicePopularityChartWrapperChart {
+                position: relative;
+                @include flex(column, center);
+
+                .servicePopularityChartContent {
+                  height: toRem(190);
+                  width: toRem(190);
+                }
+
+                .servicePopularityChartContentBox {
+                  pointer-events: none;
+                  position: absolute;
+                  @include flex(column, center, center);
+                  left: 0;
+                  top: 0;
+                  right: 0;
+                  bottom: 0;
+                  margin: auto;
+                  text-align: center;
+
+                  .servicePopularityChartContentTitle {
+                    font-size: $font-size-xxl;
+                    font-weight: $font-weight-bold;
+                    line-height: $line-height-133;
+                    color: $dark;
+                  }
+
+                  .servicePopularityChartContentSubitle {
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-base;
+                    line-height: $line-height-157;
+                    color: $dark-50;
+                  }
+                }
+              }
+
+              .servicePopularityChartWrapperList {
+                position: relative;
+                @include flex(column, flex-start, center);
+                gap: toRem(16);
+
+                .servicePopularityChartWrapperListItem {
+                  @include flex(row, center);
+                  gap: toRem(8);
+
+                  .servicePopularityChartWrapperListItemName {
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-normal;
+                    line-height: $line-height-157;
+                    @include flex(row, center);
+                    gap: toRem(4);
+
+                    .servicePopularityChartWrapperListItemDots {
+                      width: toRem(6);
+                      height: toRem(6);
+                      background-color: transparent;
+                      border-radius: 100%;
+                    }
+                  }
+
+                  .divider {
+                    width: toRem(4);
+                    height: toRem(4);
+                    background: $dark-50;
+                    border-radius: 100%;
+                  }
+
+                  .servicePopularityChartWrapperListItemValue {
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-normal;
+                    line-height: $line-height-157;
+                    color: $dark-50 !important;
+                  }
+
+                  &.babyblue {
+                    color: $babyblue;
+
+                    .servicePopularityChartWrapperListItemDots {
+                      background-color: $babyblue;
+                    }
+                  }
+
+                  &.blue {
+                    color: $blue;
+
+                    .servicePopularityChartWrapperListItemDots {
+                      background-color: $blue;
+                    }
+                  }
+
+                  &.red {
+                    color: $red;
+
+                    .servicePopularityChartWrapperListItemDots {
+                      background-color: $red;
+                    }
+                  }
+
+                  &.orange {
+                    color: $orange;
+
+                    .servicePopularityChartWrapperListItemDots {
+                      background-color: $orange;
+                    }
+                  }
+
+                  &.aquamarine {
+                    color: $aquamarine;
+
+                    .servicePopularityChartWrapperListItemDots {
+                      background-color: $aquamarine;
+                    }
+                  }
+                }
+              }
+            }
+
+          }
+
+        }
+
+        //Booking Activity
+        .bookingActivity {
+          height: toRem(334);
+
+          .dashboardCardContent {
+            padding: toRem(0);
+          }
+
+          .bookingActivityGroups {
+            @include flex(column, stretch, flex-start);
+            width: 100%;
+            height: max-content;
+            padding: toRem(24);
+            gap: toRem(16);
+            overflow-y: scroll;
+            overflow-x: hidden;
+
+            .bookingActivityItem {
+              @include flex(row, flex-start, space-between);
+              gap: toRem(16);
+              padding: toRem(20);
+              border-radius: toRem(12);
+              border-left: toRem(5) solid transparent;
+              box-shadow: toRem(2) toRem(3) toRem(32) 0 rgba($dark-50, 0.2);
+
+              .bookingClientWrapper {
+                @include flex(column, flex-start, flex-start);
+                gap: toRem(8);
+                flex-grow: 1;
+                width: 100%;
+              }
+
+              .bookingClient {
+                @include flex(row, center, flex-start);
+                gap: toRem(8);
+
+                .bookingClientProfile {
+                  width: toRem(24);
+                  height: toRem(24);
+                  border-radius: toRem(8);
+                }
+
+                .bookingClientName {
+                  width: 100%;
+                  height: toRem(18);
+                  flex-grow: 1;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                  color: $dark;
+                  font-size: $font-size-base;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-120;
+                }
+              }
+
+              .bookingServices {
+                @include flex(row, center, flex-start);
+                gap: toRem(8);
+
+                .bookingServicesName {
+                  text-transform: capitalize;
+                }
+
+                .bookingServicesName,
+                .bookingServicesDuration {
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                  color: $dark-50;
+                }
+
+                .divider {
+                  width: toRem(4);
+                  height: toRem(4);
+                  background: $dark-50;
+                  border-radius: 100%;
+                }
+              }
+
+              .bookingClientStatus {
+                .bookingClientStatusLabel {
+                  white-space: nowrap;
+                  padding: toRem(4) toRem(8);
+                  border-radius: toRem(64);
+                  color: $white;
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-129;
+                  color: $white;
+                  background-color: $babyblue;
+
+                  &.unknown {
+                    background-color: $dark;
+                  }
+
+                  &.pending {
+                    background-color: $orange;
+                  }
+
+                  &.accepted {
+                    background-color: $babyblue;
+                  }
+
+                  &.completed {
+                    background-color: $aquamarine;
+                  }
+
+                  &.cancelled {
+                    background-color: $red;
+                  }
+                }
+              }
+
+              &.babyblue {
+                border-color: $babyblue;
+              }
+
+              &.orange {
+                border-color: $orange;
+              }
+
+              &.green {
+                border-color: $aquamarine;
+              }
+
+              &.red {
+                border-color: $red;
+              }
+
+              &.blue {
+                border-color: $blue;
+              }
+
+              &.dark {
+                border-color: $dark;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.loadingState {
+  flex: 1;
+  margin: auto;
+  @include flex(column, center, center);
+  row-gap: toRem(8);
+  padding-inline: 8%;
+  text-align: center;
+}
