@@ -1160,6 +1160,7 @@
               align-items: center;
               justify-content: space-between;
               padding: toRem(12) toRem(16);
+              border: toRem(1) solid $dark-20;
               border-radius: toRem(12);
               background-color: $white;
               .bookingDateInputContent{
