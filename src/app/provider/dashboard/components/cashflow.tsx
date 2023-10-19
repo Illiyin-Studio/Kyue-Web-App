@@ -83,7 +83,7 @@ const CashflowAnalytics = ({ session }: Props) => {
   ]
 
   const [data, setData] = useState<CashflowData | null>(null)
-  const [loading, setLoading] = useState<boolean>(false)
+  const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
 
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodOption>(periodOptions[2])
@@ -131,7 +131,7 @@ const CashflowAnalytics = ({ session }: Props) => {
           stepSize: 200,
           maxTicksLimit: 6,
           callback: function (value: any, index: any, values: any) {
-            return '€' + value;
+            return '£' + value;
           }
         },
         beginAtZero: true,
@@ -154,32 +154,32 @@ const CashflowAnalytics = ({ session }: Props) => {
   }
 
   const cartData = {
-    labels: data?.earning_per_day.length ? data?.earning_per_day.map(({ date, formatted_date }) => (moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)) && formatted_date).filter(value => value) : [],
+    labels: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ formatted_date }) => formatted_date) : [],
     datasets: [
       ...(['all', 'apple'].includes(selectedPayment.key) ? [{
         label: 'Apple Pay',
-        data: data?.earning_per_day.length ? data?.earning_per_day.map(({ date, earning_apple }) => (moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)) && earning_apple).filter(value => value) : [],
+        data: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ earning_apple }) => earning_apple) : [],
         borderColor: '#66C1EE',
         pointRadius: 0,
         borderWidth: 1.5,
       }] : []),
       ...(['all', 'google'].includes(selectedPayment.key) ? [{
         label: 'Google Pay',
-        data: data?.earning_per_day.length ? data?.earning_per_day.map(({ date, earning_google }) => (moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)) && earning_google).filter(value => value) : [],
+        data: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ earning_google }) => earning_google) : [],
         borderColor: '#6F7DF5',
         pointRadius: 0,
         borderWidth: 1.5,
       }] : []),
       ...(['all', 'credit'].includes(selectedPayment.key) ? [{
         label: 'Credit Card',
-        data: data?.earning_per_day.length ? data?.earning_per_day.map(({ date, earning_credit }) => (moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)) && earning_credit).filter(value => value) : [],
+        data: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ earning_credit }) => earning_credit) : [],
         borderColor: '#FD964B',
         pointRadius: 0,
         borderWidth: 1.5,
       }] : []),
       ...(['all', 'cash'].includes(selectedPayment.key) ? [{
         label: 'Cash',
-        data: data?.earning_per_day.length ? data?.earning_per_day.map(({ date, earning_cash }) => (moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)) && earning_cash).filter(value => value) : [],
+        data: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ earning_cash }) => earning_cash) : [],
         borderColor: '#2DC19D',
         pointRadius: 0,
         borderWidth: 1.5,
@@ -197,7 +197,7 @@ const CashflowAnalytics = ({ session }: Props) => {
           <div className={styles.cashflowAnalyticsWallet}>
             <div className={styles.cashflowAnalyticsEarned}>
               <p>Total Earned : </p>
-              <p className={styles.cashflowAnalyticsEarnedValue}>£{data?.total_earning || 0}</p>
+              <p className={styles.cashflowAnalyticsEarnedValue}>{data && data?.total_earning >= 0 ? `£${data?.total_earning}` : '-'}</p>
             </div>
             <button className={`btn btn-lg btn-babyblue-20 ${styles.cashflowAnalyticsButton}`}>View Wallet</button>
           </div>

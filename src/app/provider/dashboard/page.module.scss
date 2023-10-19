@@ -802,6 +802,7 @@
 
               .bookingClientStatus {
                 .bookingClientStatusLabel {
+                  white-space: nowrap;
                   padding: toRem(4) toRem(8);
                   border-radius: toRem(64);
                   color: $white;
@@ -809,9 +810,22 @@
                   font-weight: $font-weight-semibold;
                   line-height: $line-height-129;
                   color: $white;
+                  background-color: $babyblue;
 
-                  &.confrimed {
+                  &.unknown {
+                    background-color: $dark;
+                  }
+
+                  &.pending {
+                    background-color: $orange;
+                  }
+
+                  &.accepted {
                     background-color: $babyblue;
+                  }
+
+                  &.completed {
+                    background-color: $aquamarine;
                   }
 
                   &.cancelled {
