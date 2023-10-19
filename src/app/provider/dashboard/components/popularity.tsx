@@ -210,20 +210,12 @@ const ServicesPopularity = ({ session }: Props) => {
                   </div>
                   <div className={styles.servicePopularityChartWrapperList}>
                     {limitedData.map(({ name_service, total_popularity }, index) => {
-                      const colorStyles = [
-                        '#66C1EE',
-                        '#6F7DF5',
-                        '#F47575',
-                        '#FD964B',
-                        '#2DC19D',
-                      ]
-
                       const colorStylesIndex = index % cartItemColors.length
 
                       return (
-                        <div key={`popularity-item-percentage-${index}`} className={`${styles.servicePopularityChartWrapperListItem} ${colorStyles[colorStylesIndex]}`}>
+                        <div key={`popularity-item-percentage-${index}`} className={`${styles.servicePopularityChartWrapperListItem}`} style={{ color: cartItemColors[colorStylesIndex] }}>
                           <p className={styles.servicePopularityChartWrapperListItemName}>
-                            <span className={styles.servicePopularityChartWrapperListItemDots}></span>{name_service}
+                            <span className={styles.servicePopularityChartWrapperListItemDots} style={{ backgroundColor: cartItemColors[colorStylesIndex] }}></span>{name_service}
                           </p>
                           <span className={styles.divider}></span>
                           <p className={styles.servicePopularityChartWrapperListItemValue}>{((total_popularity / totalServicesOfLimitedData) * 100).toFixed(0)}%</p>
