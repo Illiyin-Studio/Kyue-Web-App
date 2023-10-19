@@ -723,7 +723,7 @@
           flex-direction: column;
           gap: toRem(16);
           .modalContentCreditCardContentTitle{
-            font-size: $font-size-base;
+            font-size: $font-size-lg;
             font-weight: $font-weight-bold;
             color: $dark;
           }
@@ -760,7 +760,7 @@
             .modalContentCreditCardItemMonthCVC{
               display: flex;
               flex-direction: row;
-              align-items: center;
+              align-items: flex-start;
               gap: toRem(8);
             }
           }

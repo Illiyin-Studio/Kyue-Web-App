@@ -1,3 +1,4 @@
+const path = require('path'); // Import the path module
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   sassOptions: {
@@ -16,6 +17,9 @@ const nextConfig = {
       test: /\.svg$/i,
       use: ['@svgr/webpack'],
     })
+    // Define an alias for the 'public' directory
+    config.resolve.alias['@public'] = path.join(__dirname, 'public');
+    
     return config
   },
 }
