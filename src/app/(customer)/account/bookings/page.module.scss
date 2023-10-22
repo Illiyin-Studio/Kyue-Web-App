@@ -201,6 +201,23 @@
               object-fit: cover;
             }
 
+            .checkoutContentPlaceImageHandler{
+              background-color: $dark-40;
+              width: toRem(24);
+              height: toRem(24);
+              border-radius: toRem(8);
+              display: flex;
+              justify-content: center;
+
+              span{
+                font-size: $font-size-xs;
+                font-weight: $font-weight-normal;
+                color: white;
+                height: auto;
+                margin: auto;
+              }
+            }
+
             .checkoutContentPlaceName {
               font-size: $font-size-base;
               font-weight: $font-weight-semibold;
@@ -454,6 +471,18 @@
                 width: toRem(32);
                 height: toRem(32);
                 object-fit: cover;
+              }
+
+              .myBookingsItemReviewContentHeaderImageHandler {
+                width: toRem(32);
+                height: toRem(32);
+                text-align: center;
+
+                span {
+                  color: black;
+                  font-size: $font-size-lg;
+                  font-weight: $font-weight-normal;
+                }
               }
             }
 
@@ -746,6 +775,23 @@
               color: $dark-50;
             }
           }
+
+          .modalContentReviewContentImageHandler {
+            background-color: $dark-40;
+            width: toRem(80);
+            height: toRem(80);
+            border-radius: toRem(12);
+            display: flex;
+            justify-content: center;
+
+            span{
+              font-size: $font-size-xl;
+              font-weight: $font-weight-normal;
+              color: white;
+              height: auto;
+              margin: auto;
+            }
+          }
         }
 
         .modalContentReviewRating {
@@ -880,19 +926,16 @@
               align-items: center;
               justify-content: center;
               overflow: hidden;
+              cursor: pointer;
 
               .fileInput {
                 display: none;
               }
 
-              .fileInputLabel {
-                cursor: pointer;
-
-                .fileInputLabelSrc {
-                  height: toRem(20);
-                  width: toRem(20);
-                  color: $dark;
-                }
+              .fileInputLabelSrc {
+                height: toRem(20);
+                width: toRem(20);
+                color: $dark;
               }
 
               .filePreview {
@@ -1111,6 +1154,31 @@
                 border: 1px solid $babyblue;
               }
             }
+            .bookingDateInput{
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: toRem(12) toRem(16);
+              border: toRem(1) solid $dark-20;
+              border-radius: toRem(12);
+              background-color: $white;
+              .bookingDateInputContent{
+                display: flex;
+                align-items: center;
+                gap: toRem(8);
+              }
+              .bookingDateInputValue{
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark-50;
+                &.filled{
+                  color: $dark;
+                  font-weight: $font-weight-semibold;
+                }
+              }
+            }
           }
 
           .formGroupTextarea {
@@ -1136,6 +1204,82 @@
             }
           }
         }
+      }
+    }
+  }
+
+  &.ModalDate{
+    max-width: toRem(406);
+    max-height: max-content;
+    .ModalDateWrapper{
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+      .modalContent{
+        @include flex(column, stretch);
+        gap: toRem(24);
+      }
+      .modalContentDate{
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+        .divider{
+          width: 100%;
+          height: 2px;
+          background-color: $dark-20;
+        }
+        .timesNavHeader{
+          display: grid;
+          grid-template-columns: repeat(3,1fr);
+          .timesNavHeaderItem{
+            .timesNavHeaderIcon{
+              width: toRem(20);
+              height: toRem(20);
+              color: $dark;
+            }
+            &.active{
+              .timesNavHeaderIcon{
+                color: $white;
+              }
+            }
+          }
+        }
+        .bookingTimesTabContent{
+          position: relative;
+          .bookingTimesTabPane{
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            grid-row-gap: toRem(10);
+            grid-column-gap: toRem(12);
+            .bookingTimesRadioInput{
+              display: none;
+            }
+            .bookingTimesRadioLabel{
+              cursor: pointer;
+              padding: toRem(8) 0;
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border: 1px solid $dark-20;
+              border-radius: toRem(40);
+              background: $white;
+              color: $dark;
+
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-142;
+            }
+            input[type="radio"]:checked + label {
+              background: $babyblue-30;
+              border: 1px solid $babyblue;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-129;
+              color: $babyblue;
+            }
+          }
+        }        
       }
     }
   }
