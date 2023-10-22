@@ -257,7 +257,7 @@ const Page = () => {
       setModalRescheduled(false)
       setText("")
       setCount(0)
-      setSelectedDate('')
+      setSelectedDate(undefined)
       setSelectedTime('')
     }
   }
