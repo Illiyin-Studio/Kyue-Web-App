@@ -9,9 +9,9 @@ import Link from 'next/link'
 import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css"
 
-import { Calendar } from 'react-date-range';
-import 'react-date-range/dist/styles.css'; // main style file
-import 'react-date-range/dist/theme/default.css'; // theme css file
+import { Calendar } from 'react-date-range'
+import 'react-date-range/dist/styles.css' // main style file
+import 'react-date-range/dist/theme/default.css' // theme css file
 
 import styles from './page.module.scss'
 import salonOne from '@/assets/images/illustration/salon-1.png'
@@ -56,26 +56,26 @@ const Page = () => {
   const [startDate, setStartDate] = useState<Date>()
 
   // For date & time picker
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
-  const [selectedTime, setSelectedTime] = useState('');
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
+  const [selectedTime, setSelectedTime] = useState('')
   const handleDateChange = (item: Date) => {
-    setSelectedDate(item);
-  };
+    setSelectedDate(item)
+  }
 
   const handleTimeChange = (event: React.MouseEvent<HTMLInputElement, MouseEvent>) => {
-    const selectedTime = event.currentTarget.value.slice(-5);
-    setSelectedTime(selectedTime);
-  };
+    const selectedTime = event.currentTarget.value.slice(-5)
+    setSelectedTime(selectedTime)
+  }
   const formatDate = (date: Date): string => {
     const options: Intl.DateTimeFormatOptions = {
       day: 'numeric',
       month: 'long',
       year: 'numeric'
-    };
-    const formattedDate = date.toLocaleDateString(undefined, options);
-    const [month, day, year] = formattedDate.split(' ');
-    return `${day} ${month} ${year}`;
-  };
+    }
+    const formattedDate = date.toLocaleDateString(undefined, options)
+    const [month, day, year] = formattedDate.split(' ')
+    return `${day} ${month} ${year}`
+  }
 
   //Active NavTab
   const [activeTab, setActiveTab] = useState('upcoming')
@@ -94,8 +94,14 @@ const Page = () => {
 
   //for modal pop up 
   const [ModalRescheduled, setModalRescheduled] = useState(false)
+  const [itemReschedule, setItemReschedule] = useState<any>(null)
   const handleModalRescheduledClose = () => setModalRescheduled(false)
-  const handleModalRescheduledShow = () => setModalRescheduled(true)
+  const handleModalRescheduledShow = (item: any) => {
+    console.log(item)
+    setItemReschedule(item)
+    setIdBookingModal(item.id_booking)
+    setModalRescheduled(true)
+  }
 
   const [ModalCancel, setModalCancel] = useState(false)
   const handleModalCancelClose = () => setModalCancel(false)
@@ -116,9 +122,9 @@ const Page = () => {
     setModalReview(true)
   }
 
-  const [ModalDate, setModalDate] = useState(false);
-  const handleModalDateClose = () => setModalDate(false);
-  const handleModalDateShow = () => setModalDate(true);
+  const [ModalDate, setModalDate] = useState(false)
+  const handleModalDateClose = () => setModalDate(false)
+  const handleModalDateShow = () => setModalDate(true)
 
   //For Review Star
   const [hoverStar, setHoverStar] = useState<number | null>(null)
@@ -227,6 +233,35 @@ const Page = () => {
     }
   }
 
+  const onSubmitReschedule = async (e: any) => {
+    e.preventDefault()
+    setError('')
+
+    const date = moment(selectedDate).format('YYYY-MM-DD')
+    const rescheduleDate = `${date} ${selectedTime}`
+
+    const payload = {
+      id_booking: idBookingModal,
+      datetime: rescheduleDate,
+      comment: text,
+    }
+
+    setLoading(true)
+
+    const { status, data: result, ok, error } = await callAPI('/my-booking/reschedule', 'POST', payload, true)
+    await retrieveMyBookings()
+
+    setLoading(false)
+
+    if (ok) {
+      setModalRescheduled(false)
+      setText("")
+      setCount(0)
+      setSelectedDate('')
+      setSelectedTime('')
+    }
+  }
+
   const onCancel = async (e: any) => {
     setError('')
 
@@ -276,10 +311,19 @@ const Page = () => {
                   {!upcomingEmpty && (
                     <div className={styles.myBookingsGroups}>
                       {myBookings?.upcoming.length > 0 && myBookings?.upcoming.map((item: any, index: number) => {
-                        const datetimeCalendar = moment(item.datetime).calendar().split(' at ')
-                        const dateCalendar = moment(item.datetime).format('DD MMM YYYY')
-                        const mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
+                        let datetimeCalendar: any = moment(item.datetime).calendar()
                         const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
+                        let mergedCalendar
+
+                        if (datetimeCalendar.includes(' at ')) {
+                          datetimeCalendar = datetimeCalendar.split(' at ')
+                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                          mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
+                        } else {
+                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                          let timeCalendar = moment(item.datetime).format('HH:mm')
+                          mergedCalendar = `${dateCalendar} at ${timeCalendar}`
+                        }
 
                         return (
                           <div className={styles.myBookingsItem} key={index}>
@@ -294,7 +338,7 @@ const Page = () => {
                                 </div>
                               </div>
                               <div className={styles.myBookingsItemHeaderRight}>
-                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) => { e.preventDefault(); handleModalRescheduledShow() }}>
+                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) => { e.preventDefault(); handleModalRescheduledShow(item) }}>
                                   <IconDateV2 className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconDateV2}`} />
                                 </Link>
                                 <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
@@ -384,10 +428,19 @@ const Page = () => {
                   {!previousEmpty && (
                     <div className={styles.myBookingsGroups}>
                       {myBookings?.previous.length > 0 && myBookings?.previous.map((item: any, index: number) => {
-                        const datetimeCalendar = moment(item.datetime).calendar().split(' at ')
-                        const dateCalendar = moment(item.datetime).format('DD MMM YYYY')
-                        const mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
+                        let datetimeCalendar: any = moment(item.datetime).calendar()
                         const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
+                        let mergedCalendar
+
+                        if (datetimeCalendar.includes(' at ')) {
+                          datetimeCalendar = datetimeCalendar.split(' at ')
+                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                          mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
+                        } else {
+                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                          let timeCalendar = moment(item.datetime).format('HH:mm')
+                          mergedCalendar = `${dateCalendar} at ${timeCalendar}`
+                        }
 
                         return (
                           <div className={styles.myBookingsItem} key={index}>
@@ -678,39 +731,42 @@ const Page = () => {
             </button>
           </div>
           <div className={styles.modalContent}>
-            <div className={`${styles.modalContentRescheduled}`}>
+            <form onSubmit={onSubmitReschedule} className={`${styles.modalContentRescheduled}`}>
               <div className={`${styles.modalContentRescheduledWrapper}`}>
                 <div className={styles.rescheduleContent}>
                   <div className={styles.rescheduleContentPlace}>
                     <Image src={salonOne} alt="salon" className={styles.rescheduleContentPlaceSrc} />
-                    <p className={styles.rescheduleContentPlaceName}>Nihala Beauty Salon</p>
+                    <p className={styles.rescheduleContentPlaceName}>{itemReschedule?.partner?.fullname}</p>
                   </div>
                   <div className={styles.rescheduleContentStaffDuration}>
                     <div className={styles.rescheduleContentItem}>
                       <p className={styles.rescheduleContentItemTitle}>Specialist</p>
-                      <p className={styles.rescheduleContentItemValue}>Jane</p>
+                      <p className={styles.rescheduleContentItemValue}>{itemReschedule?.staff.name}</p>
                     </div>
                     <div className={styles.rescheduleContentItem}>
                       <p className={styles.rescheduleContentItemTitle}>Total Duration</p>
-                      <p className={styles.rescheduleContentItemValue}>1h 30m</p>
+                      <p className={styles.rescheduleContentItemValue}>{(itemReschedule?.end_datetime !== null && itemReschedule?.datetime !== null) ? durationFormatter(moment.duration(moment(itemReschedule?.end_datetime).diff(itemReschedule?.datetime)).asMinutes()) : '-'}</p>
                     </div>
                   </div>
                   <div className={styles.divider}></div>
-                  <div className={styles.rescheduleServicesItem}>
+                  {itemReschedule?.booking_service.map((item_service: any, index_service: number) => (<div className={styles.rescheduleServicesItem} key={index_service}>
                     <div className={styles.rescheduleServicesItemName}>
-                      <p className={styles.rescheduleServicesItemTitle}>Hair Cut</p>
-                      <p className={styles.rescheduleServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                      <p className={styles.rescheduleServicesItemTitle}>{item_service.name_service}</p>
+                      <p className={styles.rescheduleServicesItemDuration}>{item_service.range_time} <span className={styles.divider}></span> {item_service.duration !== null ? durationFormatter(item_service.duration) : '-'}</p>
                     </div>
-                    <div className={styles.rescheduleServicesItemPrice}>
-                      <p className={styles.rescheduleServicesItemPriceValue}>£45.00</p>
-                    </div>
-                  </div>
+                    {index_service === 0 && (
+                      <div className={styles.rescheduleServicesItemPrice}>
+                        <p className={styles.rescheduleServicesItemPriceValue}>£{itemReschedule?.total_payment.toFixed(2) ?? 0}</p>
+                      </div>
+                    )}
+                  </div>)
+                  )}
                 </div>
                 <div className={styles.formGroup}>
                   <label htmlFor="formUserPassword" className={styles.formGroupLabel}>Select Date and Time</label>
                   <div className={styles.formGroupDatepicker}>
                     {/* <DatePicker className={styles.formGroupDatepickerInput} selected={startDate} onChange={(date: Date) => setStartDate(date)} dateFormat="d MMMM yyyy" name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Rescheduled Date' /> */}
-                    <Link href="#" className={styles.bookingDateInput} onClick={(e) => { e.preventDefault(); handleModalDateShow(); }}>
+                    <Link href="#" className={styles.bookingDateInput} onClick={(e) => { e.preventDefault(); handleModalDateShow() }}>
                       <div className={styles.bookingDateInputContent}>
                         <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
                           <path d="M16.25 3.125H3.75C3.40482 3.125 3.125 3.40482 3.125 3.75V16.25C3.125 16.5952 3.40482 16.875 3.75 16.875H16.25C16.5952 16.875 16.875 16.5952 16.875 16.25V3.75C16.875 3.40482 16.5952 3.125 16.25 3.125Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -739,8 +795,8 @@ const Page = () => {
                   </div>
                 </div>
               </div>
-              <Button href="#" variant="dark" className={`${styles.rescheduleSubmit}`}>Save Changes</Button>
-            </div>
+              <Button type="submit" disabled={loading} variant="dark" className={`${styles.rescheduleSubmit}`}>{loading ? 'Loading...' : 'Save Changes'}</Button>
+            </form>
           </div>
         </div>
       </Modal>
