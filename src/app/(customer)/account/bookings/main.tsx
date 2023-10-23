@@ -9,6 +9,10 @@ import Link from 'next/link'
 import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css"
 
+import { Calendar } from 'react-date-range'
+import 'react-date-range/dist/styles.css' // main style file
+import 'react-date-range/dist/theme/default.css' // theme css file
+
 import styles from './page.module.scss'
 import salonOne from '@/assets/images/illustration/salon-1.png'
 import salonFive from '@/assets/images/illustration/salon-5.png'
@@ -33,11 +37,15 @@ import IconStar32 from '@/assets/images/icons/icon-star-32.svg'
 import IconPlus from '@/assets/images/icons/icon-plus.svg'
 import IconXDelete from '@/assets/images/icons/icon-x-mark.svg'
 import IllustrationEmptyDate from '@/assets/images/icons/icon-date-success.svg'
+import IconMorning from '@/assets/images/icons/icon-morning.svg'
+import IconAfternoon from '@/assets/images/icons/icon-afternoon.svg'
+import IconEvening from '@/assets/images/icons/icon-evening.svg'
 import { useSession } from "next-auth/react"
 import useFetch from "@/hooks/useFetch"
 import { callAPI } from "@/lib/axiosHelper"
 import { Logger } from "sass"
 import moment from "moment"
+import { read } from "fs"
 
 const Page = () => {
   //handle 'empty' query string
@@ -46,6 +54,28 @@ const Page = () => {
 
   //Datepicker
   const [startDate, setStartDate] = useState<Date>()
+
+  // For date & time picker
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
+  const [selectedTime, setSelectedTime] = useState('')
+  const handleDateChange = (item: Date) => {
+    setSelectedDate(item)
+  }
+
+  const handleTimeChange = (event: React.MouseEvent<HTMLInputElement, MouseEvent>) => {
+    const selectedTime = event.currentTarget.value.slice(-5)
+    setSelectedTime(selectedTime)
+  }
+  const formatDate = (date: Date): string => {
+    const options: Intl.DateTimeFormatOptions = {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }
+    const formattedDate = date.toLocaleDateString(undefined, options)
+    const [month, day, year] = formattedDate.split(' ')
+    return `${day} ${month} ${year}`
+  }
 
   //Active NavTab
   const [activeTab, setActiveTab] = useState('upcoming')
@@ -64,21 +94,41 @@ const Page = () => {
 
   //for modal pop up 
   const [ModalRescheduled, setModalRescheduled] = useState(false)
+  const [itemReschedule, setItemReschedule] = useState<any>(null)
   const handleModalRescheduledClose = () => setModalRescheduled(false)
-  const handleModalRescheduledShow = () => setModalRescheduled(true)
+  const handleModalRescheduledShow = (item: any) => {
+    console.log(item)
+    setItemReschedule(item)
+    setIdBookingModal(item.id_booking)
+    setModalRescheduled(true)
+  }
 
   const [ModalCancel, setModalCancel] = useState(false)
   const handleModalCancelClose = () => setModalCancel(false)
-  const handleModalCancelShow = () => setModalCancel(true)
+  const handleModalCancelShow = (idBooking: number) => {
+    setIdBookingModal(idBooking)
+    setModalCancel(true)
+  }
 
   const [ModalReview, setModalReview] = useState(false)
   const handleModalReviewClose = () => setModalReview(false)
-  const handleModalReviewShow = () => setModalReview(true)
+  const [dataPartnerModalReview, setDataPartnerModalReview] = useState<any>(null)
+  const [idBookingModal, setIdBookingModal] = useState<number>()
+  const handleModalReviewShow = (partnerData: any, idBooking: number) => {
+    setActiveStar(0)
+    setDataPartnerModalReview(partnerData)
+    setIdBookingModal(idBooking)
 
+    setModalReview(true)
+  }
+
+  const [ModalDate, setModalDate] = useState(false)
+  const handleModalDateClose = () => setModalDate(false)
+  const handleModalDateShow = () => setModalDate(true)
 
   //For Review Star
   const [hoverStar, setHoverStar] = useState<number | null>(null)
-  const [activeStar, setActiveStar] = useState<number | null>(null)
+  const [activeStar, setActiveStar] = useState<number | null>(0)
 
   const handleStarHover = (starNumber: number | null) => {
     if (starNumber !== null) {
@@ -93,12 +143,20 @@ const Page = () => {
   }
 
   //Function Upload Image / Videos Preview
-  const [files, setFiles] = useState<File[]>([])
+  const [files, setFiles] = useState<string[]>([])
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
-      const selectedFiles: File[] = Array.from(e.target.files)
-      setFiles(selectedFiles)
+      Array.from(e.target.files).map(async (item: any, index: number) => {
+        let reader = new FileReader()
+        reader.readAsDataURL(item)
+        reader.onload = () => {
+          reader.result && setFiles(currentFiles => ([...currentFiles, reader.result as string]))
+        }
+        reader.onerror = (error) => {
+          console.log('Error: ', error)
+        }
+      })
     }
   }
 
@@ -108,20 +166,16 @@ const Page = () => {
     setFiles(updatedFiles)
   }
 
-
   //Active NavTab
-  const [reviewState, setReviewState] = useState(false)
-  const handleReviewShow = function () {
-    setReviewState(true)
-  }
-
   const router = useRouter()
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
   const [myBookings, setMyBookings] = useState<any>(null)
   const [upcomingEmpty, setUpcomingEmpty] = useState<boolean>(false)
   const [previousEmpty, setPreviousEmpty] = useState<boolean>(false)
-
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>('')
   const { data: session, status } = useSession()
+
   useEffect(() => {
     if (status === 'authenticated') setIsLoggedIn(true)
     else router.replace('/')
@@ -149,6 +203,82 @@ const Page = () => {
     input >= 60 ? durationText = `${hours}hr` : durationText = ''
     if (minutes > 0) durationText += ` ${minutes}min`
     return durationText
+  }
+
+  const onSubmit = async (e: any) => {
+    e.preventDefault()
+    setError('')
+
+    const payload = {
+      id_booking: idBookingModal,
+      id_customer: session?.user.id,
+      star_rating: activeStar,
+      comment: text,
+      assets: files,
+    }
+
+    setLoading(true)
+
+    const { status, data: result, ok, error } = await callAPI('/my-booking/leave-review', 'POST', payload, true)
+    await retrieveMyBookings()
+
+    setLoading(false)
+
+    if (ok) {
+      setModalReview(false)
+      setFiles([])
+      setText("")
+      setCount(0)
+      setActiveStar(0)
+    }
+  }
+
+  const onSubmitReschedule = async (e: any) => {
+    e.preventDefault()
+    setError('')
+
+    const date = moment(selectedDate).format('YYYY-MM-DD')
+    const rescheduleDate = `${date} ${selectedTime}`
+
+    const payload = {
+      id_booking: idBookingModal,
+      datetime: rescheduleDate,
+      comment: text,
+    }
+
+    setLoading(true)
+
+    const { status, data: result, ok, error } = await callAPI('/my-booking/reschedule', 'POST', payload, true)
+    await retrieveMyBookings()
+
+    setLoading(false)
+
+    if (ok) {
+      setModalRescheduled(false)
+      setText("")
+      setCount(0)
+      setSelectedDate(undefined)
+      setSelectedTime('')
+    }
+  }
+
+  const onCancel = async (e: any) => {
+    setError('')
+
+    const payload = {
+      id_booking: idBookingModal,
+    }
+
+    setLoading(true)
+
+    const { status, data: result, ok, error } = await callAPI('/my-booking/cancel', 'POST', payload, true)
+    await retrieveMyBookings()
+
+    setLoading(false)
+
+    if (ok) {
+      setModalCancel(false)
+    }
   }
 
   return (
@@ -181,11 +311,19 @@ const Page = () => {
                   {!upcomingEmpty && (
                     <div className={styles.myBookingsGroups}>
                       {myBookings?.upcoming.length > 0 && myBookings?.upcoming.map((item: any, index: number) => {
-                        const datetimeCalendar = moment(item.datetime).calendar().split(' at ')
-                        const dateCalendar = moment(item.datetime).format('DD MMM YYYY')
-                        const mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
-
+                        let datetimeCalendar: any = moment(item.datetime).calendar()
                         const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
+                        let mergedCalendar
+
+                        if (datetimeCalendar.includes(' at ')) {
+                          datetimeCalendar = datetimeCalendar.split(' at ')
+                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                          mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
+                        } else {
+                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                          let timeCalendar = moment(item.datetime).format('HH:mm')
+                          mergedCalendar = `${dateCalendar} at ${timeCalendar}`
+                        }
 
                         return (
                           <div className={styles.myBookingsItem} key={index}>
@@ -200,13 +338,13 @@ const Page = () => {
                                 </div>
                               </div>
                               <div className={styles.myBookingsItemHeaderRight}>
-                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) => { e.preventDefault(); handleModalRescheduledShow() }}>
+                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) => { e.preventDefault(); handleModalRescheduledShow(item) }}>
                                   <IconDateV2 className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconDateV2}`} />
                                 </Link>
                                 <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
                                   <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
                                 </Link>
-                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow() }}>
+                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow(item.id_booking) }}>
                                   <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
                                 </Link>
                               </div>
@@ -216,7 +354,13 @@ const Page = () => {
                               <div className={styles.myBookingsItemContentLeft}>
                                 <div className={styles.checkoutContent}>
                                   <div className={styles.checkoutContentPlace}>
-                                    <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                                    {item.partner.profile_icon !== null ? (
+                                      <Image src={item.partner.profile_icon} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                                    ) : (
+                                      <div className={styles.checkoutContentPlaceImageHandler}>
+                                        <span>{item.partner.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                                      </div>
+                                    )}
                                     <p className={styles.checkoutContentPlaceName}>{item.partner.fullname ?? '-'}</p>
                                     <span className={styles.checkoutContentStatus}>Confirmed</span>
                                   </div>
@@ -233,7 +377,7 @@ const Page = () => {
                                 </div>
                                 <div className={styles.checkoutServices}>
                                   {item.booking_service.map((item_service: any, index_service: number) => (
-                                    <div className={styles.checkoutServicesItem} key={index}>
+                                    <div className={styles.checkoutServicesItem} key={index_service}>
                                       <div className={styles.checkoutServicesItemName}>
                                         <p className={styles.checkoutServicesItemTitle}>{item_service.name_service}</p>
                                         <p className={styles.checkoutServicesItemDuration}>{item_service.range_time} <span className={styles.divider}></span> {durationFormatter(item_service.duration)}</p>
@@ -284,11 +428,19 @@ const Page = () => {
                   {!previousEmpty && (
                     <div className={styles.myBookingsGroups}>
                       {myBookings?.previous.length > 0 && myBookings?.previous.map((item: any, index: number) => {
-                        const datetimeCalendar = moment(item.datetime).calendar().split(' at ')
-                        const dateCalendar = moment(item.datetime).format('DD MMM YYYY')
-                        const mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
-
+                        let datetimeCalendar: any = moment(item.datetime).calendar()
                         const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
+                        let mergedCalendar
+
+                        if (datetimeCalendar.includes(' at ')) {
+                          datetimeCalendar = datetimeCalendar.split(' at ')
+                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                          mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
+                        } else {
+                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                          let timeCalendar = moment(item.datetime).format('HH:mm')
+                          mergedCalendar = `${dateCalendar} at ${timeCalendar}`
+                        }
 
                         return (
                           <div className={styles.myBookingsItem} key={index}>
@@ -316,7 +468,14 @@ const Page = () => {
                               <div className={styles.myBookingsItemContentLeft}>
                                 <div className={styles.checkoutContent}>
                                   <div className={styles.checkoutContentPlace}>
-                                    <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                                    {item.partner.profile_icon !== null ? (
+                                      <Image src={item.partner.profile_icon} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                                    ) : (
+                                      <div className={styles.checkoutContentPlaceImageHandler}>
+                                        <span>{item.partner.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                                      </div>
+                                    )}
+
                                     <p className={styles.checkoutContentPlaceName}>{item.partner.fullname ?? '-'}</p>
                                     <span className={`${styles.checkoutContentStatus} ${item.status === 3 ? styles.completed : styles.canceled}`}>{item.status === 3 ? 'Completed' : 'Canceled'}</span>
                                   </div>
@@ -333,7 +492,7 @@ const Page = () => {
                                 </div>
                                 <div className={styles.checkoutServices}>
                                   {item.booking_service.map((item_service: any, index_service: number) => (
-                                    <div className={styles.checkoutServicesItem} key={index}>
+                                    <div className={styles.checkoutServicesItem} key={index_service}>
                                       <div className={styles.checkoutServicesItemName}>
                                         <p className={styles.checkoutServicesItemTitle}>{item_service.name_service}</p>
                                         <p className={styles.checkoutServicesItemDuration}>{item_service.range_time} <span className={styles.divider}></span> {durationFormatter(item_service.duration)}</p>
@@ -366,44 +525,52 @@ const Page = () => {
                                   )}
                                 </div>
                                 <div className={styles.myBookingsItemContentTotalFooter}>
-                                  <Button href="#" variant="dark" className={styles.myBookingsItemContentTotalFooterBookAgain}>Book Again</Button>
-                                  {item.my_review == null && (
-                                    <Button href="#" variant="link" className={styles.myBookingsItemContentTotalFooterReview} onClick={(e) => { e.preventDefault(); handleModalReviewShow() }}>Leave a Review</Button>
+                                  <Button type="button" variant="dark" className={styles.myBookingsItemContentTotalFooterBookAgain}>Book Again</Button>
+                                  {(item.my_review === null && item.status !== 4) && (
+                                    <Button type="button" variant="link" className={styles.myBookingsItemContentTotalFooterReview} onClick={(e) => { e.preventDefault(); handleModalReviewShow(item.partner, item.id_booking) }}>Leave a Review</Button>
                                   )}
                                 </div>
                               </div>
                             </div>
-                            <div className={`${styles.myBookingsItemReview} ${reviewState === true ? "" : "d-none"}`}>
+                            <div className={`${styles.myBookingsItemReview} ${item.my_review !== null ? "" : "d-none"}`}>
                               <p className={styles.myBookingsItemReviewTitle}>Your Review</p>
                               <div className={styles.myBookingsItemReviewContent}>
                                 <div className={styles.myBookingsItemReviewContentHeader}>
                                   <div className={styles.myBookingsItemReviewContentHeaderImage}>
-                                    <Image className={styles.myBookingsItemReviewContentHeaderImageSrc} src={ProfilePicture} priority={true} placeholder='empty' alt='Salon One' />
+                                    {item.my_review?.customer.profile_icon !== null ?
+                                      (<Image className={styles.myBookingsItemReviewContentHeaderImageSrc} src={ProfilePicture} placeholder='empty' alt='Salon One' />)
+                                      : (<div className={styles.myBookingsItemReviewContentHeaderImageHandler}>
+                                        <span>{item.my_review?.customer.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                                      </div>
+                                      )}
                                   </div>
                                   <div className={styles.myBookingsItemReviewContentHeaderProfileWrapper}>
-                                    <p className={styles.myBookingsItemReviewContentHeaderProfileName}>Janneth Alexandra</p>
+                                    <p className={styles.myBookingsItemReviewContentHeaderProfileName}>{item.my_review?.customer.fullname ?? '-'}</p>
                                     <div className={styles.myBookingsItemReviewContentHeaderProfileRating}>
                                       <div className={styles.bookingRating}>
-                                        <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
-                                        <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
-                                        <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
-                                        <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
-                                        <IconStar className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar} ${styles.disabled}`} />
+                                        {new Array(5).fill(0).map((value, index) => {
+                                          if ((index + 1) <= item.my_review?.star_rating) return (<IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />)
+                                          else return (<IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar} ${styles.disabled}`} />)
+                                        })}
                                       </div>
                                       <div className={styles.divider}></div>
-                                      <p className={styles.ratingDates}>Dec 27, 2023</p>
+                                      <p className={styles.ratingDates}>{moment(item.my_review?.created_at).format("MMM DD, YYYY")}</p>
                                     </div>
                                   </div>
                                 </div>
                                 <div className={styles.divider}></div>
-                                <div className={styles.myBookingsItemReviewContentBody}>
-                                  I really love with this service
-                                </div>
+                                <div className={styles.myBookingsItemReviewContentBody}>{item.my_review?.comment ?? '-'}</div>
                                 <div className={styles.myBookingsItemReviewContentFilesWrapper}>
                                   <div className={styles.myBookingsItemReviewContentFilesGroup}>
-                                    <div className={styles.myBookingsItemReviewContentFilesItem}>
-                                      <Image className={styles.myBookingsItemReviewContentFilesItemSrc} src={salonFive} priority={true} placeholder='empty' alt='Salon One' width={80} height={80} />
-                                    </div>
+                                    {item.my_review?.review_asset.map((item: any, index: number) => {
+                                      if (item.asset_url.includes('png') || item.asset_url.includes('jpg') || item.asset_url.includes('jpeg') || item.asset_url.includes('svg'))
+                                        return (<div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
+                                          <Image className={styles.myBookingsItemReviewContentFilesItemSrc} src={item.asset_url} placeholder='empty' alt={`asset-comment-${index}`} width={80} height={80} />
+                                        </div>)
+                                      else return (<div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
+                                        <video className={styles.myBookingsItemReviewContentFilesItemSrc} src={item.asset_url} autoPlay={true} loop={true} placeholder='empty' width={80} height={80} />
+                                      </div>)
+                                    })}
                                   </div>
                                 </div>
                               </div>
@@ -448,8 +615,8 @@ const Page = () => {
               <h4 className={`${styles.modalContentCancelTitle}`}>Are you sure you want to cancel?</h4>
               <p className={`${styles.modalContentCancelSubtitle}`}>If you want to change the appointment time, you can reschedule your appointment.</p>
               <div className={`${styles.modalContentCancelButtonWrapper}`}>
-                <Button href="#" variant="dark" className={`${styles.modalContentCancelButtonReschedule}`}>Reschedule</Button>
-                <Button href="#" variant="link" className={`${styles.modalContentCancelButtonCancel}`}>Cancel</Button>
+                <Button type="button" variant="dark" disabled={loading} className={`${styles.modalContentCancelButtonReschedule}`}>Reschedule</Button>
+                <Button type="button" variant="link" onClick={onCancel} disabled={loading} className={`${styles.modalContentCancelButtonCancel}`}>{loading ? 'Loading...' : 'Cancel'}</Button>
               </div>
             </div>
           </div>
@@ -467,17 +634,23 @@ const Page = () => {
               <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
             </button>
           </div>
-          <div className={styles.modalContent}>
+          <form onSubmit={onSubmit} className={styles.modalContent}>
             <div className={`${styles.modalContentReview}`}>
               <div className={styles.modalContentReviewContent}>
-                <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                {dataPartnerModalReview?.profile_icon !== null ? (
+                  <Image src={dataPartnerModalReview?.profile_icon} alt="salon" className={styles.checkoutContentPlaceSrc} />) : (
+                  <div className={styles.modalContentReviewContentImageHandler}>
+                    <span>{dataPartnerModalReview.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                  </div>
+                )}
+
                 <div className={styles.modalContentReviewContentPlace}>
-                  <p className={styles.modalContentReviewContentPlaceName}>Nihala Beauty Salon</p>
-                  <p className={styles.modalContentReviewContentPlaceAddress}>16 Newgate Street, United Kingdom</p>
+                  <p className={styles.modalContentReviewContentPlaceName}>{dataPartnerModalReview?.fullname ?? '-'}</p>
+                  <p className={styles.modalContentReviewContentPlaceAddress}>{dataPartnerModalReview?.address ?? '-'}</p>
                 </div>
               </div>
               <div className={styles.modalContentReviewRating}>
-                {[1, 2, 3, 4, 5].map((starNumber) => (
+                {[1, 2, 3, 4, 5].map((starNumber, indexStar) => (
                   <div
                     className={`${styles.modalContentReviewRatingItem} 
                                 ${hoverStar !== null && starNumber <= (hoverStar as number) && styles.activeHovered} 
@@ -516,21 +689,18 @@ const Page = () => {
                 <p className={styles.modalContentReviewUploadTitle}>Upload a photo or video</p>
                 <div className={styles.modalContentReviewUploadWrapper}>
                   <div className={styles.modalContentReviewUploadGroup}>
-                    <div className={styles.modalContentReviewUploadItem}>
+                    <label htmlFor="fileInput" className={styles.modalContentReviewUploadItem}>
                       <input type="file" id="fileInput" multiple accept="image/*, video/*" onChange={handleFileChange} className={styles.fileInput} />
-                      <label htmlFor="fileInput" className={styles.fileInputLabel}>
-                        <IconPlus className={`svgr-icon ${styles.fileInputLabelSrc} ${styles.IconPlus}`} />
-                      </label>
-                    </div>
-
+                      <IconPlus className={`svgr-icon ${styles.fileInputLabelSrc} ${styles.IconPlus}`} />
+                    </label>
                     {files.map((file, index) => (
                       <div key={index} className={styles.modalContentReviewUploadItem}>
                         <div className={styles.filePreview}>
-                          {file.type.startsWith('image') ? (
-                            <img src={URL.createObjectURL(file)} alt={`Preview ${index}`} />
+                          {file.includes('image') ? (
+                            <img src={file} alt={`Preview ${index}`} />
                           ) : (
-                            <video controls>
-                              <source src={URL.createObjectURL(file)} type={file.type} />
+                            <video autoPlay={true} loop={true}>
+                              <source src={file} type="video/mp4" />
                               Your browser does not support the video tag.
                             </video>
                           )}
@@ -543,9 +713,9 @@ const Page = () => {
                   </div>
                 </div>
               </div>
-              <Button href="#" variant="dark" className={`${styles.modalContentReviewButton}`} onClick={(e) => { e.preventDefault(); handleReviewShow(); handleModalReviewClose() }}>Leave a Review</Button>
+              <Button type="submit" disabled={loading} variant="dark" className={`${styles.modalContentReviewButton}`}>{loading ? 'Loading...' : 'Leave a Review'}</Button>
             </div>
-          </div>
+          </form>
         </div>
       </Modal>
       {/* End Of : Modal Review  */}
@@ -561,38 +731,60 @@ const Page = () => {
             </button>
           </div>
           <div className={styles.modalContent}>
-            <div className={`${styles.modalContentRescheduled}`}>
+            <form onSubmit={onSubmitReschedule} className={`${styles.modalContentRescheduled}`}>
               <div className={`${styles.modalContentRescheduledWrapper}`}>
                 <div className={styles.rescheduleContent}>
                   <div className={styles.rescheduleContentPlace}>
                     <Image src={salonOne} alt="salon" className={styles.rescheduleContentPlaceSrc} />
-                    <p className={styles.rescheduleContentPlaceName}>Nihala Beauty Salon</p>
+                    <p className={styles.rescheduleContentPlaceName}>{itemReschedule?.partner?.fullname}</p>
                   </div>
                   <div className={styles.rescheduleContentStaffDuration}>
                     <div className={styles.rescheduleContentItem}>
                       <p className={styles.rescheduleContentItemTitle}>Specialist</p>
-                      <p className={styles.rescheduleContentItemValue}>Jane</p>
+                      <p className={styles.rescheduleContentItemValue}>{itemReschedule?.staff.name}</p>
                     </div>
                     <div className={styles.rescheduleContentItem}>
                       <p className={styles.rescheduleContentItemTitle}>Total Duration</p>
-                      <p className={styles.rescheduleContentItemValue}>1h 30m</p>
+                      <p className={styles.rescheduleContentItemValue}>{(itemReschedule?.end_datetime !== null && itemReschedule?.datetime !== null) ? durationFormatter(moment.duration(moment(itemReschedule?.end_datetime).diff(itemReschedule?.datetime)).asMinutes()) : '-'}</p>
                     </div>
                   </div>
                   <div className={styles.divider}></div>
-                  <div className={styles.rescheduleServicesItem}>
+                  {itemReschedule?.booking_service.map((item_service: any, index_service: number) => (<div className={styles.rescheduleServicesItem} key={index_service}>
                     <div className={styles.rescheduleServicesItemName}>
-                      <p className={styles.rescheduleServicesItemTitle}>Hair Cut</p>
-                      <p className={styles.rescheduleServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
+                      <p className={styles.rescheduleServicesItemTitle}>{item_service.name_service}</p>
+                      <p className={styles.rescheduleServicesItemDuration}>{item_service.range_time} <span className={styles.divider}></span> {item_service.duration !== null ? durationFormatter(item_service.duration) : '-'}</p>
                     </div>
-                    <div className={styles.rescheduleServicesItemPrice}>
-                      <p className={styles.rescheduleServicesItemPriceValue}>£45.00</p>
-                    </div>
-                  </div>
+                    {index_service === 0 && (
+                      <div className={styles.rescheduleServicesItemPrice}>
+                        <p className={styles.rescheduleServicesItemPriceValue}>£{itemReschedule?.total_payment.toFixed(2) ?? 0}</p>
+                      </div>
+                    )}
+                  </div>)
+                  )}
                 </div>
                 <div className={styles.formGroup}>
                   <label htmlFor="formUserPassword" className={styles.formGroupLabel}>Select Date and Time</label>
                   <div className={styles.formGroupDatepicker}>
-                    <DatePicker className={styles.formGroupDatepickerInput} selected={startDate} onChange={(date: Date) => setStartDate(date)} dateFormat="d MMMM yyyy" name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Rescheduled Date' />
+                    {/* <DatePicker className={styles.formGroupDatepickerInput} selected={startDate} onChange={(date: Date) => setStartDate(date)} dateFormat="d MMMM yyyy" name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Rescheduled Date' /> */}
+                    <Link href="#" className={styles.bookingDateInput} onClick={(e) => { e.preventDefault(); handleModalDateShow() }}>
+                      <div className={styles.bookingDateInputContent}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                          <path d="M16.25 3.125H3.75C3.40482 3.125 3.125 3.40482 3.125 3.75V16.25C3.125 16.5952 3.40482 16.875 3.75 16.875H16.25C16.5952 16.875 16.875 16.5952 16.875 16.25V3.75C16.875 3.40482 16.5952 3.125 16.25 3.125Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M13.75 1.875V4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M6.25 1.875V4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M3.125 6.875H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        <p className={`${styles.bookingDateInputValue} ${selectedDate || selectedTime ? styles.filled : ''}`}>
+                          {selectedDate ? formatDate(selectedDate) : 'Date'}
+                          {selectedTime ? ` ${selectedTime}` : ' and Time'}
+                        </p>
+                      </div>
+                      <div className={styles.bookingDateInputIcon}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                          <path d="M16.25 7.5L10 13.75L3.75 7.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+                    </Link>
                   </div>
                 </div>
                 <div className={styles.formGroup}>
@@ -603,12 +795,129 @@ const Page = () => {
                   </div>
                 </div>
               </div>
-              <Button href="#" variant="dark" className={`${styles.rescheduleSubmit}`}>Save Changes</Button>
-            </div>
+              <Button type="submit" disabled={loading} variant="dark" className={`${styles.rescheduleSubmit}`}>{loading ? 'Loading...' : 'Save Changes'}</Button>
+            </form>
           </div>
         </div>
       </Modal>
       {/* End Of : Modal Rescheduled  */}
+      {/* Start Of : Modal Dates  */}
+      <Modal show={ModalDate} onHide={handleModalDateClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.ModalDate}`}
+        contentClassName={`${styles.ModalDateContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.ModalDateWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Select Time and Date</h4>
+            <button className={styles.modalClose} onClick={() => { handleModalDateClose() }}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentDate} ${"modalContentDate"}`}>
+              {/* <DateRange ranges={selectedDate} onChange={handleSelect} /> */}
+              <Calendar onChange={handleDateChange} date={selectedDate} />
+
+              <div className={styles.divider}></div>
+              <Tab.Container id="bookingTimes" defaultActiveKey={activeTab} onSelect={handleTabChange}>
+                <Row>
+                  <Col>
+                    <Nav variant="pills" className={`${styles.timesNavHeader} ${"flex-column"}`}>
+                      <Nav.Item className={`${styles.timesNavHeaderItem} ${activeTab === "morning" ? styles.active : ""}`}>
+                        <Nav.Link eventKey="morning">
+                          <IconMorning className={`svgr-icon ${styles.timesNavHeaderIcon} ${styles.IconMorning}`} />
+                          Morning
+                        </Nav.Link>
+                      </Nav.Item>
+                      <Nav.Item className={`${styles.timesNavHeaderItem} ${activeTab === "afternoon" ? styles.active : ""}`}>
+                        <Nav.Link eventKey="afternoon">
+                          <IconAfternoon className={`svgr-icon ${styles.timesNavHeaderIcon} ${styles.IconAfternoon}`} />
+                          Afternoon
+                        </Nav.Link>
+                      </Nav.Item>
+                      <Nav.Item className={`${styles.timesNavHeaderItem} ${activeTab === "evening" ? styles.active : ""}`}>
+                        <Nav.Link eventKey="evening">
+                          <IconEvening className={`svgr-icon ${styles.timesNavHeaderIcon} ${styles.IconEvening}`} />
+                          Evening
+                        </Nav.Link>
+                      </Nav.Item>
+                    </Nav>
+                  </Col>
+                </Row>
+                <Row>
+                  <Col>
+                    <Tab.Content className={styles.bookingTimesTabContent}>
+                      <Tab.Pane className={styles.bookingTimesTabPane} eventKey="morning">
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-09:30" name="bookingTimesRadio" value="morning-09:30" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-09:30" className={styles.bookingTimesRadioLabel}>09:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-09:45" name="bookingTimesRadio" value="morning-09:45" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-09:45" className={styles.bookingTimesRadioLabel}>09:45</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-10:00" name="bookingTimesRadio" value="morning-10:00" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-10:00" className={styles.bookingTimesRadioLabel}>10:00</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-10:30" name="bookingTimesRadio" value="morning-10:30" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-10:30" className={styles.bookingTimesRadioLabel}>10:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-10:45" name="bookingTimesRadio" value="morning-10:45" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-10:45" className={styles.bookingTimesRadioLabel}>10:45</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="morning-11:00" name="bookingTimesRadio" value="morning-11:00" className={styles.bookingTimesRadioInput} /><label htmlFor="morning-11:00" className={styles.bookingTimesRadioLabel}>11:00</label>
+                        </div>
+                      </Tab.Pane>
+                      <Tab.Pane className={styles.bookingTimesTabPane} eventKey="afternoon">
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-12:45" name="bookingTimesRadio" value="afternoon-12:45" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-12:45" className={styles.bookingTimesRadioLabel}>12:45</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-13:15" name="bookingTimesRadio" value="afternoon-13:15" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-13:15" className={styles.bookingTimesRadioLabel}>13:15</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-13:30" name="bookingTimesRadio" value="afternoon-13:30" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-13:30" className={styles.bookingTimesRadioLabel}>13:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-14:00" name="bookingTimesRadio" value="afternoon-14:00" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-14:00" className={styles.bookingTimesRadioLabel}>14:00</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-14:15" name="bookingTimesRadio" value="afternoon-14:15" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-14:15" className={styles.bookingTimesRadioLabel}>14:15</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="afternoon-14:30" name="bookingTimesRadio" value="afternoon-14:30" className={styles.bookingTimesRadioInput} /><label htmlFor="afternoon-14:30" className={styles.bookingTimesRadioLabel}>14:30</label>
+                        </div>
+                      </Tab.Pane>
+                      <Tab.Pane className={styles.bookingTimesTabPane} eventKey="evening">
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-16:30" name="bookingTimesRadio" value="evening-16:30" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-16:30" className={styles.bookingTimesRadioLabel}>16:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-16:50" name="bookingTimesRadio" value="evening-16:50" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-16:50" className={styles.bookingTimesRadioLabel}>16:50</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-17:30" name="bookingTimesRadio" value="evening-17:30" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-17:30" className={styles.bookingTimesRadioLabel}>17:30</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-17:55" name="bookingTimesRadio" value="evening-17:55" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-17:55" className={styles.bookingTimesRadioLabel}>17:55</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-18:25" name="bookingTimesRadio" value="evening-18:25" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-18:25" className={styles.bookingTimesRadioLabel}>18:25</label>
+                        </div>
+                        <div className={styles.bookingTimesItem}>
+                          <input type="radio" onClick={handleTimeChange} id="evening-18:45" name="bookingTimesRadio" value="evening-18:45" className={styles.bookingTimesRadioInput} /><label htmlFor="evening-18:45" className={styles.bookingTimesRadioLabel}>18:45</label>
+                        </div>
+                      </Tab.Pane>
+                    </Tab.Content>
+                  </Col>
+                </Row>
+              </Tab.Container>
+            </div>
+            <div className={styles.modalContentSubmit}>
+              <Button onClick={() => { handleModalDateClose() }} variant="dark" className={`${styles.modalContentSubmitButton}`}>Save Change</Button>
+            </div>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Dates  */}
     </>
   )
 }
