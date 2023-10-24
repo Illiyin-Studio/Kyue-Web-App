@@ -27,7 +27,11 @@ export interface Staff {
     start_time?: string,
     end_time?: string
   }[],
-  staff_specialization: [],
+  staff_specialization: {
+    id_staff_specialization: number,
+    category: string,
+    color: string
+  }[],
   review: {
     id_review: number,
     star_rating?: number,
@@ -38,4 +42,15 @@ export interface Staff {
       asset_url: string
     }[]
   }[]
+}
+
+export interface PartnerCategory {
+  id_partner_category: number,
+  id_partner: number,
+  id_category: number,
+  color: string,
+  categories: {
+    id_category: number,
+    category: string
+  },
 }

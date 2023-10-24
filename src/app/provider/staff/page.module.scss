@@ -244,9 +244,8 @@
         }
 
         .specializationInput:checked+.specializationLabel {
-          background: $babyblue-30;
-          border: 1px solid $babyblue;
-          font-weight: $font-weight-bold;
+          background: $babyblue-10;
+          border: 1px solid transparent;
           line-height: $line-height-129;
           color: $babyblue;
         }
@@ -575,6 +574,13 @@
               padding: toRem(22) toRem(16.5) toRem(21) toRem(27.5);
             }
 
+            .addStaffProfileImageSrc {
+              width: toRem(100);
+              height: toRem(100);
+              border-radius: toRem(8);
+              object-fit: cover;
+            }
+
             .UserPlus {
               width: toRem(56);
               height: toRem(56);
@@ -597,6 +603,22 @@
                 width: toRem(20);
                 height: toRem(20);
                 color: $babyblue;
+              }
+
+              &.red {
+                color: $red;
+
+                .addStaffProfileFormLabelSrc {
+                  color: $red;
+                }
+              }
+
+              &.dark {
+                color: $dark-50;
+
+                .addStaffProfileFormLabelSrc {
+                  color: $dark-50;
+                }
               }
             }
 
@@ -661,6 +683,10 @@
 
               &::placeholder {
                 color: $dark-50;
+              }
+
+              &.error {
+                border-color: $danger;
               }
             }
           }
@@ -1232,4 +1258,9 @@
   row-gap: toRem(8);
   padding-inline: 8%;
   text-align: center;
+}
+
+.formError {
+  text-align: center;
+  color: $danger;
 }

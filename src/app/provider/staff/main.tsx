@@ -11,30 +11,22 @@ import DotsThreeOutline from '@/assets/images/icons/DotsThreeOutline.svg'
 import CaretRight from '@/assets/images/icons/CaretRight.svg'
 import CaretDown from '@/assets/images/icons/CaretDown.svg'
 import ProfileBookingSP1Big from '@/assets/images/illustration/provider-staff-1.png'
-import ProfileBookingSP1 from '@/assets/images/illustration/profile-booking-service-provider-1.png'
-import ProfileBookingSP2 from '@/assets/images/illustration/profile-booking-service-provider-2.png'
-import ProfileBookingSP3 from '@/assets/images/illustration/profile-booking-service-provider-3.png'
-import ProfileBookingSP4 from '@/assets/images/illustration/profile-booking-service-provider-4.png'
-import ProfileBookingSP5 from '@/assets/images/illustration/profile-booking-service-provider-5.png'
-import ProfileBookingSP6 from '@/assets/images/illustration/profile-booking-service-provider-6.png'
-import ProfileBookingSP7 from '@/assets/images/illustration/profile-booking-service-provider-7.png'
-import Salon2 from '@/assets/images/illustration/salon-2.png'
-import Salon3 from '@/assets/images/illustration/salon-3.png'
-import Salon4 from '@/assets/images/illustration/salon-4.png'
-import Salon5 from '@/assets/images/illustration/salon-5.png'
-import bookingReviewOne from '@/assets/images/illustration/booking-review-1.png'
-import bookingReviewTwo from '@/assets/images/illustration/booking-review-2.png'
-import bookingReviewThree from '@/assets/images/illustration/booking-review-3.png'
-import IconStar from '@/assets/images/icons/icon-star.svg'
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import UserPlus from '@/assets/images/icons/UserPlus.svg'
 import Camera from '@/assets/images/icons/Camera.svg'
+import TrashIcon from '@/assets/images/icons/IconTrash.svg'
 import IconCheck from '@/assets/images/icons/IconCheck.svg'
 import Pencil from '@/assets/images/icons/Pencil.svg'
+import EditIcon from '@/assets/images/icons/Pencil.svg'
+import SaveIcon from '@/assets/images/icons/IconCheck.svg'
 import { Session } from "next-auth"
-import { Staff, StaffList } from "./types"
+import { PartnerCategory, Staff, StaffList } from "./types"
 import { callAPI } from "@/lib/axiosHelper"
 import defaultProfileImage from '@/assets/images/default-profile.jpg'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import useFetch from "@/hooks/useFetch"
+import moment, { weekdays } from "moment"
+import Resizer from "react-image-file-resizer"
 
 interface Props {
   session: Session
@@ -43,9 +35,6 @@ interface Props {
 const Page = ({ session }: Props) => {
   //for readmore state
   const [readMore, setReadMore] = useState(false);
-  const toggleReadMore = () => {
-    setReadMore(!readMore);
-  };
 
   //for modal pop up add staff
   const [ModalAddStaff, setModalAddStaff] = useState(false);
@@ -108,6 +97,8 @@ const Page = ({ session }: Props) => {
 
   // --------------------------- //
 
+  const [search, setSearch] = useState<string>('')
+
   const alphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
   const initialGroupedStaff: { [key: string]: StaffList[] } = {}
   alphabet.map((letter) => {
@@ -124,32 +115,55 @@ const Page = ({ session }: Props) => {
   const [selectedStaff, setSelectedStaff] = useState<StaffList | null>(null)
   const [selectedStaffData, setSelectedStaffData] = useState<Staff | null>()
 
-  const [showMoreReview, setShowMoreReview] = useState<boolean>(false)
+  const fetchStaffList = async () => {
+    setSelectedStaff(null)
+    setError('')
+    setLoading(true)
+
+    // Prepare our payload
+    const payload = {
+      id_partner: session.user.id
+    }
+
+    // Let's hit the API
+    const { ok, data, error } = await callAPI('/partner-staff/list', 'POST', payload, true)
+
+    if (ok && data?.length) setData(data as StaffList[])
+    else setError(error || 'Unknown error')
+
+    setLoading(false)
+  }
 
   useEffect(() => {
+    fetchStaffList()
+  }, [])
+
+  useEffect(() => {
+    if (!selectedStaff) return
     (async () => {
-      setError('')
-      setLoading(true)
+      setLoadingSelectedStaff(true)
+      setErrorSelectedStaff('')
 
       // Prepare our payload
       const payload = {
-        id_partner: session.user.id
+        id_staff: selectedStaff.id_staff
       }
 
       // Let's hit the API
-      const { ok, data, error } = await callAPI('/partner-staff/list', 'POST', payload, true)
+      const { ok, data, error } = await callAPI('/partner-staff/details', 'POST', payload, true)
 
-      if (ok && data?.length) setData(data as StaffList[])
-      else setError(error || 'Unknown error')
+      if (ok && data) setSelectedStaffData(data as Staff)
+      else setErrorSelectedStaff(error || 'Unknown error')
 
-      setLoading(false)
+      setLoadingSelectedStaff(false)
     })()
-  }, [])
+  }, [selectedStaff])
 
   useEffect(() => {
     const newGroupedStaff = initialGroupedStaff
 
     data
+      .filter(({ name, position }) => name.toLowerCase().trim().includes(search.toLowerCase().trim()) || position.toLowerCase().trim().includes(search.toLowerCase().trim()))
       .sort(function (a, b) {
         if (a.name.trim().toLowerCase() < b.name.trim().toLowerCase()) return -1
         if (a.name.trim().toLowerCase() > b.name.trim().toLowerCase()) return 1
@@ -163,29 +177,7 @@ const Page = ({ session }: Props) => {
       })
 
     setGroupedStaff(newGroupedStaff)
-  }, [data])
-
-  useEffect(() => {
-    if (!selectedStaff) return
-    (async () => {
-      setErrorSelectedStaff('')
-      setLoadingSelectedStaff(true)
-
-      // Prepare our payload
-      const payload = {
-        id_staff: selectedStaff.id_staff
-      }
-
-      // Let's hit the API
-      const { ok, data, error } = await callAPI('/partner-staff/details', 'POST', payload, true)
-
-      if (ok && data) setSelectedStaffData(data as Staff)
-      else setErrorSelectedStaff(error || 'Unknown error')
-
-      setShowMoreReview(false)
-      setLoadingSelectedStaff(false)
-    })()
-  }, [selectedStaff])
+  }, [data, search])
 
 
   return (
@@ -210,7 +202,7 @@ const Page = ({ session }: Props) => {
                 <h6>Oops, no results found.</h6>
                 <p>There's no staff data found.</p>
               </div>
-            ) : (
+            ) : (!!Object.keys(groupedStaff).length ? (
               <>
                 <div className={`${styles.staffListHeader}`}>
                   <div className={`${styles.staffListHeaderLeft}`}>
@@ -223,15 +215,15 @@ const Page = ({ session }: Props) => {
                 </div>
                 <div className={`${styles.staffListSearch}`}>
                   <IconSearch className={`svgr-icon ${styles.staffListSearchSrc} ${styles.IconSearch}`} />
-                  <input className={styles.staffListSearchInput} type="text" name="place" id="place" placeholder='What are you looking for?' autoComplete="off" />
+                  <input className={styles.staffListSearchInput} value={search} onChange={(e) => setSearch(e.target.value)} type="text" name="search" placeholder='What are you looking for?' autoComplete="off" />
                 </div>
                 <div className={`${styles.staffListWrapper}`}>
                   {Object.keys(groupedStaff).map((key, index) => !!groupedStaff[key].length && (
                     <div key={`grouped-staff-${key}`} className={`${styles.staffListGroups}`}>
                       <p className={styles.staffListGroupsTitle}>{key.toUpperCase()}</p>
                       {groupedStaff[key].map((staff, staffIndex) => (
-                        <Button key={`staff-${key}-${staffIndex}`} onClick={() => !loadingSelectedStaff && setSelectedStaff(staff)} type="button" variant="" className={`${styles.staffListItem} ${selectedStaff?.id_staff === staff.id_staff ? styles.active : ''}`}>
-                          <Image className={`${styles.staffListItemSrc}`} src={staff.profile_icon || defaultProfileImage} placeholder='empty' alt={staff.name} />
+                        <Button key={`staff-${key}-${index}-${staffIndex}`} onClick={() => !loadingSelectedStaff && setSelectedStaff(staff)} type="button" variant="" className={`${styles.staffListItem} ${selectedStaff?.id_staff === staff.id_staff ? styles.active : ''}`}>
+                          <Image className={`${styles.staffListItemSrc}`} src={staff.profile_icon || defaultProfileImage} width={300} height={300} placeholder='empty' alt={staff.name} />
                           <div className={`${styles.staffListItemContent}`}>
                             <p className={`${styles.staffListItemTitle}`}>{staff.name}</p>
                             <p className={`${styles.staffListItemSubtitle}`}>{staff.position || ''}</p>
@@ -243,19 +235,24 @@ const Page = ({ session }: Props) => {
                   ))}
                 </div>
               </>
-            )))}
+            ) : (
+              <div className={`${styles.loadingState}`}>
+                <h6>Oops, no results found.</h6>
+                <p>There's no staff data match with your filter.</p>
+              </div>
+            ))))}
           </div>
           {/* End Of : Staff List */}
 
           {/* Start Of : Staff Detail */}
-          {selectedStaff && (
+          {(selectedStaff && !loading) && (
             <div className={`${styles.staffDetail}`}>
               {loadingSelectedStaff ? (
                 <div className={`${styles.loadingState}`}>
                   <h6>Loading the staff details...</h6>
                   <p>Please wait while we fetch the data, they'll be here shortly.</p>
                 </div>
-              ) : ((error || !selectedStaffData) ? (
+              ) : ((errorSelectedStaff || !selectedStaffData) ? (
                 <div className={`${styles.loadingState}`}>
                   <h6>Oops, we hit a snag!</h6>
                   <p>Please try refreshing the page, and we'll have your data back on track soon!</p>
@@ -279,7 +276,7 @@ const Page = ({ session }: Props) => {
                       <div className={`${styles.specializationGroups}`}>
                         {selectedStaffData.staff_specialization.map((specialization, index) => (
                           <div key={`staff-specialization-${index}`} className={`${styles.specializationItems}`}>
-                            <input type="checkbox" name="specializationInput" id="ServiceHairCut" value="HairCut" className={styles.specializationInput} /><label htmlFor="ServiceHairCut" className={styles.specializationLabel}>Hair Cut</label>
+                            <input type="checkbox" name="specializationInput" id={`staff-specialization-${index}`} className={styles.specializationInput} checked /><label htmlFor={`staff-specialization-${index}`} className={styles.specializationLabel}>{specialization.category}</label>
                           </div>
                         ))}
                       </div>
@@ -297,20 +294,6 @@ const Page = ({ session }: Props) => {
                           </div>
                         ))}
                       </div>
-                      {/* 
-                        //? I don't what's the purpose of these elements
-                        <div className={`${styles.hourAvailabilityFilterGroups}`}>
-                          <div className={`${styles.hourAvailabilityFilterItems}`}>
-                            <input type="checkbox" name="hourAvailabilityFilterInput" id="Service1100AM" value="11:00 AM" className={styles.hourAvailabilityFilterInput} /><label htmlFor="Service1100AM" className={styles.hourAvailabilityFilterLabel}>11:00 AM</label>
-                          </div>
-                          <div className={`${styles.hourAvailabilityFilterItems}`}>
-                            <input type="checkbox" name="hourAvailabilityFilterInput" id="Service12:30PM" value="12:30 PM" className={styles.hourAvailabilityFilterInput} /><label htmlFor="Service12:30PM" className={styles.hourAvailabilityFilterLabel}>12:30 PM</label>
-                          </div>
-                          <div className={`${styles.hourAvailabilityFilterItems}`}>
-                            <input type="checkbox" name="hourAvailabilityFilterInput" id="Service14:00PM" value="14:00 PM" className={styles.hourAvailabilityFilterInput} /><label htmlFor="Service14:00PM" className={styles.hourAvailabilityFilterLabel}>14:00 PM</label>
-                          </div>
-                        </div> 
-                      */}
                     </div>
                   )}
 
@@ -321,17 +304,9 @@ const Page = ({ session }: Props) => {
                     </div>
                   )}
 
+                  {/* {!!selectedStaffData.review.length && ( */}
                   {/* 
-                    //? I don't what's the purpose of these elements. Is it photos of staff or collection of review assets? 
-                    <div className={`${styles.staffDetailItem} ${styles.gallery}`}>
-                      <Image className={`${styles.gallerySrc}`} src={Salon2} placeholder='empty' alt='' width={80} height={80} />
-                      <Image className={`${styles.gallerySrc}`} src={Salon3} placeholder='empty' alt='' width={80} height={80} />
-                      <Image className={`${styles.gallerySrc}`} src={Salon4} placeholder='empty' alt='' width={80} height={80} />
-                      <Image className={`${styles.gallerySrc}`} src={Salon5} placeholder='empty' alt='' width={80} height={80} />
-                    </div> 
-                  */}
-
-                  {!!selectedStaffData.review.length && (
+                    //* Design changes, not implemented
                     <div className={`${styles.staffDetailItem} ${styles.review}`}>
                       <p className={styles.staffDetailItemTitle}>Reviews</p>
                       <div className={styles.reviewGroup}>
@@ -353,12 +328,9 @@ const Page = ({ session }: Props) => {
                                       </div>
                                     )}
                                   </div>
-                                  {/*
-                                  //TODO: Implement this when the API has provided data
                                   <div className={styles.reviewDates}>
                                     <p className={styles.reviewDatesText}>2 days ago</p>
-                                  </div> 
-                                */}
+                                  </div>
                                 </div>
                                 <div className={styles.reviewDetail}>
                                   <p className={styles.reviewDetailText}>{comment}</p>
@@ -370,8 +342,8 @@ const Page = ({ session }: Props) => {
                         ))}
                         <Button type="button" onClick={() => setShowMoreReview(!showMoreReview)} variant="" className={styles.showMore}>{showMoreReview ? 'Show Less' : 'Show More'}</Button>
                       </div>
-                    </div>
-                  )}
+                    </div> */}
+                  {/* )} */}
                 </>
               ))}
             </div>
@@ -383,208 +355,12 @@ const Page = ({ session }: Props) => {
 
 
       {/* Start Of : Modal Add New Staff */}
-      <Modal show={ModalAddStaff} onHide={handleModalAddStaffClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.modalAddStaff}`}
-        contentClassName={`${styles.modalAddStaffContainer}`}>
-        <div className={`${styles.modalWrapper} ${styles.modalAddStaffWrapper}`}>
-          <div className={styles.modalHeader}>
-            <div className={styles.modalHeaderTitle}>
-              <h4>Add New Staff</h4>
-            </div>
-            <button className={styles.modalClose} onClick={() => { handleModalAddStaffClose() }}>
-              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
-            </button>
-          </div>
-          <div className={styles.modalContent}>
-            <div className={`${styles.modalContentAddStaff}`}>
-              <div className={`${styles.addStaffProfile}`}>
-                <div className={`${styles.addStaffProfileImage} ${styles.empty}`}>
-                  <UserPlus className={`svgr-icon ${styles.addStaffProfileImageSrc} ${styles.UserPlus}`} />
-                </div>
-                <div className={`${styles.addStaffProfileForm}`}>
-                  <label htmlFor="addStaffProfileFormInput" className={`${styles.addStaffProfileFormLabel}`}>
-                    <Camera className={`svgr-icon ${styles.addStaffProfileFormLabelSrc} ${styles.Camera}`} />
-                    <span className={styles.addStaffProfileFormLabelText}>Upload Picture</span>
-                  </label>
-                  <input type="file" name="addStaffProfileFormInput" id="addStaffProfileFormInput" className={`${styles.addStaffProfileFormInput}`} />
-                </div>
-              </div>
-              <div className={styles.addStaffForm}>
-                <div className={styles.addStaffFormItem}>
-                  <label htmlFor="addStaffName" className={styles.addStaffFormLabel}>Name</label>
-                  <input type="text" name="addStaffName" id="addStaffName" placeholder="Your Name" autoComplete="off" className={styles.addStaffFormInput} />
-                </div>
-                <div className={styles.addStaffFormItem}>
-                  <label htmlFor="addStaffEmail" className={styles.addStaffFormLabel}>Email Address</label>
-                  <input type="email" name="addStaffEmail" id="addStaffEmail" placeholder="Your Email Address" autoComplete="off" className={styles.addStaffFormInput} />
-                </div>
-                <div className={styles.addStaffFormItem}>
-                  <label htmlFor="addStaffPosition" className={styles.addStaffFormLabel}>Position</label>
-                  <select name="addStaffPosition" id="addStaffPosition" className={`${styles.addStaffFormInput} ${styles.addStaffFormInputSelect}`}>
-                    <option value="" disabled selected>Your specialization</option>
-                    <option value="Owner">Owner</option>
-                    <option value="Manager">Manager</option>
-                    <option value="Team Member">Team Member</option>
-                    <option value="Staff Member">Staff Member</option>
-                  </select>
-                </div>
-                <div className={`${styles.addStaffFormItem} ${styles.hourAvailability}`}>
-                  <p className={styles.addStaffFormLabel}>Hour Availability</p>
-                  <div className={styles.hourAvailabilityGroup}>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="mondayHourAvailability" value="mondayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="mondayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Mon</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="tuesdayHourAvailability" value="tuesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="tuesdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Tue</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="wednesdayHourAvailability" value="wednesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="wednesdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Wed</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="thursdayHourAvailability" value="thursdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="thursdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Thu</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="fridayHourAvailability" value="fridayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="fridayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Fri</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="saturdayHourAvailability" value="saturdayHourAvailability" className={styles.hourAvailabilityItemInput} />
-                      <label htmlFor="saturdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Sat</div>
-                          <div className={styles.hourAvailabilityItemValue}>Closed</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="sundayHourAvailability" value="sundayHourAvailability" className={styles.hourAvailabilityItemInput} />
-                      <label htmlFor="sundayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Sun</div>
-                          <div className={styles.hourAvailabilityItemValue}>Closed</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-                <div className={`${styles.addStaffFormItem} ${styles.specialization}`}>
-                  <p className={styles.addStaffFormLabel}>Specialization</p>
-                  <div className={`${styles.specializationSelect}`} onClick={toggleDropdown} ref={specializationSelectRef}>
-                    <p className={`${styles.specializationSelectValue} ${selectedSpecializations.length > 0 ? '' : styles.empty}`}>{specializationValue}</p>
-                    <CaretDown className={`svgr-icon ${styles.specializationSelectIcon} ${styles.CaretDown}`} />
-                  </div>
-                  <div className={`${styles.specializationSelectDropdown} ${isDropdownSpecializationVisible ? '' : styles.none}`} onClick={handleDropdownClick}>
-                    <div className={`${styles.specializationSelectDropdownGroups}`}>
-                      {specializations.map((specialization) => (
-                        <div key={specialization} className={`${styles.specializationSelectDropdownItems}`}>
-                          <input
-                            type="checkbox"
-                            name="specializationSelectDropdownInput"
-                            id={`addStaffSpecialization${specialization}`}
-                            value={specialization}
-                            className={styles.specializationSelectDropdownInput}
-                            onChange={handleCheckboxChange}
-                            checked={selectedSpecializations.includes(specialization)}
-                          />
-                          <label
-                            htmlFor={`addStaffSpecialization${specialization}`}
-                            className={styles.specializationSelectDropdownLabel}
-                          >
-                            <span className={styles.specializationSelectDropdownLabelSpan}>
-                              {specialization}
-                            </span>
-                            <span className={styles.checkBox}>
-                              <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                            </span>
-                          </label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className={`${styles.addStaffFormItem} ${styles.description}`}>
-                  <p className={styles.addStaffFormLabel}>Description</p>
-                  <textarea name="addStaffDescription" id="addStaffDescription" placeholder="Your Description" className={`${styles.addStaffFormInput} ${styles.addStaffFormInputTextarea}`}></textarea>
-                </div>
-              </div>
-              <Button href="#" variant="dark" className={`${styles.addStaffFormSubmit}`}>Submit</Button>
-            </div>
-          </div>
-          {/* <div className={styles.modalAddStaffBlurTop}></div>
-          <div className={styles.modalAddStaffBlurBottom}></div> */}
-        </div>
-      </Modal>
+      <AddStaffModal
+        show={ModalAddStaff}
+        onHide={handleModalAddStaffClose}
+        sessionID={session.user.id}
+        reloadStaffList={fetchStaffList}
+      />
       {/* End Of : Modal Add New Staff */}
 
 
@@ -789,6 +565,350 @@ const Page = ({ session }: Props) => {
         </div>
       </Modal>
       {/* End Of : Modal Edit Staff */}
+    </>
+  )
+}
+
+
+interface AddStaffModalProps {
+  show?: boolean
+  onHide?: () => void
+  sessionID: string
+  reloadStaffList: () => void
+}
+
+type NewStaffInputs = {
+  name: string,
+  email: string,
+  position: string,
+  description: string,
+}
+
+type Availabilities = {
+  [key: string]: {
+    start?: string
+    end?: string
+    isEditable?: boolean
+    on?: boolean
+  }
+}
+
+const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffModalProps) => {
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>('')
+  const { register, handleSubmit, formState: { errors }, reset } = useForm<NewStaffInputs>()
+
+  //for modal pop up specialization  
+  const [isDropdownSpecializationVisible, setDropdownSpecializationVisible] = useState(false);
+  const specializationSelectRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        specializationSelectRef.current &&
+        !specializationSelectRef.current.contains(event.target as Node)
+      ) {
+        setDropdownSpecializationVisible(false);
+      }
+    }
+
+    window.addEventListener('click', handleClickOutside);
+
+    return () => {
+      window.removeEventListener('click', handleClickOutside);
+    };
+  }, []);
+
+
+  const handleDropdownClick: MouseEventHandler<HTMLDivElement> = (event: any) => {
+    // Prevent event propagation to the window click handler
+    event.stopPropagation();
+  };
+
+  const toggleDropdown = () => {
+    setDropdownSpecializationVisible(!isDropdownSpecializationVisible);
+  };
+
+  const [selectedSpecializations, setSelectedSpecializations] = useState<PartnerCategory[]>([])
+
+  // Fetch data for pertner categories/specialization
+  const { loading: categoriesLoading, data: categoriesData, error: categoriesError }: { loading: boolean, data: PartnerCategory[], ok: boolean, error: string } = useFetch('/partner-service/list', 'POST', { id_partner: sessionID }, true)
+
+  const initialAvailabilites: Availabilities = {}
+  const weekdaysShort = moment.weekdaysShort()
+  weekdaysShort.map((day, index) => {
+    initialAvailabilites[day] = {
+      start: '09:00',
+      end: '17:00',
+      on: !!(index !== 0 && index !== weekdaysShort.length - 1),
+      isEditable: false
+    }
+  })
+
+  const [availabilites, setAvailabilites] = useState<Availabilities>(initialAvailabilites)
+
+  const [profileImage, setProfileImage] = useState<string | null>()
+  const profileImageFileChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (!event.target.files?.length) return
+
+    try {
+      Resizer.imageFileResizer(
+        event.target.files[0],
+        500,
+        500,
+        "JPEG",
+        75,
+        0,
+        (uri) => {
+          setProfileImage(uri as string)
+        },
+        "base64",
+        300,
+        300
+      );
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  // Form submit handler 
+  const onSubmit: SubmitHandler<NewStaffInputs> = async (data) => {
+    setError('')
+
+    if (categoriesData.length && !selectedSpecializations.length) return setError('Please select at least one specialization')
+
+    const payload = {
+      ...data,
+      id_partner: sessionID,
+      profile_icon: profileImage || null,
+      availability_days: Object.keys(availabilites).map((key) => key),
+      availability_start_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].start || null) : null),
+      availability_end_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].end || null) : null),
+      availability_status: Object.keys(availabilites).map((key) => availabilites[key].on ? 1 : 0),
+      specialization: selectedSpecializations.map(({ id_category }) => id_category)
+    }
+
+    setLoading(true)
+
+    // Let's hit the API
+    const { ok, error } = await callAPI('/partner-staff/store', 'POST', payload, true)
+
+    // You just need the 'ok' indicator to detect is it success or not
+    if (ok) {
+      reset()
+      setProfileImage(null)
+      setAvailabilites(initialAvailabilites)
+      setSelectedSpecializations([])
+      reloadStaffList()
+      onHide && onHide()
+    } else {
+      // Set our error state
+      setError(error || 'Unknown error')
+    }
+
+    setLoading(false)
+  }
+
+
+  return (
+    <>
+      {/* Start Of : Modal Add New Staff */}
+      <Modal show={show} onHide={onHide} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalAddStaff}`}
+        contentClassName={`${styles.modalAddStaffContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalAddStaffWrapper}`}>
+          <div className={styles.modalHeader}>
+            <div className={styles.modalHeaderTitle}>
+              <h4>Add New Staff</h4>
+            </div>
+            <button className={styles.modalClose} onClick={onHide}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <form onSubmit={handleSubmit(onSubmit)} className={`${styles.modalContentAddStaff}`}>
+              <div className={`${styles.addStaffProfile}`}>
+                <div className={`${styles.addStaffProfileImage} ${!profileImage ? styles.empty : ''}`}>
+                  {profileImage ? (
+                    <Image className={`${styles.addStaffProfileImageSrc}`} src={profileImage || defaultProfileImage} placeholder='empty' alt='' height={100} width={100} />
+                  ) : (
+                    <UserPlus className={`svgr-icon ${styles.addStaffProfileImageSrc} ${styles.UserPlus}`} />
+                  )}
+                </div>
+                <div className={`${styles.addStaffProfileForm}`}>
+                  <label htmlFor="addStaffProfileFormInput" className={`${styles.addStaffProfileFormLabel}`}>
+                    <Camera className={`svgr-icon ${styles.addStaffProfileFormLabelSrc} ${styles.Camera}`} />
+                    <span className={styles.addStaffProfileFormLabelText}>{profileImage ? 'Change Picture' : 'Upload Picture'}</span>
+                  </label>
+                  <input onChange={profileImageFileChangeHandler} type="file" name="addStaffProfileFormInput" id="addStaffProfileFormInput" className={`${styles.addStaffProfileFormInput}`} />
+                </div>
+                {!!profileImage && (
+                  <div className={styles.addStaffProfileForm}>
+                    <div className={`${styles.addStaffProfileFormLabel} ${styles.red}`}>
+                      <TrashIcon className={`svgr-icon ${styles.addStaffProfileFormLabelSrc} ${styles.Camera}`} />
+                      <span onClick={() => setProfileImage(null)}>Delete Picture</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div className={styles.addStaffForm}>
+                <div className={styles.addStaffFormItem}>
+                  <label htmlFor="addStaffName" className={styles.addStaffFormLabel}>Name</label>
+                  <input
+                    {...register('name')}
+                    id="addStaffName"
+                    required
+                    type="text"
+                    className={`${styles.addStaffFormInput} ${errors.name && styles.error}`}
+                    placeholder="Your Name"
+                    autoComplete="off"
+                  />
+                </div>
+                <div className={styles.addStaffFormItem}>
+                  <label htmlFor="addStaffEmail" className={styles.addStaffFormLabel}>Email Address</label>
+                  <input
+                    {...register('email')}
+                    id="addStaffEmail"
+                    required
+                    type="email"
+                    className={`${styles.addStaffFormInput} ${errors.email && styles.error}`}
+                    placeholder="Your Email Address"
+                    autoComplete="off"
+                  />
+                </div>
+                <div className={styles.addStaffFormItem}>
+                  <label htmlFor="addStaffPosition" className={styles.addStaffFormLabel}>Position</label>
+                  <input
+                    {...register('position')}
+                    id="addStaffPosition"
+                    required
+                    type="text"
+                    className={`${styles.addStaffFormInput} ${errors.position && styles.error}`}
+                    placeholder="Your Position"
+                    autoComplete="off"
+                  />
+                  {/* 
+                    //* Hardcoded select field, just for backup
+                    <select {...register('position')} defaultValue="" id="addStaffPosition" required className={`${styles.addStaffFormInput} ${styles.addStaffFormInputSelect} ${errors.position && styles.error}`}>
+                      <option value="" disabled>Your Position</option>
+                      <option value="Owner">Owner</option>
+                      <option value="Manager">Manager</option>
+                      <option value="Team Member">Team Member</option>
+                      <option value="Staff Member">Staff Member</option>
+                    </select>
+                   */}
+                </div>
+                <div className={`${styles.addStaffFormItem} ${styles.hourAvailability}`}>
+                  <p className={styles.addStaffFormLabel}>Hour Availability</p>
+                  <div className={styles.hourAvailabilityGroup}>
+                    {weekdaysShort.map((day, index) => (
+                      <div key={`add-staff-availability-${index}`} className={`${styles.hourAvailabilityItem}`}>
+                        <input
+                          checked={!!availabilites?.[day].on}
+                          onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], on: e.target.checked } }))}
+                          type="checkbox" id={`add-staff-availability-${index}`} className={styles.hourAvailabilityItemInput} />
+                        <label htmlFor={`add-staff-availability-${index}`} className={styles.hourAvailabilityItemLabel}>
+                          <span className={styles.checkBox}>
+                            <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
+                          </span>
+                          <div className={`${styles.hourAvailabilityContent}`}>
+                            <div className={styles.hourAvailabilityItemName}>{day}</div>
+                            {!!availabilites?.[day].isEditable ? (
+                              <>
+                                <input
+                                  value={availabilites?.[day].start || '09:00'}
+                                  onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))}
+                                  type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
+                                <div style={{ paddingLeft: 12, paddingRight: 12 }}> - </div>
+                                <input
+                                  value={availabilites?.[day].end || '17:00'}
+                                  onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))}
+                                  type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
+                              </>
+                            ) : (
+                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${availabilites?.[day].start || '09:00'} - ${availabilites?.[day].end || '17:00'}` : 'Closed'}</div>
+                            )}
+                          </div>
+                        </label>
+                        {!!availabilites?.[day].on && (
+                          <div onClick={() => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], isEditable: !prevState?.[day].isEditable } }))} className={`${styles.hourAvailabilityEdit}`} style={{ cursor: 'pointer' }}>
+                            {!!availabilites?.[day].isEditable ? (
+                              <SaveIcon className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
+                            ) : (
+                              <EditIcon className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                {!!categoriesData?.length && (
+                  <div className={`${styles.addStaffFormItem} ${styles.specialization}`}>
+                    <p className={styles.addStaffFormLabel}>Specialization</p>
+                    <div className={`${styles.specializationSelect}`} onClick={toggleDropdown} ref={specializationSelectRef}>
+                      <p className={`${styles.specializationSelectValue} ${selectedSpecializations.length > 0 ? '' : styles.empty}`}>{selectedSpecializations.length ? selectedSpecializations.map(({ categories: { category } }) => category).join(', ') : 'Your Specialization'}</p>
+                      <CaretDown className={`svgr-icon ${styles.specializationSelectIcon} ${styles.CaretDown}`} />
+                    </div>
+                    <div className={`${styles.specializationSelectDropdown} ${isDropdownSpecializationVisible ? '' : styles.none}`} onClick={handleDropdownClick}>
+                      <div className={`${styles.specializationSelectDropdownGroups}`}>
+                        {categoriesData.map((category, index) => (
+                          <div key={`add-staff-specialization-${index}`} className={`${styles.specializationSelectDropdownItems}`}>
+                            <input
+                              type="checkbox"
+                              name="specializationSelectDropdownInput"
+                              id={`addStaffSpecialization${index}`}
+                              value={category.categories.category}
+                              className={styles.specializationSelectDropdownInput}
+                              onChange={(e) => {
+                                if (e.target.checked) {
+                                  if (!(selectedSpecializations.findIndex(({ categories }) => categories.id_category === category.id_category) > -1)) setSelectedSpecializations(prevState => [...prevState, category])
+                                } else {
+                                  setSelectedSpecializations(prevState => prevState.filter(({ categories }) => categories.id_category !== category.id_category))
+                                }
+                              }}
+                              checked={selectedSpecializations.findIndex(({ categories }) => categories.id_category === category.id_category) > -1}
+                            />
+                            <label
+                              htmlFor={`addStaffSpecialization${index}`}
+                              className={styles.specializationSelectDropdownLabel}
+                            >
+                              <span className={styles.specializationSelectDropdownLabelSpan}>
+                                {category.categories.category}
+                              </span>
+                              <span className={styles.checkBox}>
+                                <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
+                              </span>
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div className={`${styles.addStaffFormItem} ${styles.description}`}>
+                  <p className={styles.addStaffFormLabel}>Description</p>
+                  <textarea
+                    {...register('description')}
+                    id="addStaffDescription"
+                    required
+                    className={`${styles.addStaffFormInput} ${styles.addStaffFormInputTextarea} ${errors.description && styles.error}`}
+                    placeholder="Your Description"
+                    autoComplete="off"></textarea>
+                </div>
+
+              </div>
+
+              {error && (
+                <div className={styles.formError}>{error}</div>
+              )}
+
+              <Button disabled={loading} type="submit" variant="dark" className={`${styles.addStaffFormSubmit}`}>{!loading ? 'Submit' : 'Please wait...'}</Button>
+            </form>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Add New Staff */}
     </>
   )
 }
