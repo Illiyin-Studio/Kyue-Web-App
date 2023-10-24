@@ -33,9 +33,6 @@ interface Props {
 }
 
 const Page = ({ session }: Props) => {
-  //for readmore state
-  const [readMore, setReadMore] = useState(false);
-
   //for modal pop up add staff
   const [ModalAddStaff, setModalAddStaff] = useState(false);
   const handleModalAddStaffClose = () => setModalAddStaff(false);
