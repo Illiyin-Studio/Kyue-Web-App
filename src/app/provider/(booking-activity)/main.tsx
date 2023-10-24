@@ -498,7 +498,7 @@ const Page = ({ session }: Props) => {
                                         }} className={`${styles.bookingBodyDateTableContentItemDetails} ${colorStyles[((activityIndex + startColorStylesIndex) % colorStyles.length)]}`} style={{ height: `${(calculateDuration(moment(item?.datetime).format('HH.mm'), moment(item?.end_datetime).format('HH.mm')) / 60) * 102}px`, marginTop: `${((moment(item?.end_datetime).minute() || 1) / 60) * 102}px`, overflowY: 'auto' }}>
                                           <Image className={`${styles.bookingBodyDateTableContentItemDetailsBackground}`} src={PatternSlash} placeholder='empty' alt='' style={{ width: '100%', height: '100%' }} />
                                           <div className={`${styles.bookingClient}`}>
-                                            <Image className={`${styles.bookingClientProfile}`} src={item?.customer?.profile_icon || defaultProfileImage} placeholder='empty' alt={item?.customer?.fullname} />
+                                            <Image className={`${styles.bookingClientProfile}`} src={item?.customer?.profile_icon || defaultProfileImage} width={300} height={300} placeholder='empty' alt={item?.customer?.fullname} />
                                             <p className={`${styles.bookingClientName}`} style={{ textTransform: 'capitalize' }}>{item?.customer?.fullname || 'Anonymous'}</p>
                                             <Link href="#" className={`${styles.bookingDetail}`}>
                                               <DotsThreeOutline className={`svgr-icon ${styles.bookingDetailIcon} ${styles.DotsThreeOutline}`} />
@@ -647,7 +647,7 @@ const Page = ({ session }: Props) => {
                         }} className={`${styles.bookingBodyListViewItem} ${colorStyles[colorStylesIndex]}`} style={{ cursor: 'pointer' }}>
                           <div className={`${styles.bookingClientWrapper}`}>
                             <div className={`${styles.bookingClient}`}>
-                              <Image className={`${styles.bookingClientProfile}`} src={item?.customer?.profile_icon || defaultProfileImage} placeholder='empty' alt={item?.customer?.fullname} />
+                              <Image className={`${styles.bookingClientProfile}`} src={item?.customer?.profile_icon || defaultProfileImage} width={300} height={300} placeholder='empty' alt={item?.customer?.fullname} />
                               <p className={`${styles.bookingClientName}`} style={{ textTransform: 'capitalize' }}>{item?.customer?.fullname || 'Anonymous'}</p>
                             </div>
                             <div>
@@ -809,7 +809,7 @@ const Page = ({ session }: Props) => {
                               }
                             }} />
                           <label htmlFor={`filter-employee-${index}`} className={styles.filterEmployeeLabel}>
-                            <Image className={`${styles.filterEmployeeProfile}`} src={profile_icon || defaultProfileImage} placeholder='empty' alt={name} />{name}
+                            <Image className={`${styles.filterEmployeeProfile}`} src={profile_icon || defaultProfileImage} width={300} height={300} placeholder='empty' alt={name} />{name}
                           </label>
                         </div>
                       ))}
@@ -923,7 +923,7 @@ const Page = ({ session }: Props) => {
                         }} />
                       <label htmlFor={`filter-employee-${index}`} className={styles.filterEmployeeLabel}>
                         <span className={styles.filterEmployeeLabelBox}>
-                          <Image className={`${styles.filterEmployeeLabelProfile}`} src={profile_icon || defaultProfileImage} placeholder='empty' alt={name} />
+                          <Image className={`${styles.filterEmployeeLabelProfile}`} src={profile_icon || defaultProfileImage} width={300} height={300} placeholder='empty' alt={name} />
                           {name}
                         </span>
                         <span className={styles.checkBox}>
@@ -969,7 +969,7 @@ const Page = ({ session }: Props) => {
                   </div>
                   <div className={styles.bookingDetailProfileBody}>
                     <div className={styles.bookingDetailProfileBodyLeft}>
-                      <Image className={`${styles.bookingDetailProfileBodyLeftProfile}`} src={modalBookingDetailData?.customer?.profile_icon || defaultProfileImage} placeholder='empty' alt={modalBookingDetailData?.customer?.fullname || ''} />
+                      <Image className={`${styles.bookingDetailProfileBodyLeftProfile}`} src={modalBookingDetailData?.customer?.profile_icon || defaultProfileImage} width={300} height={300} placeholder='empty' alt={modalBookingDetailData?.customer?.fullname || ''} />
                     </div>
                     <div className={styles.bookingDetailProfileBodyRight}>
                       <p className={styles.bookingDetailProfileBodyRightName} style={{ textTransform: 'capitalize' }}>{modalBookingDetailData?.customer?.fullname}</p>

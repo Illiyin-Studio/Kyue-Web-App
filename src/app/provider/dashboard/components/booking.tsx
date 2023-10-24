@@ -80,7 +80,7 @@ const BookingActivity = ({ session }: Props) => {
                     <div key={`booking-activity-item-${index}`} className={`${styles.bookingActivityItem} ${colorStyles[colorStylesIndex]}`}>
                       <div className={`${styles.bookingClientWrapper}`}>
                         <div className={`${styles.bookingClient}`}>
-                          <Image className={`${styles.bookingClientProfile}`} src={item?.customer?.profile_icon || defaultProfileImage} placeholder='empty' alt={item?.customer?.fullname || 'Anonymous'} />
+                          <Image className={`${styles.bookingClientProfile}`} src={item?.customer?.profile_icon || defaultProfileImage} width={300} height={300} placeholder='empty' alt={item?.customer?.fullname || 'Anonymous'} />
                           <p className={`${styles.bookingClientName}`} style={{ textTransform: 'capitalize' }}>{item?.customer?.fullname || 'Anonymous'}</p>
                         </div>
                         <div>
