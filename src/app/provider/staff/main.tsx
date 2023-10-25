@@ -113,7 +113,6 @@ const Page = ({ session }: Props) => {
   const [selectedStaffData, setSelectedStaffData] = useState<Staff | null>()
 
   const fetchStaffList = async () => {
-    setSelectedStaff(null)
     setError('')
     setLoading(true)
 
@@ -170,7 +169,12 @@ const Page = ({ session }: Props) => {
         const firstLetter = staff.name.trim().toLowerCase().charAt(0)
         newGroupedStaff[firstLetter] = [...newGroupedStaff[firstLetter], staff]
 
-        if (index === 0) setSelectedStaff(staff)
+        if (selectedStaff) {
+          const updatedData = data.find(({ id_staff }) => id_staff === selectedStaff.id_staff)
+          setSelectedStaff(updatedData || null)
+        } else {
+          if (index === 0) setSelectedStaff(staff)
+        }
       })
 
     setGroupedStaff(newGroupedStaff)
@@ -273,7 +277,7 @@ const Page = ({ session }: Props) => {
                       <div className={`${styles.specializationGroups}`}>
                         {selectedStaffData.staff_specialization.map((specialization, index) => (
                           <div key={`staff-specialization-${index}`} className={`${styles.specializationItems}`}>
-                            <input type="checkbox" name="specializationInput" id={`staff-specialization-${index}`} className={styles.specializationInput} checked /><label htmlFor={`staff-specialization-${index}`} className={styles.specializationLabel}>{specialization.category}</label>
+                            <input type="checkbox" name="specializationInput" id={`staff-specialization-${index}`} className={styles.specializationInput} defaultChecked /><label htmlFor={`staff-specialization-${index}`} className={styles.specializationLabel}>{specialization.category}</label>
                           </div>
                         ))}
                       </div>
@@ -362,217 +366,20 @@ const Page = ({ session }: Props) => {
 
 
       {/* Start Of : Modal Edit Staff */}
-      <Modal show={ModalEditStaff} onHide={handleModalEditStaffClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.modalEditStaff}`}
-        contentClassName={`${styles.modalEditStaffContainer}`}>
-        <div className={`${styles.modalWrapper} ${styles.modalEditStaffWrapper}`}>
-          <div className={styles.modalHeader}>
-            <div className={styles.modalHeaderTitle}>
-              <h4>Edit Staff</h4>
-            </div>
-            <button className={styles.modalClose} onClick={() => { handleModalEditStaffClose() }}>
-              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
-            </button>
-          </div>
-          <div className={styles.modalContent}>
-            <div className={`${styles.modalContentEditStaff}`}>
-              <div className={`${styles.editStaffProfile}`}>
-                <div className={`${styles.editStaffProfileImage}`}>
-                  <Image className={`${styles.editStaffProfileImageSrc}`} src={ProfileBookingSP1Big} placeholder='empty' alt='' height={100} width={100} />
-                </div>
-                <div className={`${styles.editStaffProfileForm}`}>
-                  <label htmlFor="editStaffProfileFormInput" className={`${styles.editStaffProfileFormLabel}`}>
-                    <Camera className={`svgr-icon ${styles.editStaffProfileFormLabelSrc} ${styles.Camera}`} />
-                    <span className={styles.editStaffProfileFormLabelText}>Upload Picture</span>
-                  </label>
-                  <input type="file" name="editStaffProfileFormInput" id="editStaffProfileFormInput" className={`${styles.editStaffProfileFormInput}`} />
-                </div>
-              </div>
-              <div className={styles.editStaffForm}>
-                <div className={styles.editStaffFormItem}>
-                  <label htmlFor="editStaffName" className={styles.editStaffFormLabel}>Name</label>
-                  <input type="text" name="editStaffName" id="editStaffName" placeholder="Your Name" autoComplete="off" className={styles.editStaffFormInput} value="Anneth Rebecca" />
-                </div>
-                <div className={styles.editStaffFormItem}>
-                  <label htmlFor="editStaffEmail" className={styles.editStaffFormLabel}>Email Address</label>
-                  <input type="email" name="editStaffEmail" id="editStaffEmail" placeholder="Your Email Address" autoComplete="off" className={styles.editStaffFormInput} value="annethRebecca@mail.co" />
-                </div>
-                <div className={styles.editStaffFormItem}>
-                  <label htmlFor="editStaffPosition" className={styles.editStaffFormLabel}>Position</label>
-                  <select name="editStaffPosition" id="editStaffPosition" className={`${styles.editStaffFormInput} ${styles.editStaffFormInputSelect}`}>
-                    <option value="Owner">Owner</option>
-                    <option value="Manager">Manager</option>
-                    <option value="Team Member" selected>Team Member</option>
-                    <option value="Staff Member">Staff Member</option>
-                  </select>
-                </div>
-                <div className={`${styles.editStaffFormItem} ${styles.hourAvailability}`}>
-                  <p className={styles.editStaffFormLabel}>Hour Availability</p>
-                  <div className={styles.hourAvailabilityGroup}>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="mondayHourAvailability" value="mondayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="mondayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Mon</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="tuesdayHourAvailability" value="tuesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="tuesdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Tue</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="wednesdayHourAvailability" value="wednesdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="wednesdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Wed</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="thursdayHourAvailability" value="thursdayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="thursdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Thu</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="fridayHourAvailability" value="fridayHourAvailability" className={styles.hourAvailabilityItemInput} checked />
-                      <label htmlFor="fridayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Fri</div>
-                          <div className={styles.hourAvailabilityItemValue}>12.00 - 16.00</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="saturdayHourAvailability" value="saturdayHourAvailability" className={styles.hourAvailabilityItemInput} />
-                      <label htmlFor="saturdayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Sat</div>
-                          <div className={styles.hourAvailabilityItemValue}>Closed</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                    <div className={`${styles.hourAvailabilityItem}`}>
-                      <input type="checkbox" name="hourAvailabilityItemInput" id="sundayHourAvailability" value="sundayHourAvailability" className={styles.hourAvailabilityItemInput} />
-                      <label htmlFor="sundayHourAvailability" className={styles.hourAvailabilityItemLabel}>
-                        <span className={styles.checkBox}>
-                          <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                        </span>
-                        <div className={`${styles.hourAvailabilityContent}`}>
-                          <div className={styles.hourAvailabilityItemName}>Sun</div>
-                          <div className={styles.hourAvailabilityItemValue}>Closed</div>
-                        </div>
-                        <Link href="#" className={`${styles.hourAvailabilityEdit}`}>
-                          <Pencil className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
-                        </Link>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-                <div className={`${styles.editStaffFormItem} ${styles.specialization}`}>
-                  <p className={styles.editStaffFormLabel}>Specialization</p>
-                  <div className={`${styles.specializationSelect}`} onClick={toggleDropdown} ref={specializationSelectRef}>
-                    <p className={`${styles.specializationSelectValue} ${selectedSpecializations.length > 0 ? '' : styles.empty}`}>{specializationValue}</p>
-                    <CaretDown className={`svgr-icon ${styles.specializationSelectIcon} ${styles.CaretDown}`} />
-                  </div>
-                  <div className={`${styles.specializationSelectDropdown} ${isDropdownSpecializationVisible ? '' : styles.none}`} onClick={handleDropdownClick}>
-                    <div className={`${styles.specializationSelectDropdownGroups}`}>
-                      {specializations.map((specialization) => (
-                        <div key={specialization} className={`${styles.specializationSelectDropdownItems}`}>
-                          <input
-                            type="checkbox"
-                            name="specializationSelectDropdownInput"
-                            id={`editStaffSpecialization${specialization}`}
-                            value={specialization}
-                            className={styles.specializationSelectDropdownInput}
-                            onChange={handleCheckboxChange}
-                            checked={selectedSpecializations.includes(specialization)}
-                          />
-                          <label
-                            htmlFor={`editStaffSpecialization${specialization}`}
-                            className={styles.specializationSelectDropdownLabel}
-                          >
-                            <span className={styles.specializationSelectDropdownLabelSpan}>
-                              {specialization}
-                            </span>
-                            <span className={styles.checkBox}>
-                              <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                            </span>
-                          </label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className={`${styles.editStaffFormItem} ${styles.description}`}>
-                  <p className={styles.editStaffFormLabel}>Description</p>
-                  <textarea name="editStaffDescription" id="editStaffDescription" placeholder="Your Description" className={`${styles.editStaffFormInput} ${styles.editStaffFormInputTextarea}`}>A beauty salon is a business that deals with cosmetic, facial, and hair care for both men and women.</textarea>
-                </div>
-              </div>
-              <Button href="#" variant="dark" className={`${styles.editStaffFormSubmit}`}>Save Changes</Button>
-            </div>
-          </div>
-        </div>
-      </Modal>
+      {!!selectedStaffData && (
+        <EditStaffModal
+          show={ModalEditStaff}
+          onHide={handleModalEditStaffClose}
+          staff={selectedStaffData}
+          sessionID={session.user.id}
+          reloadStaffList={fetchStaffList}
+        />
+      )}
       {/* End Of : Modal Edit Staff */}
     </>
   )
 }
 
-
-interface AddStaffModalProps {
-  show?: boolean
-  onHide?: () => void
-  sessionID: string
-  reloadStaffList: () => void
-}
 
 type NewStaffInputs = {
   name: string,
@@ -588,6 +395,13 @@ type Availabilities = {
     isEditable?: boolean
     on?: boolean
   }
+}
+
+interface AddStaffModalProps {
+  show?: boolean
+  onHide?: () => void
+  sessionID: string
+  reloadStaffList: () => void
 }
 
 const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffModalProps) => {
@@ -737,7 +551,7 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffMod
                     <Camera className={`svgr-icon ${styles.addStaffProfileFormLabelSrc} ${styles.Camera}`} />
                     <span className={styles.addStaffProfileFormLabelText}>{profileImage ? 'Change Picture' : 'Upload Picture'}</span>
                   </label>
-                  <input onChange={profileImageFileChangeHandler} type="file" name="addStaffProfileFormInput" id="addStaffProfileFormInput" className={`${styles.addStaffProfileFormInput}`} />
+                  <input onChange={profileImageFileChangeHandler} type="file" accept="image/*" name="addStaffProfileFormInput" id="addStaffProfileFormInput" className={`${styles.addStaffProfileFormInput}`} />
                 </div>
                 {!!profileImage && (
                   <div className={styles.addStaffProfileForm}>
@@ -901,6 +715,339 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffMod
               )}
 
               <Button disabled={loading} type="submit" variant="dark" className={`${styles.addStaffFormSubmit}`}>{!loading ? 'Submit' : 'Please wait...'}</Button>
+            </form>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Add New Staff */}
+    </>
+  )
+}
+
+interface EditStaffModalProps {
+  show?: boolean
+  onHide?: () => void
+  staff: Staff
+  sessionID: string
+  reloadStaffList: () => void
+}
+
+const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: EditStaffModalProps) => {
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>('')
+  const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<NewStaffInputs>()
+
+  //for modal pop up specialization  
+  const [isDropdownSpecializationVisible, setDropdownSpecializationVisible] = useState(false);
+  const specializationSelectRef = useRef<HTMLDivElement | null>(null);
+
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        specializationSelectRef.current &&
+        !specializationSelectRef.current.contains(event.target as Node)
+      ) {
+        setDropdownSpecializationVisible(false);
+      }
+    }
+
+    window.addEventListener('click', handleClickOutside);
+
+    return () => {
+      window.removeEventListener('click', handleClickOutside);
+    };
+  }, []);
+
+
+  const handleDropdownClick: MouseEventHandler<HTMLDivElement> = (event: any) => {
+    // Prevent event propagation to the window click handler
+    event.stopPropagation();
+  };
+
+  const toggleDropdown = () => {
+    setDropdownSpecializationVisible(!isDropdownSpecializationVisible);
+  };
+
+  const [selectedSpecializations, setSelectedSpecializations] = useState<PartnerCategory[]>([])
+
+  // Fetch data for pertner categories/specialization
+  const { loading: categoriesLoading, data: categoriesData, error: categoriesError }: { loading: boolean, data: PartnerCategory[], ok: boolean, error: string } = useFetch('/partner-service/list', 'POST', { id_partner: sessionID }, true)
+
+  const weekdaysShort = moment.weekdaysShort()
+  const initialAvailabilites: Availabilities = {}
+  weekdaysShort.map((day, index) => {
+    initialAvailabilites[day] = {
+      start: '09:00',
+      end: '17:00',
+      on: !!(index !== 0 && index !== weekdaysShort.length - 1),
+      isEditable: false
+    }
+  })
+  const [availabilites, setAvailabilites] = useState<Availabilities>(initialAvailabilites)
+
+  const [profileImage, setProfileImage] = useState<string | null>(staff.profile_icon || null)
+  const profileImageFileChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (!event.target.files?.length) return
+
+    try {
+      Resizer.imageFileResizer(
+        event.target.files[0],
+        500,
+        500,
+        "JPEG",
+        75,
+        0,
+        (uri) => {
+          setProfileImage(uri as string)
+        },
+        "base64",
+        300,
+        300
+      );
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  // Form submit handler 
+  const onSubmit: SubmitHandler<NewStaffInputs> = async (data) => {
+    setError('')
+
+    if (categoriesData.length && !selectedSpecializations.length) return setError('Please select at least one specialization')
+
+    const payload = {
+      ...data,
+      id_staff: staff.id_staff,
+      id_partner: sessionID,
+      profile_icon: profileImage || null,
+      availability_days: Object.keys(availabilites).map((key) => key),
+      availability_start_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].start || null) : null),
+      availability_end_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].end || null) : null),
+      availability_status: Object.keys(availabilites).map((key) => availabilites[key].on ? 1 : 0),
+      specialization: selectedSpecializations.map(({ id_category }) => id_category)
+    }
+
+    setLoading(true)
+
+    // Let's hit the API
+    const { ok, error } = await callAPI('/partner-staff/store', 'POST', payload, true)
+
+    // You just need the 'ok' indicator to detect is it success or not
+    if (ok) {
+      onHide && onHide()
+      // reset()
+      // setProfileImage(null)
+      // setAvailabilites([])
+      // setSelectedSpecializations([])
+      reloadStaffList()
+    } else {
+      // Set our error state
+      setError(error || 'Unknown error')
+    }
+
+    setLoading(false)
+  }
+
+  useEffect(() => {
+    setValue('name', staff.name || '')
+    setValue('email', staff.email || '')
+    setValue('position', staff.position || '')
+    setValue('description', staff.description || '')
+
+    setProfileImage(staff.profile_icon || null)
+
+    const initialAvailabilites: Availabilities = {}
+    weekdaysShort.map((day, index) => {
+      const dayAvailability = staff.staff_availability.find(({ short_day }) => short_day.toLowerCase().trim() === day.toLowerCase().trim())
+
+      initialAvailabilites[day] = {
+        start: dayAvailability?.start_time || '09:00',
+        end: dayAvailability?.end_time || '17:00',
+        on: dayAvailability?.status === 1 ? true : false,
+        isEditable: false
+      }
+    })
+    setAvailabilites(initialAvailabilites)
+
+    const initialSpecializations: PartnerCategory[] = staff.staff_specialization.map((specialization) => ({
+      id_partner_category: specialization.id_staff_specialization,
+      id_partner: Number(sessionID),
+      id_category: specialization.id_staff_specialization,
+      color: specialization.color,
+      categories: {
+        id_category: specialization.id_staff_specialization,
+        category: specialization.category,
+      }
+    }))
+    setSelectedSpecializations(initialSpecializations)
+  }, [staff])
+
+
+  return (
+    <>
+      {/* Start Of : Modal Add New Staff */}
+      <Modal show={show} onHide={onHide} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalEditStaff}`}
+        contentClassName={`${styles.modalEditStaffContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalEditStaffWrapper}`}>
+          <div className={styles.modalHeader}>
+            <div className={styles.modalHeaderTitle}>
+              <h4>Edit Staff</h4>
+            </div>
+            <button className={styles.modalClose} onClick={onHide}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <form onSubmit={handleSubmit(onSubmit)} className={`${styles.modalContentEditStaff}`}>
+              <div className={`${styles.editStaffProfile}`}>
+                <div className={`${styles.editStaffProfileImage}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Image className={`${styles.editStaffProfileImageSrc}`} src={profileImage || defaultProfileImage} placeholder='empty' alt='' height={100} width={100} />
+                </div>
+                <div className={`${styles.editStaffProfileForm}`}>
+                  <label htmlFor="editStaffProfileFormInput" className={`${styles.editStaffProfileFormLabel}`}>
+                    <Camera className={`svgr-icon ${styles.editStaffProfileFormLabelSrc} ${styles.Camera}`} />
+                    <span className={styles.editStaffProfileFormLabelText}>{profileImage ? 'Change Picture' : 'Upload Picture'}</span>
+                  </label>
+                  <input onChange={profileImageFileChangeHandler} type="file" accept="image/*" name="editStaffProfileFormInput" id="editStaffProfileFormInput" className={`${styles.editStaffProfileFormInput}`} />
+                </div>
+              </div>
+              <div className={styles.editStaffForm}>
+                <div className={styles.editStaffFormItem}>
+                  <label htmlFor="editStaffName" className={styles.editStaffFormLabel}>Name</label>
+                  <input
+                    {...register('name')}
+                    id="editStaffName"
+                    required
+                    type="text"
+                    className={`${styles.editStaffFormInput} ${errors.name && styles.error}`}
+                    placeholder="Your Name"
+                    autoComplete="off" />
+                </div>
+                <div className={styles.editStaffFormItem}>
+                  <label htmlFor="editStaffEmail" className={styles.editStaffFormLabel}>Email Address</label>
+                  <input
+                    {...register('email')}
+                    id="editStaffEmail"
+                    required
+                    type="email"
+                    className={`${styles.editStaffFormInput} ${errors.email && styles.error}`}
+                    placeholder="Your Email Address"
+                    autoComplete="off" />
+                </div>
+                <div className={styles.editStaffFormItem}>
+                  <label htmlFor="editStaffPosition" className={styles.editStaffFormLabel}>Position</label>
+                  <input
+                    {...register('position')}
+                    id="editStaffPosition"
+                    required
+                    type="text"
+                    className={`${styles.editStaffFormInput} ${errors.position && styles.error}`}
+                    placeholder="Your Position"
+                    autoComplete="off"
+                  />
+                </div>
+                <div className={`${styles.editStaffFormItem} ${styles.hourAvailability}`}>
+                  <p className={styles.editStaffFormLabel}>Hour Availability</p>
+                  <div className={styles.hourAvailabilityGroup}>
+                    {weekdaysShort.map((day, index) => (
+                      <div key={`add-staff-availability-${index}`} className={`${styles.hourAvailabilityItem}`}>
+                        <input
+                          checked={!!availabilites?.[day].on}
+                          onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], on: e.target.checked } }))}
+                          type="checkbox" id={`add-staff-availability-${index}`} className={styles.hourAvailabilityItemInput} />
+                        <label htmlFor={`add-staff-availability-${index}`} className={styles.hourAvailabilityItemLabel}>
+                          <span className={styles.checkBox}>
+                            <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
+                          </span>
+                          <div className={`${styles.hourAvailabilityContent}`}>
+                            <div className={styles.hourAvailabilityItemName}>{day}</div>
+                            {!!availabilites?.[day].isEditable ? (
+                              <>
+                                <input
+                                  value={availabilites?.[day].start || '09:00'}
+                                  onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))}
+                                  type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
+                                <div style={{ paddingLeft: 12, paddingRight: 12 }}> - </div>
+                                <input
+                                  value={availabilites?.[day].end || '17:00'}
+                                  onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))}
+                                  type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
+                              </>
+                            ) : (
+                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${availabilites?.[day].start || '09:00'} - ${availabilites?.[day].end || '17:00'}` : 'Closed'}</div>
+                            )}
+                          </div>
+                        </label>
+                        {!!availabilites?.[day].on && (
+                          <div onClick={() => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], isEditable: !prevState?.[day].isEditable } }))} className={`${styles.hourAvailabilityEdit}`} style={{ cursor: 'pointer' }}>
+                            {!!availabilites?.[day].isEditable ? (
+                              <SaveIcon className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
+                            ) : (
+                              <EditIcon className={`svgr-icon ${styles.hourAvailabilityEditIcon} ${styles.Pencil}`} />
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                {!!categoriesData?.length && (
+                  <div className={`${styles.editStaffFormItem} ${styles.specialization}`}>
+                    <p className={styles.editStaffFormLabel}>Specialization</p>
+                    <div className={`${styles.specializationSelect}`} onClick={toggleDropdown} ref={specializationSelectRef}>
+                      <p className={`${styles.specializationSelectValue} ${selectedSpecializations.length > 0 ? '' : styles.empty}`}>{selectedSpecializations.length ? selectedSpecializations.map(({ categories: { category } }) => category).join(', ') : 'Your Specialization'}</p>
+                      <CaretDown className={`svgr-icon ${styles.specializationSelectIcon} ${styles.CaretDown}`} />
+                    </div>
+                    <div className={`${styles.specializationSelectDropdown} ${isDropdownSpecializationVisible ? '' : styles.none}`} onClick={handleDropdownClick}>
+                      <div className={`${styles.specializationSelectDropdownGroups}`}>
+                        {categoriesData.map((category, index) => (
+                          <div key={`add-staff-specialization-${index}`} className={`${styles.specializationSelectDropdownItems}`}>
+                            <input
+                              type="checkbox"
+                              name="specializationSelectDropdownInput"
+                              id={`editStaffSpecialization${index}`}
+                              value={category.categories.category}
+                              className={styles.specializationSelectDropdownInput}
+                              onChange={(e) => {
+                                if (e.target.checked) {
+                                  if (!(selectedSpecializations.findIndex(({ categories }) => categories.id_category === category.id_category) > -1)) setSelectedSpecializations(prevState => [...prevState, category])
+                                } else {
+                                  setSelectedSpecializations(prevState => prevState.filter(({ categories }) => categories.id_category !== category.id_category))
+                                }
+                              }}
+                              checked={selectedSpecializations.findIndex(({ categories }) => categories.id_category === category.id_category) > -1}
+                            />
+                            <label
+                              htmlFor={`editStaffSpecialization${index}`}
+                              className={styles.specializationSelectDropdownLabel}
+                            >
+                              <span className={styles.specializationSelectDropdownLabelSpan}>
+                                {category.categories.category}
+                              </span>
+                              <span className={styles.checkBox}>
+                                <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
+                              </span>
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div className={`${styles.editStaffFormItem} ${styles.description}`}>
+                  <p className={styles.editStaffFormLabel}>Description</p>
+                  <textarea
+                    {...register('description')}
+                    id="editStaffDescription"
+                    required
+                    className={`${styles.editStaffFormInput} ${styles.editStaffFormInputTextarea} ${errors.description && styles.error}`}
+                    placeholder="Your Description"
+                    autoComplete="off"></textarea>
+                </div>
+              </div>
+              <Button disabled={loading} type="submit" variant="dark" className={`${styles.editStaffFormSubmit}`}>{!loading ? 'Save Changes' : 'Please wait...'}</Button>
             </form>
           </div>
         </div>

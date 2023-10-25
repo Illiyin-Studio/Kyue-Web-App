@@ -980,6 +980,22 @@
                 height: toRem(20);
                 color: $babyblue;
               }
+
+              &.red {
+                color: $red;
+
+                .editStaffProfileFormLabelSrc {
+                  color: $red;
+                }
+              }
+
+              &.dark {
+                color: $dark-50;
+
+                .editStaffProfileFormLabelSrc {
+                  color: $dark-50;
+                }
+              }
             }
 
             .editStaffProfileFormInput {
