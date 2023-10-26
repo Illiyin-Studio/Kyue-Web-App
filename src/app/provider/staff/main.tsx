@@ -553,14 +553,17 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffMod
                   </label>
                   <input onChange={profileImageFileChangeHandler} type="file" accept="image/*" name="addStaffProfileFormInput" id="addStaffProfileFormInput" className={`${styles.addStaffProfileFormInput}`} />
                 </div>
-                {!!profileImage && (
-                  <div className={styles.addStaffProfileForm}>
-                    <div className={`${styles.addStaffProfileFormLabel} ${styles.red}`}>
-                      <TrashIcon className={`svgr-icon ${styles.addStaffProfileFormLabelSrc} ${styles.Camera}`} />
-                      <span onClick={() => setProfileImage(null)}>Delete Picture</span>
+                {/* 
+                  //* Just for delete picture button
+                  {!!profileImage && (
+                    <div className={styles.addStaffProfileForm}>
+                      <div className={`${styles.addStaffProfileFormLabel} ${styles.red}`}>
+                        <TrashIcon className={`svgr-icon ${styles.addStaffProfileFormLabelSrc} ${styles.Camera}`} />
+                        <span onClick={() => setProfileImage(null)}>Delete Picture</span>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                 */}
               </div>
               <div className={styles.addStaffForm}>
                 <div className={styles.addStaffFormItem}>
@@ -820,7 +823,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
       ...data,
       id_staff: staff.id_staff,
       id_partner: sessionID,
-      profile_icon: profileImage || null,
+      ...((profileImage && profileImage !== staff.profile_icon) ? { profile_icon: profileImage || null } : {}),
       availability_days: Object.keys(availabilites).map((key) => key),
       availability_start_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].start || null) : null),
       availability_end_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].end || null) : null),
