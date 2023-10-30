@@ -308,12 +308,14 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                         <Col xs={12} className={styles.mainContentCol}>
                             {/* -- Start Of : Section Featured Image  -- */}
                             <div className={styles.featuredImage}>
-                                {partnerImages.filter((_, index) => index < 3).map(({ icon }, index) => (
+                                {partnerImages && partnerImages.length > 0 ? partnerImages.slice(0, 3).map(({ icon }, index) => (
                                     <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href="#" onClick={() => openModal(index)}>
                                         <Image className={styles.featuredImageSrc} src={icon} width={100} height={100} alt='' />
                                     </Link>
+                                )) : [1, 2, 3].map((_, index) => (
+                                    <div key={index} className={`${index === 0 ? styles.featuredImageMain : styles.featuredImageSub} ${styles.featuredImageDummy}`}></div>
                                 ))}
-                                <span className={styles.featuredImageCount}>{activeSlide + 1}/{partnerImages.length}</span>
+                                <span className={styles.featuredImageCount}>{partnerImages.length > 0 ? `${activeSlide + 1}/${partnerImages.length}` : "0/0"}</span>
                             </div>
                             {/* -- End Of : Section Featured Image  -- */}
                             {/* -- Start Of : Section Content  -- */}
@@ -502,7 +504,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                     </div>
                                                 ))}
                                             </div>
-                                            <div className={styles.divider}></div>
+                                            <div className={`${styles.divider} ${styles.bookingPriceSubmitDivider}`}></div>
                                             <div className={styles.bookingPriceSubmit}>
                                                 <div className={`${styles.bookingTotalPrice} ${isActiveSelected && styles.active}`}>
                                                     <div className={styles.bookingTotalPriceContent}>
