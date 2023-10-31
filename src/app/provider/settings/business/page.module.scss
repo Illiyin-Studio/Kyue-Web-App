@@ -81,7 +81,8 @@
     }
 
     .businessSettingsHeader {
-        @include flex(column, flex-start);
+        position: relative;
+        @include flex(column, center);
         gap: toRem(16);
 
         .businessSettingsHeaderImage {
@@ -118,23 +119,22 @@
             // input[type="file"] {
             //     // display: none;
             // }
+        }
 
-            .customFileInput::-webkit-file-upload-button {
-                visibility: hidden;
-                border: none;
-                background: $white;
-            }
+        .customFileInput {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
 
-            .customFileInput::before {
-                content: 'Change Image';
-                outline: none;
-                white-space: nowrap;
-                // -webkit-user-select: none;
-                cursor: pointer;
-                font-weight: $font-weight-semibold;
-                font-size: $font-size-sm;
-            }
-
+        .customFileInput::-webkit-file-upload-button {
+            visibility: hidden;
+            border: none;
+            background: $white;
         }
     }
 
@@ -193,6 +193,10 @@
                             border-radius: toRem(12);
                             border: toRem(1) solid $dark-20;
                             background: $white;
+
+                            &.error {
+                                border-color: $danger;
+                            }
                         }
 
                         input::placeholder {
@@ -261,4 +265,9 @@
             }
         }
     }
+}
+
+.formError {
+    text-align: left;
+    color: $danger;
 }

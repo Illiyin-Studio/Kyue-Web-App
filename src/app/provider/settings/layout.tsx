@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { createContext, useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useSelectedLayoutSegment } from 'next/navigation'
@@ -21,17 +21,14 @@ import IconCalculator from '@/assets/images/icons/icon-calculator-bold.svg'
 import IconLinearActivity from '@/assets/images/icons/icon-linearActivity-bold.svg'
 import IconFaq from '@/assets/images/icons/icon-faq.svg'
 import IconCaretRight from '@/assets/images/icons/icon-caret-right.svg'
-import HeaderImage from '@/assets/images/illustration/service-provider-settingsHeader.png'
-import { ProviderAccount } from '../types'
-import { callAPI } from '@/lib/axiosHelper'
-import { useSession } from 'next-auth/react'
+import { useUserContext } from '../layout'
 
 interface IProps {
   children: React.ReactNode
 }
 
 const Layout = ({ children }: IProps) => {
-  const { data: session, status } = useSession()
+  const { account: { data: userData } } = useUserContext()
 
   const menu: {
     [group: string]: {
@@ -136,26 +133,6 @@ const Layout = ({ children }: IProps) => {
 
   const noLayout = [''].includes(segment)
 
-  // Fetch user data
-  const [userData, setUserData] = useState<ProviderAccount | null>(null)
-  useEffect(() => {
-    (async () => {
-      if (status === 'authenticated') {
-        // Prepare our payload
-        const payload = {
-          id_partner: session.user.id,
-        }
-
-        // Let's hit the API
-        const { data: result, ok } = await callAPI('/partner/show', 'POST', payload, true)
-
-        if (ok && result) {
-          setUserData(result as ProviderAccount)
-        }
-      }
-    })()
-  }, [session, status])
-
 
   return noLayout ? children : (
     <div className={styles.main}>
@@ -204,7 +181,7 @@ const Layout = ({ children }: IProps) => {
       {/* -- Start Of : Main Content  -- */}
       {children}
       {/* -- End Of : Main Content  -- */}
-    </div >
+    </div>
   )
 }
 
