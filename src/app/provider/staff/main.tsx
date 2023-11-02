@@ -811,7 +811,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
 
     const initialAvailabilites: Availabilities = {}
     weekdaysShort.map((day, index) => {
-      const dayAvailability = staff.staff_availability.find(({ short_day }) => short_day.toLowerCase().trim() === day.toLowerCase().trim())
+      const dayAvailability = staff.staff_availability.find(({ number_of_week }) => number_of_week === index)
 
       initialAvailabilites[day] = {
         start: dayAvailability?.start_time || '00:00',
