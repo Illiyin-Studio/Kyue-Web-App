@@ -999,6 +999,11 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
                     autoComplete="off"></textarea>
                 </div>
               </div>
+
+              {error && (
+                <div className={styles.formError}>{error}</div>
+              )}
+
               <Button disabled={loading} type="submit" variant="dark" className={`${styles.editStaffFormSubmit}`}>{!loading ? 'Save Changes' : 'Please wait...'}</Button>
             </form>
           </div>
