@@ -9,45 +9,44 @@ import IconDotsThree from '@/assets/images/icons/icon-dots-three.svg'
 import IconDotsGray from '@/assets/images/icons/icon-dot-gray.svg'
 import IconSearch from '@/assets/images/icons/icon-search.svg'
 import CaretRight from '@/assets/images/icons/icon-caret-right.svg'
-import Client1 from '@/assets/images/illustration/provider-client-1.png'
-import Client1Tes from '@/assets/images/illustration/provider-client-1-tes.png'
-import Client2 from '@/assets/images/illustration/provider-client-2.png'
-import Client3 from '@/assets/images/illustration/provider-client-3.png'
-import Client4 from '@/assets/images/illustration/provider-client-4.png'
-import Client5 from '@/assets/images/illustration/provider-client-5.png'
-import ClientBooking1 from '@/assets/images/illustration/provider-client-booking-1.png'
-import ClientBooking2 from '@/assets/images/illustration/provider-client-booking-2.png'
-import ClientBooking3 from '@/assets/images/illustration/provider-client-booking-3.png'
 import { Session } from 'next-auth'
-import { Staff, StaffList } from './types'
+import { Client, ClientList } from './types'
 import { callAPI } from '@/lib/axiosHelper'
 import defaultProfileImage from '@/assets/images/default-profile.jpg'
+import LoadingState from '../components/loading'
+import moment from 'moment'
 
 interface Props {
   session: Session
 }
+
+const BOOKING_STATUS = ['Unknown Status', 'Need Acc From Partner', 'Accepted ', 'Completed', 'Cancelled']
+const BOOKING_STATUS_STYLE = ['unknown', 'pending', 'accepted ', 'completed', 'cancelled']
 
 const Page = ({ session }: Props) => {
 
   const [search, setSearch] = useState<string>('')
 
   const alphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
-  const initialGroupedStaff: { [key: string]: StaffList[] } = {}
+  const initialGroupedClient: { [key: string]: ClientList[] } = {}
   alphabet.map((letter) => {
-    initialGroupedStaff[letter.trim().toLowerCase()] = []
+    initialGroupedClient[letter.trim().toLowerCase()] = []
   })
 
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
-  const [data, setData] = useState<StaffList[]>([])
-  const [groupedStaff, setGroupedStaff] = useState<{ [key: string]: StaffList[] }>(initialGroupedStaff)
+  const [data, setData] = useState<ClientList[]>([])
+  const [groupedClient, setGroupedClient] = useState<{ [key: string]: ClientList[] }>(initialGroupedClient)
 
-  const [loadingSelectedStaff, setLoadingSelectedStaff] = useState<boolean>(true)
-  const [errorSelectedStaff, setErrorSelectedStaff] = useState<string>('')
-  const [selectedStaff, setSelectedStaff] = useState<StaffList | null>(null)
-  const [selectedStaffData, setSelectedStaffData] = useState<Staff | null>()
+  const [loadingSelectedClient, setLoadingSelectedClient] = useState<boolean>(true)
+  const [errorSelectedClient, setErrorSelectedClient] = useState<string>('')
+  const [selectedClient, setSelectedClient] = useState<ClientList | null>(null)
+  const [selectedClientData, setSelectedClientData] = useState<Client | null>()
 
-  const fetchStaffList = async () => {
+  const [viewAllPurchaseHistory, setViewAllPurchaseHistory] = useState<boolean>(false)
+  const [viewAllBooking, setViewAllBooking] = useState<boolean>(false)
+
+  const fetchClientList = async () => {
     setError('')
     setLoading(true)
 
@@ -57,62 +56,67 @@ const Page = ({ session }: Props) => {
     }
 
     // Let's hit the API
-    const { ok, data, error } = await callAPI('/partner-staff/list', 'POST', payload, true)
+    const { ok, data, error } = await callAPI('/partner-client/list', 'POST', payload, true)
 
-    if (ok && data?.length) setData(data as StaffList[])
+    if (ok) setData(data?.length ? data as ClientList[] : [])
     else setError(error || 'Unknown error')
 
     setLoading(false)
   }
 
   useEffect(() => {
-    fetchStaffList()
+    fetchClientList()
   }, [])
 
   useEffect(() => {
-    if (!selectedStaff) return
-    (async () => {
-      setLoadingSelectedStaff(true)
-      setErrorSelectedStaff('')
+    if (!selectedClient) return
 
-      // Prepare our payload
-      const payload = {
-        id_staff: selectedStaff.id_staff
-      }
+    setViewAllPurchaseHistory(false)
+    setViewAllBooking(false)
 
-      // Let's hit the API
-      const { ok, data, error } = await callAPI('/partner-staff/details', 'POST', payload, true)
+      ; (async () => {
+        setLoadingSelectedClient(true)
+        setErrorSelectedClient('')
 
-      if (ok && data) setSelectedStaffData(data as Staff)
-      else setErrorSelectedStaff(error || 'Unknown error')
+        // Prepare our payload
+        const payload = {
+          id_partner: session.user.id,
+          id_customer: selectedClient.id_customer
+        }
 
-      setLoadingSelectedStaff(false)
-    })()
-  }, [selectedStaff])
+        // Let's hit the API
+        const { ok, data, error } = await callAPI('/partner-client/details', 'POST', payload, true)
+
+        if (ok && data) setSelectedClientData(data as Client)
+        else setErrorSelectedClient(error || 'Unknown error')
+
+        setLoadingSelectedClient(false)
+      })()
+  }, [selectedClient])
 
   useEffect(() => {
-    const newGroupedStaff = initialGroupedStaff
+    const newGroupedClient = initialGroupedClient
 
     data
-      .filter(({ name, position }) => name.toLowerCase().trim().includes(search.toLowerCase().trim()) || position.toLowerCase().trim().includes(search.toLowerCase().trim()))
+      .filter(({ fullname, email }) => fullname.toLowerCase().trim().includes(search.toLowerCase().trim()) || email.toLowerCase().trim().includes(search.toLowerCase().trim()))
       .sort(function (a, b) {
-        if (a.name.trim().toLowerCase() < b.name.trim().toLowerCase()) return -1
-        if (a.name.trim().toLowerCase() > b.name.trim().toLowerCase()) return 1
+        if (a.fullname.trim().toLowerCase() < b.fullname.trim().toLowerCase()) return -1
+        if (a.fullname.trim().toLowerCase() > b.fullname.trim().toLowerCase()) return 1
         return 0
       })
-      .map((staff, index) => {
-        const firstLetter = staff.name.trim().toLowerCase().charAt(0)
-        newGroupedStaff[firstLetter] = [...newGroupedStaff[firstLetter], staff]
+      .map((client, index) => {
+        const firstLetter = client.fullname.trim().toLowerCase().charAt(0)
+        newGroupedClient[firstLetter] = [...newGroupedClient[firstLetter], client]
 
-        if (selectedStaff) {
-          const updatedData = data.find(({ id_staff }) => id_staff === selectedStaff.id_staff)
-          setSelectedStaff(updatedData || null)
+        if (selectedClient) {
+          const updatedData = data.find(({ id_customer }) => id_customer === selectedClient.id_customer)
+          setSelectedClient(updatedData || null)
         } else {
-          if (index === 0) setSelectedStaff(staff)
+          if (index === 0) setSelectedClient(client)
         }
       })
 
-    setGroupedStaff(newGroupedStaff)
+    setGroupedClient(newGroupedClient)
   }, [data, search])
 
 
@@ -133,9 +137,9 @@ const Page = ({ session }: Props) => {
         ) : (!data.length ? (
           <div className={`${styles.loadingState}`}>
             <h6>Oops, no results found.</h6>
-            <p>There's no staff data found.</p>
+            <p>There's no client data found.</p>
           </div>
-        ) : (!!Object.keys(groupedStaff).length ? (
+        ) : (!!Object.keys(groupedClient).length ? (
           <>
             <div className={styles.sidebarClientHeader}>
               <div className={styles.sidebarClientHeaderDesc}>
@@ -147,19 +151,19 @@ const Page = ({ session }: Props) => {
             <div className={styles.sidebarClientSearch}>
               <div className={styles.sidebarClientField}>
                 <IconSearch className={`svgr-icon ${styles.sidebarClientFieldIcon}`} width={20} height={20} />
-                <input className={styles.sidebarClientInput} type="text" placeholder="Search Staff" />
+                <input className={styles.sidebarClientInput} value={search} onChange={(e) => setSearch(e.target.value)} type="text" name="search" placeholder='Search client' autoComplete="off" />
               </div>
             </div>
             <div className={styles.sidebarClientWrapper}>
-              {Object.keys(groupedStaff).map((key, index) => !!groupedStaff[key].length && (
+              {Object.keys(groupedClient).map((key, index) => !!groupedClient[key].length && (
                 <div key={`grouped-client-${key}`} className={styles.sidebarClientGroup}>
                   <p className={styles.sidebarClientGroupTitle}>{key.toUpperCase()}</p>
-                  {groupedStaff[key].map((staff, staffIndex) => (
-                    <Button key={`client-${key}-${index}-${staffIndex}`} onClick={() => !loadingSelectedStaff && setSelectedStaff(staff)} type='button' variant='' className={`${styles.sidebarClientItem} ${styles.active}`}>
-                      <Image src={staff.profile_icon || defaultProfileImage} priority={true} placeholder='empty' alt='' width={300} height={300} />
+                  {groupedClient[key].map((client, clientIndex) => (
+                    <Button key={`client-${key}-${index}-${clientIndex}`} onClick={() => !loadingSelectedClient && setSelectedClient(client)} type='button' variant='' className={`${styles.sidebarClientItem} ${selectedClient?.id_customer === client.id_customer ? styles.active : ''}`}>
+                      <Image src={client.profile_icon || defaultProfileImage} priority={true} placeholder='empty' alt='' width={300} height={300} />
                       <div className={styles.sidebarClientItemWrap}>
-                        <p className={styles.sidebarClientItemName}>{staff.name}</p>
-                        <p className={styles.sidebarClientItemMail}>{staff.position || ''}</p>
+                        <p className={styles.sidebarClientItemName}>{client.fullname}</p>
+                        <p className={styles.sidebarClientItemMail}>{client.email || ''}</p>
                       </div>
                       <CaretRight className={`svgr-icon ${styles.sidebarClientItemSrc} ${styles.CaretRight}`} />
                     </Button>
@@ -171,132 +175,118 @@ const Page = ({ session }: Props) => {
         ) : (
           <div className={`${styles.loadingState}`}>
             <h6>Oops, no results found.</h6>
-            <p>There's no staff data match with your filter.</p>
+            <p>There's no client data match with your filter.</p>
           </div>
         ))))}
       </div>
       {/* -- End Of : Section Sidebar Login  -- */}
       <div className={styles.mainClientContent}>
-        <div className={styles.mainClientContentHeader}>
-          <div className={styles.mainClientContentHeaderDesc}>
-            <div className={styles.mainClientContentHeaderImage}>
-              <Image src={Client1Tes} priority={true} placeholder='empty' alt='' width={100} height={100} />
-            </div>
-            <h4>Jennie Whang</h4>
-          </div>
-          <Link href={'#'}>
-            <IconDotsThree className={`svgr-icon ${styles.mainClientContentHeaderIcon} ${styles.DotsThree}`} />
-          </Link>
-        </div>
-        <div className={styles.mainClientContentSeparator}></div>
-        <div className={styles.mainClientInfo}>
-          <p className={styles.mainClientInfoHeader}>Client Info</p>
-          <div className={styles.mainClientInfoItem}>
-            <p className={`${styles.mainClientInfoItem} ${styles.Desc}`}>Phone Number</p>
-            <p className={`${styles.mainClientInfoItem} ${styles.Value}`}>+40 123 021 120</p>
-          </div>
-          <div className={styles.mainClientInfoItem}>
-            <p className={`${styles.mainClientInfoItem} ${styles.Desc}`}>Email Address</p>
-            <p className={`${styles.mainClientInfoItem} ${styles.Value}`}>anneth@gmail.com</p>
-          </div>
-          <div className={styles.mainClientInfoItem}>
-            <p className={`${styles.mainClientInfoItem} ${styles.Desc}`}>Age</p>
-            <div className={`${styles.mainClientInfoItem} ${styles.ageValue}`}>
-              <p>August 18, 1998</p>
-              <IconDotsGray width={4} height={4} />
-              <p>24th</p>
-            </div>
-          </div>
-        </div>
-        <div className={styles.mainClientPurchases}>
-          <div className={styles.mainClientPurchasesHeader}>
-            <p className={styles.mainClientPurchasesInfoHeader}>Purchases History</p>
-            <Link className={styles.mainClientPurchasesLinkHeader} href={'#'}>View All</Link>
-          </div>
-          <div className={styles.mainClientPurchasesItem}>
-            <div className={styles.mainClientPurchasesItemDesc}>
-              <p className={`${styles.mainClientPurchasesItemInfo}`}>Hair Cut</p>
-              <p className={`${styles.mainClientPurchasesItemTime}`}>1h 30m</p>
-            </div>
-            <p className={`${styles.mainClientPurchasesItemPrice}`}>£40</p>
-          </div>
-          <div className={styles.mainClientPurchasesItem}>
-            <div className={styles.mainClientPurchasesItemDesc}>
-              <p className={`${styles.mainClientPurchasesItemInfo}`}>Blow Dry</p>
-              <p className={`${styles.mainClientPurchasesItemTime}`}>1h 30m</p>
-            </div>
-            <p className={`${styles.mainClientPurchasesItemPrice}`}>£40</p>
-          </div>
-        </div>
-        <div className={styles.mainClientBookings}>
-          <div className={styles.mainClientBookingsHeader}>
-            <p className={styles.mainClientBookingsInfoHeader}>List Of Bookings</p>
-            <Link className={styles.mainClientBookingsLinkHeader} href={'#'}>View All</Link>
-          </div>
-          <div className={styles.mainClientBookingsItem}>
-            <div className={styles.mainClientBookingsItemWrap}>
-              <div className={styles.mainClientBookingsItemCustomer}>
-                <Image src={ClientBooking1} priority={true} placeholder='empty' alt='' width={21} height={27} />
-                <p className={`${styles.mainClientBookingsItemCustomer} ${styles.Name}`}>Jane Rebecca</p>
-              </div>
-              <div className={styles.mainClientBookingsItemDesc}>
-                <p className={`${styles.mainClientBookingsItemInfo}`}>Hair Cut</p>
-                <IconDotsGray width={4} heigth={4} />
-                <p className={`${styles.mainClientBookingsItemTime}`}>1h 30m</p>
-              </div>
-            </div>
-            <p className={`${styles.mainClientBookingsItemLabel} ${styles.Confirmed}`}>Confirmed</p>
-          </div>
-          <div className={styles.mainClientBookingsItem}>
-            <div className={styles.mainClientBookingsItemWrap}>
-              <div className={styles.mainClientBookingsItemCustomer}>
-                <div className={styles.mainClientBookingsItemCustomerImage}>
-                  <Image src={ClientBooking2} priority={true} placeholder='empty' alt='' width={35} height={22} />
+        {(selectedClient && !loading) && (
+          <>
+            {loadingSelectedClient ? (
+              <LoadingState
+                title="Loading the client details..."
+                description="Please wait while we fetch the data, they'll be here shortly."
+              />
+            ) : ((errorSelectedClient || !selectedClientData) ? (
+              <LoadingState
+                title="Oops, we hit a snag!"
+                description="Please try refreshing the page, and we'll have your data back on track soon!"
+              />
+            ) : (
+              <>
+                <div className={styles.mainClientContentHeader}>
+                  <div className={styles.mainClientContentHeaderDesc}>
+                    <div className={styles.mainClientContentHeaderImage}>
+                      <Image src={selectedClient.profile_icon || defaultProfileImage} priority={true} placeholder='empty' alt={selectedClient.fullname} width={300} height={300} />
+                    </div>
+                    <h4>{selectedClient.fullname}</h4>
+                  </div>
+                  <Link href={'#'}>
+                    <IconDotsThree className={`svgr-icon ${styles.mainClientContentHeaderIcon} ${styles.DotsThree}`} />
+                  </Link>
                 </div>
-                <p className={`${styles.mainClientBookingsItemCustomer} ${styles.Name}`}>Cristofer Vetrovs</p>
-              </div>
-              <div className={styles.mainClientBookingsItemDesc}>
-                <p className={`${styles.mainClientBookingsItemInfo}`}>Hair Cut</p>
-                <IconDotsGray width={4} heigth={4} />
-                <p className={`${styles.mainClientBookingsItemTime}`}>1h 30m</p>
-              </div>
-            </div>
-            <p className={`${styles.mainClientBookingsItemLabel} ${styles.Canceled}`}>Canceled</p>
-          </div>
-          <div className={styles.mainClientBookingsItem}>
-            <div className={styles.mainClientBookingsItemWrap}>
-              <div className={styles.mainClientBookingsItemCustomer}>
-                <div className={styles.mainClientBookingsItemCustomerImage}>
-                  <Image src={ClientBooking3} priority={true} placeholder='empty' alt='' width={26} height={40} />
+                <div className={styles.mainClientContentSeparator}></div>
+                <div className={styles.mainClientInfo}>
+                  <p className={styles.mainClientInfoHeader}>Client Info</p>
+                  <div className={styles.mainClientInfoItem}>
+                    <p className={`${styles.mainClientInfoItem} ${styles.Desc}`}>Phone Number</p>
+                    <p className={`${styles.mainClientInfoItem} ${styles.Value}`}>{selectedClientData.customer.phone || '-'}</p>
+                  </div>
+                  <div className={styles.mainClientInfoItem}>
+                    <p className={`${styles.mainClientInfoItem} ${styles.Desc}`}>Email Address</p>
+                    <p className={`${styles.mainClientInfoItem} ${styles.Value}`}>{selectedClientData.customer.email}</p>
+                  </div>
+                  <div className={styles.mainClientInfoItem}>
+                    <p className={`${styles.mainClientInfoItem} ${styles.Desc}`}>Age</p>
+                    <div className={`${styles.mainClientInfoItem} ${styles.ageValue}`}>
+                      <p>{selectedClientData.customer.birth ? moment(selectedClientData.customer.birth).format('MMMM DD, YYYY') : '-'}</p>
+                      {!!selectedClientData.customer.birth && (
+                        <>
+                          <IconDotsGray width={4} height={4} />
+                          <p>{selectedClientData.customer.age}</p>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 </div>
-                <p className={`${styles.mainClientBookingsItemCustomer} ${styles.Name}`}>Chuck Demeritt</p>
-              </div>
-              <div className={styles.mainClientBookingsItemDesc}>
-                <p className={`${styles.mainClientBookingsItemInfo}`}>Hair Cut</p>
-                <IconDotsGray width={4} heigth={4} />
-                <p className={`${styles.mainClientBookingsItemTime}`}>1h 30m</p>
-              </div>
-
-            </div>
-            <p className={`${styles.mainClientBookingsItemLabel} ${styles.Confirmed}`}>Confirmed</p>
-          </div>
-          <div className={styles.mainClientBookingsItem}>
-            <div className={styles.mainClientBookingsItemWrap}>
-              <div className={styles.mainClientBookingsItemCustomer}>
-                <Image src={ClientBooking1} priority={true} placeholder='empty' alt='' width={21} height={27} />
-                <p className={`${styles.mainClientBookingsItemCustomer} ${styles.Name}`}>Coy Frappier</p>
-              </div>
-              <div className={styles.mainClientBookingsItemDesc}>
-                <p className={`${styles.mainClientBookingsItemInfo}`}>Hair Cut</p>
-                <IconDotsGray width={4} heigth={4} />
-                <p className={`${styles.mainClientBookingsItemTime}`}>1h 30m</p>
-              </div>
-            </div>
-            <p className={`${styles.mainClientBookingsItemLabel} ${styles.Confirmed}`}>Confirmed</p>
-          </div>
-        </div>
+                {!!selectedClientData.purchases_history.length && (
+                  <div className={styles.mainClientPurchases}>
+                    <div className={styles.mainClientPurchasesHeader}>
+                      <p className={styles.mainClientPurchasesInfoHeader}>Purchases History</p>
+                      {selectedClientData.purchases_history.length > 4 && (
+                        <div onClick={() => setViewAllPurchaseHistory(!viewAllPurchaseHistory)} className={styles.mainClientPurchasesLinkHeader} style={{ cursor: 'pointer' }}>{viewAllPurchaseHistory ? 'View Less' : 'View All'}</div>
+                      )}
+                    </div>
+                    {selectedClientData.purchases_history.map(({ name_service, duration, price }, index) => ((!viewAllPurchaseHistory && index < 4) || viewAllPurchaseHistory) && (
+                      <div key={`client-purchase-history-${index}`} className={styles.mainClientPurchasesItem}>
+                        <div className={styles.mainClientPurchasesItemDesc}>
+                          <p className={`${styles.mainClientPurchasesItemInfo}`}>{name_service || '-'}</p>
+                          <p className={`${styles.mainClientPurchasesItemTime}`}>{duration || 0}m</p>
+                        </div>
+                        <p className={`${styles.mainClientPurchasesItemPrice}`}>£{price || 0}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {!!selectedClientData.bookings.length && (
+                  <div className={styles.mainClientBookings}>
+                    <div className={styles.mainClientBookingsHeader}>
+                      <p className={styles.mainClientBookingsInfoHeader}>List Of Bookings</p>
+                      {selectedClientData.bookings.length > 4 && (
+                        <div onClick={() => setViewAllBooking(!viewAllBooking)} className={styles.mainClientBookingsLinkHeader} style={{ cursor: 'pointer' }}>{viewAllBooking ? 'View Less' : 'View All'}</div>
+                      )}
+                    </div>
+                    {selectedClientData.bookings.map(({ customer, many_booking_service, status }, index) => ((!viewAllBooking && index < 4) || viewAllBooking) && (
+                      <div key={`client-booking-${index}`} className={styles.mainClientBookingsItem}>
+                        <div className={styles.mainClientBookingsItemWrap}>
+                          <div className={styles.mainClientBookingsItemCustomer}>
+                            <Image src={customer.profile_icon || defaultProfileImage} priority={true} placeholder='empty' alt='' width={100} height={100} />
+                            <p className={`${styles.mainClientBookingsItemCustomer} ${styles.Name}`}>{customer.fullname || '-'}</p>
+                          </div>
+                          {!!many_booking_service?.length && (
+                            <div>
+                              {many_booking_service.map(({ range_time, one_partner_service: { name_service } }, bookingIndex) => (
+                                <div key={`client-booking-${index}-${bookingIndex}`} className={styles.mainClientBookingsItemDesc}>
+                                  <p className={`${styles.mainClientBookingsItemInfo}`}>{name_service || '-'}</p>
+                                  <IconDotsGray width={4} heigth={4} />
+                                  <p className={`${styles.mainClientBookingsItemTime}`}>{range_time || '-'}</p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <p className={`${styles.mainClientBookingsItemLabel} ${styles[BOOKING_STATUS_STYLE[status || 0]]}`}>{BOOKING_STATUS[status || 0]}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            ))}
+          </>
+        )}
       </div>
-    </div >
+    </div>
   )
 }
 

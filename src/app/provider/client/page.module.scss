@@ -1,14 +1,15 @@
 .mainClient {
-    @include flex(row);
+    @include flex(row, stretch);
     padding: toRem(32);
     gap: toRem(24);
+    flex: 1;
 
     .sidebarClient {
         position: relative;
         width: 100%;
         max-width: toRem(462);
         border-radius: toRem(12);
-        height: max-content;
+        // height: max-content;
         display: flex;
         flex-direction: column;
         gap: toRem(32);
@@ -83,6 +84,8 @@
                         border-radius: 12px;
                         object-fit: cover;
                         object-position: top center;
+                        width: toRem(40);
+                        height: toRem(40);
                     }
 
                     .sidebarClientItemWrap {
@@ -97,6 +100,8 @@
                         font-weight: $font-weight-semibold;
                         line-height: $line-height-125;
                         color: $dark;
+                        text-align: left;
+                        text-transform: capitalize;
                     }
 
                     .sidebarClientItemMail {
@@ -217,8 +222,14 @@
                         border-radius: $border-radius-lg;
                         object-fit: cover;
                         object-position: top center;
+                        width: toRem(100);
+                        height: toRem(100);
                     }
                 }
+            }
+
+            h4 {
+                text-transform: capitalize;
             }
         }
 
@@ -373,11 +384,20 @@
                         }
                     }
 
+                    img {
+                        border-radius: 8px;
+                        object-fit: cover;
+                        object-position: center;
+                        width: toRem(24);
+                        height: toRem(24);
+                    }
+
                     .Name {
                         color: $dark;
                         font-size: $font-size-base;
                         font-weight: $font-weight-semibold;
                         line-height: $line-height-125;
+                        text-transform: capitalize;
                     }
 
                 }
@@ -407,21 +427,28 @@
                     align-items: flex-start;
                     gap: 8px;
                     border-radius: 64px;
+                    background-color: $babyblue;
+                    color: $white;
 
-                    &.Confirmed {
-                        color: $white;
-                        font-weight: $font-weight-semibold;
-                        font-size: $font-size-xs;
-                        background: var(--brand-color-baby-blue-baby-blue-100, #66C1EE);
+                    &.unknown {
+                        background-color: $dark;
                     }
 
-                    &.Canceled {
-                        color: $white;
-                        font-weight: $font-weight-semibold;
-                        font-size: $font-size-xs;
-                        background: var(--accent-red-red-100, #F47575);
+                    &.pending {
+                        background-color: $orange;
                     }
 
+                    &.accepted {
+                        background-color: $babyblue;
+                    }
+
+                    &.completed {
+                        background-color: $aquamarine;
+                    }
+
+                    &.cancelled {
+                        background-color: $red;
+                    }
                 }
             }
 

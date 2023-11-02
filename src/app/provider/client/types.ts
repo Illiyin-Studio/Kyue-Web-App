@@ -1,56 +1,70 @@
-export interface StaffList {
-  id_staff: number,
-  name: string,
+export interface ClientList {
+  id_customer: number,
+  fullname: string,
   email: string,
-  position: string,
+  phone: string,
   profile_icon?: string,
 }
 
-export interface Staff {
-  id_staff: number,
-  id_partner: number,
-  name: string,
-  email: string,
-  position: string,
-  description: string,
-  star_rating: number,
-  profile_icon?: string,
-  soft_delete: number,
-  created_at?: string,
-  updated_at?: string,
-  staff_availability: {
-    id_staff_availability: number,
-    number_of_week: number,
-    day: string,
-    short_day: string,
-    status: number,
-    start_time?: string,
-    end_time?: string
+export interface Client {
+  customer: {
+    id_customer: number,
+    fullname: string,
+    email: string,
+    phone: string,
+    profile_icon: string,
+    birth: string,
+    age: string
+  },
+  purchases_history: {
+    id_booking_service: number,
+    id_booking: number,
+    name_service: string,
+    price: number,
+    duration: string
   }[],
-  staff_specialization: {
-    id_staff_specialization: number,
-    category: string,
-    color: string
-  }[],
-  review: {
-    id_review: number,
-    star_rating?: number,
+  bookings: {
+    id_booking: number,
+    id_customer: number,
+    id_staff: number,
+    datetime: string,
+    end_datetime: string,
     comment: string,
-    review_asset?: {
-      id_review_asset: number,
-      id_review: number,
-      asset_url: string
+    total_payment: number,
+    status: number,
+    booking_code: string,
+    payment_type: string,
+    payment_ref: string,
+    customer: {
+      id_customer: number,
+      fullname: string,
+      email: string,
+      phone: string,
+      birth: string,
+      profile_icon: string
+    },
+    staff: {
+      id_staff: number,
+      name: string,
+      email: string,
+      position: string,
+      description: string,
+      star_rating: number,
+      profile_icon: string
+    },
+    many_booking_service: {
+      id_booking_service: number,
+      id_booking: number,
+      id_partner_service: number,
+      range_time: string,
+      one_partner_service: {
+        id_partner_service: number,
+        id_partner_category: number,
+        name_service: string,
+        price: number,
+        duration: string,
+        description: string
+      }
     }[]
   }[]
-}
-
-export interface PartnerCategory {
-  id_partner_category: number,
-  id_partner: number,
-  id_category: number,
-  color: string,
-  categories: {
-    id_category: number,
-    category: string
-  },
 }
