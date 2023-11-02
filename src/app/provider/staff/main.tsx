@@ -240,7 +240,7 @@ const Page = ({ session }: Props) => {
                         {selectedStaffData.staff_availability.map(({ short_day, start_time, end_time, status }, index) => (
                           <div key={`staff-availability-${index}`} className={`${styles.hourAvailabilityItem} ${!(status === 1 && start_time && end_time) ? styles.offDay : ''}`}>
                             <div className={styles.hourAvailabilityItemName}>{short_day}</div>
-                            <div className={styles.hourAvailabilityItemValue}> {(status === 1 && start_time && end_time) ? `${start_time} - ${end_time}` : 'Closed'}</div>
+                            <div className={styles.hourAvailabilityItemValue}> {(status === 1 && start_time && end_time) ? `${moment(start_time || '00:00:00', 'HH:mm:ss').format('HH:mm')} - ${moment(end_time || '00:00:00', 'HH:mm:ss').format('HH:mm')}` : 'Closed'}</div>
                           </div>
                         ))}
                       </div>
@@ -589,7 +589,7 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffMod
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                               </>
                             ) : (
-                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${availabilites?.[day].start || '09:00'} - ${availabilites?.[day].end || '17:00'}` : 'Closed'}</div>
+                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${moment(availabilites?.[day].start || '09:00:00', 'HH:mm:ss').format('HH:mm')} - ${moment(availabilites?.[day].end || '17:00:00', 'HH:mm:ss').format('HH:mm')}` : 'Closed'}</div>
                             )}
                           </div>
                         </label>
@@ -730,8 +730,8 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
   const initialAvailabilites: Availabilities = {}
   weekdaysShort.map((day, index) => {
     initialAvailabilites[day] = {
-      start: '09:00',
-      end: '17:00',
+      start: '00:00',
+      end: '00:00',
       on: !!(index !== 0 && index !== weekdaysShort.length - 1),
       isEditable: false
     }
@@ -814,8 +814,8 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
       const dayAvailability = staff.staff_availability.find(({ short_day }) => short_day.toLowerCase().trim() === day.toLowerCase().trim())
 
       initialAvailabilites[day] = {
-        start: dayAvailability?.start_time || '09:00',
-        end: dayAvailability?.end_time || '17:00',
+        start: dayAvailability?.start_time || '00:00',
+        end: dayAvailability?.end_time || '00:00',
         on: dayAvailability?.status === 1 ? true : false,
         isEditable: false
       }
@@ -918,17 +918,17 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
                             {!!availabilites?.[day].isEditable ? (
                               <>
                                 <input
-                                  value={availabilites?.[day].start || '09:00'}
+                                  value={availabilites?.[day].start || '00:00'}
                                   onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))}
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                                 <div style={{ paddingLeft: 12, paddingRight: 12 }}> - </div>
                                 <input
-                                  value={availabilites?.[day].end || '17:00'}
+                                  value={availabilites?.[day].end || '00:00'}
                                   onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))}
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                               </>
                             ) : (
-                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${availabilites?.[day].start || '09:00'} - ${availabilites?.[day].end || '17:00'}` : 'Closed'}</div>
+                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${moment(availabilites?.[day].start || '00:00:00', 'HH:mm:ss').format('HH:mm')} - ${moment(availabilites?.[day].end || '00:00:00', 'HH:mm:ss').format('HH:mm')}` : 'Closed'}</div>
                             )}
                           </div>
                         </label>
