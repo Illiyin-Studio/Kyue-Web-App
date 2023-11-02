@@ -69,7 +69,7 @@ const Page = ({ session }: Props) => {
     }
 
     // Let's hit the API
-    const { data: result, ok } = await callAPI('/partner/store', 'POST', payload, true)
+    const { data: result, ok, error } = await callAPI('/partner/store', 'POST', payload, true)
 
     if (ok && result) {
       //* Used to re-fetch user data (trigger fetch function in provider layout)
