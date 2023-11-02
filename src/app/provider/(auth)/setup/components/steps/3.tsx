@@ -32,7 +32,9 @@ const Step3 = ({ data: { selectedValues }, onDataChange, options, onSave }: Prop
             {options.map((option, index) => option.soft_delete !== 1 && (
               <label className={styles.formInterestItem} htmlFor={`option-${index + 1}`} key={index}>
                 <div className={styles.formInterestContent}>
-                  <Image className="" src={option.icon} placeholder='empty' alt='' width={32} height={32} />
+                  {!!option.icon && (
+                    <Image className="" src={option.icon} placeholder='empty' alt='' width={32} height={32} />
+                  )}
                   <p>{option.category}</p>
                 </div>
                 <FormCheckInput
