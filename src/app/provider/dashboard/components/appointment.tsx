@@ -1,3 +1,5 @@
+'use client'
+
 import { Dropdown, DropdownButton } from "react-bootstrap"
 import styles from "../page.module.scss"
 import { Bar } from "react-chartjs-2"

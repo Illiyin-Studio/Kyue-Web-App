@@ -40,6 +40,10 @@
               width: 100%;
 
               .notificationsItemBookingProfileSrc {
+                width: toRem(40);
+                height: toRem(40);
+                object-fit: cover;
+                object-position: center;
                 border-radius: toRem(8);
               }
 
