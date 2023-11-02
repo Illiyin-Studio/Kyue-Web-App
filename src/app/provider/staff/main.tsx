@@ -43,57 +43,6 @@ const Page = ({ session }: Props) => {
   const handleModalEditStaffClose = () => setModalEditStaff(false);
   const handleModalEditStaffShow = () => setModalEditStaff(true);
 
-  //for modal pop up specialization  
-  const [isDropdownSpecializationVisible, setDropdownSpecializationVisible] = useState(false);
-  const specializationSelectRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        specializationSelectRef.current &&
-        !specializationSelectRef.current.contains(event.target as Node)
-      ) {
-        setDropdownSpecializationVisible(false);
-      }
-    }
-
-    window.addEventListener('click', handleClickOutside);
-
-    return () => {
-      window.removeEventListener('click', handleClickOutside);
-    };
-  }, []);
-
-
-  const handleDropdownClick: MouseEventHandler<HTMLDivElement> = (event: any) => {
-    // Prevent event propagation to the window click handler
-    event.stopPropagation();
-  };
-
-  const toggleDropdown = () => {
-    setDropdownSpecializationVisible(!isDropdownSpecializationVisible);
-  };
-
-  //for selected specialization  
-  const [selectedSpecializations, setSelectedSpecializations] = useState<string[]>(['Hair Cut', 'Waxing', 'Nails']);
-  const specializations: string[] = ['Hair Cut', 'Waxing', 'Nails', 'Beauty', 'Barbershop', 'Eyebrows', 'Massage', 'Gym'];
-
-  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const value: string = event.target.value;
-    if (event.target.checked) {
-      setSelectedSpecializations([...selectedSpecializations, value]);
-    } else {
-      setSelectedSpecializations(selectedSpecializations.filter(specialization => specialization !== value));
-    }
-  };
-
-  const specializationValue = selectedSpecializations.length > 0
-    ? selectedSpecializations.join(', ')
-    : 'Your Specialization';
-
-
-  // --------------------------- //
-
   const [search, setSearch] = useState<string>('')
 
   const alphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
@@ -124,7 +73,7 @@ const Page = ({ session }: Props) => {
     // Let's hit the API
     const { ok, data, error } = await callAPI('/partner-staff/list', 'POST', payload, true)
 
-    if (ok && data?.length) setData(data as StaffList[])
+    if (ok) setData(data?.length ? data as StaffList[] : [])
     else setError(error || 'Unknown error')
 
     setLoading(false)
