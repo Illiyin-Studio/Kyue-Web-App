@@ -1,0 +1,105 @@
+.accountSettingsWrap {
+    @include flex(column);
+    gap: toRem(24);
+    width: 100%;
+
+    .accountSettingsSecurity {
+        @include flex(column);
+        gap: toRem(16);
+        width: 100%;
+    }
+
+    .accountSettingsButton {
+        color: $dark;
+        border-radius: $border-radius-lg;
+        background: $white;
+        border: toRem(1) solid $dark-20;
+        width: 100%;
+        max-width: toRem(335);
+        font-size: $font-size-sm;
+    }
+
+    .accountSettingsButtonBottom {
+        width: 100%;
+        max-width: toRem(160);
+    }
+
+    .accountSettingsHeader {
+        @include flex(column, flex-start);
+        gap: toRem(4);
+
+        .accountSettingsHeaderValue {
+            color: $dark;
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+        }
+
+        .accountSettingsHeaderDesc {
+            font-size: $font-size-sm;
+            font-weight: $font-weight-base;
+        }
+    }
+
+    .accountSettings {
+        @include flex(column, flex-start);
+        border-radius: $border-radius-lg;
+        background: $white;
+        width: 100%;
+        gap: toRem(24);
+        padding: toRem(24);
+
+        .accountSettingsHeaderValue {
+            color: $dark;
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+        }
+
+        .accountSettingsSeparator {
+            width: 100%;
+            height: toRem(1);
+            background-color: $dark-20;
+        }
+
+        .accountSettingsContent {
+            @include flex(column, flex-start);
+            align-self: stretch;
+            gap: toRem(16);
+            padding: toRem(16);
+
+            .accountSettingsIcon {
+                color: $dark;
+            }
+
+            .accountSettingsToggle {
+                border: 0;
+                background: unset;
+                padding: 0;
+            }
+
+            .accountSettingsContentItem {
+                @include flex(row, flex-start, space-between);
+                align-self: stretch;
+            }
+
+            .accountSettingsContentLabel {
+                font-size: $font-size-sm;
+                font-weight: $font-weight-base;
+            }
+
+            .accountSettingsContentValue {
+                color: $dark;
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                border: none;
+                outline: none;
+                box-shadow: none;
+                width: 100%;
+            }
+        }
+    }
+}
+
+.formError {
+    text-align: left;
+    color: $danger;
+}

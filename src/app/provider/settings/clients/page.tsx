@@ -1,9 +1,11 @@
+'use client'
+
 import React from 'react'
 import styles from './page.module.scss'
 
 const Page = () => {
   return (
-    <div>Provider / Account / Messages</div>
+    <div>On Progress {'<'}Waiting Design{'>'}</div>
   )
 }
 
