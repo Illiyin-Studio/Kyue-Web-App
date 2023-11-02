@@ -371,13 +371,11 @@
 
                 .formAvailableWrap {
                     @include flex(row, center, space-between);
-                    cursor: pointer;
                 }
 
                 .formAvailableItem {
                     @include flex(row, center);
                     gap: toRem(16);
-                    cursor: pointer;
 
                     .formAvailableForm {
                         border: 0;
@@ -586,4 +584,9 @@
 
         }
     }
+}
+
+.formError {
+    text-align: left;
+    color: $danger;
 }
