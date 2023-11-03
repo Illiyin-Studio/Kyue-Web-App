@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useState, useRef } from "react"
 import InnerLayout from '../components/layout'
 import { Button, Container, Row, Col, Form, InputGroup } from 'react-bootstrap'
 import Image from 'next/image'
@@ -30,6 +30,31 @@ const Page = () => {
   const [isFilterActive, setisFilterActive] = useState(false);
   const [isLocationVisible, setIsLocationVisible] = useState(false);
 
+  const dropdownRef = useRef<any>(null);
+  const inputRef = useRef<any>(null);
+
+  useEffect(() => {
+    // Add a click event listener to the document
+    const handleClickOutside = (event: any) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target) &&
+        document.activeElement !== inputRef.current // Replace `inputRef` with a reference to your input element
+      ) {
+        setIsVisible(false);
+      }
+    };
+
+    // Attach the event listener when the component mounts
+    document.addEventListener("click", handleClickOutside);
+
+    // Remove the event listener when the component unmounts
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, []);
+
+
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState({
     service: [],
@@ -41,9 +66,7 @@ const Page = () => {
   const handleFormFocus = function () {
     setisFilterActive(false);
     setIsVisible(true);
-  };
-  const handleFormBlur = function () {
-    setIsVisible(false);
+    inputRef.current.focus();
   };
 
   //Handle Form Input Location
@@ -124,7 +147,10 @@ const Page = () => {
                           <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M13.7031 13.7031L17.5 17.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                        <input onFocus={handleFormFocus} onBlur={handleFormBlur} className={styles.searchFormText} type="text" name="place" id="place" placeholder='What are you looking for?' autoComplete="off"
+                        <input
+                          ref={inputRef}
+                          value={searchQuery}
+                          onFocus={handleFormFocus} className={styles.searchFormText} type="text" name="place" id="place" placeholder='What are you looking for?' autoComplete="off"
                           onChange={handleSearchInputChange}
                         />
                       </div>
@@ -142,7 +168,7 @@ const Page = () => {
                         </div>
                       </div>
                     </form>
-                    <div className={`${styles.searchFormDropdownServices} ${isVisible ? styles.active : styles.hidden}`}>
+                    <div ref={dropdownRef} className={`${styles.searchFormDropdownServices} ${isVisible ? styles.active : styles.hidden}`}>
                       <div className={styles.inputTextDropdownAutoComplete}>
                         <p className={styles.autoCompleteTitle}>Services</p>
                         <div className={styles.autoCompleteGroups}>
@@ -153,7 +179,10 @@ const Page = () => {
                                 <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                 <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                               </svg>
-                              <p className={styles.autoCompleteItemsName}>{service.name_service}</p>
+                              <p onClick={() => {
+                                setSearchQuery(service.name_service)
+                                setIsVisible(false)
+                              }} className={styles.autoCompleteItemsName}>{service.name_service}</p>
                             </div>
                           ))}
 
