@@ -2,9 +2,10 @@
 
 import React, { Fragment, useEffect, useState } from 'react'
 import styles from './page.module.scss'
-import { Button } from 'react-bootstrap'
+import { Button, Modal } from 'react-bootstrap'
 import IconPencil from '@/assets/images/icons/icon-pencil.svg'
 import IconCheck from '@/assets/images/icons/IconCheck.svg'
+import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import { Session } from 'next-auth'
 import { ProviderAccount } from '../../types'
 import { callAPI } from '@/lib/axiosHelper'
@@ -43,6 +44,11 @@ const Page = ({ session }: Props) => {
   const [error, setError] = useState<string>('')
   const [userData, setUserData] = useState<ProviderAccount | null>(null)
   const [formData, setFormData] = useState<FormInputs>()
+  
+  //for modal pop up change password
+  const [ModalChangePassword, setModalChangePassword] = useState(false);
+  const handleModalChangePasswordClose = () => setModalChangePassword(false);
+  const handleModalChangePasswordShow = () => setModalChangePassword(true);
 
   const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
   const [errorSubmission, setErrorSubmission] = useState<string>('')
@@ -142,69 +148,129 @@ const Page = ({ session }: Props) => {
 
 
   return (
-    <div className={styles.accountSettingsWrap}>
-      <div className={styles.accountSettings}>
-        {loading ? (
-          <LoadingState
-            title="Loading the data..."
-            description="Please wait while we fetch the data, they'll be here shortly."
-            style={{ alignItems: 'flex-start', textAlign: 'left', margin: 0, padding: 0 }} />
-        ) : (error ? (
-          <LoadingState
-            title="Oops, we hit a snag!"
-            description="Please try refreshing the page, and we'll have your data back on track soon!"
-            style={{ alignItems: 'flex-start', textAlign: 'left', margin: 0, padding: 0 }} />
-        ) : (
-          <>
-            <p className={styles.accountSettingsHeaderValue}>Account Settings</p>
-            <div className={styles.accountSettingsHeader}>
-              <p className={styles.accountSettingsHeaderValue}>Account Information</p>
-              <p className={styles.accountSettingsHeaderDesc}>Manage your account information</p>
-            </div>
-            <div className={styles.accountSettingsContent}>
-              {!!forms && Object.keys(forms).map((key, index) => (
-                <Fragment key={`form-item-${index}`}>
-                  {index !== 0 && <div className={styles.accountSettingsSeparator} />}
-                  <div className={styles.accountSettingsContentItem}>
-                    <div className={styles.accountSettingsContentWrap} style={{ flex: 1 }}>
-                      <p className={styles.accountSettingsContentLabel}>{forms[key].label}</p>
-                      {!!formData?.[key]?.isEditable && !loadingSubmission ? (
-                        <input
-                          type={key === 'birth' ? 'date' : 'text'}
-                          className={styles.accountSettingsContentValue}
-                          value={!!formData?.[key] ? (formData[key]?.value || '') : ''}
-                          onChange={(e) => setFormData(prevState => ({ ...prevState, [key]: { value: e.target.value, isEditable: true, hasChanged: true } }))}
-                          style={{ width: key === 'birth' ? 'auto' : '100%' }}
-                        />
-                      ) : (
-                        <p className={styles.accountSettingsContentValue}>{!!formData?.[key] ? (formData[key]?.value || '-') : '-'}</p>
-                      )}
+    <>
+      <div className={styles.accountSettingsWrap}>
+        <div className={styles.accountSettings}>
+          {loading ? (
+            <LoadingState
+              title="Loading the data..."
+              description="Please wait while we fetch the data, they'll be here shortly."
+              style={{ alignItems: 'flex-start', textAlign: 'left', margin: 0, padding: 0 }} />
+          ) : (error ? (
+            <LoadingState
+              title="Oops, we hit a snag!"
+              description="Please try refreshing the page, and we'll have your data back on track soon!"
+              style={{ alignItems: 'flex-start', textAlign: 'left', margin: 0, padding: 0 }} />
+          ) : (
+            <>
+              <p className={styles.accountSettingsHeaderValue}>Account Settings</p>
+              <div className={styles.accountSettingsHeader}>
+                <p className={styles.accountSettingsHeaderValue}>Account Information</p>
+                <p className={styles.accountSettingsHeaderDesc}>Manage your account information</p>
+              </div>
+              <div className={styles.accountSettingsContent}>
+                {!!forms && Object.keys(forms).map((key, index) => (
+                  <Fragment key={`form-item-${index}`}>
+                    {index !== 0 && <div className={styles.accountSettingsSeparator} />}
+                    <div className={styles.accountSettingsContentItem}>
+                      <div className={styles.accountSettingsContentWrap} style={{ flex: 1 }}>
+                        <p className={styles.accountSettingsContentLabel}>{forms[key].label}</p>
+                        {!!formData?.[key]?.isEditable && !loadingSubmission ? (
+                          <input
+                            type={key === 'birth' ? 'date' : 'text'}
+                            className={styles.accountSettingsContentValue}
+                            value={!!formData?.[key] ? (formData[key]?.value || '') : ''}
+                            onChange={(e) => setFormData(prevState => ({ ...prevState, [key]: { value: e.target.value, isEditable: true, hasChanged: true } }))}
+                            style={{ width: key === 'birth' ? 'auto' : '100%' }}
+                          />
+                        ) : (
+                          <p className={styles.accountSettingsContentValue}>{!!formData?.[key] ? (formData[key]?.value || '-') : '-'}</p>
+                        )}
+                      </div>
+                      <button disabled={loadingSubmission} type="button" onClick={() => setFormData(prevState => ({ ...prevState, [key]: { value: prevState?.[key]?.value || '', isEditable: !prevState?.[key]?.isEditable, hasChanged: prevState?.[key]?.hasChanged || false } }))} className={styles.accountSettingsToggle}>
+                        {!!formData?.[key]?.isEditable && !loadingSubmission ? (
+                          <IconCheck className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+                        ) : (
+                          <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+                        )}
+                      </button>
                     </div>
-                    <button disabled={loadingSubmission} type="button" onClick={() => setFormData(prevState => ({ ...prevState, [key]: { value: prevState?.[key]?.value || '', isEditable: !prevState?.[key]?.isEditable, hasChanged: prevState?.[key]?.hasChanged || false } }))} className={styles.accountSettingsToggle}>
-                      {!!formData?.[key]?.isEditable && !loadingSubmission ? (
-                        <IconCheck className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
-                      ) : (
-                        <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
-                      )}
-                    </button>
-                  </div>
-                </Fragment>
-              ))}
-            </div>
-            <div className={styles.accountSettingsSecurity}>
-              <p className={styles.accountSettingsHeaderValue}>Security</p>
-              <button className={`btn btn-md ${styles.accountSettingsButton}`}>Change Password</button>
-            </div>
+                  </Fragment>
+                ))}
+              </div>
+              <div className={styles.accountSettingsSecurity}>
+                <p className={styles.accountSettingsHeaderValue}>Security</p>
+                <button className={`btn btn-md ${styles.accountSettingsButton}`} onClick={(e) => { e.preventDefault(); handleModalChangePasswordShow(); }}>Change Password</button>
+              </div>
 
-            {errorSubmission && (
-              <div className={styles.formError}>{errorSubmission}</div>
-            )}
+              {errorSubmission && (
+                <div className={styles.formError}>{errorSubmission}</div>
+              )}
 
-            <Button onClick={handleSubmit} disabled={loadingSubmission || !Object.keys(formData || {}).filter((key) => !!formData?.[key]?.hasChanged).length} variant="dark" className={`${styles.accountSettingsButtonBottom}`} type='submit'>{loadingSubmission ? 'Please wait...' : 'Save'}</Button>
-          </>
-        ))}
+              <Button onClick={handleSubmit} disabled={loadingSubmission || !Object.keys(formData || {}).filter((key) => !!formData?.[key]?.hasChanged).length} variant="dark" className={`${styles.accountSettingsButtonBottom}`} type='submit'>{loadingSubmission ? 'Please wait...' : 'Save'}</Button>
+            </>
+          ))}
+        </div>
       </div>
-    </div>
+
+    
+      {/* Start Of : Modal Change Password */}
+      <ChangePasswordModal
+        show={ModalChangePassword}
+        onHide={handleModalChangePasswordClose}
+        sessionID={session.user.id}
+      />
+      {/* End Of : Modal Change Password */}
+    </>
+  )
+}
+
+
+interface ChangePasswordModalProps {
+  show?: boolean
+  onHide?: () => void
+  sessionID: string
+}
+
+const ChangePasswordModal = ({ show, onHide, sessionID }: ChangePasswordModalProps) => {
+  return (
+    <>
+      {/* Start Of : Modal Change Password */}
+      <Modal show={show} onHide={onHide} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalChangePassword}`}
+        contentClassName={`${styles.modalChangePasswordContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalChangePasswordWrapper}`}>
+          <div className={styles.modalHeader}>
+            <div className={styles.modalHeaderTitle}>
+              <h4>Change Password</h4>
+            </div>
+            <button className={styles.modalClose} onClick={onHide}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <form className={`${styles.modalContentChangePassword}`}>
+              <div className={styles.changePasswordForm}>
+                <div className={styles.changePasswordFormItem}>
+                  <label htmlFor="changePasswordCurrentPassword" className={styles.changePasswordFormLabel}>Current Password</label>
+                  <input id="changePasswordCurrentPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="Current Password" autoComplete="off"/>
+                </div>
+                <div className={styles.changePasswordFormItem}>
+                  <label htmlFor="changePasswordNewPassword" className={styles.changePasswordFormLabel}>New Password</label>
+                  <input id="changePasswordNewPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="New Password" autoComplete="off"/>
+                </div>
+                <div className={styles.changePasswordFormItem}>
+                  <label htmlFor="changePasswordRepeatNewPassword" className={styles.changePasswordFormLabel}>Repeat New Password</label>
+                  <input id="changePasswordRepeatNewPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="Repeat New Password" autoComplete="off"/>
+                </div>
+              </div>
+              <Button type="submit" variant="dark" className={`${styles.changePasswordFormSubmit}`}>Change Password</Button>
+            </form>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Add New Staff */}
+    </>
   )
 }
 
