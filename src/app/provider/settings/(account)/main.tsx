@@ -1,0 +1,211 @@
+'use client'
+
+import React, { Fragment, useEffect, useState } from 'react'
+import styles from './page.module.scss'
+import { Button } from 'react-bootstrap'
+import IconPencil from '@/assets/images/icons/icon-pencil.svg'
+import IconCheck from '@/assets/images/icons/IconCheck.svg'
+import { Session } from 'next-auth'
+import { ProviderAccount } from '../../types'
+import { callAPI } from '@/lib/axiosHelper'
+import { useForm } from 'react-hook-form'
+import LoadingState from '../../components/loading'
+
+type FormInputs = {
+  [key: string]: {
+    value: any
+    isEditable: boolean
+    hasChanged: boolean
+  }
+}
+
+interface Props {
+  session: Session
+}
+
+const Page = ({ session }: Props) => {
+  const forms: { [key: string]: { label: string } } = {
+    fullname: {
+      label: 'Full Name'
+    },
+    email: {
+      label: 'Email Address'
+    },
+    phone: {
+      label: 'Phone Number'
+    },
+    birth: {
+      label: 'Date of Birth'
+    },
+  }
+
+  const [loading, setLoading] = useState<boolean>(true)
+  const [error, setError] = useState<string>('')
+  const [userData, setUserData] = useState<ProviderAccount | null>(null)
+  const [formData, setFormData] = useState<FormInputs>()
+
+  const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
+  const [errorSubmission, setErrorSubmission] = useState<string>('')
+
+  useEffect(() => {
+    if (!userData) return
+
+    const filteredFormData = formData || {}
+
+    Object.keys(forms).map((key) => {
+      if (Object.keys(forms).includes(key)) {
+        filteredFormData[key] = {
+          value: userData[key as keyof ProviderAccount],
+          isEditable: false,
+          hasChanged: false
+        }
+      }
+    })
+
+    setFormData(filteredFormData)
+  }, [userData])
+
+  const fetchAccountData = async () => {
+    setError('')
+    setLoading(true)
+
+    // Prepare our payload
+    const payload = {
+      id_partner: session.user.id
+    }
+
+    // Let's hit the API
+    const { data: result, ok } = await callAPI('/partner/show', 'POST', payload, true)
+
+    if (ok && result) {
+      setUserData(result as ProviderAccount)
+    } else {
+      setError(error || 'Unknown error')
+    }
+
+    setLoading(false)
+  }
+
+  const handleSubmit = async () => {
+    const filteredFormData = formData || {}
+
+    Object.keys(forms).map((key) => {
+      if (Object.keys(forms).includes(key)) {
+        filteredFormData[key] = { ...filteredFormData[key], isEditable: false }
+      }
+    })
+
+    setFormData(filteredFormData)
+
+
+    setErrorSubmission('')
+    setLoadingSubmission(true)
+
+    // Prepare our payload
+    const payload = {
+      id_partner: session.user.id,
+      ...(formData?.fullname?.value ? { fullname: formData.fullname.value } : {}),
+      ...(formData?.email?.value ? { email: formData.email.value } : {}),
+      ...(formData?.phone?.value ? { phone: formData.phone.value } : {}),
+
+    }
+
+    // Let's hit the API
+    const { data: result, ok } = await callAPI('/partner/store', 'POST', payload, true)
+
+    if (ok && result) {
+      setUserData(result as ProviderAccount)
+
+      const filteredFormData = formData || {}
+
+      Object.keys(forms).map((key) => {
+        if (Object.keys(forms).includes(key)) {
+          filteredFormData[key] = {
+            value: result[key as keyof ProviderAccount],
+            isEditable: false,
+            hasChanged: false
+          }
+        }
+      })
+
+      setFormData(filteredFormData)
+    } else {
+      setErrorSubmission(error || 'Unknown error')
+    }
+
+    setLoadingSubmission(false)
+  }
+
+  useEffect(() => {
+    fetchAccountData()
+  }, [])
+
+
+  return (
+    <div className={styles.accountSettingsWrap}>
+      <div className={styles.accountSettings}>
+        {loading ? (
+          <LoadingState
+            title="Loading the data..."
+            description="Please wait while we fetch the data, they'll be here shortly."
+            style={{ alignItems: 'flex-start', textAlign: 'left', margin: 0, padding: 0 }} />
+        ) : (error ? (
+          <LoadingState
+            title="Oops, we hit a snag!"
+            description="Please try refreshing the page, and we'll have your data back on track soon!"
+            style={{ alignItems: 'flex-start', textAlign: 'left', margin: 0, padding: 0 }} />
+        ) : (
+          <>
+            <p className={styles.accountSettingsHeaderValue}>Account Settings</p>
+            <div className={styles.accountSettingsHeader}>
+              <p className={styles.accountSettingsHeaderValue}>Account Information</p>
+              <p className={styles.accountSettingsHeaderDesc}>Manage your account information</p>
+            </div>
+            <div className={styles.accountSettingsContent}>
+              {!!forms && Object.keys(forms).map((key, index) => (
+                <Fragment key={`form-item-${index}`}>
+                  {index !== 0 && <div className={styles.accountSettingsSeparator} />}
+                  <div className={styles.accountSettingsContentItem}>
+                    <div className={styles.accountSettingsContentWrap} style={{ flex: 1 }}>
+                      <p className={styles.accountSettingsContentLabel}>{forms[key].label}</p>
+                      {!!formData?.[key]?.isEditable && !loadingSubmission ? (
+                        <input
+                          type={key === 'birth' ? 'date' : 'text'}
+                          className={styles.accountSettingsContentValue}
+                          value={!!formData?.[key] ? (formData[key]?.value || '') : ''}
+                          onChange={(e) => setFormData(prevState => ({ ...prevState, [key]: { value: e.target.value, isEditable: true, hasChanged: true } }))}
+                          style={{ width: key === 'birth' ? 'auto' : '100%' }}
+                        />
+                      ) : (
+                        <p className={styles.accountSettingsContentValue}>{!!formData?.[key] ? (formData[key]?.value || '-') : '-'}</p>
+                      )}
+                    </div>
+                    <button disabled={loadingSubmission} type="button" onClick={() => setFormData(prevState => ({ ...prevState, [key]: { value: prevState?.[key]?.value || '', isEditable: !prevState?.[key]?.isEditable, hasChanged: prevState?.[key]?.hasChanged || false } }))} className={styles.accountSettingsToggle}>
+                      {!!formData?.[key]?.isEditable && !loadingSubmission ? (
+                        <IconCheck className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+                      ) : (
+                        <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+                      )}
+                    </button>
+                  </div>
+                </Fragment>
+              ))}
+            </div>
+            <div className={styles.accountSettingsSecurity}>
+              <p className={styles.accountSettingsHeaderValue}>Security</p>
+              <button className={`btn btn-md ${styles.accountSettingsButton}`}>Change Password</button>
+            </div>
+
+            {errorSubmission && (
+              <div className={styles.formError}>{errorSubmission}</div>
+            )}
+
+            <Button onClick={handleSubmit} disabled={loadingSubmission || !Object.keys(formData || {}).filter((key) => !!formData?.[key]?.hasChanged).length} variant="dark" className={`${styles.accountSettingsButtonBottom}`} type='submit'>{loadingSubmission ? 'Please wait...' : 'Save'}</Button>
+          </>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default Page

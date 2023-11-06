@@ -24,10 +24,17 @@
   grid-template-columns: 1fr toRem(405);
   grid-auto-rows: toRem(244);
   gap: toRem(32);
+  min-height: toRem(520);
   .featuredImageSrc {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: toRem(12);
+  }
+  .featuredImageDummy{
+    width: 100%;
+    height: 100%;
+    background-color: $dark-60;
     border-radius: toRem(12);
   }
   .featuredImageMain {
@@ -540,6 +547,8 @@
       display: flex;
       flex-direction: column;
       gap: toRem(16);
+      height: 100%;
+      flex-grow: 1;
     }
     .bookingHoursGroup {
       display: flex;
@@ -589,6 +598,9 @@
         border-color: $dark;
         cursor: pointer;
       }
+    }
+    .bookingPriceSubmitDivider{
+      margin-top: auto;
     }
     .bookingPriceSubmit{
       display: flex;

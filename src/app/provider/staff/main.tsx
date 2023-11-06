@@ -43,57 +43,6 @@ const Page = ({ session }: Props) => {
   const handleModalEditStaffClose = () => setModalEditStaff(false);
   const handleModalEditStaffShow = () => setModalEditStaff(true);
 
-  //for modal pop up specialization  
-  const [isDropdownSpecializationVisible, setDropdownSpecializationVisible] = useState(false);
-  const specializationSelectRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        specializationSelectRef.current &&
-        !specializationSelectRef.current.contains(event.target as Node)
-      ) {
-        setDropdownSpecializationVisible(false);
-      }
-    }
-
-    window.addEventListener('click', handleClickOutside);
-
-    return () => {
-      window.removeEventListener('click', handleClickOutside);
-    };
-  }, []);
-
-
-  const handleDropdownClick: MouseEventHandler<HTMLDivElement> = (event: any) => {
-    // Prevent event propagation to the window click handler
-    event.stopPropagation();
-  };
-
-  const toggleDropdown = () => {
-    setDropdownSpecializationVisible(!isDropdownSpecializationVisible);
-  };
-
-  //for selected specialization  
-  const [selectedSpecializations, setSelectedSpecializations] = useState<string[]>(['Hair Cut', 'Waxing', 'Nails']);
-  const specializations: string[] = ['Hair Cut', 'Waxing', 'Nails', 'Beauty', 'Barbershop', 'Eyebrows', 'Massage', 'Gym'];
-
-  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const value: string = event.target.value;
-    if (event.target.checked) {
-      setSelectedSpecializations([...selectedSpecializations, value]);
-    } else {
-      setSelectedSpecializations(selectedSpecializations.filter(specialization => specialization !== value));
-    }
-  };
-
-  const specializationValue = selectedSpecializations.length > 0
-    ? selectedSpecializations.join(', ')
-    : 'Your Specialization';
-
-
-  // --------------------------- //
-
   const [search, setSearch] = useState<string>('')
 
   const alphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
@@ -124,7 +73,7 @@ const Page = ({ session }: Props) => {
     // Let's hit the API
     const { ok, data, error } = await callAPI('/partner-staff/list', 'POST', payload, true)
 
-    if (ok && data?.length) setData(data as StaffList[])
+    if (ok) setData(data?.length ? data as StaffList[] : [])
     else setError(error || 'Unknown error')
 
     setLoading(false)
@@ -291,7 +240,7 @@ const Page = ({ session }: Props) => {
                         {selectedStaffData.staff_availability.map(({ short_day, start_time, end_time, status }, index) => (
                           <div key={`staff-availability-${index}`} className={`${styles.hourAvailabilityItem} ${!(status === 1 && start_time && end_time) ? styles.offDay : ''}`}>
                             <div className={styles.hourAvailabilityItemName}>{short_day}</div>
-                            <div className={styles.hourAvailabilityItemValue}> {(status === 1 && start_time && end_time) ? `${start_time} - ${end_time}` : 'Closed'}</div>
+                            <div className={styles.hourAvailabilityItemValue}> {(status === 1 && start_time && end_time) ? `${moment(start_time || '00:00:00', 'HH:mm:ss').format('HH:mm')} - ${moment(end_time || '00:00:00', 'HH:mm:ss').format('HH:mm')}` : 'Closed'}</div>
                           </div>
                         ))}
                       </div>
@@ -640,7 +589,7 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffMod
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                               </>
                             ) : (
-                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${availabilites?.[day].start || '09:00'} - ${availabilites?.[day].end || '17:00'}` : 'Closed'}</div>
+                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${moment(availabilites?.[day].start || '09:00:00', 'HH:mm:ss').format('HH:mm')} - ${moment(availabilites?.[day].end || '17:00:00', 'HH:mm:ss').format('HH:mm')}` : 'Closed'}</div>
                             )}
                           </div>
                         </label>
@@ -781,8 +730,8 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
   const initialAvailabilites: Availabilities = {}
   weekdaysShort.map((day, index) => {
     initialAvailabilites[day] = {
-      start: '09:00',
-      end: '17:00',
+      start: '00:00',
+      end: '00:00',
       on: !!(index !== 0 && index !== weekdaysShort.length - 1),
       isEditable: false
     }
@@ -862,11 +811,11 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
 
     const initialAvailabilites: Availabilities = {}
     weekdaysShort.map((day, index) => {
-      const dayAvailability = staff.staff_availability.find(({ short_day }) => short_day.toLowerCase().trim() === day.toLowerCase().trim())
+      const dayAvailability = staff.staff_availability.find(({ number_of_week }) => number_of_week === index)
 
       initialAvailabilites[day] = {
-        start: dayAvailability?.start_time || '09:00',
-        end: dayAvailability?.end_time || '17:00',
+        start: dayAvailability?.start_time || '00:00',
+        end: dayAvailability?.end_time || '00:00',
         on: dayAvailability?.status === 1 ? true : false,
         isEditable: false
       }
@@ -969,17 +918,17 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
                             {!!availabilites?.[day].isEditable ? (
                               <>
                                 <input
-                                  value={availabilites?.[day].start || '09:00'}
+                                  value={availabilites?.[day].start || '00:00'}
                                   onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))}
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                                 <div style={{ paddingLeft: 12, paddingRight: 12 }}> - </div>
                                 <input
-                                  value={availabilites?.[day].end || '17:00'}
+                                  value={availabilites?.[day].end || '00:00'}
                                   onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))}
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                               </>
                             ) : (
-                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${availabilites?.[day].start || '09:00'} - ${availabilites?.[day].end || '17:00'}` : 'Closed'}</div>
+                              <div className={styles.hourAvailabilityItemValue}>{!!availabilites?.[day].on ? `${moment(availabilites?.[day].start || '00:00:00', 'HH:mm:ss').format('HH:mm')} - ${moment(availabilites?.[day].end || '00:00:00', 'HH:mm:ss').format('HH:mm')}` : 'Closed'}</div>
                             )}
                           </div>
                         </label>
@@ -1050,6 +999,11 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
                     autoComplete="off"></textarea>
                 </div>
               </div>
+
+              {error && (
+                <div className={styles.formError}>{error}</div>
+              )}
+
               <Button disabled={loading} type="submit" variant="dark" className={`${styles.editStaffFormSubmit}`}>{!loading ? 'Save Changes' : 'Please wait...'}</Button>
             </form>
           </div>

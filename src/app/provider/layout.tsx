@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { createContext, useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -25,10 +25,17 @@ import moment from 'moment'
 import { ProviderAccount } from './types'
 import defaultProfileImage from '@/assets/images/default-profile.jpg'
 import { euroFormatter } from '@/lib/currencyHelper'
+import { Session } from 'next-auth'
 
 
 interface IProps {
   children: React.ReactNode
+}
+
+const UserContext = createContext<{ session: Session | null, account: { loading: boolean, error: string, data: ProviderAccount | null } }>({ session: null, account: { loading: true, error: '', data: null } });
+
+export function useUserContext() {
+  return useContext(UserContext);
 }
 
 const Layout = ({ children }: IProps) => {
@@ -171,10 +178,17 @@ const Layout = ({ children }: IProps) => {
   }, [segmentHeader, session, status])
 
   // Fetch user data
+  const [loading, setLoading] = useState<boolean>(true)
+  const [error, setError] = useState<string>('')
   const [userData, setUserData] = useState<ProviderAccount | null>(null)
+
   useEffect(() => {
     (async () => {
       if (status === 'authenticated') {
+        setError('')
+        setLoading(true)
+
+        // console.log('usercontext running...');
         // Prepare our payload
         const payload = {
           id_partner: session.user.id,
@@ -185,97 +199,109 @@ const Layout = ({ children }: IProps) => {
 
         if (ok && result) {
           setUserData(result as ProviderAccount)
+        } else {
+          setError(error || 'Unknown error')
         }
+
+        setLoading(false)
       }
     })()
   }, [session, status])
 
-
   return noLayout ? children : (
-    <section className={styles.serviceProviderLayout}>
-      {/* Start of : Sidebar */}
-      <div className={`${styles.sidebar} ${styles.sidebarServiceProvider}`}>
-        <Link href="#" className={styles.sidebarLogo}>
-          <LogoKyue className={`svgr-icon ${styles.sidebarLogoSrc} ${styles.LogoKyue}`} />
-        </Link>
-        <div className={styles.sidebarMenuGroups}>
-          {Object.keys(menu).map(key => {
-            const isActive = segment === key
-            const { link, label, icon } = menu[key]
-
-            return (
-              <Link key={`sidebar-menu-${key}`} href={link} className={`${styles.sidebarMenuItem} ${isActive && styles.active}`}>
-                {icon}
-                <span className={styles.sidebarMenuItemLabel}>{label}</span>
-              </Link>
-            )
-          })}
-        </div>
-        <div className={styles.sidebarMenuFooter}>
-          <Link href="/provider/settings" className={`${styles.sidebarMenuItem} ${segment === 'settings' && styles.active}`}>
-            <IconGear className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconGear}`} />
-            <span className={styles.sidebarMenuItemLabel}>Settings</span>
+    <UserContext.Provider value={{
+      session,
+      account: {
+        loading,
+        error,
+        data: userData
+      }
+    }}>
+      <section className={styles.serviceProviderLayout}>
+        {/* Start of : Sidebar */}
+        <div className={`${styles.sidebar} ${styles.sidebarServiceProvider}`}>
+          <Link href="#" className={styles.sidebarLogo}>
+            <LogoKyue className={`svgr-icon ${styles.sidebarLogoSrc} ${styles.LogoKyue}`} />
           </Link>
+          <div className={styles.sidebarMenuGroups}>
+            {Object.keys(menu).map(key => {
+              const isActive = segment === key
+              const { link, label, icon } = menu[key]
+
+              return (
+                <Link key={`sidebar-menu-${key}`} href={link} className={`${styles.sidebarMenuItem} ${isActive && styles.active}`}>
+                  {icon}
+                  <span className={styles.sidebarMenuItemLabel}>{label}</span>
+                </Link>
+              )
+            })}
+          </div>
+          <div className={styles.sidebarMenuFooter}>
+            <Link href="/provider/settings" className={`${styles.sidebarMenuItem} ${segment === 'settings' && styles.active}`}>
+              <IconGear className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconGear}`} />
+              <span className={styles.sidebarMenuItemLabel}>Settings</span>
+            </Link>
+          </div>
         </div>
-      </div>
-      {/* End of : Sidebar */}
+        {/* End of : Sidebar */}
 
-      {/* Start of : Header */}
-      <div className={`${styles.header} ${styles.headerServiceProvider}`}>
-        <div className={styles.headerContainer}>
-          <div className={styles.headerRow}>
-            <div className={styles.headerLeft}>
-              {Object.keys(header).map(key => {
-                const { link, pageTitle } = header[key];
-                const isActive = segmentHeader === key;
+        {/* Start of : Header */}
+        <div className={`${styles.header} ${styles.headerServiceProvider}`}>
+          <div className={styles.headerContainer}>
+            <div className={styles.headerRow}>
+              <div className={styles.headerLeft}>
+                {Object.keys(header).map(key => {
+                  const { link, pageTitle } = header[key];
+                  const isActive = segmentHeader === key;
 
-                if (isActive) {
-                  return (
-                    <React.Fragment key={key}>
-                      <h3 className={styles.headerTitle}>{pageTitle}</h3>
-                      <p className={styles.headerSubtitle}>{pageSubtitle}</p>
-                    </React.Fragment>
-                  );
-                }
+                  if (isActive) {
+                    return (
+                      <React.Fragment key={key}>
+                        <h3 className={styles.headerTitle}>{pageTitle}</h3>
+                        <p className={styles.headerSubtitle}>{pageSubtitle}</p>
+                      </React.Fragment>
+                    );
+                  }
 
-                return null; // Return null for inactive items
-              })}
-            </div>
-            <div className={styles.headerRight}>
-              <div className={styles.headerRightGroup}>
-                <Link href="/provider/messages" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
-                  <IconChat className={`svgr-icon ${styles.headerRightItemSrc} ${styles.IconChat}`} />
-                  <span className={`${styles.notif} ${styles.chat}`}></span>
-                </Link>
-                <Link href="/provider/notifications" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
-                  <IconBell className={`svgr-icon ${styles.headerRightItemSrc} ${styles.IconBell}`} />
-                  {newNotifications && (
-                    <span className={`${styles.notif} ${styles.bell}`}></span>
-                  )}
-                </Link>
+                  return null; // Return null for inactive items
+                })}
               </div>
-              <div className={styles.headerRightDivider}></div>
-              {!!userData && (
-                <Link href={"/provider/wallet"} className={styles.headerRightWallet}>
-                  <IconWallet className={`svgr-icon ${styles.headerRightWalletSrc} ${styles.IconWallet}`} />
-                  <p className={styles.headerRightWalletValue}>£{euroFormatter(userData.balance || 0)}</p>
-                </Link>
-              )}
-              <div className={styles.headerRightProfile}>
-                <Link href="/provider/settings" className={`${styles.headerRightProfileItem}`}>
-                  <Image className={`${styles.headerRightProfileItemSrc}`} src={userData?.profile_icon || defaultProfileImage} priority={true} placeholder='empty' alt={userData?.fullname || ''} width={40} height={40} />
-                </Link>
+              <div className={styles.headerRight}>
+                <div className={styles.headerRightGroup}>
+                  <Link href="/provider/messages" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
+                    <IconChat className={`svgr-icon ${styles.headerRightItemSrc} ${styles.IconChat}`} />
+                    <span className={`${styles.notif} ${styles.chat}`}></span>
+                  </Link>
+                  <Link href="/provider/notifications" className={`${styles.headerRightItem} ${styles.headerRightItemServiceProvider}`}>
+                    <IconBell className={`svgr-icon ${styles.headerRightItemSrc} ${styles.IconBell}`} />
+                    {newNotifications && (
+                      <span className={`${styles.notif} ${styles.bell}`}></span>
+                    )}
+                  </Link>
+                </div>
+                <div className={styles.headerRightDivider}></div>
+                {!!userData && (
+                  <Link href={"/provider/wallet"} className={styles.headerRightWallet}>
+                    <IconWallet className={`svgr-icon ${styles.headerRightWalletSrc} ${styles.IconWallet}`} />
+                    <p className={styles.headerRightWalletValue}>£{euroFormatter(userData.balance || 0)}</p>
+                  </Link>
+                )}
+                <div className={styles.headerRightProfile}>
+                  <Link href="/provider/settings" className={`${styles.headerRightProfileItem}`}>
+                    <Image className={`${styles.headerRightProfileItemSrc}`} src={userData?.profile_icon || defaultProfileImage} priority={true} placeholder='empty' alt={userData?.fullname || ''} width={40} height={40} />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      {/* End of : Header */}
+        {/* End of : Header */}
 
-      {/* Start of : Content */}
-      {children}
-      {/* End of : Content */}
-    </section>
+        {/* Start of : Content */}
+        {children}
+        {/* End of : Content */}
+      </section>
+    </UserContext.Provider>
   )
 }
 
