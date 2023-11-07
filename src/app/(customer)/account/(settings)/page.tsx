@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { Button, Modal } from 'react-bootstrap'
 
 //DatePicker
@@ -11,13 +11,19 @@ import 'react-date-range/dist/theme/default.css'; // theme css file
 import styles from './page.module.scss'
 import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
 import IconPencil from '@/assets/images/icons/icon-pencil.svg'
+import { useSession } from "next-auth/react";
+import { callAPI } from "@/lib/axiosHelper";
 
 
 const Page = () => {
 
   //for modal name pop up 
   const [ModalName, setModalName] = useState(false);
-  const handleModalNameClose = () => setModalName(false);
+  const handleModalNameClose = () => {
+    if (hasError) {
+      setModalName(false)
+    }
+  };
   const handleModalNameShow = () => setModalName(true);
 
   //for modal email pop up 
@@ -49,195 +55,308 @@ const Page = () => {
     }
   ]);
 
-  return (
-    <>
-      <div className={styles.accountSettingsWrap}>
-        <h2>Account Settings</h2>
-        <div className={styles.accountSettingsHeader}>
-          <p className={styles.accountSettingsHeaderValue}>Account Information</p>
-          <p className={styles.accountSettingsHeaderDesc}>Manage your account information</p>
-        </div>
-        <div className={styles.accountSettings}>
-          <div className={styles.accountSettingsContent}>
-            <div className={styles.accountSettingsContentItem}>
-              <div className={styles.accountSettingsContentWrap}>
-                <p className={styles.accountSettingsContentLabel}>Full Name</p>
-                <p className={styles.accountSettingsContentValue}>Janneth Alexandra</p>
+  // Session Login
+  const { data: session, status } = useSession();
+
+  const uuid = (status === 'authenticated' || session) ? String(session.user.uuid) : null
+  const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null
+
+  // Retrive Data
+  const [custData, setCustData] = useState<any>(null)
+  const [custLoading, setCustLoading] = useState<boolean>(true)
+  const [custOk, setCustOk] = useState<boolean>(false)
+
+  let hasError = false
+  const [errorMessage, setErrorMessage] = useState({
+    nameValidation: '',
+  })
+
+  const [formData, setFormData] = useState({
+    id_customer: id_customer,
+    fullname: "",
+    email: "",
+    phone: "",
+    birth: "",
+    password: "",
+    soft_delete: ""
+  })
+
+  useEffect(() => {
+    if (!uuid) return
+    if (custData) return
+
+    const fetchData = async () => {
+      const { status, data, ok, error } = await callAPI('/customer/show', 'POST', { "uuid": uuid }, true);
+      if (ok) {
+        setCustData(data)
+        setFormData(() => ({
+          id_customer: id_customer,
+          fullname: data.fullname,
+          email: data.email,
+          phone: data.phone,
+          birth: data.birth,
+          password: data.password,
+          soft_delete: data.soft_delete
+        }))
+        setCustOk(true)
+      }
+      setCustLoading(false)
+    }
+
+    fetchData()
+  })
+
+  // const handleChangeInput = (e: any) => {
+  //   e.preventDefault()
+
+  //   const { name, value } = e.target
+
+  //   setFormData((prevData) => ({
+  //     ...prevData,
+  //     [name]: value
+  //   }))
+  // }
+
+  const onSubmit = async () => {
+    console.log('Form Submit', formData);
+
+    if (formData.fullname === '') {
+      errorMessage.nameValidation = 'Fullname is required';
+      hasError = true
+    } else {
+      errorMessage.nameValidation = '';
+    }
+
+    setErrorMessage({
+      nameValidation: errorMessage.nameValidation
+    })
+
+    if (!hasError) {
+      const { ok, error } = await callAPI('/customer/store', 'POST', formData, true);
+      if (ok) {
+        console.log('success');
+      } else {
+        console.log(error);
+      }
+      window.location.reload();
+    }
+  }
+
+  if (custLoading) {
+    return <div className="text-center">Loading ...</div>
+  }
+
+  if (custOk) {
+    return (
+      <>
+        <div className={styles.accountSettingsWrap}>
+          <h2>Account Settings</h2>
+          <div className={styles.accountSettingsHeader}>
+            <p className={styles.accountSettingsHeaderValue}>Account Information</p>
+            <p className={styles.accountSettingsHeaderDesc}>Manage your account information</p>
+          </div>
+          <div className={styles.accountSettings}>
+            <div className={styles.accountSettingsContent}>
+              <div className={styles.accountSettingsContentItem}>
+                <div className={styles.accountSettingsContentWrap}>
+                  <p className={styles.accountSettingsContentLabel}>Full Name</p>
+                  <p className={styles.accountSettingsContentValue}>{formData.fullname}</p>
+                </div>
+                <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalNameShow(); }}>
+                  <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+                </button>
               </div>
-              <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalNameShow(); }}>
-                <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+              <div className={styles.accountSettingsSeparator}></div>
+              <div className={styles.accountSettingsContentItem}>
+                <div className={styles.accountSettingsContentWrap}>
+                  <p className={styles.accountSettingsContentLabel}>Email Address</p>
+                  <p className={styles.accountSettingsContentValue}>johndoe@gmail.com</p>
+                </div>
+                <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalEmailShow(); }}>
+                  <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+                </button>
+              </div>
+              <div className={styles.accountSettingsSeparator}></div>
+              <div className={styles.accountSettingsContentItem}>
+                <div className={styles.accountSettingsContentWrap}>
+                  <p className={styles.accountSettingsContentLabel}>Phone Number</p>
+                  <p className={styles.accountSettingsContentValue}>+1 44 141 141 141</p>
+                </div>
+                <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalPhoneShow(); }}>
+                  <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+                </button>
+              </div>
+              <div className={styles.accountSettingsSeparator}></div>
+              <div className={styles.accountSettingsContentItem}>
+                <div className={styles.accountSettingsContentWrap}>
+                  <p className={styles.accountSettingsContentLabel}>Date of Birth</p>
+                  <p className={styles.accountSettingsContentValue}>August 18, 1998 - 25th</p>
+                </div>
+                <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalBirthShow(); }}>
+                  <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+                </button>
+              </div>
+            </div>
+          </div>
+          <button className={`btn btn-md ${styles.accountSettingsButton}`} onClick={(e) => { e.preventDefault(); handleModalPasswordShow(); }}>Change Password</button>
+        </div>
+        {/* Start Of : Modal Name  */}
+        <Modal show={ModalName} onHide={handleModalNameClose} animation={true} centered={true}
+          dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+          contentClassName={`${styles.modalCancelContainer}`}>
+          <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+            <div className={styles.modalHeader}>
+              <h4>Change Full Name</h4>
+              <button className={styles.modalClose} onClick={() => { handleModalNameClose() }}>
+                <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
               </button>
             </div>
-            <div className={styles.accountSettingsSeparator}></div>
-            <div className={styles.accountSettingsContentItem}>
-              <div className={styles.accountSettingsContentWrap}>
-                <p className={styles.accountSettingsContentLabel}>Email Address</p>
-                <p className={styles.accountSettingsContentValue}>johndoe@gmail.com</p>
+            <div className={styles.modalContent}>
+              <div className={`${styles.modalContentCancel}`}>
+                <div className={styles.formGroup}>
+                  <label htmlFor="fullname">Full Name</label>
+                  <input value={formData.fullname} type="text" name="fullname" id="fullname" placeholder='Your full name'
+                    onChange={(e) => {
+                      // handleChangeInput
+                      const newValue = e.target.value
+                      setFormData((prevData) => ({
+                        ...prevData,
+                        fullname: newValue,
+                      }))
+                      if (!newValue.trim()) {
+                        errorMessage.nameValidation = 'Name is required'
+                      } else {
+                        errorMessage.nameValidation = ''
+                      }
+                    }}
+                  />
+                </div>
               </div>
-              <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalEmailShow(); }}>
-                <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+              <div className="form-control-message form-control-message--error text-danger">
+                {errorMessage.nameValidation}
+              </div>
+              <Button type="submit" variant="dark" className={`${styles.modalContentCancelButton}`}
+                onClick={() => {
+                  handleModalNameClose()
+                  onSubmit()
+                }}>Save Changes</Button>
+            </div>
+          </div>
+        </Modal>
+        {/* End Of : Modal Name  */}
+
+        {/* Start Of : Modal Email  */}
+        <Modal show={ModalEmail} onHide={handleModalEmailClose} animation={true} centered={true}
+          dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+          contentClassName={`${styles.modalCancelContainer}`}>
+          <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+            <div className={styles.modalHeader}>
+              <h4>Change Email Address</h4>
+              <button className={styles.modalClose} onClick={() => { handleModalEmailClose() }}>
+                <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
               </button>
             </div>
-            <div className={styles.accountSettingsSeparator}></div>
-            <div className={styles.accountSettingsContentItem}>
-              <div className={styles.accountSettingsContentWrap}>
-                <p className={styles.accountSettingsContentLabel}>Phone Number</p>
-                <p className={styles.accountSettingsContentValue}>+1 44 141 141 141</p>
+            <div className={styles.modalContent}>
+              <div className={`${styles.modalContentCancel}`}>
+                <div className={styles.formGroup}>
+                  <label htmlFor="formUserEmail">Email Address</label>
+                  <input type="email" name="userEmail" id="formUserEmail" placeholder='Your email here' />
+                </div>
               </div>
-              <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalPhoneShow(); }}>
-                <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+              <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalEmailClose() }}>Save Changes</Button>
+            </div>
+          </div>
+        </Modal>
+        {/* End Of : Modal Email  */}
+
+        {/* Start Of : Modal Phone  */}
+        <Modal show={ModalPhone} onHide={handleModalPhoneClose} animation={true} centered={true}
+          dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+          contentClassName={`${styles.modalCancelContainer}`}>
+          <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+            <div className={styles.modalHeader}>
+              <h4>Change Phone Number</h4>
+              <button className={styles.modalClose} onClick={() => { handleModalPhoneClose() }}>
+                <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
               </button>
             </div>
-            <div className={styles.accountSettingsSeparator}></div>
-            <div className={styles.accountSettingsContentItem}>
-              <div className={styles.accountSettingsContentWrap}>
-                <p className={styles.accountSettingsContentLabel}>Date of Birth</p>
-                <p className={styles.accountSettingsContentValue}>August 18, 1998 - 25th</p>
+            <div className={styles.modalContent}>
+              <div className={`${styles.modalContentCancel}`}>
+                <div className={styles.formGroup}>
+                  <label htmlFor="formUserEmail">Phone Number</label>
+                  <input type="number" name="userEmail" id="formUserEmail" placeholder='Your phone number here' />
+                </div>
               </div>
-              <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalBirthShow(); }}>
-                <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
+              <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalPhoneClose() }}>Save Changes</Button>
+            </div>
+          </div>
+        </Modal>
+        {/* End Of : Modal Phone  */}
+
+        {/* Start Of : Modal Birth  */}
+        <Modal show={ModalBirth} onHide={handleModalBirthClose} animation={true} centered={true}
+          dialogClassName={`${styles.modalBootstrap} ${styles.modalDatePicker}`}
+          contentClassName={`${styles.modalDatePickerContainer}`}>
+          <div className={`${styles.modalWrapper} ${styles.modalDatePickerWrapper}`}>
+            <div className={styles.modalHeader}>
+              <h4>Calendar</h4>
+              <button className={styles.modalClose} onClick={() => { handleModalBirthClose() }}>
+                <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
               </button>
             </div>
-          </div>
-        </div>
-        <button className={`btn btn-md ${styles.accountSettingsButton}`} onClick={(e) => { e.preventDefault(); handleModalPasswordShow(); }}>Change Password</button>
-      </div>
-
-      {/* Start Of : Modal Name  */}
-      <Modal show={ModalName} onHide={handleModalNameClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
-        contentClassName={`${styles.modalCancelContainer}`}>
-        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
-          <div className={styles.modalHeader}>
-            <h4>Change Full Name</h4>
-            <button className={styles.modalClose} onClick={() => { handleModalNameClose() }}>
-              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
-            </button>
-          </div>
-          <div className={styles.modalContent}>
-            <div className={`${styles.modalContentCancel}`}>
-              <div className={styles.formGroup}>
-                <label htmlFor="formUserEmail">Full Name</label>
-                <input type="email" name="userEmail" id="formUserEmail" placeholder='Your full name' />
+            <div className={styles.modalContent}>
+              <div className={`${styles.modalContentDatePicker} ${"modalContentDate"}`}>
+                <DateRange
+                  editableDateInputs={true}
+                  onChange={item => setSelectedDate([{
+                    startDate: item.selection.startDate || new Date(),
+                    endDate: item.selection.endDate || new Date(),
+                    key: 'selection'
+                  }])}
+                  moveRangeOnFirstSelection={false}
+                  ranges={selectedDate.map(date => ({
+                    startDate: date.startDate || new Date(),
+                    endDate: date.endDate,
+                    key: 'selection'
+                  }))}
+                />
+                <Button href="#" variant="dark" onClick={() => { handleModalBirthClose() }} className={`${styles.rescheduleSubmit}`}>Save Changes</Button>
               </div>
             </div>
-            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalNameClose() }}>Save Changes</Button>
           </div>
-        </div>
-      </Modal>
-      {/* End Of : Modal Name  */}
+        </Modal>
+        {/* End Of : Modal Birth  */}
 
-      {/* Start Of : Modal Email  */}
-      <Modal show={ModalEmail} onHide={handleModalEmailClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
-        contentClassName={`${styles.modalCancelContainer}`}>
-        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
-          <div className={styles.modalHeader}>
-            <h4>Change Email Address</h4>
-            <button className={styles.modalClose} onClick={() => { handleModalEmailClose() }}>
-              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
-            </button>
-          </div>
-          <div className={styles.modalContent}>
-            <div className={`${styles.modalContentCancel}`}>
-              <div className={styles.formGroup}>
-                <label htmlFor="formUserEmail">Email Address</label>
-                <input type="email" name="userEmail" id="formUserEmail" placeholder='Your email here' />
-              </div>
+        {/* Start Of : Modal Password  */}
+        <Modal show={ModalPassword} onHide={handleModalPasswordClose} animation={true} centered={true}
+          dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
+          contentClassName={`${styles.modalCancelContainer}`}>
+          <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+            <div className={styles.modalHeader}>
+              <h4>Change Password</h4>
+              <button className={styles.modalClose} onClick={() => { handleModalPasswordClose() }}>
+                <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+              </button>
             </div>
-            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalEmailClose() }}>Save Changes</Button>
-          </div>
-        </div>
-      </Modal>
-      {/* End Of : Modal Email  */}
-
-      {/* Start Of : Modal Phone  */}
-      <Modal show={ModalPhone} onHide={handleModalPhoneClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
-        contentClassName={`${styles.modalCancelContainer}`}>
-        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
-          <div className={styles.modalHeader}>
-            <h4>Change Phone Number</h4>
-            <button className={styles.modalClose} onClick={() => { handleModalPhoneClose() }}>
-              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
-            </button>
-          </div>
-          <div className={styles.modalContent}>
-            <div className={`${styles.modalContentCancel}`}>
-              <div className={styles.formGroup}>
-                <label htmlFor="formUserEmail">Phone Number</label>
-                <input type="number" name="userEmail" id="formUserEmail" placeholder='Your phone number here' />
+            <div className={styles.modalContent}>
+              <div className={`${styles.modalContentCancel}`}>
+                <div className={styles.formGroup}>
+                  <label htmlFor="formUserEmail">Change Password</label>
+                  <input type="password" name="userEmail" id="formUserEmail" placeholder='Your password' />
+                </div>
+                <div className={styles.formGroup}>
+                  <label htmlFor="formUserEmail">Confirm New Password</label>
+                  <input type="password" name="userEmail" id="formUserEmail" placeholder='Your password' />
+                </div>
               </div>
-            </div>
-            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalPhoneClose() }}>Save Changes</Button>
-          </div>
-        </div>
-      </Modal>
-      {/* End Of : Modal Phone  */}
-
-      {/* Start Of : Modal Birth  */}
-      <Modal show={ModalBirth} onHide={handleModalBirthClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.modalDatePicker}`}
-        contentClassName={`${styles.modalDatePickerContainer}`}>
-        <div className={`${styles.modalWrapper} ${styles.modalDatePickerWrapper}`}>
-          <div className={styles.modalHeader}>
-            <h4>Calendar</h4>
-            <button className={styles.modalClose} onClick={() => { handleModalBirthClose() }}>
-              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
-            </button>
-          </div>
-          <div className={styles.modalContent}>
-            <div className={`${styles.modalContentDatePicker} ${"modalContentDate"}`}>
-              <DateRange
-                editableDateInputs={true}
-                onChange={item => setSelectedDate([{
-                  startDate: item.selection.startDate || new Date(),
-                  endDate: item.selection.endDate || new Date(),
-                  key: 'selection'
-                }])}
-                moveRangeOnFirstSelection={false}
-                ranges={selectedDate.map(date => ({
-                  startDate: date.startDate || new Date(),
-                  endDate: date.endDate,
-                  key: 'selection'
-                }))}
-              />
-              <Button href="#" variant="dark" onClick={() => { handleModalBirthClose() }} className={`${styles.rescheduleSubmit}`}>Save Changes</Button>
+              <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalPasswordClose() }}>Save Changes</Button>
             </div>
           </div>
-        </div>
-      </Modal>
-      {/* End Of : Modal Birth  */}
-
-      {/* Start Of : Modal Password  */}
-      <Modal show={ModalPassword} onHide={handleModalPasswordClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`}
-        contentClassName={`${styles.modalCancelContainer}`}>
-        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
-          <div className={styles.modalHeader}>
-            <h4>Change Password</h4>
-            <button className={styles.modalClose} onClick={() => { handleModalPasswordClose() }}>
-              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
-            </button>
-          </div>
-          <div className={styles.modalContent}>
-            <div className={`${styles.modalContentCancel}`}>
-              <div className={styles.formGroup}>
-                <label htmlFor="formUserEmail">Change Password</label>
-                <input type="password" name="userEmail" id="formUserEmail" placeholder='Your password' />
-              </div>
-              <div className={styles.formGroup}>
-                <label htmlFor="formUserEmail">Confirm New Password</label>
-                <input type="password" name="userEmail" id="formUserEmail" placeholder='Your password' />
-              </div>
-            </div>
-            <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalPasswordClose() }}>Save Changes</Button>
-          </div>
-        </div>
-      </Modal>
-      {/* End Of : Modal Birth  */}
-    </>
-  )
+        </Modal>
+        {/* End Of : Modal Birth  */}
+      </>
+    )
+  }
 }
 
 export default Page
