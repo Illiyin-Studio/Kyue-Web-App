@@ -12,6 +12,7 @@ import LoadingState from '../../components/loading'
 import Resizer from "react-image-file-resizer"
 import { useSession } from 'next-auth/react'
 import { useUserContext } from '../../layout'
+import ReactFlagsSelect from "react-flags-select";
 
 
 type FormInputs = {
@@ -28,6 +29,10 @@ interface Props {
 const Page = ({ session }: Props) => {
   const { account: { loading, error, data: userData } } = useUserContext()
   const { update } = useSession()
+  
+  // For country dropdown
+  const [Country, setCountry] = useState("GB");
+  const onCountry = (code: any) => setCountry(code);
 
   const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
   const [errorSubmission, setErrorSubmission] = useState<string>('')
@@ -158,13 +163,12 @@ const Page = ({ session }: Props) => {
                     </div>
                     <div className={styles.formGroup}>
                       <label>Country</label>
-                      <input
-                        {...register('country')}
-                        required
-                        type="text"
-                        className={`${errors.country && styles.error}`}
-                        placeholder="Country"
-                        autoComplete="off"
+                      <ReactFlagsSelect
+                        className="dropdownFlags"
+                        selected={Country}
+                        onSelect={onCountry}
+                        searchable={true}
+                        searchPlaceholder="Search countries"
                       />
                     </div>
                   </div>
