@@ -845,12 +845,31 @@
                 border-radius: 100%;
                 width: toRem(30);
                 height: toRem(30);
+                position: relative;
+                overflow: hidden;
                 cursor: pointer;
 
                 .categoryColorAddNewIcon {
+                  position: relative;
                   width: toRem(20);
                   height: toRem(20);
                   color: $dark;
+                  z-index: 1;
+                  pointer-events: none;
+                }
+
+                input {
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%);
+                  width: 200%;
+                  height: 200%;
+                  padding: 0;
+                  border: none;
+                  outline: none;
+                  box-shadow: none;
+                  cursor: pointer;
                 }
               }
             }

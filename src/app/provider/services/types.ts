@@ -11,16 +11,20 @@ export interface CategoryListItem {
   color: string,
   categories: {
     id_category: number,
-    category: string
+    category: string,
+    icon: string
   },
-  partner_service: {
-    id_partner_service: number,
-    id_partner_category: number,
-    name_service: string,
-    price: number,
-    duration: string,
-    description: string
-  }[]
+  partner_services: ServiceListItemOfCategory[]
+}
+
+export interface ServiceListItemOfCategory {
+  id_partner_service: number,
+  id_partner_category: number,
+  name_service: string,
+  price: number,
+  duration: string,
+  description: string,
+  staff: StaffListItem[]
 }
 
 export interface StaffListItem {

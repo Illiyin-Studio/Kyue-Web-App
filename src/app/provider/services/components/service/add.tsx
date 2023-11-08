@@ -1,3 +1,5 @@
+'use client'
+
 import React, { MouseEventHandler, useEffect, useRef, useState } from 'react'
 import styles from '../../page.module.scss'
 import { Button, Form, InputGroup, Modal } from 'react-bootstrap'
@@ -109,7 +111,8 @@ const AddServiceModal = ({ show, onHide, staffs, loading, triggerOnSubmit }: Pro
                       {...register('price')}
                       required
                       type="number"
-                      min={0}
+                      min={0.00}
+                      step={0.10}
                       className={`${styles.addServiceFormInput} ${errors.price && styles.error}`}
                       placeholder="0"
                       autoComplete="off" />
@@ -152,6 +155,7 @@ const AddServiceModal = ({ show, onHide, staffs, loading, triggerOnSubmit }: Pro
                             id={`add-service-${index}`}
                             value={staff.id_staff}
                             className={styles.selectEmployeeSelectDropdownInput}
+                            checked={selectedStaffs.findIndex(({ id_staff }) => id_staff === staff.id_staff) > -1}
                             onChange={(e) => {
                               if (e.target.checked) {
                                 if (selectedStaffs.findIndex(({ id_staff }) => id_staff === staff.id_staff) < 0) setSelectedStaffs([...selectedStaffs, staff])
