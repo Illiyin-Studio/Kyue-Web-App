@@ -1,0 +1,290 @@
+'use client'
+
+import React, { useState, useEffect, Fragment } from "react"
+import { Button } from 'react-bootstrap'
+import Image from 'next/image'
+import Link from 'next/link'
+
+import styles from './page.module.scss'
+import DotsThreeOutline from '@/assets/images/icons/DotsThreeOutline.svg'
+
+import Pencil from '@/assets/images/icons/Pencil.svg'
+import defaultProfileImage from '@/assets/images/default-profile.jpg'
+
+import { Session } from "next-auth"
+import LoadingState from "../components/loading"
+import { AllCategoryListItem, CategoryListItem, ServiceListItemOfCategory, StaffListItem } from "./types"
+import { callAPI } from "@/lib/axiosHelper"
+import AddServiceModal from "./components/service/add"
+import AddCategoryModal from "./components/category/add"
+import EditCategoryModal from "./components/category/edit"
+import EditServiceModal from "./components/service/edit"
+
+
+interface Props {
+  session: Session
+  categories: AllCategoryListItem[]
+  staffs: StaffListItem[]
+}
+
+const Page = ({ session, categories, staffs }: Props) => {
+  const [addCategoryOptions, setAddCategoryOptions] = useState<AllCategoryListItem[]>([])
+  const [selectedEditCategory, setSelectedEditCategory] = useState<number | null>(null) // id_partner_category
+
+  const [addServiceCategoryID, setAddServiceCategoryID] = useState<number | null>(null)
+  const [selectedEditService, setSelectedEditService] = useState<ServiceListItemOfCategory | null>(null) // id_partner_category
+
+  //for modal pop up add category
+  const [ModalAddCategory, setModalAddCategory] = useState(false);
+  const handleModalAddCategoryClose = () => setModalAddCategory(false);
+  const handleModalAddCategoryShow = () => setModalAddCategory(true);
+
+  //for modal pop up edit category
+  const [ModalEditCategory, setModalEditCategory] = useState(false);
+  const handleModalEditCategoryClose = () => setModalEditCategory(false);
+  const handleModalEditCategoryShow = (id_partner_category: number) => {
+    setSelectedEditCategory(id_partner_category)
+    setModalEditCategory(true)
+  };
+
+  //for modal pop up add service
+  const [ModalAddService, setModalAddService] = useState(false);
+  const handleModalAddServiceClose = () => setModalAddService(false);
+  const handleModalAddServiceShow = (id_partner_category: number) => {
+    setAddServiceCategoryID(id_partner_category)
+    setModalAddService(true)
+  };
+
+  //for modal pop up edit service
+  const [ModalEditService, setModalEditService] = useState(false);
+  const handleModalEditServiceClose = () => setModalEditService(false);
+  const handleModalEditServiceShow = (service: ServiceListItemOfCategory) => {
+    setSelectedEditService(service)
+    setModalEditService(true)
+  };
+
+
+  const [loading, setLoading] = useState<boolean>(true)
+  const [error, setError] = useState<string>('')
+  const [data, setData] = useState<CategoryListItem[]>([])
+
+  const getData = async () => {
+    setError('')
+    setLoading(true)
+
+    const { ok, data, error } = await callAPI('/partner-service/list', 'POST', { id_partner: session.user.id }, true)
+
+    if (ok && data?.length) {
+      setData(data)
+    } else {
+      setError(error || 'Unkown error')
+    }
+
+    setLoading(false)
+  }
+
+  const handleAddOrEditCategory = async (data: { [key: string]: any }): Promise<boolean> => {
+    setError('')
+    setLoading(true)
+
+    const payload = {
+      id_partner: session.user.id,
+      ...data
+    }
+
+    const { ok, error } = await callAPI('/partner-service/store-category', 'POST', payload, true)
+
+    if (ok) {
+      await getData()
+    } else {
+      setError(error || 'Unkown error')
+    }
+
+    setLoading(false)
+    setModalAddCategory(false)
+    setModalEditCategory(false)
+
+    return !!ok
+  }
+
+  const handleAddOrEditService = async (data: { [key: string]: any }): Promise<boolean> => {
+    if (ModalAddCategory && !addServiceCategoryID) return false
+
+    setError('')
+    setLoading(true)
+
+    const payload = {
+      id_partner_category: addServiceCategoryID,
+      ...data
+    }
+
+    const { ok, error } = await callAPI('/partner-service/store-service', 'POST', payload, true)
+
+    if (ok) {
+      await getData()
+    } else {
+      setError(error || 'Unkown error')
+    }
+
+    setLoading(false)
+    setModalAddService(false)
+    setModalEditService(false)
+
+    return !!ok
+  }
+
+  useEffect(() => {
+    setAddCategoryOptions(categories.filter((category) => data.findIndex(({ id_category }) => category.id_category === id_category) < 0))
+  }, [data])
+
+  useEffect(() => {
+    getData()
+  }, [])
+
+
+  return (
+    <>
+      {/* Start of : Booking Section Service Provider */}
+      <section className={`${styles.main} ${styles.mainServiceProvider}`}>
+        <div className={`${styles.mainWrapper} ${styles.service}`}>
+          {loading ? (
+            <LoadingState />
+          ) : (error ? (
+            <LoadingState
+              title="Oops, we hit a snag!"
+              description="Please try refreshing the page, and we'll have your data back on track soon!"
+            />
+          ) : (!data.length ? (
+            <LoadingState
+              title="Oops, no results found."
+              description="There's no category found."
+            />
+          ) : (
+            <>
+              <div className={`${styles.serviceHeader}`}>
+                <div className={`${styles.serviceHeaderLeft}`}>
+                  <p className={styles.serviceHeaderTitle}>Your Services</p>
+                  <p className={styles.serviceHeaderSubitle}>You have {data.length} Services Category</p>
+                </div>
+                <div className={`${styles.serviceHeaderRight}`}>
+                  <Button variant="dark" className={`${styles.serviceHeaderRightButton} ${styles.button}`} onClick={(e) => { e.preventDefault(); handleModalAddCategoryShow(); }}>Add Category </Button>
+                </div>
+              </div>
+              <div className={`${styles.serviceWrapper}`}>
+                {data.map(({ id_partner_category, color, categories: { id_category, category }, partner_services }, index) => (
+                  <div key={`category-card-${index}`} className={`${styles.serviceCard}`}>
+                    <div className={`${styles.serviceCardHeader}`}>
+                      <div className={`${styles.serviceCardHeaderBG}`} style={color ? { backgroundColor: (!color.includes('#') ? '#' : '') + color } : {}} />
+                      <div className={styles.serviceCardHeaderTitle}>
+                        {(() => {
+                          const category = categories.find((item) => item.id_category === id_category)
+
+                          return !!category && (
+                            <Image className={`${styles.serviceCardHeaderIcon}`} src={category.icon} placeholder='empty' alt={category.category} width={24} height={24} />
+                          )
+                        })()}
+                        {category || '-'}
+                      </div>
+                      <div className={styles.serviceCardEdit} onClick={(e) => { e.preventDefault(); handleModalEditCategoryShow(id_partner_category); }} style={{ cursor: 'pointer' }}>
+                        <DotsThreeOutline className={`svgr-icon ${styles.serviceCardEditIcon} ${styles.DotsThreeOutline}`} />
+                      </div>
+                    </div>
+                    <div className={`${styles.serviceCardGroup}`}>
+                      {!!partner_services?.length ? partner_services.map((service, serviceIndex) => (
+                        <Fragment key={`category-service-${index}-${serviceIndex}`}>
+                          {serviceIndex !== 0 && (
+                            <div className={`${styles.divider}`} />
+                          )}
+                          <div className={`${styles.serviceCardItem}`}>
+                            <div className={`${styles.serviceCardItemContent}`}>
+                              <p className={styles.serviceCardItemName}>{service.name_service || '-'}</p>
+                              <div className={`${styles.serviceCardItemPriceAndStaff}`}>
+                                <p className={styles.serviceCardItemPrice}>£{service.price.toFixed(2) || 0}</p>
+                                {!!service.staff?.length && (
+                                  <>
+                                    <span className={styles.divider}></span>
+                                    <div className={styles.serviceCardItemStaff}>
+                                      {service.staff.map(({ name, profile_icon }, staffIndex) => staffIndex < 3 && (
+                                        <Image key={`category-service-staff-${index}-${serviceIndex}-${staffIndex}`} className={`${styles.serviceCardItemStaffImage}`} src={profile_icon || defaultProfileImage} placeholder='empty' title={name || ''} alt={name || ''} width={20} height={20} />
+                                      ))}
+                                      {service.staff.length > 3 && (
+                                        <p className={styles.serviceCardItemStaffMore}>+{service.staff.length - 3}</p>
+                                      )}
+                                    </div>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                            <div className={`${styles.serviceCardItemEdit}`} onClick={(e) => { e.preventDefault(); handleModalEditServiceShow(service); }} style={{ cursor: 'pointer' }}>
+                              <Pencil className={`svgr-icon ${styles.serviceCardItemEditIcon} ${styles.Pencil}`} />
+                            </div>
+                          </div>
+                        </Fragment>
+                      )) : (
+                        <div className={`${styles.serviceCardItem}`} style={{ justifyContent: 'center' }}>
+                          <div className={`${styles.serviceCardItemContent}`}>
+                            <p className={styles.serviceCardItemName} style={{ textAlign: 'center' }}>There's no service available for this category.</p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    <Link href="#" className={styles.serviceCardAddService} onClick={(e) => { e.preventDefault(); handleModalAddServiceShow(id_partner_category); }}>+ Add Service</Link>
+                  </div>
+                ))}
+              </div>
+            </>
+          )))}
+        </div>
+      </section>
+      {/* End of : Booking Section Service Provider */}
+
+      {/* Start Of : Modal Add Category */}
+      <AddCategoryModal
+        show={ModalAddCategory}
+        onHide={handleModalAddCategoryClose}
+        options={addCategoryOptions}
+        loading={loading}
+        triggerOnSubmit={handleAddOrEditCategory}
+      />
+      {/* End Of : Modal Add Category */}
+
+      {/* Start Of : Modal Edit Category */}
+      <EditCategoryModal
+        show={ModalEditCategory}
+        onHide={handleModalEditCategoryClose}
+        options={data}
+        selectedEditCategory={selectedEditCategory}
+        loading={loading}
+        triggerOnSubmit={handleAddOrEditCategory}
+      />
+      {/* End Of : Modal Edit Category */}
+
+      {/* Start Of : Modal Add New Service */}
+      {addServiceCategoryID && (
+        <AddServiceModal
+          show={ModalAddService}
+          onHide={handleModalAddServiceClose}
+          staffs={staffs}
+          loading={loading}
+          triggerOnSubmit={handleAddOrEditService}
+        />
+      )}
+      {/* End Of : Modal Add New Service */}
+
+      {/* Start Of : Modal Edit Service */}
+      {selectedEditService && (
+        <EditServiceModal
+          show={ModalEditService}
+          onHide={handleModalEditServiceClose}
+          staffs={staffs}
+          selectedEditService={selectedEditService}
+          loading={loading}
+          triggerOnSubmit={handleAddOrEditService}
+        />
+      )}
+      {/* End Of : Modal Edit Service */}
+    </>
+  )
+}
+
+export default Page

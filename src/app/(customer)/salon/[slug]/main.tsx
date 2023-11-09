@@ -310,7 +310,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                             <div className={styles.featuredImage}>
                                 {partnerImages && partnerImages.length > 0 ? partnerImages.slice(0, 3).map(({ icon }, index) => (
                                     <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href="#" onClick={() => openModal(index)}>
-                                        <Image className={styles.featuredImageSrc} src={icon} width={100} height={100} alt='' />
+                                        <Image className={styles.featuredImageSrc} src={icon} width={index === 0 ? 952 : 296} height={index === 0 ? 520 : 244} alt='' />
                                     </Link>
                                 )) : [1, 2, 3].map((_, index) => (
                                     <div key={index} className={`${index === 0 ? styles.featuredImageMain : styles.featuredImageSub} ${styles.featuredImageDummy}`}></div>
@@ -544,7 +544,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                 <Slider className={styles.MainSlider} {...modalSliderSettings} ref={sliderRef} beforeChange={handleSlideChange}>
                                     {partnerImages.map(({ icon }, index) => (
                                         <div key={index}>
-                                            <Image src={icon} width={100} height={100} alt='' />
+                                            <Image src={icon} width={794} height={580} alt='' />
                                         </div>
                                     ))}
                                     {/* Add more images here */}
@@ -555,7 +555,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                 <Slider className={styles.NavSlider} ref={navSliderRef} {...navSliderSettings}>
                                     {partnerImages.map(({ icon }, index) => (
                                         <div key={index}>
-                                            <Image src={icon} width={100} height={100} alt='' />
+                                            <Image src={icon} width={80} height={80} alt='' />
                                         </div>
                                     ))}
                                 </Slider>
