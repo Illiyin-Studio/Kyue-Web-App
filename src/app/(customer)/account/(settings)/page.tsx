@@ -20,7 +20,7 @@ const Page = () => {
   //for modal name pop up 
   const [ModalName, setModalName] = useState(false);
   const handleModalNameClose = () => {
-    if (hasError) {
+    if (!hasError) {
       setModalName(false)
     }
   };
@@ -28,7 +28,11 @@ const Page = () => {
 
   //for modal email pop up 
   const [ModalEmail, setModalEmail] = useState(false);
-  const handleModalEmailClose = () => setModalEmail(false);
+  const handleModalEmailClose = () => {
+    if (!hasError) {
+      setModalEmail(false)
+    }
+  }
   const handleModalEmailShow = () => setModalEmail(true);
 
   //for modal phone pop up 
@@ -57,7 +61,6 @@ const Page = () => {
 
   // Session Login
   const { data: session, status } = useSession();
-
   const uuid = (status === 'authenticated' || session) ? String(session.user.uuid) : null
   const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null
 
@@ -66,9 +69,11 @@ const Page = () => {
   const [custLoading, setCustLoading] = useState<boolean>(true)
   const [custOk, setCustOk] = useState<boolean>(false)
 
-  let hasError = false
+  const [hasError, setHasError] = useState<boolean>(false)
   const [errorMessage, setErrorMessage] = useState({
     nameValidation: '',
+    emailValidation: '',
+    phoneValidation: '',
   })
 
   const [formData, setFormData] = useState({
@@ -122,13 +127,29 @@ const Page = () => {
 
     if (formData.fullname === '') {
       errorMessage.nameValidation = 'Fullname is required';
-      hasError = true
+      setHasError(true)
     } else {
       errorMessage.nameValidation = '';
     }
 
+    if (formData.email === '') {
+      errorMessage.emailValidation = 'Email is required';
+      setHasError(true)
+    } else {
+      errorMessage.emailValidation = '';
+    }
+
+    if (formData.phone === '') {
+      errorMessage.phoneValidation = 'Phone is required';
+      setHasError(true)
+    } else {
+      errorMessage.phoneValidation = '';
+    }
+
     setErrorMessage({
-      nameValidation: errorMessage.nameValidation
+      nameValidation: errorMessage.nameValidation,
+      emailValidation: errorMessage.emailValidation,
+      phoneValidation: errorMessage.phoneValidation,
     })
 
     if (!hasError) {
@@ -145,6 +166,9 @@ const Page = () => {
   if (custLoading) {
     return <div className="text-center">Loading ...</div>
   }
+
+  console.log('Error', hasError);
+
 
   if (custOk) {
     return (
@@ -170,7 +194,7 @@ const Page = () => {
               <div className={styles.accountSettingsContentItem}>
                 <div className={styles.accountSettingsContentWrap}>
                   <p className={styles.accountSettingsContentLabel}>Email Address</p>
-                  <p className={styles.accountSettingsContentValue}>johndoe@gmail.com</p>
+                  <p className={styles.accountSettingsContentValue}>{formData.email}</p>
                 </div>
                 <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalEmailShow(); }}>
                   <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
@@ -180,7 +204,7 @@ const Page = () => {
               <div className={styles.accountSettingsContentItem}>
                 <div className={styles.accountSettingsContentWrap}>
                   <p className={styles.accountSettingsContentLabel}>Phone Number</p>
-                  <p className={styles.accountSettingsContentValue}>+1 44 141 141 141</p>
+                  <p className={styles.accountSettingsContentValue}>{formData.phone}</p>
                 </div>
                 <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalPhoneShow(); }}>
                   <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
@@ -190,7 +214,7 @@ const Page = () => {
               <div className={styles.accountSettingsContentItem}>
                 <div className={styles.accountSettingsContentWrap}>
                   <p className={styles.accountSettingsContentLabel}>Date of Birth</p>
-                  <p className={styles.accountSettingsContentValue}>August 18, 1998 - 25th</p>
+                  <p className={styles.accountSettingsContentValue}>{formData.birth}</p>
                 </div>
                 <button className={styles.accountSettingsToggle} onClick={(e) => { e.preventDefault(); handleModalBirthShow(); }}>
                   <IconPencil className={`svgr-icon ${styles.accountSettingsIcon}`} width={16} height={16} />
@@ -224,8 +248,10 @@ const Page = () => {
                         fullname: newValue,
                       }))
                       if (!newValue.trim()) {
+                        setHasError(true)
                         errorMessage.nameValidation = 'Name is required'
                       } else {
+                        setHasError(false)
                         errorMessage.nameValidation = ''
                       }
                     }}
@@ -259,11 +285,35 @@ const Page = () => {
             <div className={styles.modalContent}>
               <div className={`${styles.modalContentCancel}`}>
                 <div className={styles.formGroup}>
-                  <label htmlFor="formUserEmail">Email Address</label>
-                  <input type="email" name="userEmail" id="formUserEmail" placeholder='Your email here' />
+                  <label htmlFor="email">Email Address</label>
+                  <input type="email" name="email" id="email" placeholder='Your email here'
+                    value={formData.email}
+                    onChange={(e) => {
+                      const newValue = e.target.value
+                      setFormData((prevData) => ({
+                        ...prevData,
+                        email: newValue,
+                      }))
+                      if (!newValue.trim()) {
+                        setHasError(true)
+                        errorMessage.emailValidation = 'Email is required'
+                      } else {
+                        setHasError(false)
+                        errorMessage.emailValidation = ''
+                      }
+                    }}
+                  />
                 </div>
               </div>
-              <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalEmailClose() }}>Save Changes</Button>
+              <div className="form-control-message form-control-message--error text-danger">
+                {errorMessage.emailValidation}
+              </div>
+              <Button type="submit" variant="dark" className={`${styles.modalContentCancelButton}`}
+                onClick={() => {
+                  handleModalEmailClose()
+                  onSubmit()
+                }}
+              >Save Changes</Button>
             </div>
           </div>
         </Modal>
@@ -283,11 +333,32 @@ const Page = () => {
             <div className={styles.modalContent}>
               <div className={`${styles.modalContentCancel}`}>
                 <div className={styles.formGroup}>
-                  <label htmlFor="formUserEmail">Phone Number</label>
-                  <input type="number" name="userEmail" id="formUserEmail" placeholder='Your phone number here' />
+                  <label htmlFor="phone">Phone Number</label>
+                  <input type="text" name="phone" id="phone" placeholder='Your phone number here'
+                    value={formData.phone}
+                    onChange={(e) => {
+                      const newValue = e.target.value
+                      setFormData((prevData) => ({
+                        ...prevData,
+                        phone: newValue,
+                      }))
+                      if (!newValue.trim()) {
+                        setHasError(true)
+                        errorMessage.phoneValidation = 'Phone is required'
+                      } else {
+                        setHasError(false)
+                        errorMessage.phoneValidation = ''
+                      }
+                    }}
+                  />
                 </div>
               </div>
-              <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalPhoneClose() }}>Save Changes</Button>
+              <Button type="submit" variant="dark" className={`${styles.modalContentCancelButton}`}
+                onClick={() => {
+                  handleModalPhoneClose()
+                  onSubmit()
+                }}
+              >Save Changes</Button>
             </div>
           </div>
         </Modal>
