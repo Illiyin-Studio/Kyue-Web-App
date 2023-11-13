@@ -184,7 +184,7 @@ const AddServiceModal = ({ show, onHide, staffs, loading, triggerOnSubmit }: Pro
                     <textarea
                       {...register('description')}
                       required
-                      className={`${styles.descriptionInputTextarea} ${errors.duration && styles.error}`}
+                      className={`${styles.descriptionInputTextarea} ${errors.description && styles.error}`}
                       autoComplete="off"
                       maxLength={250} />
                     <p className={styles.descriptionInputCount}>{(watchDescription || '').length}/250</p>

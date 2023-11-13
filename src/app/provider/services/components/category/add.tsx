@@ -163,7 +163,6 @@ const AddCategoryModal = ({ show, onHide, options, loading, triggerOnSubmit }: P
                       )}
                       <input
                         type="color"
-                        data-asu={selectedCategoryColor}
                         value={categoryColors.includes(selectedCategoryColor) ? '#FFFFFF' : selectedCategoryColor}
                         onChange={(e) => setSelectedCategoryColor(e.target.value)}
                       />

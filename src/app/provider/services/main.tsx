@@ -171,18 +171,14 @@ const Page = ({ session, categories, staffs }: Props) => {
                 </div>
               </div>
               <div className={`${styles.serviceWrapper}`}>
-                {data.map(({ id_partner_category, color, categories: { id_category, category }, partner_services }, index) => (
+                {data.map(({ id_partner_category, color, categories: { id_category, category, icon }, partner_services }, index) => (
                   <div key={`category-card-${index}`} className={`${styles.serviceCard}`}>
                     <div className={`${styles.serviceCardHeader}`}>
                       <div className={`${styles.serviceCardHeaderBG}`} style={color ? { backgroundColor: (!color.includes('#') ? '#' : '') + color } : {}} />
                       <div className={styles.serviceCardHeaderTitle}>
-                        {(() => {
-                          const category = categories.find((item) => item.id_category === id_category)
-
-                          return !!category && (
-                            <Image className={`${styles.serviceCardHeaderIcon}`} src={category.icon} placeholder='empty' alt={category.category} width={24} height={24} />
-                          )
-                        })()}
+                        {!!icon && (
+                          <Image className={`${styles.serviceCardHeaderIcon}`} src={icon} placeholder='empty' alt={category} width={24} height={24} />
+                        )}
                         {category || '-'}
                       </div>
                       <div className={styles.serviceCardEdit} onClick={(e) => { e.preventDefault(); handleModalEditCategoryShow(id_partner_category); }} style={{ cursor: 'pointer' }}>
