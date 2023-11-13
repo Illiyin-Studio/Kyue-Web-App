@@ -103,6 +103,15 @@ const Page = () => {
           password: data.password,
           soft_delete: data.soft_delete
         }))
+
+        setSelectedDate([
+          {
+            startDate: new Date(data.birth),
+            endDate: new Date(data.birth),
+            key: 'selection',
+          },
+        ]);
+
         setCustOk(true)
       }
       setCustLoading(false)
@@ -110,17 +119,6 @@ const Page = () => {
 
     fetchData()
   })
-
-  // const handleChangeInput = (e: any) => {
-  //   e.preventDefault()
-
-  //   const { name, value } = e.target
-
-  //   setFormData((prevData) => ({
-  //     ...prevData,
-  //     [name]: value
-  //   }))
-  // }
 
   const onSubmit = async () => {
     console.log('Form Submit', formData);
@@ -166,9 +164,6 @@ const Page = () => {
   if (custLoading) {
     return <div className="text-center">Loading ...</div>
   }
-
-  console.log('Error', hasError);
-
 
   if (custOk) {
     return (
@@ -379,11 +374,22 @@ const Page = () => {
               <div className={`${styles.modalContentDatePicker} ${"modalContentDate"}`}>
                 <DateRange
                   editableDateInputs={true}
-                  onChange={item => setSelectedDate([{
-                    startDate: item.selection.startDate || new Date(),
-                    endDate: item.selection.endDate || new Date(),
-                    key: 'selection'
-                  }])}
+                  onChange={(item) => {
+                    setSelectedDate([
+                      {
+                        startDate: item.selection.startDate || new Date(),
+                        endDate: item.selection.endDate || new Date(),
+                        key: 'selection',
+                      },
+                    ]);
+
+                    // Update formData.birth with the selected date
+                    const selectedBirthDate = item.selection.startDate || new Date();
+                    setFormData((prevData) => ({
+                      ...prevData,
+                      birth: selectedBirthDate.toISOString(), // Convert the date to ISO string
+                    }));
+                  }}
                   moveRangeOnFirstSelection={false}
                   ranges={selectedDate.map(date => ({
                     startDate: date.startDate || new Date(),
@@ -391,7 +397,12 @@ const Page = () => {
                     key: 'selection'
                   }))}
                 />
-                <Button href="#" variant="dark" onClick={() => { handleModalBirthClose() }} className={`${styles.rescheduleSubmit}`}>Save Changes</Button>
+                <Button variant="dark" className={`${styles.rescheduleSubmit}`}
+                  onClick={() => {
+                    handleModalBirthClose()
+                    onSubmit()
+                  }}
+                >Save Changes</Button>
               </div>
             </div>
           </div>
