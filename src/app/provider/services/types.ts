@@ -34,3 +34,13 @@ export interface StaffListItem {
   position: string,
   profile_icon?: string,
 }
+
+export interface StaffListItemOfCategory {
+  id_staff_specialization: number,
+  id_staff: number,
+  id_partner_category: number,
+  soft_delete: number,
+  created_at: string,
+  updated_at: string,
+  staff_detail: StaffListItem
+}
