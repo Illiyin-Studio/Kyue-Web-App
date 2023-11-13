@@ -7,6 +7,7 @@ import { Button, Modal } from 'react-bootstrap'
 import { DateRange, DateRangeProps } from 'react-date-range';
 import 'react-date-range/dist/styles.css'; // main style file
 import 'react-date-range/dist/theme/default.css'; // theme css file
+import moment from "moment";
 
 import styles from './page.module.scss'
 import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
@@ -150,15 +151,15 @@ const Page = () => {
       phoneValidation: errorMessage.phoneValidation,
     })
 
-    if (!hasError) {
-      const { ok, error } = await callAPI('/customer/store', 'POST', formData, true);
-      if (ok) {
-        console.log('success');
-      } else {
-        console.log(error);
-      }
-      window.location.reload();
-    }
+    // if (!hasError) {
+    //   const { ok, error } = await callAPI('/customer/store', 'POST', formData, true);
+    //   if (ok) {
+    //     console.log('success');
+    //   } else {
+    //     console.log(error);
+    //   }
+    //   window.location.reload();
+    // }
   }
 
   if (custLoading) {
@@ -383,11 +384,10 @@ const Page = () => {
                       },
                     ]);
 
-                    // Update formData.birth with the selected date
-                    const selectedBirthDate = item.selection.startDate || new Date();
+                    const selectedBirthDate = moment(item.selection.startDate).format('YYYY-MM-DD')
                     setFormData((prevData) => ({
                       ...prevData,
-                      birth: selectedBirthDate.toISOString(), // Convert the date to ISO string
+                      birth: selectedBirthDate
                     }));
                   }}
                   moveRangeOnFirstSelection={false}
