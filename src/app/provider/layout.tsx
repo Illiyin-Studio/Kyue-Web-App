@@ -186,9 +186,8 @@ const Layout = ({ children }: IProps) => {
     (async () => {
       if (status === 'authenticated') {
         setError('')
-        setLoading(true)
+        if (!userData) setLoading(true)
 
-        // console.log('usercontext running...');
         // Prepare our payload
         const payload = {
           id_partner: session.user.id,
