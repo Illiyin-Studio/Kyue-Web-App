@@ -7,6 +7,7 @@ import { useEffect, useState } from "react"
 import moment from "moment"
 import { callAPI } from "@/lib/axiosHelper"
 import { Session } from "next-auth"
+import 'chart.js/auto'
 
 interface Props {
   session: Session
@@ -220,7 +221,7 @@ const ServicesPopularity = ({ session }: Props) => {
                             <span className={styles.servicePopularityChartWrapperListItemDots} style={{ backgroundColor: cartItemColors[colorStylesIndex] }}></span>{name_service}
                           </p>
                           <span className={styles.divider}></span>
-                          <p className={styles.servicePopularityChartWrapperListItemValue}>{((total_popularity / totalServicesOfLimitedData) * 100).toFixed(0)}%</p>
+                          <p className={styles.servicePopularityChartWrapperListItemValue}>{total_popularity ? ((total_popularity / totalServicesOfLimitedData) * 100).toFixed(0) : 0}%</p>
                         </div>
                       )
                     })}

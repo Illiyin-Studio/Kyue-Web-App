@@ -7,6 +7,7 @@ import { useEffect, useState } from "react"
 import moment from "moment"
 import { callAPI } from "@/lib/axiosHelper"
 import { Session } from "next-auth"
+import 'chart.js/auto'
 
 interface Props {
   session: Session
