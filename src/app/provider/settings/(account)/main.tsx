@@ -44,7 +44,7 @@ const Page = ({ session }: Props) => {
   const [error, setError] = useState<string>('')
   const [userData, setUserData] = useState<ProviderAccount | null>(null)
   const [formData, setFormData] = useState<FormInputs>()
-  
+
   //for modal pop up change password
   const [ModalChangePassword, setModalChangePassword] = useState(false);
   const handleModalChangePasswordClose = () => setModalChangePassword(false);
@@ -97,9 +97,11 @@ const Page = ({ session }: Props) => {
 
     Object.keys(forms).map((key) => {
       if (Object.keys(forms).includes(key)) {
+        console.log(filteredFormData[key]);
         filteredFormData[key] = { ...filteredFormData[key], isEditable: false }
       }
     })
+    console.log({ formData, filteredFormData });
 
     setFormData(filteredFormData)
 
@@ -107,12 +109,14 @@ const Page = ({ session }: Props) => {
     setErrorSubmission('')
     setLoadingSubmission(true)
 
+
     // Prepare our payload
     const payload = {
       id_partner: session.user.id,
-      ...(formData?.fullname?.value ? { fullname: formData.fullname.value } : {}),
-      ...(formData?.email?.value ? { email: formData.email.value } : {}),
-      ...(formData?.phone?.value ? { phone: formData.phone.value } : {}),
+      ...(filteredFormData?.fullname?.value ? { fullname: filteredFormData.fullname.value } : {}),
+      ...(filteredFormData?.email?.value ? { email: filteredFormData.email.value } : {}),
+      ...(filteredFormData?.phone?.value ? { phone: filteredFormData.phone.value } : {}),
+      ...(filteredFormData?.birth?.value ? { birth: filteredFormData.birth.value } : {}),
 
     }
 
@@ -213,7 +217,7 @@ const Page = ({ session }: Props) => {
         </div>
       </div>
 
-    
+
       {/* Start Of : Modal Change Password */}
       <ChangePasswordModal
         show={ModalChangePassword}
@@ -253,15 +257,15 @@ const ChangePasswordModal = ({ show, onHide, sessionID }: ChangePasswordModalPro
               <div className={styles.changePasswordForm}>
                 <div className={styles.changePasswordFormItem}>
                   <label htmlFor="changePasswordCurrentPassword" className={styles.changePasswordFormLabel}>Current Password</label>
-                  <input id="changePasswordCurrentPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="Current Password" autoComplete="off"/>
+                  <input id="changePasswordCurrentPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="Current Password" autoComplete="off" />
                 </div>
                 <div className={styles.changePasswordFormItem}>
                   <label htmlFor="changePasswordNewPassword" className={styles.changePasswordFormLabel}>New Password</label>
-                  <input id="changePasswordNewPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="New Password" autoComplete="off"/>
+                  <input id="changePasswordNewPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="New Password" autoComplete="off" />
                 </div>
                 <div className={styles.changePasswordFormItem}>
                   <label htmlFor="changePasswordRepeatNewPassword" className={styles.changePasswordFormLabel}>Repeat New Password</label>
-                  <input id="changePasswordRepeatNewPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="Repeat New Password" autoComplete="off"/>
+                  <input id="changePasswordRepeatNewPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="Repeat New Password" autoComplete="off" />
                 </div>
               </div>
               <Button type="submit" variant="dark" className={`${styles.changePasswordFormSubmit}`}>Change Password</Button>
