@@ -25,6 +25,7 @@
         }
 
         .businessSettingsImageItem {
+            flex: none;
             display: flex;
             align-items: center;
             cursor: pointer;
@@ -33,8 +34,14 @@
             border-radius: 12px;
             width: 72px;
             height: 72px;
-            padding: 14px 16px;
             color: black;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
 
 
             .businessSettingsImageXMark {

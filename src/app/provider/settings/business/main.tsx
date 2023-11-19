@@ -12,7 +12,9 @@ import LoadingState from '../../components/loading'
 import Resizer from "react-image-file-resizer"
 import { useSession } from 'next-auth/react'
 import { useUserContext } from '../../layout'
-
+import IconPlus from '@/assets/images/icons/icon-plus.svg'
+import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
+import { ProviderSettings } from './type'
 
 type FormInputs = {
   company_name: string,
@@ -26,8 +28,11 @@ interface Props {
 }
 
 const Page = ({ session }: Props) => {
-  const { account: { loading, error, data: userData } } = useUserContext()
   const { update } = useSession()
+
+  const [loading, setLoading] = useState<boolean>(true)
+  const [error, setError] = useState<string>('')
+  const [data, setData] = useState<ProviderSettings | null>(null)
 
   const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
   const [errorSubmission, setErrorSubmission] = useState<string>('')
@@ -57,21 +62,77 @@ const Page = ({ session }: Props) => {
     }
   }
 
-  const onSubmit: SubmitHandler<FormInputs> = async (data) => {
+  const [partnerImages, setPartnerImages] = useState<string[]>([])
+  const partnerImagesFileChangeHandler = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (!event.target.files?.length) return
+
+    const uploadedImages: string[] = await Promise.all(Array.from(event.target.files).map(async (file): Promise<string> => await (new Promise((resolve, reject) => {
+      try {
+        Resizer.imageFileResizer(
+          file,
+          500,
+          500,
+          "JPEG",
+          75,
+          0,
+          (uri) => {
+            resolve(uri as string)
+          },
+          "base64",
+          300,
+          300
+        );
+      } catch (err) {
+        resolve('')
+      }
+    }))).filter((uri) => !!uri))
+
+    setPartnerImages(prevState => ([...prevState, ...uploadedImages]))
+  }
+
+  const fetchSettingsData = async () => {
+    setError('')
+    setLoading(true)
+
+    // Prepare our payload
+    const payload = {
+      id_partner: session.user.id
+    }
+
+    // Let's hit the API
+    const { data: result, ok } = await callAPI('/partner-settings/show', 'POST', payload, true)
+
+    if (ok && result) {
+      setData(result as ProviderSettings)
+    } else {
+      setError(error || 'Unknown error')
+    }
+
+    setLoading(false)
+  }
+
+  const onSubmit: SubmitHandler<FormInputs> = async (formData) => {
     setErrorSubmission('')
     setLoadingSubmission(true)
 
     // Prepare our payload
-    const payload = {
+    const payload1 = {
       id_partner: session.user.id,
-      ...((profileImage && profileImage !== userData?.profile_icon) ? { profile_icon: profileImage || null } : {}),
-      ...data
+      ...((profileImage && profileImage !== data?.profile_icon) ? { profile_icon: profileImage || null } : {}),
+      ...formData
+    }
+    const payload2 = {
+      id_partner: session.user.id,
+      images: partnerImages
     }
 
     // Let's hit the API
-    const { data: result, ok, error } = await callAPI('/partner-settings/store-business', 'POST', payload, true)
+    const [{ ok: ok1 }, { ok: ok2 }] = await Promise.all([
+      callAPI('/partner-settings/store-business', 'POST', payload1, true),
+      callAPI('/partner-settings/store-images', 'POST', payload2, true)
+    ])
 
-    if (ok && result) {
+    if (ok1 && ok2) {
       //* Used to re-fetch user data (trigger fetch function in provider layout)
       update({})
     } else {
@@ -82,14 +143,19 @@ const Page = ({ session }: Props) => {
   }
 
   useEffect(() => {
-    if (!userData) return
+    if (!data) return
 
-    setValue('company_name', userData.company_name || '')
-    setValue('address', userData.address || '')
-    setValue('postcode', userData.postcode || '')
-    setValue('country', userData.country || '')
-    setProfileImage(userData.profile_icon || null)
-  }, [userData])
+    setValue('company_name', data.company_name || '')
+    setValue('address', data.address || '')
+    setValue('postcode', data.postcode || '')
+    setValue('country', data.country || '')
+    setProfileImage(data.profile_icon || null)
+    setPartnerImages(data.partner_images?.length ? data.partner_images.map(({ icon }) => icon) : [])
+  }, [data])
+
+  useEffect(() => {
+    fetchSettingsData()
+  }, [])
 
   return (
     <div className={styles.businessSettingsWrap}>
@@ -110,14 +176,14 @@ const Page = ({ session }: Props) => {
             <div className={styles.businessSettingsHeader}>
               {!!profileImage && (
                 <div className={styles.businessSettingsHeaderImage}>
-                  <Image src={profileImage} priority={true} placeholder='empty' alt={userData?.company_name || ''} width={300} height={300} />
+                  <Image src={profileImage} priority={true} placeholder='empty' alt={data?.company_name || ''} width={300} height={300} />
                 </div>
               )}
               <div className={styles.businessSettingsHeaderWrap}>
                 <IconImage className={`svgr-icon ${styles.businessSettingsIcon}`} width={16} height={16} />
                 <label className={styles.customFileInputLabel}>{!!profileImage ? 'Change Image' : 'Upload Image'}</label>
               </div>
-              <input onChange={profileImageFileChangeHandler} className={styles.customFileInput} type="file" />
+              <input onChange={profileImageFileChangeHandler} className={styles.customFileInput} type="file" accept="image/*" />
             </div>
             <div className={styles.businessSettingsContent}>
               <div className={styles.formMain}>
@@ -171,52 +237,29 @@ const Page = ({ session }: Props) => {
                 </div>
               </div>
             </div>
-            {/* 
-              //TODO: Implement this feature once the API is ready            
-              <div className={styles.businessSettingsSeparator}></div>
-              <div className={styles.businessSettingsImage}>
-                <p className={styles.businessSettingsHeaderValue}>Image</p>
-                <div className={styles.businessSettingsImageWrap}>
-                  <div className={`${styles.businessSettingsImageItem} ${styles.Dashed}`}>
-                    <IconPlus className={`svgr-icon ${styles.businessSettingsIcon} ${styles.IconPlus}`} width={20} height={20} />
-                  </div>
-                  <div className={styles.businessSettingsImageContainer}>
-                    <div className={styles.businessSettingsImageWrap}>
+
+            <div className={styles.businessSettingsSeparator}></div>
+            <div className={styles.businessSettingsImage}>
+              <p className={styles.businessSettingsHeaderValue}>Image</p>
+              <div className={styles.businessSettingsImageWrap}>
+                <div className={`${styles.businessSettingsImageItem} ${styles.Dashed}`} style={{ position: 'relative', cursor: 'pointer' }}>
+                  <IconPlus className={`svgr-icon ${styles.businessSettingsIcon} ${styles.IconPlus}`} width={20} height={20} />
+                  <input onChange={partnerImagesFileChangeHandler} className={styles.customFileInput} type="file" multiple={true} accept="image/*" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }} />
+                </div>
+                <div className={styles.businessSettingsImageContainer}>
+                  {partnerImages.map((image, index) => (
+                    <div key={`partner-image-${index}`} className={styles.businessSettingsImageWrap}>
                       <div className={`${styles.businessSettingsImageItem}`}>
-                        <Image src={ImagePlaceholder1} priority={true} placeholder='empty' alt='Salon One' width={100} height={81} />
-                        <div className={`${styles.businessSettingsImageXMark}`}>
+                        <Image src={image} placeholder='empty' alt='' width={100} height={100} />
+                        <div onClick={() => setPartnerImages(prevState => prevState.filter((_, prevIndex) => prevIndex !== index))} className={`${styles.businessSettingsImageXMark}`} style={{ cursor: 'pointer' }}>
                           <IconXMark className={`svgr-icon ${styles.businessSettingsIcon} ${styles.IconPlus}`} width={20} height={20} />
                         </div>
                       </div>
                     </div>
-                    <div className={styles.businessSettingsImageWrap}>
-                      <div className={`${styles.businessSettingsImageItem}`}>
-                        <Image src={HeaderImage} priority={true} placeholder='empty' alt='Salon One' width={100} height={81} />
-                        <div className={`${styles.businessSettingsImageXMark}`}>
-                          <IconXMark className={`svgr-icon ${styles.businessSettingsIcon} ${styles.IconPlus}`} width={20} height={20} />
-                        </div>
-                      </div>
-                    </div>
-                    <div className={styles.businessSettingsImageWrap}>
-                      <div className={`${styles.businessSettingsImageItem}`}>
-                        <Image src={ImagePlaceholder2} priority={true} placeholder='empty' alt='Salon One' width={100} height={81} />
-                        <div className={`${styles.businessSettingsImageXMark}`}>
-                          <IconXMark className={`svgr-icon ${styles.businessSettingsIcon} ${styles.IconPlus}`} width={20} height={20} />
-                        </div>
-                      </div>
-                    </div>
-                    <div className={styles.businessSettingsImageWrap}>
-                      <div className={`${styles.businessSettingsImageItem}`}>
-                        <Image src={ImagePlaceholder3} priority={true} placeholder='empty' alt='Salon One' width={78} height={152} />
-                        <div className={`${styles.businessSettingsImageXMark}`}>
-                          <IconXMark className={`svgr-icon ${styles.businessSettingsIcon} ${styles.IconPlus}`} width={20} height={20} />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
-             */}
+            </div>
 
             {errorSubmission && (
               <div className={styles.formError}>{errorSubmission}</div>
