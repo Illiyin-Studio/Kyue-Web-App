@@ -41,10 +41,10 @@ const Page = ({ session, categories, staffs }: Props) => {
     (async () => {
       if (!addServiceCategoryID) return setAddServiceStaffs([])
 
-      const { ok, data, error } = await callAPI('/partner-service/show-by-partner-category', 'POST', { id_partner_category: addServiceCategoryID }, true)
+      const { ok, data, error } = await callAPI('/partner-staff/show-by-partner-category', 'POST', { id_partner_category: addServiceCategoryID }, true)
 
-      if (ok && data?.length) {
-        setAddServiceStaffs(data as StaffListItemOfCategory[])
+      if (ok) {
+        setAddServiceStaffs((data?.length ? data : []) as StaffListItemOfCategory[])
       } else {
         setAddServiceStaffs([])
         setError(error || 'Unkown error')
@@ -54,12 +54,12 @@ const Page = ({ session, categories, staffs }: Props) => {
 
   useEffect(() => {
     (async () => {
-      if (!editServiceCategoryID) return setAddServiceStaffs([])
+      if (!editServiceCategoryID) return setEditServiceStaffs([])
 
-      const { ok, data, error } = await callAPI('/partner-service/show-by-partner-category', 'POST', { id_partner_category: editServiceCategoryID }, true)
+      const { ok, data, error } = await callAPI('/partner-staff/show-by-partner-category', 'POST', { id_partner_category: editServiceCategoryID }, true)
 
-      if (ok && data?.length) {
-        setEditServiceStaffs(data as StaffListItemOfCategory[])
+      if (ok) {
+        setEditServiceStaffs((data?.length ? data : []) as StaffListItemOfCategory[])
       } else {
         setEditServiceStaffs([])
         setError(error || 'Unkown error')
