@@ -237,6 +237,44 @@ interface ChangePasswordModalProps {
 }
 
 const ChangePasswordModal = ({ show, onHide, sessionID }: ChangePasswordModalProps) => {
+  const [showCurrent, setShowCurrent] = useState<boolean>(false)
+  const [showNow, setShowNow] = useState<boolean>(false)
+
+  const [newPassword, setNewPassword] = useState<string>('')
+  const [confirmNewPassword, setConfirmNewPassword] = useState<string>('')
+
+  const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
+  const [errorSubmission, setErrorSubmission] = useState<string>('')
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    if (!(!!newPassword.length && newPassword === confirmNewPassword)) return setErrorSubmission('Password must be the same!')
+
+    setErrorSubmission('')
+    setLoadingSubmission(true)
+
+    // Prepare our payload
+    const payload = {
+      id_partner: sessionID,
+      password: newPassword
+
+    }
+
+    // Let's hit the API
+    const { ok, error } = await callAPI('/partner/store', 'POST', payload, true)
+
+    if (ok) {
+      setNewPassword('')
+      setConfirmNewPassword('')
+      onHide && onHide()
+    } else {
+      setErrorSubmission(error || 'Unknown error')
+    }
+
+    setLoadingSubmission(false)
+  }
+
   return (
     <>
       {/* Start Of : Modal Change Password */}
@@ -253,22 +291,35 @@ const ChangePasswordModal = ({ show, onHide, sessionID }: ChangePasswordModalPro
             </button>
           </div>
           <div className={styles.modalContent}>
-            <form className={`${styles.modalContentChangePassword}`}>
+            <form onSubmit={onSubmit} className={`${styles.modalContentChangePassword}`}>
               <div className={styles.changePasswordForm}>
                 <div className={styles.changePasswordFormItem}>
-                  <label htmlFor="changePasswordCurrentPassword" className={styles.changePasswordFormLabel}>Current Password</label>
-                  <input id="changePasswordCurrentPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="Current Password" autoComplete="off" />
-                </div>
-                <div className={styles.changePasswordFormItem}>
                   <label htmlFor="changePasswordNewPassword" className={styles.changePasswordFormLabel}>New Password</label>
-                  <input id="changePasswordNewPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="New Password" autoComplete="off" />
+                  <input id="changePasswordNewPassword"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    required
+                    minLength={8}
+                    type={showCurrent ? 'text' : 'password'}
+                    className={`${styles.changePasswordFormInput}`} placeholder="New Password" autoComplete="off" />
                 </div>
                 <div className={styles.changePasswordFormItem}>
                   <label htmlFor="changePasswordRepeatNewPassword" className={styles.changePasswordFormLabel}>Repeat New Password</label>
-                  <input id="changePasswordRepeatNewPassword" required type="text" className={`${styles.changePasswordFormInput}`} placeholder="Repeat New Password" autoComplete="off" />
+                  <input id="changePasswordRepeatNewPassword"
+                    value={confirmNewPassword}
+                    onChange={(e) => setConfirmNewPassword(e.target.value)}
+                    required
+                    minLength={8}
+                    type={showNow ? 'text' : 'password'}
+                    className={`${styles.changePasswordFormInput}`} placeholder="Repeat New Password" autoComplete="off" />
                 </div>
               </div>
-              <Button type="submit" variant="dark" className={`${styles.changePasswordFormSubmit}`}>Change Password</Button>
+
+              {!!errorSubmission && (
+                <div className={styles.formError} style={{ textAlign: 'center' }}>{errorSubmission}</div>
+              )}
+
+              <Button disabled={loadingSubmission} type="submit" variant="dark" className={`${styles.changePasswordFormSubmit}`}>{loadingSubmission ? 'Please wait...' : 'Change Password'}</Button>
             </form>
           </div>
         </div>
