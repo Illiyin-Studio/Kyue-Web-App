@@ -214,6 +214,9 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
     useEffect(() => {
         location && retrievePartner()
+
+        console.log(location)
+
     }, [location])
 
     useEffect(() => {
@@ -225,6 +228,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
         data?.partner_images && setPartnerImages(data.partner_images)
         data?.partner_category && setPartnerCategory(data.partner_category)
         data?.partner_availability && setPartnerAvailability(data.partner_availability)
+
+        data && console.log(data)
 
         location && session && (async () => {
             const bookmark_payload = {
@@ -273,9 +278,17 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
             uuid,
         }
 
+        console.log(payload)
+
+
         setLoading(true)
 
         const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload, true)
+
+        console.log(data, "data")
+        console.log(ok, "ok")
+        console.log(error, "error")
+
 
         setLoading(false)
 
@@ -394,7 +407,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                             <Tabs defaultActiveKey="0" id="ourServices" className={styles.bookingServicesTabs}>
                                                 {partnerCategory.map((item: any, index: number) => (
                                                     <Tab eventKey={index} title={item.categories.category} key={index}>
-                                                        {item.partner_service.map((item_service: any, index_service: number) => (
+                                                        {item.partner_services.map((item_service: any, index_service: number) => (
                                                             <div className={`${styles.bookingServicesTabsItem} ${selectedItems.includes(item_service.id_partner_service) && styles.active}`} key={index_service}>
                                                                 <div className={styles.bookingServicesLeft}>
                                                                     <p className={styles.bookingServicesName}>{item_service.name_service}</p>
@@ -421,7 +434,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                 <Fragment key={index_item}>
                                                     <div className={styles.bookingReviewItem} key={index_item}>
                                                         <div className={styles.reviewProfile}>
-                                                            {item.customer.profile_icon != null ? (<Image className={styles.reviewProfileSrc} src={item.customer.profile_icon} alt='' />) : (<span className={styles.reviewProfileSrc}>{item.customer.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>)}
+                                                            {item.customer.profile_icon != null ? (<Image className={styles.reviewProfileSrc} src={item.customer.profile_icon} alt='' width={100} height={100} />) : (<span className={styles.reviewProfileSrc}>{item.customer.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>)}
                                                         </div>
                                                         <div className={styles.reviewContent}>
                                                             <div className={styles.reviewHeader}>
