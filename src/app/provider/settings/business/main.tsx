@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from 'react'
 import styles from './page.module.scss'
 import { Button } from 'react-bootstrap'
+import Dropdown from 'react-bootstrap/Dropdown';
+import DropdownButton from 'react-bootstrap/DropdownButton';
 import Image from 'next/image'
 import IconImage from '@/assets/images/icons/icon-image.svg'
 import { Session } from 'next-auth'
@@ -37,6 +39,18 @@ const Page = ({ session }: Props) => {
   const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
   const [errorSubmission, setErrorSubmission] = useState<string>('')
   const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<FormInputs>()
+
+  const businessCountry = [
+    "United Kingdom",
+    "Canada",
+    "United States",
+    "Australia",
+    "Germany",
+    "France",
+    "Japan",
+    "Brazil",
+  ]
+  const [selectedBusinessCountry, setSelectedBusinessCountry] = useState<string>(businessCountry[0])
 
   const [profileImage, setProfileImage] = useState<string | null>(null)
   const profileImageFileChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -224,14 +238,19 @@ const Page = ({ session }: Props) => {
                     </div>
                     <div className={styles.formGroup}>
                       <label>Country</label>
-                      <input
+                      {/* <input
                         {...register('country')}
                         required
                         type="text"
                         className={`${errors.country && styles.error}`}
                         placeholder="Country"
                         autoComplete="off"
-                      />
+                      /> */}
+                      <DropdownButton id="dropdown-basic-button" className={styles.formSelectCountry} title={selectedBusinessCountry}>
+                        {businessCountry.map((value, index) => (
+                          <Dropdown.Item key={`payment-service-${index}`} onClick={() => setSelectedBusinessCountry(value)}>{value}</Dropdown.Item>
+                        ))}
+                      </DropdownButton>
                     </div>
                   </div>
                 </div>
