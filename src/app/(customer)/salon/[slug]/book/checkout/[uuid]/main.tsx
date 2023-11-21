@@ -64,7 +64,9 @@ const Page = ({ data }: Props) => {
   }, [session])
 
   let splittedDatetime = moment(data.datetime).calendar().split(' at ')
-  const datetime = `${splittedDatetime[0]}, ${moment(data.datetime).format('DD MMM YYYY')} at ${splittedDatetime[1]}`
+  const splittedTime = data.datetime.split(' ')[1].split(':')
+  const time = `${splittedTime[0]}:${splittedTime[1]}`
+  const datetime = `${splittedDatetime.length > 1 ? splittedDatetime[0] : ''}${splittedDatetime.length > 1 ? ',' : ''} ${moment(data.datetime).format('DD MMM YYYY')} at ${splittedDatetime[1] ?? time}`
   const duration = data.many_booking_service.reduce((pv: any, cv: any) => parseInt(pv) + parseInt(cv.one_partner_service.duration), 0)
 
   const durationFormatter = (input: number) => {
