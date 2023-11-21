@@ -142,6 +142,12 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     return `${day} ${month} ${year}`
   }
 
+  const formatDateForParams = (date: any) => {
+    const formattedDate = date.toLocaleString('fr-CA')
+    const [fixedDate] = formattedDate.split(' ')
+    return fixedDate
+  }
+
   //for selected services and function
   const [selectedItems, setSelectedItems] = useState<string[]>([])
   const [isActiveSelected, setisActiveSelected] = useState(false)
@@ -236,7 +242,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   //for modal pop up confrim
   const [ModalConfrim, setModalConfrim] = useState(false)
   const handleModalConfrimClose = () => setModalConfrim(false)
-  const handleModalConfrimShow = () => !isLoggedIn ? setModalConfrim(true) : router.push(pathName + '/checkout')
+  const handleModalConfrimShow = () => !isLoggedIn ? setModalConfrim(true) : onSubmitBooking()
 
   //Active NavTab
   const [activeTab, setActiveTab] = useState('morning')
@@ -287,7 +293,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     data?.partner_category && (() => {
       setPartnerCategory(data.partner_category)
       let getAllService: Array<any> = []
-      data.partner_category.map((item: any) => getAllService = [...getAllService, ...item.partner_service])
+      data.partner_category.map((item: any) => getAllService = [...getAllService, ...item.partner_services])
       getAllService.length && console.log(getAllService)
       setAllService(getAllService)
     })()
@@ -327,6 +333,33 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     input >= 60 ? durationText = `${hours}hr` : durationText = ''
     if (minutes > 0) durationText += ` ${minutes}min`
     return durationText
+  }
+
+  const onSubmitBooking = async () => {
+    setError('')
+
+    const payload = {
+      id_partner: data?.id_partner,
+      id_staff: selectedStaff,
+      id_customer: session?.user.id,
+      id_partner_service: selectedItems,
+      datetime: `${formatDateForParams(selectedDate)} ${selectedTime}`,
+      comment: text,
+    }
+
+    setLoading(true)
+
+    const { status, data: dataResult, ok, error } = await callAPI('/booking/store', 'POST', payload, true)
+
+    setLoading(false)
+
+    if (ok) {
+      setIsSuccess(true)
+      router.push(pathName + '/checkout/' + dataResult.uuid)
+
+    } else {
+      setError(error || 'Unknown error')
+    }
   }
 
   return (
@@ -470,7 +503,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                <Button variant="dark" className={`${styles.bookingConfrimButton} ${!(selectedDate && selectedTime && selectedStaff) ? styles.disabled : ''}`} onClick={(e) => { e.preventDefault(); handleModalConfrimShow() }}>Process to confirmation</Button>
+                <Button variant="dark" disabled={loading} className={`${styles.bookingConfrimButton} ${!(selectedDate && selectedTime && selectedStaff) ? styles.disabled : ''}`} onClick={(e) => { e.preventDefault(); handleModalConfrimShow() }}>{loading ? "Loading..." : "Process to confirmation"}</Button>
               </Col>
             </Row>
           </Container>

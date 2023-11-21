@@ -23,31 +23,63 @@ import IconMasterCard from '@/assets/images/icons/icon-mastercard.svg'
 import IconCheckoutSuccess from '@/assets/images/icons/icon-date-success.svg'
 import IconDownloadSimple from '@/assets/images/icons/icon-download-simple.svg'
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useSession } from "next-auth/react"
+import moment from "moment"
 
-const Page = () => {
+interface Props {
+  data: any
+}
+
+const Page = ({ data }: Props) => {
   // go back to previous page
   function goBack() {
-    window.history.back();
+    window.history.back()
   }
 
 
   //for modal pop up payment method
-  const [ModalPaymentMethod, setModalPaymentMethod] = useState(false);
-  const handleModalPaymentMethodClose = () => setModalPaymentMethod(false);
-  const handleModalPaymentMethodShow = () => setModalPaymentMethod(true);
+  const [ModalPaymentMethod, setModalPaymentMethod] = useState(false)
+  const handleModalPaymentMethodClose = () => setModalPaymentMethod(false)
+  const handleModalPaymentMethodShow = () => setModalPaymentMethod(true)
 
   //for modal pop up credit card
-  const [ModalCreditCard, setModalCreditCard] = useState(false);
-  const handleModalCreditCardClose = () => setModalCreditCard(false);
-  const handleModalCreditCardShow = () => setModalCreditCard(true);
+  const [ModalCreditCard, setModalCreditCard] = useState(false)
+  const handleModalCreditCardClose = () => setModalCreditCard(false)
+  const handleModalCreditCardShow = () => setModalCreditCard(true)
 
   //for modal pop up success
-  const [ModalSuccess, setModalSuccess] = useState(false);
-  const handleModalSuccessClose = () => setModalSuccess(false);
-  const handleModalSuccessShow = () => setModalSuccess(true);
+  const [ModalSuccess, setModalSuccess] = useState(false)
+  const handleModalSuccessClose = () => setModalSuccess(false)
+  const handleModalSuccessShow = () => setModalSuccess(true)
+
+  const router = useRouter()
+  const pathName = usePathname()
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
+
+  const { data: session, status } = useSession()
+  useEffect(() => {
+    if (status === 'authenticated') setIsLoggedIn(true)
+    else router.replace('/signin')
+  }, [session])
+
+  let splittedDatetime = moment(data.datetime).calendar().split(' at ')
+  const datetime = `${splittedDatetime[0]}, ${moment(data.datetime).format('DD MMM YYYY')} at ${splittedDatetime[1]}`
+  const duration = data.many_booking_service.reduce((pv: any, cv: any) => parseInt(pv) + parseInt(cv.one_partner_service.duration), 0)
+
+  const durationFormatter = (input: number) => {
+    input *= 2
+    const hours = Math.floor(input / 60)
+    const minutes = input % 60
+
+    let durationText
+    input >= 60 ? durationText = `${hours}hr` : durationText = ''
+    if (minutes > 0) durationText += ` ${minutes}min`
+    return durationText
+  }
 
   return (
-    <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
+    <InnerLayout isAdmin={true} isLoggedIn={isLoggedIn} hideFooter={true}>
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
         <Container className={styles.mainContainer}>
@@ -65,40 +97,42 @@ const Page = () => {
                   <div className={styles.bookingCheckoutWrapper}>
                     <div className={`${styles.bookingCheckoutContent} ${styles.checkout}`}>
                       <div className={styles.checkoutHeader}>
-                        <p className={styles.checkoutHeaderTitle}>Today, 18 Jan 2023 at 10:00</p>
+                        <p className={styles.checkoutHeaderTitle}>{datetime ?? '-'}</p>
                         <Link href="#">
                           <IconNotePencil className={`svgr-icon ${styles.IconNotePencil}`} />
                         </Link>
                       </div>
                       <div className={styles.checkoutContent}>
                         <div className={styles.checkoutContentPlace}>
-                          <Image src={salonOne} alt="salon" className={styles.checkoutContentPlaceSrc} />
-                          <p className={styles.checkoutContentPlaceName}>Nihala Beauty Salon</p>
+                          <Image src={data.partner.profile_icon} width={100} height={100} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                          <p className={styles.checkoutContentPlaceName}>{data.partner.company_name ?? '-'}</p>
                         </div>
                         <div className={styles.checkoutContentStaffDuration}>
                           <div className={styles.checkoutContentItem}>
                             <p className={styles.checkoutContentItemTitle}>Specialist</p>
-                            <p className={styles.checkoutContentItemValue}>Jane</p>
+                            <p className={styles.checkoutContentItemValue}>{data.staff.name ?? '-'}</p>
                           </div>
                           <div className={styles.checkoutContentItem}>
                             <p className={styles.checkoutContentItemTitle}>Total Duration</p>
-                            <p className={styles.checkoutContentItemValue}>1h 30m</p>
+                            <p className={styles.checkoutContentItemValue}>{durationFormatter(duration) ?? 0}</p>
                           </div>
                         </div>
                       </div>
                       <div className={styles.checkoutServices}>
-                        <div className={styles.checkoutServicesItem}>
-                          <div className={styles.checkoutServicesItemName}>
-                            <p className={styles.checkoutServicesItemTitle}>Blow Dry</p>
-                            <p className={styles.checkoutServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                          </div>
-                          <div className={styles.checkoutServicesItemPrice}>
-                            <p className={styles.checkoutServicesItemPriceValue}>£45.00</p>
-                          </div>
-                        </div>
+                        {data.many_booking_service.map((item: any, index: number) => {
+                          return (<div className={styles.checkoutServicesItem} key={index}>
+                            <div className={styles.checkoutServicesItemName}>
+                              <p className={styles.checkoutServicesItemTitle}>{item.one_partner_service.name_service ?? '-'}</p>
+                              <p className={styles.checkoutServicesItemDuration}>{item.range_time ?? '-'} <span className={styles.divider}></span> {durationFormatter(item.one_partner_service.duration) ?? 0}</p>
+                            </div>
+                            <div className={styles.checkoutServicesItemPrice}>
+                              <p className={styles.checkoutServicesItemPriceValue}>£{item.one_partner_service.price.toFixed(2) ?? '0.00'}</p>
+                            </div>
+                          </div>)
+                        })}
                       </div>
                       <div className={styles.checkoutNotes}>
-                        <p className={styles.checkoutNotesDetail}>Hello! I’d like to have a classic bridal makeup.</p>
+                        <p className={styles.checkoutNotesDetail}>{data.comment ?? '-'}</p>
                       </div>
                       <div className={styles.checkoutDivider}>
                       </div>
@@ -110,19 +144,19 @@ const Page = () => {
                       <div className={styles.checkoutTotal}>
                         <div className={styles.checkoutTotalItem}>
                           <p className={styles.checkoutTotalItemTitle}>Subtotal</p>
-                          <p className={styles.checkoutTotalItemValue}>£45.00</p>
+                          <p className={styles.checkoutTotalItemValue}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
                         </div>
                         <div className={styles.checkoutTotalItem}>
                           <p className={styles.checkoutTotalItemTitle}>Booking Fee</p>
-                          <p className={styles.checkoutTotalItemValue}>£15.00</p>
+                          <p className={styles.checkoutTotalItemValue}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
                         </div>
                         <div className={`${styles.checkoutTotalItem} ${styles.checkoutTotalItemFinal}`}>
                           <p className={styles.checkoutTotalItemTitle}>Total</p>
-                          <p className={styles.checkoutTotalItemValue}>£60.00</p>
+                          <p className={styles.checkoutTotalItemValue}>£{data.total_payment.toFixed(2) ?? '0.00'}</p>
                         </div>
                       </div>
                     </div>
-                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodShow(); }}>
+                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodShow() }}>
                       <div className={styles.paymentMethodHeader}>
                         <p className={styles.paymentMethodHeaderTitle}>Payment Method</p>
                         <IconArrowRight className={`svgr-icon ${styles.IconArrowRight}`} />
@@ -167,7 +201,7 @@ const Page = () => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                <Button variant="dark" className={`${styles.bookingConfrimButton}`} onClick={(e) => { e.preventDefault(); handleModalSuccessShow(); }}>Process to confirmation</Button>
+                <Button variant="dark" className={`${styles.bookingConfrimButton}`} onClick={(e) => { e.preventDefault(); handleModalSuccessShow() }}>Process to confirmation</Button>
               </Col>
             </Row>
           </Container>
@@ -214,7 +248,7 @@ const Page = () => {
                 <p className={styles.modalContentPaymentMethodItemTitle}>Select Payment</p>
                 <div className={styles.modalSelectPaymentGroups}>
                   <div className={styles.modalSelectPaymentItem}>
-                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow(); }}>
+                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow() }}>
                       <div className={styles.modalSelectPaymentItemIcon}>
                         <IconCreditCard className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconCreditCard}`} />
                       </div>
@@ -272,7 +306,7 @@ const Page = () => {
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentCreditCard}`}>
               <div className={`${styles.modalContentCreditCardHeader}`}>
-                <Link href="#" onClick={(e) => { e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow(); }} className={styles.bookingHeaderBack}>
+                <Link href="#" onClick={(e) => { e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow() }} className={styles.bookingHeaderBack}>
                   <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />
                 </Link>
                 <p className={styles.modalContentCreditCardHeaderTitle}>Credit Card / Debit</p>
