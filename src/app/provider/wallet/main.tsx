@@ -114,7 +114,7 @@ const Page = ({ session }: Props) => {
                         <div className={styles.leftMainContentTopGrowthIcon}>
                           <ArrowUpRight className={`svgr-icon ${styles.growthIcon}`} />
                         </div>
-                        <p>{percentage.toFixed()}% (£{data?.prev_balance.toFixed(2)})</p>
+                        <p>{parseFloat(percentage.toFixed(2))}% (£{euroFormatter(data?.prev_balance || 0)})</p>
                       </div>
                     </div>
                     <button className={`btn btn-md btn-babyblue-20 ${styles.leftMainContentTopButton}`} onClick={(e) => { e.preventDefault(); handleModalWithdrawalShow(); }}>Withdraw</button>
