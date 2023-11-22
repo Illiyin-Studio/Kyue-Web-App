@@ -31,6 +31,7 @@ import { TransactionHistoryItem, Wallet } from "./types"
 import { Session } from "next-auth"
 import { callAPI } from "@/lib/axiosHelper"
 import moment from "moment"
+import { euroFormatter } from "@/lib/currencyHelper"
 
 ChartJS.register(
   CategoryScale,
@@ -107,7 +108,7 @@ const Page = ({ session }: Props) => {
                     <div className={styles.leftMainContentTopWallet}>
                       <div className={styles.leftMainContentTopBalance} style={{ alignItems: 'start' }}>
                         <p>Your Balance</p>
-                        <div className={styles.leftMainContentTopCurrency}>£<span className={styles.leftMainContentTopPrice}>{data?.balance.toFixed(2)}</span></div>
+                        <div className={styles.leftMainContentTopCurrency}>£<span className={styles.leftMainContentTopPrice}>{euroFormatter(data?.balance || 0)}</span></div>
                       </div>
                       <div className={`${styles.leftMainContentTopGrowth} ${!(percentage >= 0) ? styles.down : ''}`}>
                         <div className={styles.leftMainContentTopGrowthIcon}>
