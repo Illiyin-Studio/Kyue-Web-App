@@ -27,7 +27,7 @@ import {
   Legend,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import { TransactionHistoryItem, Wallet } from "./type"
+import { TransactionHistoryItem, Wallet } from "./types"
 import { Session } from "next-auth"
 import { callAPI } from "@/lib/axiosHelper"
 import moment from "moment"
