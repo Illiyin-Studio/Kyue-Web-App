@@ -627,12 +627,13 @@ const WithdrawalModal = ({ show, onHide, balance, session, successCallback }: Wi
                   <input
                     id="withdrawAmount"
                     required
+                    min={0}
                     max={balance}
                     type="number"
                     value={withdrawAmount || ''}
                     onChange={(e) => setWithdrawAmount(parseFloat(e.target.value))}
                     className={`${styles.withdrawFormInput}`}
-                    placeholder={`£${balance.toFixed(2)}`}
+                    placeholder={`£${euroFormatter(balance || 0)}`}
                     autoComplete="off"
                   />
                 </div>
