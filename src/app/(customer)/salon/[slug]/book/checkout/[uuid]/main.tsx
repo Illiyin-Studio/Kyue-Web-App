@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from "react"
-import InnerLayout from '@/app/staging/(customer)/components/layout'
+import InnerLayout from '@/app/(customer)/components/layout'
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
@@ -26,6 +26,7 @@ import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useSession } from "next-auth/react"
 import moment from "moment"
+import { callAPI } from "@/lib/axiosHelper"
 
 interface Props {
   data: any
@@ -36,7 +37,6 @@ const Page = ({ data }: Props) => {
   function goBack() {
     window.history.back()
   }
-
 
   //for modal pop up payment method
   const [ModalPaymentMethod, setModalPaymentMethod] = useState(false)
@@ -68,6 +68,7 @@ const Page = ({ data }: Props) => {
   const time = `${splittedTime[0]}:${splittedTime[1]}`
   const datetime = `${splittedDatetime.length > 1 ? splittedDatetime[0] : ''}${splittedDatetime.length > 1 ? ',' : ''} ${moment(data.datetime).format('DD MMM YYYY')} at ${splittedDatetime[1] ?? time}`
   const duration = data.many_booking_service.reduce((pv: any, cv: any) => parseInt(pv) + parseInt(cv.one_partner_service.duration), 0)
+  const uuid = data.uuid
 
   const durationFormatter = (input: number) => {
     input *= 2
@@ -78,6 +79,16 @@ const Page = ({ data }: Props) => {
     input >= 60 ? durationText = `${hours}hr` : durationText = ''
     if (minutes > 0) durationText += ` ${minutes}min`
     return durationText
+  }
+
+  const onEditButton = async () => {
+    const payload = {
+      uuid
+    }
+
+    const { status, data: dataResult, ok, error } = await callAPI('/booking/delete', 'POST', payload, true)
+
+    goBack()
   }
 
   return (
@@ -100,9 +111,7 @@ const Page = ({ data }: Props) => {
                     <div className={`${styles.bookingCheckoutContent} ${styles.checkout}`}>
                       <div className={styles.checkoutHeader}>
                         <p className={styles.checkoutHeaderTitle}>{datetime ?? '-'}</p>
-                        <Link href="#">
-                          <IconNotePencil className={`svgr-icon ${styles.IconNotePencil}`} />
-                        </Link>
+                        <IconNotePencil onClick={onEditButton} className={`svgr-icon ${styles.IconNotePencil}`} />
                       </div>
                       <div className={styles.checkoutContent}>
                         <div className={styles.checkoutContentPlace}>
