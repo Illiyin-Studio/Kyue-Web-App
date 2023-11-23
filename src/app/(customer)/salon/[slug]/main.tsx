@@ -214,9 +214,6 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
     useEffect(() => {
         location && retrievePartner()
-
-        console.log(location)
-
     }, [location])
 
     useEffect(() => {
@@ -228,8 +225,6 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
         data?.partner_images && setPartnerImages(data.partner_images)
         data?.partner_category && setPartnerCategory(data.partner_category)
         data?.partner_availability && setPartnerAvailability(data.partner_availability)
-
-        data && console.log(data)
 
         location && session && (async () => {
             const bookmark_payload = {
@@ -278,17 +273,9 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
             uuid,
         }
 
-        console.log(payload)
-
-
         setLoading(true)
 
         const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload, true)
-
-        console.log(data, "data")
-        console.log(ok, "ok")
-        console.log(error, "error")
-
 
         setLoading(false)
 
@@ -422,6 +409,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                                 </div>
                                                             </div>
                                                         ))}
+                                                        {item.partner_services.length === 0 && (<p>There are no service on this category yet.</p>)}
                                                     </Tab>
                                                 ))}
                                             </Tabs>
