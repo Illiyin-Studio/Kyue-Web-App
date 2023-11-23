@@ -645,6 +645,12 @@
               line-height: $line-height-129;
               color: $babyblue;
             }
+            input[type="radio"]:disabled + label {
+              background-color: $dark-20;
+              border-color: $dark-20;
+              color: $white;
+              cursor: not-allowed;
+            }
           }
         }        
       }
