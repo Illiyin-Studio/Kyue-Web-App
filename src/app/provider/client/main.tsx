@@ -135,9 +135,12 @@ const Page = ({ session }: Props) => {
             <p>Please try refreshing the page, and we'll have your data back on track soon!</p>
           </div>
         ) : (!data.length ? (
-          <div className={`${styles.loadingState}`}>
-            <h6>Oops, no results found.</h6>
-            <p>There's no client data found.</p>
+          <div className={styles.sidebarClientHeader}>
+            <div className={styles.sidebarClientHeaderDesc}>
+              <h4>Client List</h4>
+              <p>You have no client.</p>
+            </div>
+            <Button variant="dark" className={`${styles.sidebarClientHeader} ${styles.sidebarClientHeaderButton}`}>Add New Client</Button>
           </div>
         ) : (!!Object.keys(groupedClient).length ? (
           <>
