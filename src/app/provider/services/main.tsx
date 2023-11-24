@@ -108,7 +108,7 @@ const Page = ({ session, categories, staffs }: Props) => {
 
     const { ok, data, error } = await callAPI('/partner-service/list', 'POST', { id_partner: session.user.id }, true)
 
-    if (ok && data?.length) {
+    if (ok) {
       setData(data)
     } else {
       setError(error || 'Unkown error')
@@ -198,10 +198,15 @@ const Page = ({ session, categories, staffs }: Props) => {
               description="Please try refreshing the page, and we'll have your data back on track soon!"
             />
           ) : (!data.length ? (
-            <LoadingState
-              title="Oops, no results found."
-              description="There's no category found."
-            />
+            <div className={`${styles.serviceHeader}`}>
+              <div className={`${styles.serviceHeaderLeft}`}>
+                <p className={styles.serviceHeaderTitle}>Your Services</p>
+                <p className={styles.serviceHeaderSubitle}>You have no Services Category</p>
+              </div>
+              <div className={`${styles.serviceHeaderRight}`}>
+                <Button variant="dark" className={`${styles.serviceHeaderRightButton} ${styles.button}`} onClick={(e) => { e.preventDefault(); handleModalAddCategoryShow(); }}>Add Category </Button>
+              </div>
+            </div>
           ) : (
             <>
               <div className={`${styles.serviceHeader}`}>

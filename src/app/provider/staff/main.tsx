@@ -148,9 +148,14 @@ const Page = ({ session }: Props) => {
                 <p>Please try refreshing the page, and we'll have your data back on track soon!</p>
               </div>
             ) : (!data.length ? (
-              <div className={`${styles.loadingState}`}>
-                <h6>Oops, no results found.</h6>
-                <p>There's no staff data found.</p>
+              <div className={`${styles.staffListHeader}`}>
+                <div className={`${styles.staffListHeaderLeft}`}>
+                  <h4 className={`${styles.staffListHeaderTitle}`}>Staff List</h4>
+                  <p className={styles.staffListHeaderSubtitle}>You have no staff.</p>
+                </div>
+                <div className={`${styles.staffListHeaderRight}`}>
+                  <Button variant="dark" className={`${styles.staffListHeaderRightButton} ${styles.button}`} onClick={(e) => { e.preventDefault(); handleModalAddStaffShow(); }}>Add New Staff</Button>
+                </div>
               </div>
             ) : (!!Object.keys(groupedStaff).length ? (
               <>

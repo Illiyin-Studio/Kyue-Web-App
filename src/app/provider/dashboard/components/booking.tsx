@@ -35,7 +35,7 @@ const BookingActivity = ({ session }: Props) => {
       // Let's hit the API
       const { ok, data, error } = await callAPI('/partner-dashboard/booking', 'POST', payload, true)
 
-      if (ok && data?.length) setData(data as BookingItem[])
+      if (ok) setData(data as BookingItem[])
       else setError(error || 'Unknown error')
 
       setLoading(false)

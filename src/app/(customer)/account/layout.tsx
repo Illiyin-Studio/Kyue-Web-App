@@ -15,6 +15,7 @@ import IconSaved from '@/assets/images/icons/icon-saved.svg'
 import IconFaq from '@/assets/images/icons/icon-faq.svg'
 import IconShield from '@/assets/images/icons/icon-shield.svg'
 import IconCaretRight from '@/assets/images/icons/icon-caret-right.svg'
+import IconImage from '@/assets/images/icons/icon-image.svg'
 import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
@@ -27,8 +28,47 @@ const Layout = ({ children }: IProps) => {
   const router = useRouter()
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
   const [customer, setCustomer] = useState<any>(null)
+  const [image, setImage] = useState<any>(null)
 
   const { data: session, status } = useSession()
+  const id_customer = (status === 'authenticated' || session) ? Number(session.user.id) : null
+
+  const [formData, setFormData] = useState({
+    id_customer: id_customer,
+    profile_icon: ''
+  })
+
+  const handleFileChange = async (e: any) => {
+    e.preventDefault()
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImage(reader.result);
+        setFormData((prevState) => ({
+          ...prevState,
+          profile_icon: reader.result !== null ? reader.result.toString() : "",
+        }))
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  useEffect(() => {
+    const fetchProfileIcon = async () => {
+      if (formData.profile_icon) {
+        const { ok, error } = await callAPI('/customer/change-profile-icon', 'POST', formData, true)
+        if (ok) {
+          console.log('Success');
+          window.location.reload();
+        } else {
+          console.log(error);
+        }
+      }
+    }
+    fetchProfileIcon()
+  }, [formData.profile_icon])
+
   useEffect(() => {
     if (status === 'authenticated') setIsLoggedIn(true)
     else router.replace('/')
@@ -91,6 +131,20 @@ const Layout = ({ children }: IProps) => {
                     <p className={styles.sidebarProfileName}>{customer?.fullname}</p>
                     <p className={styles.sidebarProfileEmail}>{customer?.email}</p>
                   </div>
+                  <div className={styles.uploadImage}>
+                    <label htmlFor="profile_icon">
+                      {/* <IconImage /> */}
+                      <p>Change Image</p>
+                    </label>
+                    <input
+                      type="file"
+                      id="profile_icon"
+                      name='profile_icon'
+                      accept=".jpg, .jpeg, .png"
+                      onChange={handleFileChange}
+                      style={{ display: 'none' }}
+                    />
+                  </div>
                 </div>
                 <div className={styles.sidebarWrapper}>
                   <div className={styles.sidebarGroup}>
@@ -137,7 +191,7 @@ const Layout = ({ children }: IProps) => {
           </Row>
         </Container>
       </section>
-    </InnerLayout>
+    </InnerLayout >
   )
 }
 
