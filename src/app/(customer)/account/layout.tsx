@@ -52,15 +52,22 @@ const Layout = ({ children }: IProps) => {
       };
       reader.readAsDataURL(file);
     }
-
-    const { ok, error } = await callAPI('/customer/change-profile-icon', 'POST', formData, true)
-    if (ok) {
-      console.log('Success');
-      window.location.reload();
-    } else {
-      console.log(error);
-    }
   }
+
+  useEffect(() => {
+    const fetchProfileIcon = async () => {
+      if (formData.profile_icon) {
+        const { ok, error } = await callAPI('/customer/change-profile-icon', 'POST', formData, true)
+        if (ok) {
+          console.log('Success');
+          window.location.reload();
+        } else {
+          console.log(error);
+        }
+      }
+    }
+    fetchProfileIcon()
+  }, [formData.profile_icon])
 
   useEffect(() => {
     if (status === 'authenticated') setIsLoggedIn(true)
@@ -104,9 +111,6 @@ const Layout = ({ children }: IProps) => {
 
   const segment = useSelectedLayoutSegment() || Object.keys(menu)[0]
   const noLayout = ['messages'].includes(segment)
-
-  console.log(formData);
-  console.log(image);
 
   return noLayout ? children : (
     <InnerLayout isAdmin={true} isLoggedIn={true} hideFooter={false}>
