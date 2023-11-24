@@ -98,17 +98,26 @@ const Page = () => {
   const [itemReschedule, setItemReschedule] = useState<any>(null)
   const handleModalRescheduledClose = () => setModalRescheduled(false)
   const handleModalRescheduledShow = (item: any) => {
-    console.log(item)
     setItemReschedule(item)
     setIdBookingModal(item.id_booking)
     setModalRescheduled(true)
   }
 
   const [ModalCancel, setModalCancel] = useState(false)
+  const [selectedItemCancel, setSelectedItemCancel] = useState<any>(null)
   const handleModalCancelClose = () => setModalCancel(false)
-  const handleModalCancelShow = (idBooking: number) => {
-    setIdBookingModal(idBooking)
+  const handleModalCancelShow = (partnerData: any) => {
+    setIdBookingModal(partnerData?.id_booking)
+    setSelectedItemCancel(partnerData)
     setModalCancel(true)
+  }
+  const handleModalRescheduledShowFromCancel = () => {
+    console.log("NICE")
+    console.log(selectedItemCancel, 'selectedItemCancel')
+
+    setItemReschedule(selectedItemCancel)
+    setIdBookingModal(selectedItemCancel?.id_booking)
+    setModalRescheduled(true)
   }
 
   const [ModalReview, setModalReview] = useState(false)
@@ -345,7 +354,7 @@ const Page = () => {
                                 <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
                                   <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
                                 </Link>
-                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow(item.id_booking) }}>
+                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow(item) }}>
                                   <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
                                 </Link>
                               </div>
@@ -616,7 +625,7 @@ const Page = () => {
               <h4 className={`${styles.modalContentCancelTitle}`}>Are you sure you want to cancel?</h4>
               <p className={`${styles.modalContentCancelSubtitle}`}>If you want to change the appointment time, you can reschedule your appointment.</p>
               <div className={`${styles.modalContentCancelButtonWrapper}`}>
-                <Button type="button" variant="dark" disabled={loading} className={`${styles.modalContentCancelButtonReschedule}`}>Reschedule</Button>
+                <Button type="button" variant="dark" onClick={handleModalRescheduledShowFromCancel} disabled={loading} className={`${styles.modalContentCancelButtonReschedule}`}>Reschedule</Button>
                 <Button type="button" variant="link" onClick={onCancel} disabled={loading} className={`${styles.modalContentCancelButtonCancel}`}>{loading ? 'Loading...' : 'Cancel'}</Button>
               </div>
             </div>
