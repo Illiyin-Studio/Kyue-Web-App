@@ -151,15 +151,15 @@ const Page = () => {
       phoneValidation: errorMessage.phoneValidation,
     })
 
-    // if (!hasError) {
-    //   const { ok, error } = await callAPI('/customer/store', 'POST', formData, true);
-    //   if (ok) {
-    //     console.log('success');
-    //   } else {
-    //     console.log(error);
-    //   }
-    //   window.location.reload();
-    // }
+    if (!hasError) {
+      const { ok, error } = await callAPI('/customer/store', 'POST', formData, true);
+      if (ok) {
+        console.log('success');
+      } else {
+        console.log(error);
+      }
+      window.location.reload();
+    }
   }
 
   if (custLoading) {
