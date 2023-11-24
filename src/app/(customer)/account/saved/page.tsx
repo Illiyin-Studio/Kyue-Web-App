@@ -104,7 +104,7 @@ const Page = () => {
             ) : !!data.length && data.map((data: any, index: any) => (
               <>
                 <Link href={`/salon/${data.uuid}`} className={styles.popularSlideItem}>
-                  <Image className={styles.popularSlideItemImg} src={salonOne} priority={true} alt='' width={256} height={210} />
+                  <Image className={styles.popularSlideItemImg} src={data.profile_icon} priority={true} alt='' width={256} height={210} />
                   <div className={styles.slideItemContent}>
                     <h4>{data.company_name}</h4>
                     <p>{data.address}</p>
