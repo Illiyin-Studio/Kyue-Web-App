@@ -45,7 +45,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            return { ...data, id: data?.id, name: data?.fullname, role: credentials?.role === 'provider' ? 'provider' : 'user' }
+            return { ...data, id: data?.id, uuid: data?.uuid, name: data?.fullname, role: credentials?.role === 'provider' ? 'provider' : 'user' }
           }
 
           throw "User not found"
@@ -78,7 +78,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            return { ...data, id: data?.id_customer, name: data?.fullname, role: 'user' }
+            return { ...data, id: data?.id_customer, uuid: data?.uuid, name: data?.fullname, role: 'user' }
           }
 
           throw "User not found"
@@ -125,7 +125,7 @@ export const authOptions: NextAuthOptions = {
           if (errors) throw errors
 
           if (res.ok && data) {
-            return { ...data, id: data?.id_partner, name: data?.fullname, role: 'provider' }
+            return { ...data, id: data?.id_partner, uuid: data?.uuid, name: data?.fullname, role: 'provider' }
           }
 
           throw "User not found"
@@ -139,6 +139,7 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user, account, profile, isNewUser }) {
       if (user) {
         token.id = user.id
+        token.uuid = user.uuid
         token.accessToken = user.token
         token.role = user.role
         token.newUser = user.new_user

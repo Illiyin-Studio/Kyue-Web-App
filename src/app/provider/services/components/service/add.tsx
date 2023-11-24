@@ -4,7 +4,7 @@ import React, { MouseEventHandler, useEffect, useRef, useState } from 'react'
 import styles from '../../page.module.scss'
 import { Button, Form, InputGroup, Modal } from 'react-bootstrap'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { StaffListItem } from '../../types'
+import { StaffListItem, StaffListItemOfCategory } from '../../types'
 import Image from 'next/image'
 
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
@@ -16,7 +16,7 @@ import defaultProfileImage from '@/assets/images/default-profile.jpg'
 interface Props {
   show: boolean
   onHide: () => void
-  staffs: StaffListItem[]
+  staffs: StaffListItemOfCategory[]
   loading: boolean
   triggerOnSubmit: (payload: { [key: string]: any }) => Promise<boolean>
 }
@@ -135,49 +135,51 @@ const AddServiceModal = ({ show, onHide, staffs, loading, triggerOnSubmit }: Pro
                     <option value={240}>240 minutes</option>
                   </select>
                 </div>
-                <div className={`${styles.addServiceFormItem} ${styles.selectEmployee}`}>
-                  <p className={styles.addServiceFormLabel}>Employee Providing Services</p>
-                  <div className={`${styles.selectEmployeeSelect}`} onClick={toggleDropdown} ref={categorySelectRef}>
-                    <p className={`${styles.selectEmployeeSelectValue}`}>
-                      {selectedStaffs.length > 0
-                        ? selectedStaffs.map(({ name }) => name).join(', ')
-                        : 'Select Employee'}
-                    </p>
-                    <CaretDown className={`svgr-icon ${styles.selectEmployeeSelectIcon} ${styles.CaretDown}`} />
-                  </div>
-                  <div className={`${styles.selectEmployeeSelectDropdown} ${isDropdownSpecializationVisible ? '' : styles.none}`} onClick={handleDropdownClick}>
-                    <div className={`${styles.selectEmployeeSelectDropdownGroups}`}>
-                      {staffs.map((staff, index) => (
-                        <div className={`${styles.selectEmployeeSelectDropdownItems}`} key={`add-service-${index}`}>
-                          <input
-                            type="checkbox"
-                            name="selectEmployeeSelectDropdownInput"
-                            id={`add-service-${index}`}
-                            value={staff.id_staff}
-                            className={styles.selectEmployeeSelectDropdownInput}
-                            checked={selectedStaffs.findIndex(({ id_staff }) => id_staff === staff.id_staff) > -1}
-                            onChange={(e) => {
-                              if (e.target.checked) {
-                                if (selectedStaffs.findIndex(({ id_staff }) => id_staff === staff.id_staff) < 0) setSelectedStaffs([...selectedStaffs, staff])
-                              } else {
-                                setSelectedStaffs(prevState => prevState.filter(({ id_staff }) => id_staff !== staff.id_staff))
-                              }
-                            }}
-                          />
-                          <label htmlFor={`add-service-${index}`} className={styles.selectEmployeeSelectDropdownLabel}>
-                            <span className={styles.selectEmployeeSelectDropdownBox}>
-                              <Image className={`${styles.selectEmployeeSelectDropdownLabelProfile}`} src={staff.profile_icon || defaultProfileImage} placeholder='empty' alt='' width={100} height={100} />
-                              {staff.name || '-'}
-                            </span>
-                            <span className={styles.checkBox}>
-                              <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
-                            </span>
-                          </label>
-                        </div>
-                      ))}
+                {!!staffs.length && (
+                  <div className={`${styles.addServiceFormItem} ${styles.selectEmployee}`}>
+                    <p className={styles.addServiceFormLabel}>Employee Providing Services</p>
+                    <div className={`${styles.selectEmployeeSelect}`} onClick={toggleDropdown} ref={categorySelectRef}>
+                      <p className={`${styles.selectEmployeeSelectValue}`}>
+                        {selectedStaffs.length > 0
+                          ? selectedStaffs.map(({ name }) => name).join(', ')
+                          : 'Select Employee'}
+                      </p>
+                      <CaretDown className={`svgr-icon ${styles.selectEmployeeSelectIcon} ${styles.CaretDown}`} />
+                    </div>
+                    <div className={`${styles.selectEmployeeSelectDropdown} ${isDropdownSpecializationVisible ? '' : styles.none}`} onClick={handleDropdownClick}>
+                      <div className={`${styles.selectEmployeeSelectDropdownGroups}`}>
+                        {staffs.map((staff, index) => (
+                          <div className={`${styles.selectEmployeeSelectDropdownItems}`} key={`add-service-${index}`}>
+                            <input
+                              type="checkbox"
+                              name="selectEmployeeSelectDropdownInput"
+                              id={`add-service-${index}`}
+                              value={staff.id_staff}
+                              className={styles.selectEmployeeSelectDropdownInput}
+                              checked={selectedStaffs.findIndex(({ id_staff }) => id_staff === staff.id_staff) > -1}
+                              onChange={(e) => {
+                                if (e.target.checked) {
+                                  if (selectedStaffs.findIndex(({ id_staff }) => id_staff === staff.id_staff) < 0) setSelectedStaffs([...selectedStaffs, staff.staff_detail])
+                                } else {
+                                  setSelectedStaffs(prevState => prevState.filter(({ id_staff }) => id_staff !== staff.id_staff))
+                                }
+                              }}
+                            />
+                            <label htmlFor={`add-service-${index}`} className={styles.selectEmployeeSelectDropdownLabel}>
+                              <span className={styles.selectEmployeeSelectDropdownBox}>
+                                <Image className={`${styles.selectEmployeeSelectDropdownLabelProfile}`} src={staff.staff_detail.profile_icon || defaultProfileImage} placeholder='empty' alt='' width={100} height={100} />
+                                {staff.staff_detail.name || '-'}
+                              </span>
+                              <span className={styles.checkBox}>
+                                <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
+                              </span>
+                            </label>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
                 <div className={`${styles.addServiceFormItem} ${styles.description}`}>
                   <p className={styles.addServiceFormLabel}>Description</p>
                   <div className={styles.descriptionInput}>

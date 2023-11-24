@@ -13,7 +13,7 @@ import defaultProfileImage from '@/assets/images/default-profile.jpg'
 
 import { Session } from "next-auth"
 import LoadingState from "../components/loading"
-import { AllCategoryListItem, CategoryListItem, ServiceListItemOfCategory, StaffListItem } from "./types"
+import { AllCategoryListItem, CategoryListItem, ServiceListItemOfCategory, StaffListItem, StaffListItemOfCategory } from "./types"
 import { callAPI } from "@/lib/axiosHelper"
 import AddServiceModal from "./components/service/add"
 import AddCategoryModal from "./components/category/add"
@@ -32,7 +32,40 @@ const Page = ({ session, categories, staffs }: Props) => {
   const [selectedEditCategory, setSelectedEditCategory] = useState<number | null>(null) // id_partner_category
 
   const [addServiceCategoryID, setAddServiceCategoryID] = useState<number | null>(null)
+  const [addServiceStaffs, setAddServiceStaffs] = useState<StaffListItemOfCategory[]>([])
+  const [editServiceCategoryID, setEditServiceCategoryID] = useState<number | null>(null)
+  const [editServiceStaffs, setEditServiceStaffs] = useState<StaffListItemOfCategory[]>([])
   const [selectedEditService, setSelectedEditService] = useState<ServiceListItemOfCategory | null>(null) // id_partner_category
+
+  useEffect(() => {
+    (async () => {
+      if (!addServiceCategoryID) return setAddServiceStaffs([])
+
+      const { ok, data, error } = await callAPI('/partner-staff/show-by-partner-category', 'POST', { id_partner_category: addServiceCategoryID }, true)
+
+      if (ok) {
+        setAddServiceStaffs((data?.length ? data : []) as StaffListItemOfCategory[])
+      } else {
+        setAddServiceStaffs([])
+        setError(error || 'Unkown error')
+      }
+    })()
+  }, [addServiceCategoryID])
+
+  useEffect(() => {
+    (async () => {
+      if (!editServiceCategoryID) return setEditServiceStaffs([])
+
+      const { ok, data, error } = await callAPI('/partner-staff/show-by-partner-category', 'POST', { id_partner_category: editServiceCategoryID }, true)
+
+      if (ok) {
+        setEditServiceStaffs((data?.length ? data : []) as StaffListItemOfCategory[])
+      } else {
+        setEditServiceStaffs([])
+        setError(error || 'Unkown error')
+      }
+    })()
+  }, [editServiceCategoryID])
 
   //for modal pop up add category
   const [ModalAddCategory, setModalAddCategory] = useState(false);
@@ -58,8 +91,9 @@ const Page = ({ session, categories, staffs }: Props) => {
   //for modal pop up edit service
   const [ModalEditService, setModalEditService] = useState(false);
   const handleModalEditServiceClose = () => setModalEditService(false);
-  const handleModalEditServiceShow = (service: ServiceListItemOfCategory) => {
+  const handleModalEditServiceShow = (service: ServiceListItemOfCategory, id_partner_category: number) => {
     setSelectedEditService(service)
+    setEditServiceCategoryID(id_partner_category)
     setModalEditService(true)
   };
 
@@ -141,6 +175,15 @@ const Page = ({ session, categories, staffs }: Props) => {
     getData()
   }, [])
 
+  useEffect(() => {
+    if (error) {
+      setModalAddCategory(false)
+      setModalEditCategory(false)
+      setModalAddService(false)
+      setModalEditService(false)
+    }
+  }, [error])
+
 
   return (
     <>
@@ -211,7 +254,7 @@ const Page = ({ session, categories, staffs }: Props) => {
                                 )}
                               </div>
                             </div>
-                            <div className={`${styles.serviceCardItemEdit}`} onClick={(e) => { e.preventDefault(); handleModalEditServiceShow(service); }} style={{ cursor: 'pointer' }}>
+                            <div className={`${styles.serviceCardItemEdit}`} onClick={(e) => { e.preventDefault(); handleModalEditServiceShow(service, id_partner_category); }} style={{ cursor: 'pointer' }}>
                               <Pencil className={`svgr-icon ${styles.serviceCardItemEditIcon} ${styles.Pencil}`} />
                             </div>
                           </div>
@@ -260,7 +303,7 @@ const Page = ({ session, categories, staffs }: Props) => {
         <AddServiceModal
           show={ModalAddService}
           onHide={handleModalAddServiceClose}
-          staffs={staffs}
+          staffs={addServiceStaffs}
           loading={loading}
           triggerOnSubmit={handleAddOrEditService}
         />
@@ -268,11 +311,11 @@ const Page = ({ session, categories, staffs }: Props) => {
       {/* End Of : Modal Add New Service */}
 
       {/* Start Of : Modal Edit Service */}
-      {selectedEditService && (
+      {(selectedEditService && editServiceCategoryID) && (
         <EditServiceModal
           show={ModalEditService}
           onHide={handleModalEditServiceClose}
-          staffs={staffs}
+          staffs={editServiceStaffs}
           selectedEditService={selectedEditService}
           loading={loading}
           triggerOnSubmit={handleAddOrEditService}

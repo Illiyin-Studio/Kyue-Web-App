@@ -27,6 +27,7 @@ import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { callAPI } from "@/lib/axiosHelper"
 import useFetch from "@/hooks/useFetch"
+import SearchForm from "./components/search"
 
 function NextArrow(props: {
   className?: string
@@ -66,8 +67,6 @@ const Page = () => {
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
 
-  const [isVisible, setIsVisible] = useState<boolean>(false)
-  const [isLocationVisible, setIsLocationVisible] = useState<boolean>(false)
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
   const [location, setLocation] = useState<any>()
   const [popularNearYou, setPopularNearYou] = useState<any>()
@@ -171,20 +170,6 @@ const Page = () => {
     }
   }
 
-  const handleFormFocus = function () {
-    setIsVisible(true)
-  }
-  const handleFormBlur = function () {
-    setIsVisible(false)
-  }
-
-  const handleFormLocationFocus = function () {
-    setIsLocationVisible(true)
-  }
-  const handleFormLocationBlur = function () {
-    setIsLocationVisible(false)
-  }
-
   const sliderPopular: Settings = {
     arrows: true,
     infinite: true,
@@ -250,164 +235,7 @@ const Page = () => {
                 <Image className={styles.heroTitlePattern} src={titlePattern} priority={false} placeholder='empty' alt='' width={488} height={14.97} />
               </h1>
               <p className={styles.heroDesc}>Find and book appointments for beauty, wellness & fitness services.</p>
-              <div className={styles.heroFormWrapper}>
-                <form className={styles.heroForm}>
-                  <div className={styles.heroTextWrapper}>
-                    <svg className={styles.heroTextIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M13.7031 13.7031L17.5 17.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <input onFocus={handleFormFocus} onBlur={handleFormBlur} className={styles.heroFormText} type="text" name="place" id="place" placeholder='What are you looking for?' autoComplete="off" />
-                  </div>
-                  <span></span>
-                  <div className={styles.heroLocationWrapper}>
-                    <div className={styles.heroLocationInputWrap}>
-                      <svg className={styles.heroLocationIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10 10.625C11.3807 10.625 12.5 9.50571 12.5 8.125C12.5 6.74429 11.3807 5.625 10 5.625C8.61929 5.625 7.5 6.74429 7.5 8.125C7.5 9.50571 8.61929 10.625 10 10.625Z" stroke="#66C1EE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        <path d="M16.25 8.125C16.25 13.75 10 18.125 10 18.125C10 18.125 3.75 13.75 3.75 8.125C3.75 6.4674 4.40848 4.87769 5.58058 3.70558C6.75269 2.53348 8.3424 1.875 10 1.875C11.6576 1.875 13.2473 2.53348 14.4194 3.70558C15.5915 4.87769 16.25 6.4674 16.25 8.125V8.125Z" stroke="#66C1EE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      <input onFocus={handleFormLocationFocus} onBlur={handleFormLocationBlur} className={styles.heroLocationText} type="text" name="place" id="place" placeholder='Location' autoComplete="off" />
-                      <svg className={styles.heroLocationIconArrow} width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.75 4.5L6 8.25L2.25 4.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
-                      </svg>
-                    </div>
-                  </div>
-                </form>
-                <div className={`${styles.heroFormDropdownServices} ${isVisible ? styles.active : styles.hidden}`}>
-                  <div className={styles.inputTextDropdownAutoComplete}>
-                    <p className={styles.autoCompleteTitle}>Services</p>
-                    <div className={styles.autoCompleteGroups}>
-                      <div className={styles.autoCompleteItems}>
-                        <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className={styles.autoCompleteItemsName}><span className={styles.bold}>Hair</span> Transplants</p>
-                      </div>
-                      <div className={styles.autoCompleteItems}>
-                        <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className={styles.autoCompleteItemsName}><span className={styles.bold}>Hair</span> Treatment</p>
-                      </div>
-                      <div className={styles.autoCompleteItems}>
-                        <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className={styles.autoCompleteItemsName}><span className={styles.bold}>Hair</span> Removal</p>
-                      </div>
-                      <div className={styles.autoCompleteItems}>
-                        <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className={styles.autoCompleteItemsName}><span className={styles.bold}>Hair</span> Salon</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className={styles.dropdownDivider}></div>
-                  <div className={styles.inputTextDropdownVenue}>
-                    <p className={styles.venueTitle}>Venue</p>
-                    <div className={styles.venueGroups}>
-                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.venueItems}>
-                        <Image className={styles.venueItemsImages} src={venueOne} priority={false} placeholder='empty' alt='' width={42} height={42} />
-                        <div className={styles.venueItemsContent}>
-                          <p className={styles.venueNames}>Kay Dream venue</p>
-                          <p className={styles.venueLoct}>1-2, Brownroyd Park, 3 Duncombe St</p>
-                        </div>
-                      </Link>
-                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.venueItems}>
-                        <Image className={styles.venueItemsImages} src={venueTwo} priority={false} placeholder='empty' alt='' width={42} height={42} />
-                        <div className={styles.venueItemsContent}>
-                          <p className={styles.venueNames}>Tennisha’s Beauty</p>
-                          <p className={styles.venueLoct}>Greyhound Dr, Bradford BD7 1NQ</p>
-                        </div>
-                      </Link>
-                      <Link href="/staging/salon/nihala_beauty_salon" className={styles.venueItems}>
-                        <Image className={styles.venueItemsImages} src={venueThird} priority={false} placeholder='empty' alt='' width={42} height={42} />
-                        <div className={styles.venueItemsContent}>
-                          <p className={styles.venueNames}>The Glam Room</p>
-                          <p className={styles.venueLoct}>Washington St, Bradford BD8 9QW</p>
-                        </div>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-                <div className={`${styles.heroFormDropdownLocation} ${isLocationVisible ? styles.active : styles.hidden}`}>
-                  <div className={styles.inputTextDropdownAutoComplete}>
-                    <p className={styles.autoCompleteTitle}>Location</p>
-                    <div className={styles.autoCompleteGroups}>
-                      <div className={styles.autoCompleteItems}>
-                        <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className={styles.autoCompleteItemsName}><span className={styles.bold}>Manchester,</span> UK</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className={styles.dropdownDivider}></div>
-                  <div className={styles.dropdownRecentSearch}>
-                    <p className={styles.dropdownRecentSearchTitle}>Recent Search</p>
-                    <div className={styles.dropdownRecentSearchGroups}>
-                      <div className={styles.dropdownRecentSearchItems}>
-                        <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className={styles.dropdownRecentSearchName}>United States</p>
-                        <Link href="#" className={styles.recentSearchDelete}>
-                          <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12.5 3.5L3.5 12.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M12.5 12.5L3.5 3.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </Link>
-                      </div>
-                      <div className={styles.dropdownRecentSearchItems}>
-                        <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className={styles.dropdownRecentSearchName}>Manchester</p>
-                        <Link href="#" className={styles.recentSearchDelete}>
-                          <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12.5 3.5L3.5 12.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M12.5 12.5L3.5 3.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </Link>
-                      </div>
-                      <div className={styles.dropdownRecentSearchItems}>
-                        <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className={styles.dropdownRecentSearchName}>Bellingham</p>
-                        <Link href="#" className={styles.recentSearchDelete}>
-                          <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12.5 3.5L3.5 12.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M12.5 12.5L3.5 3.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </Link>
-                      </div>
-                      <div className={styles.dropdownRecentSearchItems}>
-                        <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className={styles.dropdownRecentSearchName}>Hackney, London</p>
-                        <Link href="#" className={styles.recentSearchDelete}>
-                          <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12.5 3.5L3.5 12.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M12.5 12.5L3.5 3.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <SearchForm />
             </Col>
             <Col xs={12} className={styles.heroFeatureCol}>
               {(categoriesOk && !isCategoriesLoading) && (categories.map((item: any, index: number) => {

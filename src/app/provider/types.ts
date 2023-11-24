@@ -9,6 +9,7 @@ export interface ProviderAccount {
   country: string,
   fullname: string,
   phone: string,
+  birth: string,
   password: string,
   profile_icon?: string,
   latitude: string,

@@ -4,6 +4,8 @@ import { Button, Container, Row, Col, Form, InputGroup } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
+import IconEye from '@/assets/images/icons/icon-eye.svg'
+import IconEyeSlash from '@/assets/images/icons/icon-eye-slash.svg'
 
 import styles from './page.module.scss'
 import { SubmitHandler, useForm } from 'react-hook-form'
@@ -17,6 +19,8 @@ type Inputs = {
 
 const Page = () => {
   const router = useRouter()
+
+  const [showPassword, setShowPassword] = useState<boolean>(false)
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
@@ -69,14 +73,23 @@ const Page = () => {
               </div>
               <div className={styles.formGroup}>
                 <label>Password</label>
-                <input
-                  {...register('password')}
-                  required
-                  type="password"
-                  className={errors.email && styles.error}
-                  placeholder="Your Password"
-                  autoComplete="off"
-                />
+                <div className={styles.passwordField}>
+                  <input
+                    {...register('password')}
+                    required
+                    type={showPassword ? 'text' : 'password'}
+                    className={errors.password && styles.error}
+                    placeholder="Your Password"
+                    autoComplete="off"
+                  />
+                  <div onClick={() => setShowPassword(!showPassword)} className={styles.passwordToggleIcon}>
+                    {showPassword ? (
+                      <IconEyeSlash className={`svgr-icon`} />
+                    ) : (
+                      <IconEye className={`svgr-icon`} />
+                    )}
+                  </div>
+                </div>
               </div>
               <Link href={'/provider/forgot-password'} className={styles.formForgotPass}>Forgot Password?</Link>
 

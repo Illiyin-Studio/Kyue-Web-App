@@ -8,6 +8,7 @@ import { useSelectedLayoutSegment } from 'next/navigation'
 import styles from './layout.module.scss'
 
 import IconAccount from '@/assets/images/icons/icon-account.svg'
+import IconX from '@/assets/images/icons/icon-x-mark.svg'
 import IconBell from '@/assets/images/icons/icon-bell.svg'
 import IconShield from '@/assets/images/icons/icon-shield.svg'
 import IconBagSimple from '@/assets/images/icons/icon-bagSimple.svg'
@@ -22,6 +23,7 @@ import IconLinearActivity from '@/assets/images/icons/icon-linearActivity-bold.s
 import IconFaq from '@/assets/images/icons/icon-faq.svg'
 import IconCaretRight from '@/assets/images/icons/icon-caret-right.svg'
 import { useUserContext } from '../layout'
+import { signOut } from 'next-auth/react'
 
 interface IProps {
   children: React.ReactNode
@@ -37,7 +39,7 @@ const Layout = ({ children }: IProps) => {
         [key: string]: {
           link: string
           label: string
-          icon: React.ReactNode
+          icon?: React.ReactNode
         }
       }
     }
@@ -54,6 +56,11 @@ const Layout = ({ children }: IProps) => {
           link: '/provider/notifications',
           label: 'Notifications',
           icon: <IconBell className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconDate}`} />
+        },
+        logout: {
+          link: '/logout',
+          label: 'Logout',
+          icon: <IconX className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconAccount}`} />
         }
       }
     },
@@ -163,13 +170,20 @@ const Layout = ({ children }: IProps) => {
                   const isActive = segment === key
                   const { link, label, icon } = innerMenu[key]
 
-                  return (
-                    <Link key={`sidebar-group-${group}-menu-${key}`} href={link} className={`${styles.sidebarItem} ${isActive && styles.active}`}>
-                      {icon}
+                  return key === 'logout' ? (
+                    <a type="button" key={`sidebar-group-${group}-menu-${key}`} onClick={() => signOut({ redirect: true, callbackUrl: '/provider/signin' })} className={`${styles.sidebarItem} ${isActive && styles.active}`}>
+                      {!!icon && icon}
                       <p className={styles.sidebarItemName}>{label}</p>
                       <IconCaretRight className={`svgr-icon ${styles.sidebarItemSrc} ${styles.CaretRight}`} />
-                    </Link>
+                    </a>
                   )
+                    : (
+                      <Link key={`sidebar-group-${group}-menu-${key}`} href={link} className={`${styles.sidebarItem} ${isActive && styles.active}`}>
+                        {!!icon && icon}
+                        <p className={styles.sidebarItemName}>{label}</p>
+                        <IconCaretRight className={`svgr-icon ${styles.sidebarItemSrc} ${styles.CaretRight}`} />
+                      </Link>
+                    )
                 })}
               </div>
             )

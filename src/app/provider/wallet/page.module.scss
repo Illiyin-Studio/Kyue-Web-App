@@ -1,0 +1,1946 @@
+//booking section
+.booking {
+  &.bookingServiceProvider {
+    @include flex(column, stretch, flex-start);
+    height: 100%;
+    width: 100%;
+    flex-grow: 1;
+    padding: toRem(32) toRem(32) toRem(0);
+
+    .bookingWrapper {
+      @include flex(column, stretch, flex-start);
+      height: 100%;
+      flex-grow: 1;
+      background-color: $white;
+      border-top-left-radius: toRem(12);
+      border-top-right-radius: toRem(12);
+      overflow-y: auto;
+      overflow-x: hidden;
+
+      .bookingHeader {
+        position: relative;
+        @include flex(row, center, space-between);
+        padding: toRem(20) toRem(24);
+
+        .bookingHeaderLeft {
+          @include flex(row, center, flex-start);
+          gap: toRem(32);
+        }
+
+        .bookingHeaderMonthYear {
+          position: relative;
+          @include flex(row, center, center);
+          gap: toRem(8);
+
+          .bookingHeaderMonthYearValue {
+            font-size: $font-size-xl;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-133;
+            color: $dark;
+
+            .year {
+              font-size: $font-size-lg;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-133;
+            }
+          }
+
+          .bookingHeaderMonthYearSrc {
+            width: toRem(12);
+            height: toRem(12);
+            color: $dark;
+            pointer-events: none;
+          }
+        }
+
+        .bookingHeaderLeftFilter {
+          @include flex(row, center, flex-start);
+          gap: toRem(8);
+          flex-wrap: wrap;
+
+          .bookingHeaderFilterItem {
+            @include flex(row, center, center);
+            position: relative;
+            padding: toRem(6) toRem(16);
+            border-radius: toRem(44);
+            gap: toRem(8);
+            background-color: $babyblue;
+            cursor: pointer;
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-129;
+            color: $white;
+
+            .bookingHeaderFilterItemDelete {
+              position: relative;
+              width: toRem(12);
+              height: toRem(12);
+              color: $white;
+            }
+
+            &.bookingHeaderFilterClear {
+              color: $dark;
+              background-color: $dark-20;
+            }
+          }
+        }
+
+        .bookingHeaderDateFilter {
+          position: relative;
+          @include flex(row, center, flex-end);
+          gap: toRem(24);
+
+          .bookingHeaderDateDayPick {
+            position: relative;
+            @include flex(row, center, flex-end);
+            gap: toRem(16);
+
+            .bookingHeaderDateDayPickSrc {
+              width: toRem(20);
+              height: toRem(20);
+              color: $dark;
+            }
+
+            .bookingHeaderDateDayPickValue {
+              font-size: $font-size-lg;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-122;
+              color: $dark;
+            }
+          }
+
+          .bookingHeaderFilter {
+            position: relative;
+            @include flex(row, center, flex-end);
+            gap: toRem(8);
+
+            .bookingHeaderFilterItem {
+              @include flex(row, center, center);
+              position: relative;
+              padding: toRem(8);
+              border-radius: toRem(12);
+              border: 1px solid $dark-20;
+
+              .bookingHeaderFilterItemIcon {
+                position: relative;
+                width: toRem(24);
+                height: toRem(24);
+                color: $dark;
+              }
+
+              .bookingHeaderFilterItemLabel {
+                pointer-events: none;
+                opacity: 0;
+                visibility: hidden;
+                position: absolute;
+                padding: toRem(6) toRem(12);
+                border-radius: toRem(6);
+                bottom: toRem(0);
+                transform: translateY(calc(toRem(14) + 100%));
+                background-color: $white;
+                box-shadow: 2px 10px 48px 0px rgba($black, 0.18);
+                z-index: 1;
+
+                width: max-content;
+                height: max-content;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-157;
+                color: $dark;
+
+                &::before {
+                  content: '';
+                  position: absolute;
+                  top: toRem(-7);
+                  left: 0;
+                  right: 0;
+                  margin: 0 auto;
+                  border-left: toRem(8) solid transparent;
+                  border-right: toRem(8) solid transparent;
+                  border-bottom: toRem(8) solid $white;
+                  width: toRem(8);
+                  height: toRem(8);
+                  z-index: 2;
+                }
+              }
+
+              &:hover {
+                .bookingHeaderFilterItemLabel {
+                  opacity: 1;
+                  visibility: visible;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .bookingBodyDateTable {
+        @include flex(column, stretch, flex-start);
+        border-top: 1px solid $dark-20;
+        height: 100%;
+        flex-grow: 1;
+
+        .bookingBodyDateTableHeader {
+          display: grid;
+          grid-template-columns: toRem(80) repeat(7, 1fr);
+          border-bottom: 1px solid $dark-20;
+
+          .bookingBodyDateTableHeaderItem {
+            @include flex(column, center, center);
+            gap: toRem(4);
+            text-align: center;
+            padding: toRem(16);
+
+            .bookingBodyDateTableHeaderItemDateNumber {
+              font-size: $font-size-xl;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-120;
+              color: $dark;
+            }
+
+            .bookingBodyDateTableHeaderItemDateDay {
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+
+            &.active {
+              .bookingBodyDateTableHeaderItemDateNumber {
+                color: $white;
+                background: $babyblue;
+                padding: toRem(8);
+                border-radius: toRem(12);
+              }
+
+              .bookingBodyDateTableHeaderItemDateDay {
+                color: $babyblue;
+              }
+            }
+          }
+        }
+
+        .bookingBodyDateTableContent {
+          position: relative;
+          @include flex(column, stretch, flex-start);
+          flex-grow: 1;
+          overflow: hidden;
+
+          .bookingBodyDateTableContentWrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            width: 100%;
+            height: calc(100vh - toRem(322));
+            padding-top: toRem(16);
+            overflow-y: scroll;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            grid-auto-rows: toRem(102);
+
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+
+            /* Internet Explorer and Edge */
+            &::-webkit-scrollbar {
+              width: 0px;
+              background: transparent;
+              /* Safari and Chrome */
+            }
+
+            .bookingBodyDateTableContentGroups {
+              position: relative;
+              display: grid;
+              grid-template-columns: toRem(80) repeat(7, 1fr);
+              border: none;
+
+              .bookingNowTime {
+                position: absolute;
+                left: toRem(16);
+                right: toRem(32);
+                width: calc(100% - (toRem(16) + toRem(32)));
+                background-color: $babyblue;
+                height: toRem(2);
+                z-index: 1000;
+
+                .bookingNowTimeValue {
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  transform: translateY(-50%);
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                  color: $white;
+                  padding: toRem(2) toRem(10);
+                  border-radius: toRem(12);
+                  background-color: $babyblue;
+                }
+              }
+
+              .bookingBodyDateTableContentItem {
+                position: relative;
+                border: 1px solid $dark-10;
+
+                &:first-child {
+                  padding: 0 toRem(20);
+                  border: none !important;
+                }
+
+                .bookingBodyDateTableContentItemHour {
+                  position: absolute;
+                  top: toRem(-8);
+
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                  color: $dark-50;
+                }
+
+                .bookingBodyDateTableContentItemDetails {
+                  position: absolute;
+                  left: 0;
+                  right: 0;
+
+                  @include flex(column, stretch, flex-start);
+                  gap: toRem(8);
+                  padding: toRem(16);
+                  border-radius: toRem(12);
+                  margin: 0 toRem(4);
+                  border: none !important;
+                  z-index: 10;
+                  cursor: pointer;
+                  overflow: hidden;
+
+                  .bookingBodyDateTableContentItemDetailsBackground {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    right: 0;
+                    bottom: 0;
+                    z-index: -1;
+                  }
+
+                  .bookingDetail {
+                    .bookingDetailIcon {
+                      width: toRem(20);
+                      height: toRem(20);
+                      color: $dark;
+                    }
+                  }
+
+                  .bookingClient {
+                    @include flex(row, center, flex-start);
+                    gap: toRem(8);
+
+                    .bookingClientProfile {
+                      width: toRem(24);
+                      height: toRem(24);
+                      border-radius: toRem(8);
+                    }
+
+                    .bookingClientName {
+                      width: 100%;
+                      height: toRem(18);
+                      flex-grow: 1;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                      white-space: nowrap;
+                      color: $dark;
+                      font-size: $font-size-base;
+                      font-weight: $font-weight-semibold;
+                      line-height: $line-height-120;
+                    }
+                  }
+
+                  .bookingServices {
+                    @include flex(row, center, flex-start);
+                    gap: toRem(8);
+
+                    .bookingServicesName {
+                      text-transform: capitalize;
+                    }
+
+                    .bookingServicesName,
+                    .bookingServicesDuration {
+                      font-size: $font-size-sm;
+                      font-weight: $font-weight-normal;
+                      line-height: $line-height-157;
+                      color: $dark-50;
+                    }
+
+                    .divider {
+                      width: toRem(4);
+                      height: toRem(4);
+                      background: $dark-50;
+                      border-radius: 100%;
+                    }
+                  }
+
+                  &.green {
+                    background-color: $aquamarine-20;
+                  }
+
+                  &.orange {
+                    background-color: $orange-20;
+                  }
+
+                  &.babyblue {
+                    background-color: $babyblue-20;
+                  }
+
+                  &.blue {
+                    background-color: $blue-20;
+                  }
+
+                  &.red {
+                    background-color: $red-20;
+                  }
+                }
+              }
+            }
+          }
+
+          .bookingBodyDateTableContentEmpty {
+            position: absolute;
+            @include flex(column, center center);
+            gap: toRem(16);
+            padding: toRem(24);
+            background-color: $white;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: auto;
+            width: toRem(514);
+            height: toRem(347);
+            text-align: center;
+            z-index: 1000;
+
+            .bookingBodyDateTableContentEmptyIllustration {
+              width: toRem(80);
+              height: toRem(80);
+              margin: 0 auto;
+            }
+
+            .bookingBodyDateTableContentEmptyContent {
+              margin: 0 auto;
+              width: 100%;
+              @include flex(column, center center);
+              text-align: center;
+              gap: toRem(8);
+
+              .bookingBodyDateTableContentEmptyContentTitle {
+                max-width: toRem(244);
+                margin: 0 auto;
+              }
+
+              .bookingBodyDateTableContentEmptyContentSubtitle {
+                max-width: toRem(276);
+                margin: 0 auto;
+                font-size: $font-size-base;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-150;
+                color: $dark-40;
+              }
+            }
+
+            .bookingBodyDateTableContentEmptyButton {
+              margin: 0 auto;
+              padding: toRem(14) toRem(32);
+              width: max-content;
+            }
+          }
+        }
+      }
+
+      .bookingBodyListView {
+        padding: 0 toRem(24) toRem(24);
+
+        .bookingBodyListViewWrapper {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: toRem(32);
+        }
+
+        .bookingBodyListViewEmpty {
+          position: relative;
+          @include flex(column, center center);
+          gap: toRem(16);
+          padding: toRem(24);
+          background-color: $white;
+          text-align: center;
+
+          .bookingBodyListViewEmptyIllustration {
+            width: toRem(80);
+            height: toRem(80);
+            margin: 0 auto;
+          }
+
+          .bookingBodyListViewEmptyContent {
+            margin: 0 auto;
+            width: 100%;
+            @include flex(column, center center);
+            text-align: center;
+            gap: toRem(8);
+
+            .bookingBodyListViewEmptyContentTitle {
+              max-width: toRem(244);
+              margin: 0 auto;
+            }
+
+            .bookingBodyListViewEmptyContentSubtitle {
+              max-width: toRem(276);
+              margin: 0 auto;
+              font-size: $font-size-base;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-150;
+              color: $dark-40;
+            }
+          }
+
+          .bookingBodyListViewEmptyButton {
+            margin: 0 auto;
+            padding: toRem(14) toRem(32);
+            width: max-content;
+          }
+        }
+
+        .bookingBodyListViewItem {
+          @include flex(row, flex-start, space-between);
+          gap: toRem(16);
+          padding: toRem(20);
+          border-radius: toRem(12);
+          border-left: toRem(5) solid transparent;
+          box-shadow: toRem(2) toRem(3) toRem(32) 0 rgba($dark-50, 0.32);
+
+          .bookingClientWrapper {
+            @include flex(column, flex-start, flex-start);
+            gap: toRem(8);
+            flex-grow: 1;
+            width: 100%;
+          }
+
+          .bookingClient {
+            @include flex(row, center, flex-start);
+            gap: toRem(8);
+
+            .bookingClientProfile {
+              width: toRem(24);
+              height: toRem(24);
+              border-radius: toRem(8);
+            }
+
+            .bookingClientName {
+              width: 100%;
+              height: toRem(18);
+              flex-grow: 1;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              color: $dark;
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-120;
+            }
+          }
+
+          .bookingServices {
+            @include flex(row, center, flex-start);
+            gap: toRem(8);
+
+            .bookingServicesName {
+              text-transform: capitalize;
+            }
+
+            .bookingServicesName,
+            .bookingServicesDuration {
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+
+            .divider {
+              width: toRem(4);
+              height: toRem(4);
+              background: $dark-50;
+              border-radius: 100%;
+            }
+          }
+
+          .bookingClientStatus {
+            .bookingClientStatusLabel {
+              padding: toRem(4) toRem(8);
+              border-radius: toRem(64);
+              color: $white;
+              font-size: $font-size-sm;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-129;
+              color: $white;
+
+              &.confrimed {
+                background-color: $babyblue;
+              }
+            }
+          }
+
+          &.babyblue {
+            border-color: $babyblue;
+          }
+
+          &.orange {
+            border-color: $orange;
+          }
+
+          &.green {
+            border-color: $aquamarine;
+          }
+
+          &.red {
+            border-color: $red;
+          }
+
+          &.blue {
+            border-color: $blue;
+          }
+
+          &.dark {
+            border-color: $dark;
+          }
+        }
+      }
+    }
+
+    &.bookingServiceList {
+      height: max-content;
+      flex-grow: 0;
+      padding: toRem(32) toRem(32);
+
+      .bookingWrapper {
+        border-radius: toRem(12);
+      }
+
+      .bookingHeader {
+        .bookingHeaderMonthYear {
+          padding: toRem(12) toRem(24);
+          border-radius: toRem(40);
+          background: $white;
+          border: 1px solid $dark-20;
+
+          .bookingHeaderMonthYearValue {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-122;
+            color: $dark;
+
+            .year {
+              font-size: $font-size-lg;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-122;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Wallet main content
+.mainContent {
+  padding: toRem(32);
+  @include flex(row, flex-start);
+  gap: toRem(24);
+
+
+  .leftMainContent {
+    @include flex(column);
+    gap: toRem(32);
+    width: 100%;
+    max-width: toRem(462);
+
+    .leftMainContentTop {
+      @include flex(column, flex-start);
+      padding: toRem(16);
+      gap: toRem(16);
+      width: 100%;
+      border-radius: $border-radius-lg;
+      background: $white;
+      max-height: toRem(172);
+
+      .leftMainContentTopButton {
+        width: 100%;
+        color: $babyblue;
+        font-weight: $font-weight-semibold;
+      }
+
+      .leftMainContentTopWallet {
+        @include flex(row, center, space-between);
+        width: 100%;
+      }
+
+      .leftMainContentTopBalance {
+        @include flex(column, center);
+        gap: toRem(4);
+      }
+
+      .leftMainContentTopCurrency {
+        color: $dark;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        line-height: $line-height-120;
+      }
+
+      .leftMainContentTopPrice {
+        color: $dark;
+        font-size: toRem(40);
+        font-weight: $font-weight-bold;
+      }
+
+      .leftMainContentTopGrowth {
+        @include flex(row, center);
+        color: $aquamarine;
+        gap: toRem(4);
+
+        &.down {
+          color: $danger !important;
+
+          .leftMainContentTopGrowthIcon {
+            background-color: rgba($danger, 0.1) !important;
+            transform: rotate(90deg);
+
+            .growthIcon {
+              color: $danger !important;
+            }
+          }
+        }
+
+        .leftMainContentTopGrowthIcon {
+          @include flex(row, center, center);
+          border-radius: 50%;
+          width: toRem(24);
+          height: toRem(24);
+          background-color: $aquamarine-10;
+
+          .growthIcon {
+            width: toRem(16);
+            height: toRem(16);
+            color: $aquamarine;
+          }
+        }
+      }
+    }
+  }
+
+  .leftMainContentBottomWrap {
+    @include flex(column);
+    gap: toRem(16);
+    width: 100%;
+
+    .leftMainContentBottom {
+      @include flex(column, flex-start);
+      border-radius: $border-radius-lg;
+      background: $white;
+      align-self: stretch;
+      padding: toRem(24);
+      gap: toRem(24);
+      max-height: toRem(392);
+
+      .leftMainContentBottomWallet {
+        @include flex(row, center, space-between);
+        width: 100%;
+      }
+
+      .leftMainContentBottomEarned {
+        @include flex(row, center);
+        gap: toRem(8);
+      }
+
+      .leftMainContentBottomEarnedValue {
+        color: var(--base-color-dark-100, #162238);
+        text-align: center;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .leftMainContentBottomButton {
+        @include flex(row);
+        color: $babyblue;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        padding: toRem(4) toRem(16);
+        gap: toRem(8);
+        border-radius: toRem(40);
+      }
+
+      .leftMainContentBottomChartContent {
+        max-height: toRem(212);
+      }
+
+      .leftMainContentBottomChart {
+        @include flex(column, flex-start);
+        gap: toRem(16);
+        align-self: stretch;
+
+        .leftMainContentBottomChartHeader {
+          @include flex(row, flex-start, space-between);
+          width: 100%;
+
+          .leftMainContentBottomChartDropwdown {
+            @include flex(row, center);
+            gap: toRem(8);
+
+            .leftMainContentBottomChartToggle {
+              button {
+                @include flex(row, center, center);
+                padding: toRem(4) toRem(8);
+                font-size: $font-size-xs;
+                border-radius: toRem(80);
+                border: toRem(1) solid $dark-20;
+                background: $white;
+                color: $dark;
+                font-weight: $font-weight-semibold;
+
+                &:after {
+                  width: toRem(12);
+                  height: toRem(12);
+                  border: 0;
+                  margin-left: 0;
+                  background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.75 4.5L6 8.25L2.25 4.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+                }
+              }
+            }
+
+            p {
+              font-size: $font-size-xs;
+            }
+          }
+
+        }
+
+
+        .leftMainContentBottomChartType {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 16px;
+          align-self: stretch;
+
+          .leftMainContentBottomChartItem1 {
+            display: flex;
+            align-items: center;
+            gap: toRem(4);
+            color: $babyblue;
+            font-size: $font-size-xs;
+
+            .leftMainContentBottomChartItemRounded1 {
+              width: toRem(6);
+              height: toRem(6);
+              border-radius: 50%;
+              background-color: $babyblue;
+            }
+          }
+
+          .leftMainContentBottomChartItem2 {
+            display: flex;
+            align-items: center;
+            gap: toRem(4);
+            color: $blue;
+            font-size: $font-size-xs;
+
+            .leftMainContentBottomChartItemRounded2 {
+              width: toRem(6);
+              height: toRem(6);
+              border-radius: 50%;
+              background-color: $blue;
+            }
+          }
+
+          .leftMainContentBottomChartItem3 {
+            display: flex;
+            align-items: center;
+            gap: toRem(4);
+            color: $orange;
+            font-size: $font-size-xs;
+
+            .leftMainContentBottomChartItemRounded3 {
+              width: toRem(6);
+              height: toRem(6);
+              border-radius: 50%;
+              background-color: $orange;
+            }
+          }
+
+          .leftMainContentBottomChartItem4 {
+            display: flex;
+            align-items: center;
+            gap: toRem(4);
+            color: $aquamarine;
+            font-size: $font-size-xs;
+
+            .leftMainContentBottomChartItemRounded4 {
+              width: toRem(6);
+              height: toRem(6);
+              border-radius: 50%;
+              background-color: $aquamarine;
+            }
+          }
+        }
+
+      }
+    }
+
+    .leftMainContentBottomDesc {
+      color: $dark;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+    }
+
+  }
+
+  .rightMainContentBottomWrap {
+    @include flex(column);
+    gap: toRem(16);
+    width: 100%;
+
+    .rightMainContentBottom {
+      @include flex(column, flex-start);
+      border-radius: $border-radius-lg;
+      background: $white;
+      align-self: stretch;
+      padding: toRem(24);
+      gap: toRem(24);
+      max-height: toRem(596);
+      overflow: auto;
+
+      .rightMainContentBottomWallet {
+        @include flex(row, center, space-between);
+        width: 100%;
+      }
+
+      .rightMainContentBottomEarned {
+        @include flex(row, center);
+        gap: toRem(8);
+      }
+
+      .rightMainContentBottomEarnedValue {
+        color: var(--base-color-dark-100, #162238);
+        text-align: center;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .rightMainContentBottomButton {
+        @include flex(row);
+        color: $babyblue;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        padding: toRem(4) toRem(16);
+        gap: toRem(8);
+        border-radius: toRem(40);
+      }
+
+      .rightMainContentBottomItem {
+        @include flex(row, flex-start, space-between);
+        align-self: stretch;
+      }
+
+      .rightMainContentBottomSeparator {
+        width: 100%;
+        height: toRem(1);
+        background-color: $dark-20;
+      }
+
+      .rightMainContentBottomItemIcon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: $border-radius-lg;
+        background: $babyblue-10;
+        width: toRem(40);
+        height: toRem(40);
+        padding: toRem(8);
+      }
+
+      .rightMainContentBottomItemImage {
+        @include flex(row);
+        width: toRem(40);
+        height: toRem(50);
+
+        img {
+          width: toRem(40);
+          height: toRem(40);
+          object-fit: cover;
+          object-position: top center;
+          border-radius: $border-radius-lg;
+        }
+
+      }
+
+      .rightMainContentBottomItemInfoMinus {
+        color: $dark;
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+      }
+
+      .rightMainContentBottomItemInfoIncrease {
+        color: $aquamarine;
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+      }
+
+      .rightMainContentBottomItemDesc {
+        @include flex(row, center);
+        gap: toRem(8);
+        align-self: stretch;
+      }
+
+      .rightMainContentBottomItemDate {
+        @include flex(row, center);
+        gap: toRem(8);
+        align-self: stretch;
+      }
+
+      .rightMainContentBottomItemRounded {
+        width: toRem(4);
+        height: toRem(4);
+        border-radius: 50%;
+        background-color: $dark-50;
+      }
+    }
+
+    .rightMainContentBottomDesc {
+      color: $dark;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+    }
+
+  }
+}
+
+//Modal Style
+.modalBootstrap {
+  .modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .modalHeaderTitle {
+      @include flex(row, center, flex-start);
+      gap: toRem(16);
+
+      .modalHeaderTitleBack {
+        height: toRem(24);
+        width: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
+    }
+
+    .modalClose {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      display: flex;
+
+      .modalCloseSrc {
+        width: toRem(24);
+        height: toRem(24);
+        color: $dark;
+        cursor: pointer;
+      }
+
+      &:hover {
+        .modalCloseSrc {
+          path {
+            stroke: $red;
+          }
+        }
+      }
+    }
+  }
+
+  .modalContent {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    overflow-y: auto;
+    overflow-x: hidden;
+
+
+    scrollbar-color: $babyblue $white;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 6px $white;
+      background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $babyblue;
+      border: 1px solid $white;
+    }
+
+    .modalContentSubmit {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+
+      .modalContentSubmitButton {
+        width: 100%;
+      }
+    }
+  }
+
+  &.modalDatePicker {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalDatePickerWrapper {
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+
+      .modalContentDatePicker {
+        @include flex(column, stretch);
+        gap: toRem(32);
+      }
+    }
+  }
+
+  &.modalFilter {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalFilterWrapper {
+      @include flex(column, stretch);
+      gap: toRem(32);
+      padding: toRem(32) toRem(24);
+
+      .modalContentFilter {
+        @include flex(column, stretch);
+        gap: toRem(32);
+
+        .cardWithdraw {
+          @include flex(column, flex-start, center);
+          border-radius: $border-radius-lg;
+          background: $dark-10;
+          gap: toRem(16);
+          padding: toRem(16);
+
+          .cardWithdrawSeparator {
+            width: 100%;
+            height: toRem(1);
+            background-color: $dark-20;
+          }
+
+          .cardConfirm {
+            @include flex(row, flex-start);
+            gap: toRem(16);
+
+            .cardConfirmIconWrap {
+              @include flex(row, center, center);
+              background: $babyblue-10;
+              border-radius: $border-radius-lg;
+              width: toRem(32);
+              height: toRem(32);
+              padding: toRem(6);
+            }
+
+            .cardConfirmIcon {
+              width: toRem(20);
+              height: toRem(20)
+            }
+
+            .cardConfirmDesc {
+              @include flex(column);
+              gap: toRem(4);
+            }
+
+            .cardConfirmDescWrap {
+              @include flex(column);
+              gap: toRem(8);
+
+              ul {
+                padding-left: toRem(16) !important;
+                margin-bottom: 0 !important;
+              }
+            }
+
+            .cardConfirmDescValue {
+              color: $dark-80;
+              font-size: $font-size-base;
+              font-weight: $font-weight-base;
+              width: 100%;
+              max-width: toRem(191);
+            }
+
+            .cardConfirmRounded {
+              width: toRem(6);
+              height: toRem(6);
+              background-color: $dark-80;
+              border-radius: 50%;
+            }
+
+            .cardConfirmDescHeader {
+              color: $dark;
+              font-size: $font-size-base;
+              font-weight: $font-weight-bold;
+            }
+
+            .cardConfirmDescDate {
+              color: $dark-50;
+              font-size: $font-size-sm;
+              font-weight: $font-weight-base
+            }
+
+          }
+
+          .cardConfirmBottom {
+            @include flex(row, flex-start, space-between);
+            width: 100%;
+
+            .cardConfirmBottomDesc {
+              color: $dark;
+              font-size: $font-size-lg;
+              font-weight: $font-weight-semibold;
+            }
+
+            .cardConfirmBottomPrice {
+              color: $babyblue;
+              font-size: $font-size-lg;
+              font-weight: $font-weight-semibold;
+            }
+          }
+
+        }
+
+        .cardGroups {
+          @include flex(row, center, space-between);
+          padding: toRem(16) toRem(20);
+          border-radius: $border-radius-lg;
+          background: $dark-10;
+
+          .cardItems {
+            @include flex(row, flex-start);
+            gap: toRem(16);
+
+            .cardItemsIconWrap {
+              @include flex(row, center, center);
+              background: $babyblue-10;
+              border-radius: $border-radius-lg;
+              width: toRem(32);
+              height: toRem(32);
+              padding: toRem(6);
+            }
+
+            .cardItemsIcon {
+              width: toRem(20);
+              height: toRem(20)
+            }
+
+            .cardItemsDesc {
+              @include flex(column);
+              gap: toRem(8);
+            }
+
+            .cardItemsDescWrap {
+              @include flex(column);
+              gap: toRem(8);
+
+              ul {
+                padding-left: toRem(16) !important;
+                margin-bottom: 0 !important;
+              }
+            }
+
+            .cardItemsDescValue {
+              color: $dark-80;
+              font-size: $font-size-base;
+              font-weight: $font-weight-base;
+              width: 100%;
+              max-width: toRem(191);
+            }
+
+            .cardItemsRounded {
+              width: toRem(6);
+              height: toRem(6);
+              background-color: $dark-80;
+              border-radius: 50%;
+            }
+
+            .cardItemsDescHeader {
+              color: $dark;
+              font-size: $font-size-lg;
+              font-weight: $font-weight-bold;
+            }
+
+            .filterItemsContent {
+              @include flex(row, center, flex-start);
+              column-gap: toRem(8);
+              row-gap: toRem(16);
+              flex-wrap: wrap;
+
+              .filterServicesItems {
+                .filterServicesInput {
+                  display: none;
+                }
+
+                .filterServicesLabel {
+                  cursor: pointer;
+                  padding: toRem(8) toRem(16);
+                  width: 100%;
+                  @include flex(row, center, center);
+                  border: 1px solid $dark-20;
+                  border-radius: toRem(40);
+                  background: $white;
+                  color: $dark;
+
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-142;
+                }
+
+                .filterServicesInput:checked+.filterServicesLabel {
+                  background: $babyblue-30;
+                  border: 1px solid $babyblue;
+                  font-weight: $font-weight-bold;
+                  line-height: $line-height-129;
+                  color: $babyblue;
+                }
+              }
+
+              .filterEmployeeItems {
+                .filterEmployeeInput {
+                  display: none;
+                }
+
+                .filterEmployeeLabel {
+                  cursor: pointer;
+                  padding: toRem(8) toRem(16);
+                  width: 100%;
+                  @include flex(row, center, center);
+                  gap: toRem(8);
+                  border: 1px solid $dark-20;
+                  border-radius: toRem(40);
+                  background: $white;
+                  color: $dark;
+
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-142;
+                }
+
+                .filterEmployeeProfile {
+                  width: toRem(20);
+                  height: toRem(20);
+                  object-fit: cover;
+                  border-radius: toRem(8);
+                }
+
+                .filterEmployeeInput:checked+.filterEmployeeLabel {
+                  background: $babyblue-30;
+                  border: 1px solid $babyblue;
+                  font-weight: $font-weight-bold;
+                  line-height: $line-height-129;
+                  color: $babyblue;
+                }
+              }
+            }
+          }
+
+          .modalSelectPaymentItem {
+            input[type="radio"] {
+              display: none;
+            }
+
+            .modalSelectPaymentItemLabel {
+              cursor: pointer;
+              display: flex;
+
+              .modalSelectPaymentItemIcon {
+                display: flex;
+                width: toRem(40);
+                height: toRem(40);
+                justify-content: center;
+                align-items: center;
+                border-radius: 12px;
+                background: $babyblue-10;
+                overflow: hidden;
+
+                .modalSelectPaymentItemIconSrc {
+                  width: auto;
+                  height: auto;
+                }
+              }
+
+              .modalSelectPaymentItemDetailTitle {
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+
+              .modalSelectPaymentItemRadio {
+                position: relative;
+                margin-left: auto;
+                width: toRem(16);
+                display: block;
+                height: toRem(16);
+                border: 2px solid $dark;
+                border-radius: 100%;
+
+                &::after {
+                  content: "";
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  right: 0;
+                  bottom: 0;
+                  width: toRem(8);
+                  height: toRem(8);
+                  opacity: 0;
+                  margin: auto;
+                  background: $dark;
+                  border-radius: 100%;
+                }
+              }
+            }
+
+            input[type="radio"]:checked+.modalSelectPaymentItemLabel {
+              .modalSelectPaymentItemRadio {
+                &::after {
+                  opacity: 1;
+                }
+              }
+            }
+
+            .modalSelectPaymentItemLabelLink {
+              .modalSelectPaymentItemIconLink {
+                margin-left: auto;
+              }
+
+              &:hover {
+                .modalSelectPaymentItemIconLink {
+                  path {
+                    stroke: $babyblue;
+                  }
+                }
+              }
+            }
+
+
+          }
+        }
+      }
+    }
+
+    &.modalFilterServices {
+      max-width: toRem(406);
+      max-height: max-content;
+
+      .modalFilterServicesWrapper {
+        @include flex(column, stretch);
+        gap: toRem(32);
+        padding: toRem(32) toRem(24);
+
+        .modalContentFilterServices {
+          @include flex(column, stretch);
+          gap: toRem(32);
+
+          .filterServicesGroups {
+            @include flex(column, stretch, stretch);
+            gap: toRem(24);
+
+            .filterServicesItems {
+              .filterServicesInput {
+                display: none;
+              }
+
+              .filterServicesLabel {
+                @include flex(row, center, space-between);
+                gap: toRem(16);
+                cursor: pointer;
+
+                .filterEmployeeLabelBox {
+                  @include flex(row, center);
+                  gap: toRem(8);
+
+                  font-size: $font-size-base;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-125;
+                  color: $dark;
+
+                  .filterEmployeeLabelIcon {
+                    width: toRem(32);
+                    height: toRem(32);
+                  }
+                }
+
+                .checkBox {
+                  display: flex;
+                  @include flex(row, center center);
+                  width: toRem(24);
+                  height: toRem(24);
+                  border-radius: toRem(4);
+                  border: 1px solid $dark-20;
+
+                  .checkBoxIcon {
+                    margin: auto;
+                    width: toRem(16);
+                    height: toRem(16);
+                    color: $white;
+                    opacity: 0;
+                    visibility: hidden;
+                  }
+                }
+              }
+
+              .filterServicesInput:checked+.filterServicesLabel {
+                .checkBox {
+                  background: $babyblue;
+                  border: 1px solid $babyblue;
+
+                  .checkBoxIcon {
+                    opacity: 1;
+                    visibility: visible;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.modalFilterEmployee {
+      max-width: toRem(406);
+      max-height: max-content;
+
+      .modalFilterEmployeeWrapper {
+        @include flex(column, stretch);
+        gap: toRem(32);
+        padding: toRem(32) toRem(24);
+
+        .modalContentFilterEmployee {
+          @include flex(column, stretch);
+          gap: toRem(32);
+
+          .filterEmployeeGroups {
+            @include flex(column, stretch, stretch);
+            gap: toRem(24);
+
+            .filterEmployeeItems {
+              .filterEmployeeInput {
+                display: none;
+              }
+
+              .filterEmployeeLabel {
+                @include flex(row, center, space-between);
+                gap: toRem(16);
+                cursor: pointer;
+
+                .filterEmployeeLabelBox {
+                  @include flex(row, center);
+                  gap: toRem(12);
+
+                  font-size: $font-size-base;
+                  font-weight: $font-weight-semibold;
+                  line-height: $line-height-125;
+                  color: $dark;
+
+                  .filterEmployeeLabelProfile {
+                    width: toRem(24);
+                    height: toRem(24);
+                    border-radius: toRem(8);
+                  }
+                }
+
+                .checkBox {
+                  display: flex;
+                  @include flex(row, center center);
+                  width: toRem(24);
+                  height: toRem(24);
+                  border-radius: toRem(4);
+                  border: 1px solid $dark-20;
+
+                  .checkBoxIcon {
+                    margin: auto;
+                    width: toRem(16);
+                    height: toRem(16);
+                    color: $white;
+                    opacity: 0;
+                    visibility: hidden;
+                  }
+                }
+              }
+
+              .filterEmployeeInput:checked+.filterEmployeeLabel {
+                .checkBox {
+                  background: $babyblue;
+                  border: 1px solid $babyblue;
+
+                  .checkBoxIcon {
+                    opacity: 1;
+                    visibility: visible;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.modalBookingDetail {
+      max-width: toRem(406);
+      max-height: max-content;
+
+      .modalBookingDetailWrapper {
+        @include flex(column, stretch);
+        gap: toRem(24);
+        padding: toRem(32) toRem(24);
+
+        .modalContentBookingDetail {
+          @include flex(column, stretch);
+          gap: toRem(24);
+
+          .bookingDetailProfile {
+            @include flex(column, stretch);
+            gap: toRem(24);
+            padding: toRem(16);
+            border-radius: toRem(12);
+            width: 100%;
+            background-color: $dark-10;
+
+            .bookingDetailProfileHeader {
+              @include flex(row, center, space-between);
+              gap: toRem(16);
+
+              .bookingDetailProfileDate {
+                font-size: $font-size-base;
+                font-weight: $font-weight-bold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+
+              .bookingDetailProfileLabel {
+                padding: toRem(4) toRem(8);
+                border-radius: toRem(64);
+                color: $white;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-129;
+                color: $white;
+
+                &.confrimed {
+                  background-color: $babyblue;
+                }
+              }
+            }
+
+            .bookingDetailProfileBody {
+              @include flex(row, center, flex-start);
+              gap: toRem(16);
+
+              .bookingDetailProfileBodyLeft {
+                width: toRem(40);
+                height: toRem(40);
+                border-radius: toRem(8);
+
+                .bookingDetailProfileBodyLeftProfile {
+                  width: toRem(40);
+                  height: toRem(40);
+                  border-radius: toRem(8);
+                  object-fit: cover;
+                }
+              }
+
+              .bookingDetailProfileBodyRight {
+                @include flex(column, flex-start, flex-start);
+                gap: toRem(4);
+
+                .bookingDetailProfileBodyRightName {
+                  font-size: $font-size-xl;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-120;
+                  color: $dark;
+                }
+
+                .bookingDetailProfileBodyRightPhone {
+                  font-size: $font-size-sm;
+                  font-weight: $font-weight-normal;
+                  line-height: $line-height-157;
+                  color: $dark-50;
+                }
+              }
+            }
+          }
+
+          .bookingDetailClient {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+
+            .bookingDetailClientItem {
+              flex-grow: 1;
+              @include flex(column, stretch, flex-start);
+              gap: toRem(8);
+
+              .bookingDetailClientItemHead {
+                font-size: $font-size-base;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-150;
+                color: $dark-50;
+              }
+
+              .bookingDetailClientItemContent {
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                line-height: $line-height-125;
+                color: $dark;
+              }
+            }
+          }
+
+          .divider {
+            width: 100%;
+            height: 1px;
+            background: $dark-20;
+          }
+
+          .bookingServicesGroups {
+            @include flex(column, stretch);
+            gap: toRem(16);
+            width: 100%;
+
+            .bookingServicesItem {
+              position: relative;
+              @include flex(row, center, space-between);
+              padding: toRem(12);
+              border-radius: toRem(12);
+              border: 1px solid $white;
+              width: 100%;
+              background-color: $white;
+
+              .bookingServicesLeft {
+                @include flex(column, flex-start, flex-start);
+                gap: toRem(4);
+
+                .bookingServicesName {
+                  font-size: $font-size-lg;
+                  font-weight: $font-weight-semibold;
+                  color: $dark;
+                  line-height: $line-height-122;
+                }
+
+                .bookingServicesDuration {
+                  @include flex(row, center);
+                  gap: toRem(8);
+                  font-size: $font-size-base;
+                  font-weight: $font-weight-normal;
+                  color: $dark-50;
+                  line-height: $line-height-150;
+
+                  .divider {
+                    width: toRem(4);
+                    height: toRem(4);
+                    background: $dark-50;
+                    border-radius: 100%;
+                  }
+                }
+              }
+
+              .bookingServicesRight {
+                @include flex(row, center);
+                gap: toRem(5);
+
+                .bookingServicesPriceWrapper {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: toRem(4);
+                }
+
+                .bookingServicesPrice {
+                  font-size: $font-size-lg;
+                  font-weight: $font-weight-semibold;
+                  color: $babyblue;
+                  line-height: $line-height-122;
+                }
+
+                .bookingServicesDiscount {
+                  font-size: $font-size-xs;
+                  font-weight: $font-weight-normal;
+                  color: $dark-50;
+                  line-height: $line-height-150;
+                }
+              }
+            }
+          }
+
+          .bookingNotes {
+            padding: toRem(12) toRem(16);
+            border-radius: toRem(12);
+            border: 1px solid $dark-20;
+            background-color: $white;
+
+            .bookingNotesDetail {
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark;
+            }
+          }
+
+          .bookingDetailFooter {
+            @include flex(row, center, center);
+            gap: toRem(32);
+
+            .bookingDetailFooterLink {
+              @include flex(column, center, center);
+              gap: toRem(8);
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark;
+
+              span {
+                @include flex(row, center, center);
+                width: toRem(64);
+                height: toRem(64);
+                border-radius: toRem(56);
+                border: 1px solid $dark-30;
+
+                .bookingDetailFooterLinkIcon {
+                  width: toRem(24);
+                  height: toRem(24);
+                  color: $dark;
+                  margin: auto;
+                }
+              }
+
+              &.bookingDetailCancel {
+                &:hover {
+                  color: $red;
+
+                  span {
+                    border: 1px solid $red;
+
+                    .bookingDetailFooterLinkIcon {
+                      color: $red;
+                    }
+                  }
+                }
+              }
+
+              &.bookingDetailReschedule {
+                &:hover {
+                  color: $babyblue;
+
+                  span {
+                    border: 1px solid $babyblue;
+
+                    .bookingDetailFooterLinkIcon {
+                      color: $babyblue;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+.withdrawForm {
+  @include flex(column, stretch);
+  gap: toRem(16);
+
+  .withdrawFormItem {
+    @include flex(column, stretch);
+    gap: toRem(12);
+
+    .withdrawFormLabel {
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      line-height: $line-height-125;
+      color: $dark;
+    }
+
+    .withdrawFormInput {
+      border: 1px solid $dark-20;
+      outline: none;
+
+      padding: toRem(14) toRem(16);
+      border-radius: toRem(12);
+
+      font-size: $font-size-sm;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-157;
+      color: $dark;
+
+      &.withdrawFormInputSelect {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right toRem(16) center;
+
+        option {
+          background-color: $white;
+          color: $dark;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-normal;
+          line-height: $line-height-157;
+        }
+
+        option:hover {
+          background-color: $babyblue;
+          color: $white;
+        }
+      }
+
+      &:focus,
+      &:focus-visible,
+      &:focus-within {
+        border: 1px solid $dark;
+      }
+
+      &::placeholder {
+        color: $dark-50;
+      }
+
+      &.error {
+        border-color: $danger;
+      }
+    }
+  }
+}
+
+
+.loadingState {
+  flex: 1;
+  margin: auto;
+  @include flex(column, center, center);
+  row-gap: toRem(8);
+  padding-inline: 8%;
+  text-align: center;
+}
+
+.formError {
+  text-align: center;
+  color: $danger;
+}
