@@ -5,6 +5,9 @@ import styles from './page.module.scss'
 import { Button } from 'react-bootstrap'
 import Dropdown from 'react-bootstrap/Dropdown';
 import DropdownButton from 'react-bootstrap/DropdownButton';
+import ReactFlagsSelect from "react-flags-select";
+import countryLabels from 'react-phone-number-input/locale/en.json'
+import { LabelKey, Country, getCountries} from 'react-phone-number-input'
 import Image from 'next/image'
 import IconImage from '@/assets/images/icons/icon-image.svg'
 import { Session } from 'next-auth'
@@ -28,6 +31,9 @@ type FormInputs = {
 interface Props {
   session: Session
 }
+interface CountryLabelMap {
+  [key: string]: Country;
+}
 
 const Page = ({ session }: Props) => {
   const { update } = useSession()
@@ -40,17 +46,7 @@ const Page = ({ session }: Props) => {
   const [errorSubmission, setErrorSubmission] = useState<string>('')
   const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<FormInputs>()
 
-  const businessCountry = [
-    "United Kingdom",
-    "Canada",
-    "United States",
-    "Australia",
-    "Germany",
-    "France",
-    "Japan",
-    "Brazil",
-  ]
-  const [selectedBusinessCountry, setSelectedBusinessCountry] = useState<string>(businessCountry[0])
+  const [countryCode, setCountryCode] = useState<string>('GB')
 
   const [profileImage, setProfileImage] = useState<string | null>(null)
   const profileImageFileChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -133,7 +129,8 @@ const Page = ({ session }: Props) => {
     const payload1 = {
       id_partner: session.user.id,
       ...((profileImage && profileImage !== data?.profile_icon) ? { profile_icon: profileImage || null } : {}),
-      ...formData
+      ...formData,
+      country: countryLabels[countryCode as LabelKey] || ''
     }
     const payload2 = {
       id_partner: session.user.id,
@@ -155,6 +152,19 @@ const Page = ({ session }: Props) => {
 
     setLoadingSubmission(false)
   }
+  
+  const createCountryLabelMap = () => {
+    const countries = getCountries();
+    const labelMap: CountryLabelMap = {};
+
+    countries.forEach((code) => {
+      const label = countryLabels[code as LabelKey];
+      labelMap[label] = code;
+    });
+    return labelMap;
+  };
+  
+  const countryLabelToCodeMap = createCountryLabelMap();
 
   useEffect(() => {
     if (!data) return
@@ -162,7 +172,7 @@ const Page = ({ session }: Props) => {
     setValue('company_name', data.company_name || '')
     setValue('address', data.address || '')
     setValue('postcode', data.postcode || '')
-    setValue('country', data.country || '')
+    setCountryCode(countryLabelToCodeMap[data.country] || '')
     setProfileImage(data.profile_icon || null)
     setPartnerImages(data.partner_images?.length ? data.partner_images.map(({ icon }) => icon) : [])
   }, [data])
@@ -235,9 +245,18 @@ const Page = ({ session }: Props) => {
                         placeholder="Your Company Postcode"
                         autoComplete="off"
                       />
+                      
                     </div>
                     <div className={styles.formGroup}>
                       <label>Country</label>
+                      <ReactFlagsSelect
+                        id="country"
+                        className="dropdownFlags"
+                        selected={countryCode}
+                        onSelect={(countryCode) => setCountryCode(countryCode)}
+                        searchable={true}
+                        searchPlaceholder="Search countries"
+                      />
                       {/* <input
                         {...register('country')}
                         required
@@ -246,11 +265,11 @@ const Page = ({ session }: Props) => {
                         placeholder="Country"
                         autoComplete="off"
                       /> */}
-                      <DropdownButton id="dropdown-basic-button" className={styles.formSelectCountry} title={selectedBusinessCountry}>
+                      {/* <DropdownButton id="dropdown-basic-button" className={styles.formSelectCountry} title={selectedBusinessCountry}>
                         {businessCountry.map((value, index) => (
                           <Dropdown.Item key={`payment-service-${index}`} onClick={() => setSelectedBusinessCountry(value)}>{value}</Dropdown.Item>
                         ))}
-                      </DropdownButton>
+                      </DropdownButton> */}
                     </div>
                   </div>
                 </div>
