@@ -12,9 +12,10 @@ const Page = () => {
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
       <section className={styles.main}>
         <Container className={styles.mainContainer}>
-          <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
-          <h1>Coming Soon</h1>
-          <p>We are working on something awesome! Stay tuned for updates.</p>
+          <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={150} height={60} />
+          <h1 className={styles.comingSoonTitle}>Coming Soon</h1>
+          <p className={styles.comingSoonText}>We are working on something awesome! Stay tuned for updates.</p>
+          <Button href='/' variant='dark'>Back to homepage</Button>
         </Container>
       </section>
     </InnerLayout>
