@@ -14,10 +14,11 @@ import IconDate from '@/assets/images/icons/icon-date--white.svg'
 import IconSaved from '@/assets/images/icons/icon-saved.svg'
 import IconFaq from '@/assets/images/icons/icon-faq.svg'
 import IconShield from '@/assets/images/icons/icon-shield.svg'
+import IconClose from '@/assets/images/icons/icon-x-mark.svg'
 import IconCaretRight from '@/assets/images/icons/icon-caret-right.svg'
 import IconImage from '@/assets/images/icons/icon-image.svg'
 import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
-import { useSession } from 'next-auth/react'
+import { signIn, signOut, useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 
 interface IProps {
@@ -40,17 +41,17 @@ const Layout = ({ children }: IProps) => {
 
   const handleFileChange = async (e: any) => {
     e.preventDefault()
-    const file = e.target.files[0];
+    const file = e.target.files[0]
     if (file) {
-      const reader = new FileReader();
+      const reader = new FileReader()
       reader.onload = () => {
-        setImage(reader.result);
+        setImage(reader.result)
         setFormData((prevState) => ({
           ...prevState,
           profile_icon: reader.result !== null ? reader.result.toString() : "",
         }))
-      };
-      reader.readAsDataURL(file);
+      }
+      reader.readAsDataURL(file)
     }
   }
 
@@ -59,10 +60,10 @@ const Layout = ({ children }: IProps) => {
       if (formData.profile_icon) {
         const { ok, error } = await callAPI('/customer/change-profile-icon', 'POST', formData, true)
         if (ok) {
-          console.log('Success');
-          window.location.reload();
+          console.log('Success')
+          window.location.reload()
         } else {
-          console.log(error);
+          console.log(error)
         }
       }
     }
@@ -179,6 +180,11 @@ const Layout = ({ children }: IProps) => {
                       <p className={styles.sidebarItemName}>Privacy Policy</p>
                       <IconCaretRight className={`svgr-icon ${styles.sidebarItemSrc} ${styles.CaretRight}`} />
                     </Link>
+                    <div onClick={() => { signOut({ redirect: true, callbackUrl: '/signin' }) }} className={styles.sidebarItem}>
+                      <IconClose className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
+                      <p className={styles.sidebarItemName}>Logout</p>
+                      <IconCaretRight className={`svgr-icon ${styles.sidebarItemSrc} ${styles.CaretRight}`} />
+                    </div>
                   </div>
                 </div>
               </div>

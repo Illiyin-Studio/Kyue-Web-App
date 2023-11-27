@@ -137,6 +137,7 @@
         padding: toRem(16);
         border: 1px solid $dark-20;
         border-radius: toRem(12);
+        cursor: pointer;
 
         .sidebarItemName {
           font-size: $font-size-base;
