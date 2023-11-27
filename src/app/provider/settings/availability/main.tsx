@@ -46,6 +46,7 @@ const Page = ({ session }: Props) => {
     }
   })
   const [availabilites, setAvailabilites] = useState<Availabilities>(initialAvailabilites)
+  const timeList = ["09:30","09:45","10:00","10:15","10:30","10:45","11:00","12:45","13:15","13:30","14:00","14:15","14:30","16:30","16:50","17:30","17:55","18:25","18:45"];
 
   const handleSaveChanges = async () => {
     setErrorSubmission('')
@@ -153,15 +154,24 @@ const Page = ({ session }: Props) => {
                           <p>{day}</p>
                           {!!availabilites?.[day].isEditable ? (
                             <>
-                              <input
-                                value={availabilites?.[day].start || '00:00'}
-                                onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))}
-                                type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
+                              <select 
+                              onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))}
+                              value={availabilites?.[day].start || ''}
+                              
+                              >
+                                {timeList.map((time, index) => (
+                                  <option value={time} key={index}>{time}</option>
+                                ))}
+                              </select>
                               <div style={{ paddingLeft: 12, paddingRight: 12 }}> - </div>
-                              <input
-                                value={availabilites?.[day].end || '00:00'}
-                                onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))}
-                                type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
+                              <select 
+                              onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))}
+                              value={availabilites?.[day].end || ''}
+                              >
+                                {timeList.map((time, index) => (
+                                  <option value={time} key={index}>{time}</option>
+                                ))}
+                              </select>
                             </>
                           ) : (
                             <p>{!!availabilites?.[day].on ? `${moment(availabilites?.[day].start || '00:00:00', 'HH:mm:ss').format('HH:mm')} - ${moment(availabilites?.[day].end || '00:00:00', 'HH:mm:ss').format('HH:mm')}` : 'Closed'}</p>
