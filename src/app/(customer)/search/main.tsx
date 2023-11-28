@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState, useRef } from "react"
+import React, { useEffect, useState, useRef, useCallback } from "react"
 import InnerLayout from '../components/layout'
 import { Button, Container, Row, Col, Form, InputGroup } from 'react-bootstrap'
 import Image from 'next/image'
@@ -13,76 +13,194 @@ import IconFilter from '@/assets/images/icons/icon-filter.svg'
 import IconMapTrifold from '@/assets/images/icons/MapTrifold.svg'
 import IconStar from '@/assets/images/icons/icon-star.svg'
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
-import salonOne from '@/assets/images/illustration/salon-1.png'
-import salonFour from '@/assets/images/illustration/salon-4.png'
-import salonFive from '@/assets/images/illustration/salon-5.png'
-import salonSix from '@/assets/images/illustration/salon-6.png'
-import venueOne from '@/assets/images/illustration/venue-1.png'
-import venueTwo from '@/assets/images/illustration/venue-2.png'
-import venueThird from '@/assets/images/illustration/venue-3.png'
+import defaultProfileImage from '@/assets/images/default-profile.jpg'
 import { callAPI } from "@/lib/axiosHelper"
-import { useRouter, useSearchParams } from "next/navigation"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { City, getCities } from '@/db/countriesAndCities'
+import { SearchResult } from "./types"
+
+const cities = getCities()
 
 const Page = () => {
   const router = useRouter()
+  const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  const search = searchParams.get('q')
-  const location = searchParams.get('l')
+  const searchQuery = searchParams.get('q')
+  const searchLocation = searchParams.get('l')
 
-  /// State Management
-  const [isVisible, setIsVisible] = useState(false);
   const [isMapVisible, setIsMapVisible] = useState(false);
   const [isFilterActive, setisFilterActive] = useState(false);
-  const [isLocationVisible, setIsLocationVisible] = useState(false);
 
-  const dropdownRef = useRef<any>(null);
-  const inputRef = useRef<any>(null);
+  const [isVisible, setIsVisible] = useState<boolean>(false)
+  const [isLocationVisible, setIsLocationVisible] = useState<boolean>(false)
+
+  const handleFormFocus = function () {
+    setIsVisible(true)
+  }
+  const handleFormBlur = function () {
+    setIsVisible(false)
+  }
+
+  const handleFormLocationFocus = function () {
+    setIsLocationVisible(true)
+  }
+  const handleFormLocationBlur = function () {
+    setIsLocationVisible(false)
+  }
+
+  const dopdownSearchRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // Add a click event listener to the document
-    const handleClickOutside = (event: any) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target) &&
-        document.activeElement !== inputRef.current // Replace `inputRef` with a reference to your input element
-      ) {
-        setIsVisible(false);
-      }
-    };
+    function handleClickOutside(event: any) {
+      if (dopdownSearchRef.current && !dopdownSearchRef.current.contains(event.target)) handleFormBlur()
+    }
 
-    // Attach the event listener when the component mounts
-    document.addEventListener("click", handleClickOutside);
-
-    // Remove the event listener when the component unmounts
+    document.addEventListener('mousedown', handleClickOutside)
     return () => {
-      document.removeEventListener("click", handleClickOutside);
-    };
-  }, []);
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [dopdownSearchRef])
+
+  const dopdownLocationRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    function handleClickOutside(event: any) {
+      if (dopdownLocationRef.current && !dopdownLocationRef.current.contains(event.target)) handleFormLocationBlur()
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [dopdownLocationRef])
 
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState({
-    service: [],
-    partner: []
-  });
-  const [searchLoading, setSearchLoading] = useState(false)
+  const [search, setSearch] = useState<string>(searchQuery || '')
+  const [searchPayload, setSearchPayload] = useState<string>(searchQuery || '')
+  const [location, setLocation] = useState<string>(searchLocation || '')
 
-  //Handle Form Input Services
-  const handleFormFocus = function () {
-    setisFilterActive(false);
-    setIsVisible(true);
-    inputRef.current.focus();
-  };
+  const [loading, setLoading] = useState<boolean>(true)
+  const [error, setError] = useState<string>('')
+  const [searchResult, setSearchResult] = useState<SearchResult | null>(null)
 
-  //Handle Form Input Location
-  const handleFormLocationFocus = function () {
-    setisFilterActive(false);
-    setIsLocationVisible(true);
-  };
-  const handleFormLocationBlur = function () {
-    setIsLocationVisible(false);
-  };
+  const [loadingLocation, setLoadingLocation] = useState<boolean>(false)
+  const [locationCity, setLocationCity] = useState<string>(((searchLocation || '').split(',')?.[0] || '').trim() || '')
+  const [locationCountry, setLocationCountry] = useState<string>(((searchLocation || '').split(',')?.[1] || '').trim() || '')
+  const [locationResult, setLocationResult] = useState<City[]>([])
+  const [recentSearch, setRecentSearch] = useState<string[]>([])
+
+  useEffect(() => {
+    if (searchQuery) {
+      setSearch(searchQuery)
+      setSearchPayload(searchQuery)
+    }
+  }, [searchQuery])
+
+  useEffect(() => {
+    if (searchLocation) {
+      setLocationCity(((searchLocation || '').split(',')?.[0] || '').trim() || '')
+      setLocationCountry(((searchLocation || '').split(',')?.[1] || '').trim() || '')
+    }
+  }, [searchLocation])
+
+  useEffect(() => {
+    let oldRecentSearch = JSON.parse(localStorage.getItem('recentSearch') || '[]')
+    setRecentSearch(oldRecentSearch)
+  }, [])
+
+  const fetchData = async () => {
+    setSearchResult(null)
+    setError('')
+    setLoading(true)
+    setSearchPayload(search.trim())
+
+    const payload = {
+      city: locationCity || '',
+      search: search.trim(),
+      limit: search.trim() ? 5 : 3
+    }
+
+    const { ok, data, error } = await callAPI('/search', 'POST', payload)
+
+    if (ok && data) {
+      if (data) setSearchResult(data as SearchResult)
+    } else {
+      setError(error || 'Unknown Error')
+    }
+
+    setLoading(false)
+  }
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(fetchData, search !== searchPayload ? 1000 : 0)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [search, locationCity])
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(async () => {
+      setLoadingLocation(true)
+
+      if (!location.trim()) setLocationResult([])
+      else setLocationResult(cities.filter(({ city, country }) => city.toLowerCase().includes(location.toLowerCase().trim()) || country.toLowerCase().includes(location.toLowerCase().trim())).filter((_, index) => index < 4))
+
+      setLoadingLocation(false)
+    }, 500)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [location])
+
+
+  const handleRemoveRecentSearch = (value: string) => {
+    let oldRecentSearch: string[] = JSON.parse(localStorage.getItem('recentSearch') || '[]')
+
+    let newRecentSearch = oldRecentSearch.filter((search) => search !== value)
+    setRecentSearch(newRecentSearch)
+    localStorage.setItem('recentSearch', JSON.stringify(newRecentSearch))
+  }
+
+  useEffect(() => {
+    if (!locationCity) return
+
+    let oldRecentSearch: string[] = JSON.parse(localStorage.getItem('recentSearch') || '[]')
+    oldRecentSearch = oldRecentSearch.slice(0, 3)
+
+    let value = `${locationCity}${locationCountry ? `, ${locationCountry}` : ''}`
+    let newRecentSearch = [...(!oldRecentSearch.includes(value) ? [value] : []), ...oldRecentSearch]
+    setRecentSearch(newRecentSearch)
+    localStorage.setItem('recentSearch', JSON.stringify(newRecentSearch))
+  }, [locationCity, locationCountry])
+
+  const createQueryString = useCallback(
+    (name: string, value: string) => {
+      const params = new URLSearchParams((searchParams || '').toString())
+      params.set(name, value)
+
+      return params.toString()
+    },
+    [searchParams]
+  )
+
+  const createEmptyQueryString = useCallback(
+    (name: string, value: string) => {
+      const params = new URLSearchParams('')
+      params.set(name, value)
+
+      return params.toString()
+    },
+    []
+  )
+
+  useEffect(() => {
+    router.replace(pathname + '?' + createQueryString('q', searchPayload))
+  }, [searchPayload])
+
+  useEffect(() => {
+    router.replace(pathname + '?' + createQueryString('l', `${locationCity}${locationCountry ? `, ${locationCountry}` : ''}`))
+  }, [locationCity])
+
+
 
   //Handle Toggle Filter Dropdown / pop up class
   const toggleFilterClass = () => {
@@ -105,35 +223,6 @@ const Page = () => {
     setIsMapVisible(false)
   };
 
-  const handleSearchInputChange = (e: any) => {
-    const query = e.target.value;
-    setSearchQuery(query);
-  };
-
-  useEffect(() => {
-    if (searchQuery.trim() !== '') {
-      const performSearch = async () => {
-        setSearchLoading(true)
-        const { status, data, ok, error } = await callAPI("/search", "POST", { search: searchQuery }, true);
-        if (ok) {
-          setSearchResults(data);
-        }
-        setSearchLoading(false)
-      };
-
-      performSearch();
-    } else {
-      // Clear the search results if the query is empty
-      setSearchResults({
-        partner: [],
-        service: []
-      });
-    }
-  }, [searchQuery]);
-
-  // console.log('Partner : ', searchResults.partner);
-  // console.log('Service : ', searchResults.service);
-  console.log(searchQuery);
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
@@ -149,159 +238,171 @@ const Page = () => {
                   <div className={styles.searchFormWrapper}>
                     <form className={styles.searchForm}>
                       <div className={styles.searchTextWrapper}>
-                        <svg className={styles.searchTextIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.7031 13.7031L17.5 17.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <input
-                          ref={inputRef}
-                          value={searchQuery}
-                          onFocus={handleFormFocus} className={styles.searchFormText} type="text" name="place" id="place" placeholder='What are you looking for?' autoComplete="off"
-                          onChange={handleSearchInputChange}
-                        />
+                        {loading ? (
+                          <div className={`${styles.searchTextIcon} ${styles.searchFormLoader}`}>
+                            <div className={styles.loader}>
+                              <svg className={styles.circularLoader} viewBox="25 25 50 50" >
+                                <circle className={styles.loaderPath} cx="50" cy="50" r="20" fill="none" stroke="#162238" strokeWidth="2" />
+                              </svg>
+                            </div>
+                          </div>
+                        ) : (
+                          <svg className={styles.searchTextIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M13.7031 13.7031L17.5 17.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        )}
+                        <input value={search} onChange={(e) => setSearch(e.target.value)} onFocus={handleFormFocus} onClick={handleFormFocus} className={styles.searchFormText} type="text" name="place" id="place" placeholder='What are you looking for?' autoComplete="off" />
                       </div>
                       <span></span>
                       <div className={styles.searchLocationWrapper}>
                         <div className={styles.searchLocationInputWrap}>
-                          <svg className={styles.searchLocationIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M10 10.625C11.3807 10.625 12.5 9.50571 12.5 8.125C12.5 6.74429 11.3807 5.625 10 5.625C8.61929 5.625 7.5 6.74429 7.5 8.125C7.5 9.50571 8.61929 10.625 10 10.625Z" stroke="#66C1EE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M16.25 8.125C16.25 13.75 10 18.125 10 18.125C10 18.125 3.75 13.75 3.75 8.125C3.75 6.4674 4.40848 4.87769 5.58058 3.70558C6.75269 2.53348 8.3424 1.875 10 1.875C11.6576 1.875 13.2473 2.53348 14.4194 3.70558C15.5915 4.87769 16.25 6.4674 16.25 8.125V8.125Z" stroke="#66C1EE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                          <input onFocus={handleFormLocationFocus} onBlur={handleFormLocationBlur} className={styles.searchLocationText} type="text" name="place" id="place" placeholder='Location' autoComplete="off" />
+                          {loadingLocation ? (
+                            <div className={`${styles.searchLocationIcon} ${styles.searchFormLoader}`}>
+                              <div className={styles.loader}>
+                                <svg className={styles.circularLoader} viewBox="25 25 50 50" >
+                                  <circle className={styles.loaderPath} cx="50" cy="50" r="20" fill="none" stroke="#66C1EE" strokeWidth="2" />
+                                </svg>
+                              </div>
+                            </div>
+                          ) : (
+                            <svg className={styles.searchLocationIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M10 10.625C11.3807 10.625 12.5 9.50571 12.5 8.125C12.5 6.74429 11.3807 5.625 10 5.625C8.61929 5.625 7.5 6.74429 7.5 8.125C7.5 9.50571 8.61929 10.625 10 10.625Z" stroke="#66C1EE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                              <path d="M16.25 8.125C16.25 13.75 10 18.125 10 18.125C10 18.125 3.75 13.75 3.75 8.125C3.75 6.4674 4.40848 4.87769 5.58058 3.70558C6.75269 2.53348 8.3424 1.875 10 1.875C11.6576 1.875 13.2473 2.53348 14.4194 3.70558C15.5915 4.87769 16.25 6.4674 16.25 8.125V8.125Z" stroke="#66C1EE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          )}
+                          <input value={location} onChange={(e) => setLocation(e.target.value)} onFocus={handleFormLocationFocus} onClick={handleFormLocationFocus} onBlur={() => {
+                            setLocation(location ? (locationCity ? `${locationCity}${locationCountry ? `, ${locationCountry}` : ''}` : '') : '')
+                            if (!location) {
+                              setLocationCity('')
+                              setLocationCountry('')
+                            }
+                          }} className={styles.searchLocationText} type="text" name="place" id="place" placeholder='Location' autoComplete="off" />
                           <svg className={styles.searchLocationIconArrow} width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M9.75 4.5L6 8.25L2.25 4.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
                           </svg>
                         </div>
                       </div>
                     </form>
-                    <div ref={dropdownRef} className={`${styles.searchFormDropdownServices} ${isVisible ? styles.active : styles.hidden}`}>
-                      <div className={styles.inputTextDropdownAutoComplete}>
-                        <p className={styles.autoCompleteTitle}>Services</p>
-                        <div className={styles.autoCompleteGroups}>
-
-                          {searchLoading
-                            ? (<div className="text-center">Loading...</div>)
-                            : (searchResults.service.map((service: any, index: number) => (
-                              <div key={index} className={styles.autoCompleteItems}>
+                    <div ref={dopdownSearchRef} className={`${styles.searchFormDropdownServices} ${(isVisible && !loading && !!searchResult) ? styles.active : styles.hidden}`}>
+                      {!!(searchResult?.service.length || searchResult?.partner.length) ? (
+                        <>
+                          {!!searchResult.service.length && (
+                            <div className={styles.inputTextDropdownAutoComplete}>
+                              <p className={styles.autoCompleteTitle}>Services</p>
+                              <div className={styles.autoCompleteGroups}>
+                                {searchResult.service.map(({ name_service }, index) => (
+                                  <div onClick={() => {
+                                    router.push('/search' + '?' + createEmptyQueryString('q', name_service || '') + (locationCity ? '&' + createEmptyQueryString('l', `${locationCity}${locationCountry ? `, ${locationCountry}` : ''}`) : ''))
+                                  }} key={`search-service-${index}`} className={styles.autoCompleteItems}>
+                                    <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                      <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                    <p className={styles.autoCompleteItemsName} style={{ textTransform: 'capitalize' }}>{name_service}</p>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                          {(!!searchResult.service.length && !!searchResult.partner.length) && (
+                            <div className={styles.dropdownDivider}></div>
+                          )}
+                          {!!searchResult.partner.length && (
+                            <div className={styles.inputTextDropdownVenue}>
+                              <p className={styles.venueTitle}>Venue</p>
+                              <div className={styles.venueGroups}>
+                                {searchResult.partner.map(({ uuid, company_name, address, profile_icon }, index) => (
+                                  <Link key={`search-partner-${index}`} href={`/salon/${uuid}`} className={styles.venueItems}>
+                                    <Image className={styles.venueItemsImage} src={profile_icon || defaultProfileImage} priority={false} placeholder='empty' alt={company_name} width={100} height={100} />
+                                    <div className={styles.venueItemsContent}>
+                                      <p className={styles.venueNames}>{company_name}</p>
+                                      {!!address && (
+                                        <p className={styles.venueLoct}>{address}</p>
+                                      )}
+                                    </div>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <div className={styles.inputTextDropdownAutoComplete}>
+                          <p className={styles.autoCompleteTitle}>Sorry, no results match your search.</p>
+                        </div>
+                      )}
+                    </div>
+                    <div ref={dopdownLocationRef} className={`${styles.searchFormDropdownLocation} ${(isLocationVisible && (!!locationResult.length || !!recentSearch.length)) ? styles.active : styles.hidden}`}>
+                      {!!locationResult.length && (
+                        <div className={styles.inputTextDropdownAutoComplete}>
+                          <p className={styles.autoCompleteTitle}>Location</p>
+                          <div className={styles.autoCompleteGroups}>
+                            {locationResult.map(({ city, country }, index) => (
+                              <div onClick={() => {
+                                setLocation(`${city}${country ? `, ${country}` : ''}`)
+                                setLocationCity(city)
+                                setLocationCountry(country)
+                                handleFormLocationBlur()
+                              }} key={`search-location-${index}`} className={styles.autoCompleteItems}>
                                 <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                   <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                   <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
-                                <p onClick={() => {
-                                  setSearchQuery(service.name_service)
-                                  setIsVisible(false)
-                                }} className={styles.autoCompleteItemsName}>{service.name_service}</p>
+                                <p className={styles.autoCompleteItemsName}>{city}{country ? `, ${country}` : ''}</p>
                               </div>
-                            )))
-                          }
-
-                        </div>
-                      </div>
-                      <div className={styles.dropdownDivider}></div>
-                      <div className={styles.inputTextDropdownVenue}>
-                        <p className={styles.venueTitle}>Venue</p>
-                        <div className={styles.venueGroups}>
-                          <Link href="#" className={styles.venueItems}>
-                            <Image className={styles.venueItemsImages} src={venueOne} priority={false} placeholder='empty' alt='' width={42} height={42} />
-                            <div className={styles.venueItemsContent}>
-                              <p className={styles.venueNames}>Kay Dream venue</p>
-                              <p className={styles.venueLoct}>1-2, Brownroyd Park, 3 Duncombe St</p>
-                            </div>
-                          </Link>
-                          <Link href="#" className={styles.venueItems}>
-                            <Image className={styles.venueItemsImages} src={venueTwo} priority={false} placeholder='empty' alt='' width={42} height={42} />
-                            <div className={styles.venueItemsContent}>
-                              <p className={styles.venueNames}>Tennisha’s Beauty</p>
-                              <p className={styles.venueLoct}>Greyhound Dr, Bradford BD7 1NQ</p>
-                            </div>
-                          </Link>
-                          <Link href="#" className={styles.venueItems}>
-                            <Image className={styles.venueItemsImages} src={venueThird} priority={false} placeholder='empty' alt='' width={42} height={42} />
-                            <div className={styles.venueItemsContent}>
-                              <p className={styles.venueNames}>The Glam Room</p>
-                              <p className={styles.venueLoct}>Washington St, Bradford BD8 9QW</p>
-                            </div>
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                    <div className={`${styles.searchFormDropdownLocation} ${isLocationVisible ? styles.active : styles.hidden}`}>
-                      <div className={styles.inputTextDropdownAutoComplete}>
-                        <p className={styles.autoCompleteTitle}>Location</p>
-                        <div className={styles.autoCompleteGroups}>
-                          <div className={styles.autoCompleteItems}>
-                            <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                            <p className={styles.autoCompleteItemsName}><span className={styles.bold}>Manchester,</span> UK</p>
+                            ))}
                           </div>
                         </div>
-                      </div>
-                      <div className={styles.dropdownDivider}></div>
-                      <div className={styles.dropdownRecentSearch}>
-                        <p className={styles.dropdownRecentSearchTitle}>Recent Search</p>
-                        <div className={styles.dropdownRecentSearchGroups}>
-                          <div className={styles.dropdownRecentSearchItems}>
-                            <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                            <p className={styles.dropdownRecentSearchName}>United States</p>
-                            <Link href="#" className={styles.recentSearchDelete}>
-                              <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12.5 3.5L3.5 12.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M12.5 12.5L3.5 3.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                            </Link>
-                          </div>
-                          <div className={styles.dropdownRecentSearchItems}>
-                            <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                            <p className={styles.dropdownRecentSearchName}>Manchester</p>
-                            <Link href="#" className={styles.recentSearchDelete}>
-                              <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12.5 3.5L3.5 12.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M12.5 12.5L3.5 3.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                            </Link>
-                          </div>
-                          <div className={styles.dropdownRecentSearchItems}>
-                            <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                            <p className={styles.dropdownRecentSearchName}>Bellingham</p>
-                            <Link href="#" className={styles.recentSearchDelete}>
-                              <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12.5 3.5L3.5 12.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M12.5 12.5L3.5 3.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                            </Link>
-                          </div>
-                          <div className={styles.dropdownRecentSearchItems}>
-                            <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                            <p className={styles.dropdownRecentSearchName}>Hackney, London</p>
-                            <Link href="#" className={styles.recentSearchDelete}>
-                              <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12.5 3.5L3.5 12.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M12.5 12.5L3.5 3.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                            </Link>
+                      )}
+                      {(!!locationResult.length && !!recentSearch.length) && (
+                        <div className={styles.dropdownDivider}></div>
+                      )}
+                      {!!recentSearch.length && (
+                        <div className={styles.dropdownRecentSearch}>
+                          <p className={styles.dropdownRecentSearchTitle}>Recent Search</p>
+                          <div className={styles.dropdownRecentSearchGroups}>
+                            {recentSearch.map((search, index) => (
+                              <div onClick={() => {
+                                setLocation(search || '')
+                                setLocationCity((search.split(',')?.[0] || '').trim() || '')
+                                setLocationCountry((search.split(',')?.[1] || '').trim() || '')
+                                handleFormLocationBlur()
+                              }} key={`recent-search-${index}`} className={styles.dropdownRecentSearchItems}>
+                                <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                  <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                                <p className={styles.dropdownRecentSearchName}>{search}</p>
+                                <div onClick={() => handleRemoveRecentSearch(search)} className={styles.recentSearchDelete} style={{ cursor: 'pointer' }}>
+                                  <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12.5 3.5L3.5 12.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M12.5 12.5L3.5 3.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                  </svg>
+                                </div>
+                              </div>
+                            ))}
                           </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   </div>
                   <div className={styles.searchUtilities}>
                     <div className={styles.searchResult}>
-                      <h4>{searchResults.partner.length}</h4>
-                      <p>for '{searchQuery}' in Manchester</p>
+                      {loading ? (
+                        <>
+                          <p>Finding what you're looking for......</p>
+                        </>
+                      ) : (!!searchResult?.partner.length ? (
+                        <>
+                          <h4>{searchResult.partner.length} Results</h4>
+                          <p>{searchPayload ? `For "${searchPayload}" ` : ''}{(searchPayload && locationCity) ? 'in ' : ''}{locationCity ? `${locationCity}${locationCountry ? `, ${locationCountry}` : ''}` : ''}</p>
+                        </>
+                      ) : (
+                        <>
+                          <p>Sorry, no results match your search.</p>
+                        </>
+                      ))}
                     </div>
                     <div className={styles.searchUtilitiesWrapper}>
                       <Link href="#" onClick={handleMapHide} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesList} ${isMapVisible ? "d-flex" : "d-none"}`}>
@@ -373,39 +474,41 @@ const Page = () => {
                   </div>
                 </div>
                 <div className={`${styles.searchMain} ${isMapVisible ? styles.mapsView : styles.listView}`}>
-                  {searchLoading
-                    ? (<div className="text-center">Loading...</div>)
-                    : (searchResults.partner.map((partner: any, index: number) => (
-                      <div key={index} className={styles.searchItem}>
-                        <Image className={styles.searchItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150} />
-                        <div className={styles.searchItemWrapper}>
-                          <div className={styles.searchItemContent}>
-                            <h4><Link href={`/salon/${partner.uuid}`}>{partner.company_name}</Link></h4>
-                            <p>{partner.address}, {partner.country}</p>
-                          </div>
-                          <div className={styles.searchItemRatingLocation}>
-                            <div className={styles.searchItemRating}>
-                              <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
-                              <p>{partner.star_rating}</p>
-                            </div>
-                            <span></span>
-                            <div className={styles.searchItemLocation}>
-                              <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                              <p>2.5 miles</p>
-                            </div>
-                          </div>
-                          <Link href={`/salon/${partner.uuid}`} className={styles.searchItemLinks}>
-                            View Details
-                            <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                              <path className={styles.searchItemPathIcon} d="M11.25 4.375L16.875 10L11.25 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                          </Link>
+                  {!!searchResult?.partner.length && searchResult.partner.map(({ uuid, company_name, profile_icon, address, country, star_rating }, index) => (
+                    <div key={`search-result-partner-list-${index}`} className={styles.searchItem}>
+                      <Image className={styles.searchItemThumbnails} src={profile_icon} priority={true} alt='' width={150} height={150} />
+                      <div className={styles.searchItemWrapper}>
+                        <div className={styles.searchItemContent}>
+                          <h4><Link href={`/salon/${uuid}`}>{company_name}</Link></h4>
+                          <p>{address}{country ? `, ${country}` : ''}</p>
                         </div>
+                        <div className={styles.searchItemRatingLocation}>
+                          {star_rating > 0 && (
+                            <>
+                              <div className={styles.searchItemRating}>
+                                <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                                <p>{star_rating}</p>
+                              </div>
+                            </>
+                          )}
+                          {/* {star_rating > 0 && (
+                            <span></span>
+                          )} */}
+                          {/* <div className={styles.searchItemLocation}>
+                            <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                            <p>2.5 miles</p>
+                          </div> */}
+                        </div>
+                        <Link href={`/salon/${uuid}`} className={styles.searchItemLinks}>
+                          View Details
+                          <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                            <path className={styles.searchItemPathIcon} d="M11.25 4.375L16.875 10L11.25 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </Link>
                       </div>
-                    ))
-                    )
-                  }
+                    </div>
+                  ))}
 
 
                 </div>
