@@ -19,12 +19,22 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { City, getCities } from '@/db/countriesAndCities'
 import { SearchListResultItem, SearchResult } from "./types"
 import { GoogleMapsWrapper, Marker } from "./components/googleMaps"
+import { useSession } from "next-auth/react"
+
+
+interface SearchHistory {
+  id_history_search: number
+  id_customer: number
+  history: string
+}
+
 
 const cities = getCities()
 const sortItems = ['Recommend', 'Top Rate', 'Highest Price', 'Lowest Price', 'Newest']
 
 
 const Page = () => {
+  const { data: session, status } = useSession()
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -82,31 +92,44 @@ const Page = () => {
     setIsLocationVisible(false)
   }
 
-  const dopdownSearchRef = useRef<HTMLDivElement>(null)
 
+  const dropdownSearchRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     function handleClickOutside(event: any) {
-      if (dopdownSearchRef.current && !dopdownSearchRef.current.contains(event.target)) handleFormBlur()
+      if (dropdownSearchRef.current && !dropdownSearchRef.current.contains(event.target)) handleFormBlur()
     }
 
     document.addEventListener('mousedown', handleClickOutside)
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
-  }, [dopdownSearchRef])
+  }, [dropdownSearchRef])
 
-  const dopdownLocationRef = useRef<HTMLDivElement>(null)
 
+  const dropdownLocationRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     function handleClickOutside(event: any) {
-      if (dopdownLocationRef.current && !dopdownLocationRef.current.contains(event.target)) handleFormLocationBlur()
+      if (dropdownLocationRef.current && !dropdownLocationRef.current.contains(event.target)) handleFormLocationBlur()
     }
 
     document.addEventListener('mousedown', handleClickOutside)
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
-  }, [dopdownLocationRef])
+  }, [dropdownLocationRef])
+
+
+  const dropdownFilterRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    function handleClickOutside(event: any) {
+      if (dropdownFilterRef.current && !dropdownFilterRef.current.contains(event.target)) setisFilterActive(false)
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [dropdownFilterRef])
 
   const defaultFilter = { sort: -1, min: 0, max: 0 }
   const [filter, setFilter] = useState<{ sort: number, min: number, max: number }>(defaultFilter)
@@ -229,6 +252,24 @@ const Page = () => {
     localStorage.setItem('locationRecentSearch', JSON.stringify(newRecentSearch))
   }
 
+
+  //* Feature is disabled
+  // useEffect(() => {
+  //   if (status !== 'authenticated') return
+  //   if (!session.user) return
+
+  //   (async () => {
+  //     const { ok, data } = await callAPI('/search/show-history', 'POST', { id_customer: session.user.id }, true)
+
+  //     if (ok) {
+  //       if (data?.length) {
+  //         let histories: string[] = (data as SearchHistory[]).map(({ history }) => history).slice(-4)
+  //         localStorage.setItem('recentSearch', JSON.stringify(histories))
+  //       }
+  //     }
+  //   })()
+  // }, [status])
+
   useEffect(() => {
     if (!searchPayload) return
 
@@ -238,6 +279,13 @@ const Page = () => {
     let newRecentSearch = [...(!oldRecentSearch.includes(searchPayload) ? [searchPayload] : []), ...oldRecentSearch]
     setRecentSearch(newRecentSearch)
     localStorage.setItem('recentSearch', JSON.stringify(newRecentSearch))
+
+    //* Feature is disabled
+    // ; (async () => {
+    //   if (!session?.user) return
+
+    //   await callAPI('/search/save-history', 'POST', { id_customer: session.user.id, history: searchPayload }, true)
+    // })()
   }, [searchPayload])
 
   useEffect(() => {
@@ -364,7 +412,7 @@ const Page = () => {
                         </div>
                       </div>
                     </form>
-                    <div ref={dopdownSearchRef} className={`${styles.searchFormDropdownServices} ${(isVisible && !loading && !!searchResult) ? styles.active : styles.hidden}`}>
+                    <div ref={dropdownSearchRef} className={`${styles.searchFormDropdownServices} ${(isVisible && !loading && !!searchResult) ? styles.active : styles.hidden}`}>
                       {!!(searchResult?.service.length || searchResult?.partner.length) ? (
                         <>
                           {(!search.trim().length && !!recentSearch.length) && (
@@ -441,7 +489,7 @@ const Page = () => {
                         </div>
                       )}
                     </div>
-                    <div ref={dopdownLocationRef} className={`${styles.searchFormDropdownLocation} ${(isLocationVisible && (!!locationResult.length || !!locationRecentSearch.length)) ? styles.active : styles.hidden}`}>
+                    <div ref={dropdownLocationRef} className={`${styles.searchFormDropdownLocation} ${(isLocationVisible && (!!locationResult.length || !!locationRecentSearch.length)) ? styles.active : styles.hidden}`}>
                       {!!locationResult.length && (
                         <div className={styles.inputTextDropdownAutoComplete}>
                           <p className={styles.autoCompleteTitle}>Location</p>
@@ -539,7 +587,7 @@ const Page = () => {
                           Filter
                         </Link>
                       )}
-                      <div className={`${styles.dropdownFilter} ${isFilterActive ? styles.active : styles.hidden}`}>
+                      <div ref={dropdownFilterRef} className={`${styles.dropdownFilter} ${isFilterActive ? styles.active : styles.hidden}`}>
                         <form className={styles.dropdownFilterForm}>
                           <div className={styles.filterHeader}>
                             <h4>Filter</h4>
