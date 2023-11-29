@@ -8,7 +8,6 @@ import Link from 'next/link'
 
 import styles from './page.module.scss'
 import IconRows from '@/assets/images/icons/icon-rows.svg'
-import IconArrowRight from '@/assets/images/icons/icon-arrow-right.svg'
 import IconFilter from '@/assets/images/icons/icon-filter.svg'
 import IconMapTrifold from '@/assets/images/icons/MapTrifold.svg'
 import IconStar from '@/assets/images/icons/icon-star.svg'
@@ -19,13 +18,11 @@ import { callAPI } from "@/lib/axiosHelper"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { City, getCities } from '@/db/countriesAndCities'
 import { SearchListResultItem, SearchResult } from "./types"
-import { Wrapper } from "@googlemaps/react-wrapper"
-import googleMapStyles from "@/google-map-styles.json"
-import { isLatLngLiteral } from "@googlemaps/typescript-guards";
-import { CustomEqualCreatorOptions, createCustomEqual } from "fast-equals";
+import { GoogleMapsWrapper, Marker } from "./components/googleMaps"
 
 const cities = getCities()
 const sortItems = ['Recommend', 'Top Rate', 'Highest Price', 'Lowest Price', 'Newest']
+
 
 const Page = () => {
   const router = useRouter()
@@ -45,10 +42,14 @@ const Page = () => {
 
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(
-      position => setLatLong({
-        latitude: position.coords.latitude,
-        longitude: position.coords.longitude
-      }),
+      position => {
+        const latLong = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude
+        }
+        setLatLong(latLong)
+        localStorage.setItem('location', JSON.stringify(latLong))
+      },
       () => {
         const backupLocation = localStorage.getItem('location')
         const backupLocationJSON = JSON.parse(backupLocation || '{}')
@@ -532,10 +533,12 @@ const Page = () => {
                           Maps
                         </Link>
                       )}
-                      <Link href="#" onClick={toggleFilterClass} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesFilter}`}>
-                        <IconFilter className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconFilter}`} />
-                        Filter
-                      </Link>
+                      {!!latLong && (
+                        <Link href="#" onClick={toggleFilterClass} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesFilter}`}>
+                          <IconFilter className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconFilter}`} />
+                          Filter
+                        </Link>
+                      )}
                       <div className={`${styles.dropdownFilter} ${isFilterActive ? styles.active : styles.hidden}`}>
                         <form className={styles.dropdownFilterForm}>
                           <div className={styles.filterHeader}>
@@ -608,7 +611,7 @@ const Page = () => {
                       <Image className={styles.searchItemThumbnails} src={profile_icon || placeholderImage} priority={true} alt='' width={150} height={150} />
                       <div className={styles.searchItemWrapper}>
                         <div className={styles.searchItemContent}>
-                          <h4><Link href={`/salon/${uuid}`}>{company_name || 'Unknown Name'}</Link></h4>
+                          <h4>{company_name || 'Unknown Name'}</h4>
                           <p>{address}{country ? `, ${country}` : ''}</p>
                         </div>
                         <div className={styles.searchItemRatingLocation}>
@@ -622,13 +625,13 @@ const Page = () => {
                             <p>{distance ? parseFloat((distance || 0).toFixed(2)) + ' miles' : 'Unknown'}</p>
                           </div>
                         </div>
-                        <Link href={`/salon/${uuid}`} className={styles.searchItemLinks}>
+                        <div className={styles.searchItemLinks}>
                           View Details
                           <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                             <path className={styles.searchItemPathIcon} d="M11.25 4.375L16.875 10L11.25 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
-                        </Link>
+                        </div>
                       </div>
                     </Link>
                   ))}
@@ -642,26 +645,17 @@ const Page = () => {
         {/* -- Start Of : Section Maps  -- */}
         {!!latLong && (
           <div className={`${styles.maps} ${isMapVisible ? styles.active : styles.hidden}`}>
-            {/* <iframe className={styles.mapsIframe} src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d151986.85005373548!2d-2.3882685722106!3d53.47213208276878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487a4d4c5226f5db%3A0xd9be143804fe6baa!2sManchester%2C%20UK!5e0!3m2!1sen!2ssg!4v1688143129240!5m2!1sen!2ssg" width={600} height={870} style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> */}
             <div className={styles.mapsIframe}>
               <GoogleMapsWrapper
                 defaultCenter={{ lat: latLong?.latitude || 0, lng: latLong?.longitude || 0 }}
-                defaultZoom={10}
+                defaultZoom={12}
+                searchListResult={searchListResult.filter(({ latitude: lat, longitude: lng }) => lat && lng)}
               >
                 <Marker
                   icon={{
                     url: '/images/icon/marker-circle-icon.svg'
                   }}
                   position={{ lat: latLong.latitude, lng: latLong.longitude }} />
-
-                {!!searchListResult.length && searchListResult.filter(({ latitude: lat, longitude: lng }) => lat && lng).map(({ uuid, company_name, latitude: lat, longitude: lng }, index) => (
-                  <Marker
-                    key={`map-marker-${index}`}
-                    icon={{
-                      url: '/images/icon/marker-default-icon.svg'
-                    }}
-                    position={{ lat: parseFloat(lat), lng: parseFloat(lng) }} />
-                ))}
               </GoogleMapsWrapper>
             </div>
           </div>
@@ -673,180 +667,5 @@ const Page = () => {
     </InnerLayout>
   )
 }
-
-
-interface GoogleMapsWrapperProps {
-  defaultCenter: google.maps.LatLngLiteral
-  defaultZoom: number
-  children?: React.ReactNode
-}
-
-const GoogleMapsWrapper = ({ defaultCenter, defaultZoom, children }: GoogleMapsWrapperProps) => {
-  const [clicks, setClicks] = React.useState<google.maps.LatLng[]>([]);
-  const [zoom, setZoom] = React.useState(defaultZoom); // initial zoom
-  const [center, setCenter] = React.useState<google.maps.LatLngLiteral>(defaultCenter);
-
-
-
-  const onClick = (e: google.maps.MapMouseEvent) => {
-    // avoid directly mutating state
-    setClicks([...clicks, e.latLng!]);
-  };
-
-  const onIdle = (m: google.maps.Map) => {
-    setZoom(m.getZoom()!);
-    setCenter(m.getCenter()!.toJSON());
-  };
-
-  return (
-    <Wrapper apiKey={"AIzaSyAuz9EC0QERqkasLhBlEL5fmUEUacMAEXY"}>
-      <Map
-        styles={googleMapStyles}
-        center={center}
-        onClick={onClick}
-        onIdle={onIdle}
-        zoom={zoom}
-        minZoom={5}
-        style={{ flexGrow: "1", height: "100%" }}
-      >
-        {!!children && children}
-      </Map>
-    </Wrapper>
-  )
-}
-
-interface MapProps extends google.maps.MapOptions {
-  style: { [key: string]: string };
-  onClick?: (e: google.maps.MapMouseEvent) => void;
-  onIdle?: (map: google.maps.Map) => void;
-  children?: React.ReactNode;
-}
-
-const Map: React.FC<MapProps> = ({
-  onClick,
-  onIdle,
-  children,
-  style,
-  ...options
-}) => {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [map, setMap] = React.useState<google.maps.Map>();
-
-  React.useEffect(() => {
-    if (ref.current && !map) {
-      setMap(new window.google.maps.Map(ref.current, {}));
-    }
-
-    if (map) {
-      map.setOptions(options);
-    }
-  }, [ref, map]);
-
-
-  // // because React does not do deep comparisons, a custom hook is used
-  // // see discussion in https://github.com/googlemaps/js-samples/issues/946
-  // useDeepCompareEffectForMaps(() => {
-  //   if (map) {
-  //     map.setOptions(options);
-  //   }
-  // }, [map, options]);
-
-  React.useEffect(() => {
-    if (map) {
-      ["click", "idle"].forEach((eventName) =>
-        google.maps.event.clearListeners(map, eventName)
-      );
-
-      if (onClick) {
-        map.addListener("click", onClick);
-      }
-
-      if (onIdle) {
-        map.addListener("idle", () => onIdle(map));
-      }
-    }
-  }, [map, onClick, onIdle]);
-
-  return (
-    <>
-      <div ref={ref} style={style} />
-      {React.Children.map(children, (child) => {
-        if (React.isValidElement(child)) {
-          // set the map prop on the child component
-          // @ts-ignore
-          return React.cloneElement(child, { map });
-        }
-      })}
-    </>
-  );
-};
-
-const Marker: React.FC<google.maps.MarkerOptions> = (options) => {
-  const [marker, setMarker] = React.useState<google.maps.Marker>();
-
-  React.useEffect(() => {
-    if (!marker) {
-      setMarker(new google.maps.Marker());
-    }
-
-    // remove marker from map on unmount
-    return () => {
-      if (marker) {
-        marker.setMap(null);
-      }
-    };
-  }, [marker]);
-
-  React.useEffect(() => {
-    if (marker) {
-      marker.setOptions(options);
-    }
-  }, [marker, options]);
-
-  return null;
-};
-
-// // Define a function to check if an object is a LatLng instance
-// function isLatLng(obj: any): obj is google.maps.LatLng {
-//   return obj instanceof google.maps.LatLng;
-// }
-
-// // Define the logic for LatLng comparison
-// function areLatLngEqual(a: any, b: any): boolean {
-//   if (isLatLng(a) && isLatLng(b)) {
-//     return a.equals(b);
-//   }
-//   return false;
-// }
-
-// // Extend the CustomEqualCreatorOptions interface
-// interface CustomEqualOptionsWithShouldUseEquals<T> extends CustomEqualCreatorOptions<T> {
-//   shouldUseEquals?: (a: any, b: any) => boolean;
-// }
-
-// // Create the CustomEqualOptions object with shouldUseEquals
-// const deepCompareEqualsForMaps: CustomEqualOptionsWithShouldUseEquals<any> = {
-//   shouldUseEquals: (a, b) => areLatLngEqual(a, b),
-// };
-
-// // Create the custom equal function
-// const customEqualForMaps = createCustomEqual(deepCompareEqualsForMaps);
-
-// function useDeepCompareMemoize(value: any) {
-//   const ref = React.useRef<any>();
-
-//   if (!customEqualForMaps(value, ref.current)) {
-//     ref.current = value;
-//   }
-
-//   return ref.current;
-// }
-
-// function useDeepCompareEffectForMaps(
-//   callback: React.EffectCallback,
-//   dependencies: any[]
-// ) {
-//   React.useEffect(callback, dependencies.map(useDeepCompareMemoize));
-// }
 
 export default Page
