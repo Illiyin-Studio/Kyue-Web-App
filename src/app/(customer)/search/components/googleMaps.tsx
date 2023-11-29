@@ -34,7 +34,7 @@ export const GoogleMapsWrapper = ({ defaultCenter, defaultZoom, searchListResult
   };
 
   return (
-    <Wrapper apiKey={"AIzaSyAuz9EC0QERqkasLhBlEL5fmUEUacMAEXY"}>
+    <Wrapper apiKey={process.env.GOOGLE_MAPS_API_KEY || ''}>
       <Map
         map={map}
         setMap={setMap}
