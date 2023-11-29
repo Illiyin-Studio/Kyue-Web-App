@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from "react"
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import InnerLayout from '@/app/staging/(customer)/components/layout'
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react-bootstrap'
@@ -8,12 +8,16 @@ import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css"
+import { useReactToPrint } from 'react-to-print';
 
 import { Calendar } from 'react-date-range'
 import 'react-date-range/dist/styles.css' // main style file
 import 'react-date-range/dist/theme/default.css' // theme css file
 
 import styles from './page.module.scss'
+import kyueLogo from '@/assets/images/logo-kyue-small.png'
+import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
+import AppStore from '@/assets/images/buttons/app-store-button.svg'
 import salonOne from '@/assets/images/illustration/salon-1.png'
 import salonFive from '@/assets/images/illustration/salon-5.png'
 import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
@@ -46,6 +50,7 @@ import { callAPI } from "@/lib/axiosHelper"
 import { Logger } from "sass"
 import moment from "moment"
 import { read } from "fs"
+import BookingItem from "./components/bookingItem/index"
 
 const Page = () => {
   //handle 'empty' query string
@@ -321,103 +326,8 @@ const Page = () => {
                   {!upcomingEmpty && (
                     <div className={styles.myBookingsGroups}>
                       {myBookings?.upcoming.length > 0 && myBookings?.upcoming.map((item: any, index: number) => {
-                        let datetimeCalendar: any = moment(item.datetime).calendar()
-                        const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
-                        let mergedCalendar
-
-                        if (datetimeCalendar.includes(' at ')) {
-                          datetimeCalendar = datetimeCalendar.split(' at ')
-                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
-                          mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
-                        } else {
-                          let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
-                          let timeCalendar = moment(item.datetime).format('HH:mm')
-                          mergedCalendar = `${dateCalendar} at ${timeCalendar}`
-                        }
-
-                        return (
-                          <div className={styles.myBookingsItem} key={index}>
-                            <div className={styles.myBookingsItemHeader}>
-                              <div className={styles.myBookingsItemHeaderLeft}>
-                                <div className={styles.myBookingsItemHeaderDate}>
-                                  <p className={styles.myBookingsItemHeaderDateValue}>{mergedCalendar ?? "-"}</p>
-                                </div>
-                                <div className={styles.myBookingsItemHeaderBookingRef}>
-                                  <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
-                                  <p className={styles.myBookingsItemHeaderBookingRefValue}>#{item.booking_code}</p>
-                                </div>
-                              </div>
-                              <div className={styles.myBookingsItemHeaderRight}>
-                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReschedule}`} onClick={(e) => { e.preventDefault(); handleModalRescheduledShow(item) }}>
-                                  <IconDateV2 className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconDateV2}`} />
-                                </Link>
-                                {/* <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkComment}`}>
-                                  <IconChat className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconChat}`} />
-                                </Link> */}
-                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkCancel}`} onClick={(e) => { e.preventDefault(); handleModalCancelShow(item) }}>
-                                  <IconXMark className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconXMark}`} />
-                                </Link>
-                              </div>
-                            </div>
-                            <div className={styles.myBookingsItemDivider}></div>
-                            <div className={styles.myBookingsItemContent}>
-                              <div className={styles.myBookingsItemContentLeft}>
-                                <div className={styles.checkoutContent}>
-                                  <div className={styles.checkoutContentPlace}>
-                                    {item.partner.profile_icon !== null ? (
-                                      <Image src={item.partner.profile_icon} width={100} height={100} alt="salon" className={styles.checkoutContentPlaceSrc} />
-                                    ) : (
-                                      <div className={styles.checkoutContentPlaceImageHandler}>
-                                        <span>{item.partner.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
-                                      </div>
-                                    )}
-                                    <p className={styles.checkoutContentPlaceName}>{item.partner.fullname ?? '-'}</p>
-                                    <span className={styles.checkoutContentStatus}>Confirmed</span>
-                                  </div>
-                                  <div className={styles.checkoutContentStaffDuration}>
-                                    <div className={styles.checkoutContentItem}>
-                                      <p className={styles.checkoutContentItemTitle}>Specialist</p>
-                                      <p className={styles.checkoutContentItemValue}>{item.staff.name}</p>
-                                    </div>
-                                    <div className={styles.checkoutContentItem}>
-                                      <p className={styles.checkoutContentItemTitle}>Total Duration</p>
-                                      <p className={styles.checkoutContentItemValue}>{durationFormatter(duration) ?? '-'}</p>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className={styles.checkoutServices}>
-                                  {item.booking_service.map((item_service: any, index_service: number) => (
-                                    <div className={styles.checkoutServicesItem} key={index_service}>
-                                      <div className={styles.checkoutServicesItemName}>
-                                        <p className={styles.checkoutServicesItemTitle}>{item_service.name_service}</p>
-                                        <p className={styles.checkoutServicesItemDuration}>{item_service.range_time} <span className={styles.divider}></span> {durationFormatter(item_service.duration)}</p>
-                                      </div>
-                                      <div className={styles.checkoutServicesItemPrice}>
-                                        <p className={styles.checkoutServicesItemPriceValue}>£{item_service.price.toFixed(2)}</p>
-                                      </div>
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                              <div className={styles.myBookingsItemDivider}></div>
-                              <div className={styles.myBookingsItemContentTotal}>
-                                <div className={styles.myBookingsItemContentTotalContent}>
-                                  <div className={styles.myBookingsItemContentTotalContentHeader}>
-                                    <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
-                                    <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£{item.total_payment.toFixed(2)}</p>
-                                  </div>
-                                  <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
-                                    <IconMoney className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconMoney}`} />
-                                    <p>Paid {item.payment_type === 1 ? "with Credit Card" : (item.payment_type === 2 ? "with Apple Pay" : (item.payment_type === 3 ? "with Google Pay" : "at Revenue"))}</p>
-                                  </Link>
-                                  <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
-                                    <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
-                                    <p>Get PDF Invoice</p>
-                                  </Link>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
+                        return(
+                          <BookingItem item={item} handleModalCancelShow={(item => { handleModalCancelShow(item) })} handleModalRescheduledShow={(item => { handleModalRescheduledShow(item) })} key={index} />
                         )
                       })}
                     </div>

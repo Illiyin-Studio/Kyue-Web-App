@@ -5,8 +5,12 @@ import InnerLayout from '@/app/(customer)/components/layout'
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
+import { useReactToPrint } from 'react-to-print';
 
 import styles from './page.module.scss'
+import kyueLogo from '@/assets/images/logo-kyue-small.png'
+import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
+import AppStore from '@/assets/images/buttons/app-store-button.svg'
 import salonOne from '@/assets/images/illustration/salon-1.png'
 import salonFive from '@/assets/images/illustration/salon-5.png'
 import IconNotePencil from '@/assets/images/icons/icon-note-pencil.svg'
@@ -90,6 +94,40 @@ const Page = ({ data }: Props) => {
 
     goBack()
   }
+
+  // Receipt
+  const pageStyle = `
+    @page {
+        size: A4;
+    }
+
+    @media all {
+        .pagebreak {
+          display: none;
+        }
+      }
+
+    @media print {
+
+    .pagebreak {
+      page-break-before: always;
+    }
+
+    @supports (-webkit-print-color-adjust: exact) {
+      body {
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  }
+  `;
+
+  // Handle print
+  const componentRef = useRef<HTMLDivElement>(null);
+  const handlePrint = useReactToPrint({
+    content: () => componentRef.current,
+    documentTitle: `receipt-${data.booking_code}.pdf`,
+    pageStyle
+  });
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={isLoggedIn} hideFooter={true}>
@@ -220,7 +258,91 @@ const Page = ({ data }: Props) => {
         {/* -- End Of : Section Booking Confrim  -- */}
       </section>
       {/* -- End Of : Section Main  -- */}
-
+      {/* Start Of : Receipt PDF  */}
+      <div className={styles.receipt} id='bookingInvoice' ref={componentRef}>
+        <main className={styles.receiptWrap} >
+          <div className={styles.receiptHeader}>
+            <div className={styles.receiptHeaderIcon}>
+              <Image src={kyueLogo} alt="kyueLogo"/>
+            </div>
+            <h1>Thanks For Your Booking!</h1>
+          </div>
+          <div className={`${styles.receiptBody}`}>
+            <div className={`${styles.receiptBodyHeader}`}>
+              <h5 className={styles.receiptBodyHeaderTitle}>{datetime ?? '-'}</h5>
+              <div className={styles.receiptBodyHeaderBookingRef}>
+                <p className={styles.receiptBodyHeaderText}>Booking code:</p>
+                <p className={styles.receiptBodyHeaderValue}>{data.booking_code}</p>
+              </div>
+            </div>
+            <div className={`${styles.divider}`}></div>
+            <div className={`${styles.receiptBodyDetail}`}>
+              <div className={`${styles.receiptBodyDetailHeader}`}>
+                <div className={styles.receiptBodyDetailHeaderPlace}>
+                  <Image src={data.partner.profile_icon} width={100} height={100} alt="salon" className={styles.receiptBodyDetailHeaderPlaceSrc} />
+                  <p className={styles.receiptBodyDetailHeaderPlaceName}>{data.partner.company_name ?? '-'}</p>
+                </div>
+              </div>
+              <div className={`${styles.receiptBodyDetailGroups}`}>
+                <div className={`${styles.receiptBodyDetailItem}`}>
+                  <p className={styles.receiptBodyDetailItemTitle}>Specialist</p>
+                  <p className={styles.receiptBodyDetailItemValue}>{data.staff.name ?? '-'}</p>
+                </div>
+                <div className={`${styles.receiptBodyDetailItem}`}>
+                  <p className={styles.receiptBodyDetailItemTitle}>Total Duration</p>
+                  <p className={styles.receiptBodyDetailItemValue}>{durationFormatter(duration) ?? 0}</p>
+                </div>
+              </div>
+            </div>
+            <div className={`${styles.divider}`}></div>
+            <div className={`${styles.receiptBodyServices}`}>
+              {data.many_booking_service.map((item: any, index: number) => {
+                return(
+                  <div className={`${styles.receiptBodyServicesItem}`} key={index}>
+                    <div className={`${styles.receiptBodyServicesItemName}`}>
+                      <p className={styles.receiptBodyServicesItemTitle}>{item.one_partner_service.name_service ?? '-'}</p>
+                      <p className={styles.receiptBodyServicesItemDuration}>{item.range_time ?? '-'} <span className={styles.divider}></span> {durationFormatter(item.one_partner_service.duration) ?? 0}</p>
+                    </div>
+                    <div className={`${styles.receiptBodyServicesItemPrice}`}>
+                      <p className={styles.receiptBodyServicesItemPriceValue}>£{item.one_partner_service.price.toFixed(2) ?? '0.00'}</p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+            <div className={`${styles.receiptBodyNotes}`}>
+              <p className={styles.receiptBodyNotesDetail}>{data.comment ?? '-'}</p>
+            </div>
+            <div className={`${styles.divider}`}></div>
+            <div className={`${styles.receiptBodyTotal}`}>
+              <div className={`${styles.receiptBodyTotalInner}`}>
+                <p className={`${styles.receiptBodyTotalDetail}`}>Subtotal</p>
+                <p className={`${styles.receiptBodyTotalDetail}`}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
+              </div>
+              <div className={`${styles.receiptBodyTotalInner}`}>
+                <p className={`${styles.receiptBodyTotalDetail}`}>Booking Fee</p>
+                <p className={`${styles.receiptBodyTotalDetail}`}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
+              </div>
+              <div className={`${styles.receiptBodyTotalInner}`}>
+                <p className={`${styles.receiptBodyTotalName}`}>Total</p>
+                <p className={`${styles.receiptBodyTotalValue}`}>£{data.total_payment.toFixed(2) ?? '0.00'}</p>
+              </div>
+            </div>
+          </div>
+          <div className={`${styles.receiptFooter}`}>
+            <p>© 2023 Kyue. All Rights Reserved</p>
+            <div className={`${styles.receiptFooterDownload}`}>
+              <Link href="/" className={styles.DownloadAppItem}>
+                <AppStore className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.AppStore}`} />     
+              </Link>
+              <Link href="/" className={styles.DownloadAppItem}>
+                <GooglePlay className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.GooglePlay}`} />
+              </Link>
+            </div>
+          </div>
+        </main>
+      </div>
+      {/* End Of : Receipt PDF  */}
       {/* Start Of : Modal Payment Method  */}
       <Modal show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalPaymentMethod}`}
@@ -420,8 +542,10 @@ const Page = ({ data }: Props) => {
                     <p className={`${styles.modalContentSuccessContentTotalValue}`}>£45.00</p>
                   </div>
                 </div>
+              </div>
+              <div className={`${styles.modalContentSuccessFooter}`}>
                 <Button href={"/staging/account/bookings"} variant="dark" className={`${styles.modalContentSuccessButton} ${styles.modalContentSuccessButtonViewBookings}`}>View my Bookings</Button>
-                <Link href="#" className={`${styles.modalContentSuccessDownloadInvoice}`}>
+                <Link href="#" className={`${styles.modalContentSuccessDownloadInvoice}`} onClick={() => handlePrint()} >
                   <IconDownloadSimple className={`svgr-icon ${styles.modalContentSuccessDownloadInvoiceIcon} ${styles.IconDownloadSimple}`} />
                   Get PDF Invoice
                 </Link>
