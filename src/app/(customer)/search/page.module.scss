@@ -838,6 +838,9 @@
         .searchItemThumbnails {
           width: 100%;
           height: toRem(210);
+          flex: none;
+          object-fit: cover;
+          object-position: center;
         }
 
         .searchItemContent {
