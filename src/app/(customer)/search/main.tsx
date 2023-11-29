@@ -604,7 +604,7 @@ const Page = () => {
                 </div>
                 <div className={`${styles.searchMain} ${isMapVisible ? styles.mapsView : styles.listView}`}>
                   {!!searchListResult.length && searchListResult.map(({ uuid, company_name, profile_icon, address, country, star_rating, distance }, index) => (
-                    <div key={`search-result-partner-list-${index}`} className={styles.searchItem}>
+                    <Link href={`/salon/${uuid}`} key={`search-result-partner-list-${index}`} className={styles.searchItem}>
                       <Image className={styles.searchItemThumbnails} src={profile_icon || placeholderImage} priority={true} alt='' width={150} height={150} />
                       <div className={styles.searchItemWrapper}>
                         <div className={styles.searchItemContent}>
@@ -630,7 +630,7 @@ const Page = () => {
                           </svg>
                         </Link>
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
