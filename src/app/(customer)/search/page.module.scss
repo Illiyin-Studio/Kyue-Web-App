@@ -284,11 +284,21 @@
           font-weight: 600;
           line-height: 1.25;
         }
+
+        &:hover {
+          color: $babyblue;
+        }
       }
 
-      &:hover {
-        .autoCompleteItemsName {
-          color: $babyblue;
+      .recentSearchDelete {
+        margin-left: auto;
+
+        &:hover {
+          svg {
+            path {
+              stroke: $red;
+            }
+          }
         }
       }
     }
