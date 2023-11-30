@@ -101,7 +101,7 @@ const Page = ({ session }: Props) => {
           ) : (
             <>
               {(() => {
-                const percentage: number = (data?.balance || data?.prev_balance) ? ((((data?.balance || 0) - (data?.prev_balance || 0)) / data?.prev_balance || 0) * 100) : 0
+                const percentage: number = (data?.balance && data?.prev_balance) ? ((((data?.balance || 0) - (data?.prev_balance || 0)) / data?.prev_balance || 0) * 100) : 0
 
                 return (
                   <div className={styles.leftMainContentTop}>
@@ -110,12 +110,14 @@ const Page = ({ session }: Props) => {
                         <p>Your Balance</p>
                         <div className={styles.leftMainContentTopCurrency}>£<span className={styles.leftMainContentTopPrice}>{euroFormatter(data?.balance || 0)}</span></div>
                       </div>
-                      <div className={`${styles.leftMainContentTopGrowth} ${!(percentage >= 0) ? styles.down : ''}`}>
-                        <div className={styles.leftMainContentTopGrowthIcon}>
-                          <ArrowUpRight className={`svgr-icon ${styles.growthIcon}`} />
+                      {!!percentage && (
+                        <div className={`${styles.leftMainContentTopGrowth} ${!(percentage >= 0) ? styles.down : ''}`}>
+                          <div className={styles.leftMainContentTopGrowthIcon}>
+                            <ArrowUpRight className={`svgr-icon ${styles.growthIcon}`} />
+                          </div>
+                          <p>{parseFloat(percentage.toFixed(2))}% (£{euroFormatter(data?.prev_balance || 0)})</p>
                         </div>
-                        <p>{parseFloat(percentage.toFixed(2))}% (£{euroFormatter(data?.prev_balance || 0)})</p>
-                      </div>
+                      )}
                     </div>
                     <button className={`btn btn-md btn-babyblue-20 ${styles.leftMainContentTopButton}`} onClick={(e) => { e.preventDefault(); handleModalWithdrawalShow(); }}>Withdraw</button>
                   </div>
@@ -442,7 +444,7 @@ const TransactionHistory = ({ loading, error, histories }: TransactionHistoryPro
                 <div className={styles.rightMainContentBottomSeparator}></div>
               )}
               <p>{key}</p>
-              {data[key].map(({ trasnsaction_date, trasnsaction_time, booking }, historyIndex) => (
+              {data[key].map(({ trasnsaction_date, trasnsaction_time, booking, amount }, historyIndex) => (
                 <div key={`transaction-history-${index}-${historyIndex}`} className={styles.rightMainContentBottomItem}>
                   <div className={styles.rightMainContentBottomItemDesc}>
                     {!!booking ? (
@@ -466,7 +468,7 @@ const TransactionHistory = ({ loading, error, histories }: TransactionHistoryPro
                   {!!booking ? (
                     <p className={styles.rightMainContentBottomItemInfoIncrease}>+£{(booking?.total_payment || 0).toFixed(2)}</p>
                   ) : (
-                    <p className={styles.rightMainContentBottomItemInfoMinus}>-£{0}</p>
+                    <p className={styles.rightMainContentBottomItemInfoMinus}>-£{euroFormatter(amount || 0)}</p>
                   )}
                 </div>
               ))}

@@ -8,6 +8,7 @@ export interface Wallet {
 export interface TransactionHistoryItem {
   id_transaction_history: number
   id_booking: number
+  amount: number
   trasnsaction_date: string
   trasnsaction_time: string
   booking: {
