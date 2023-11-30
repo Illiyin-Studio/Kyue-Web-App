@@ -1,0 +1,39 @@
+stages:
+  - packndeploy
+
+image: faisaladiprayugo/ubuntu:v5
+
+cache:
+  paths:
+    - kyue-app.zip
+
+packndeploy_nextjs:
+  tags:
+    - cicd
+    - devops
+    - runner
+    - kyue
+  stage: packndeploy
+  before_script:
+    - source .${CI_COMMIT_REF_NAME}.env
+    - apt update -y
+    - dpkg-query -W --showformat='${Status}\n' zip | grep "install ok installed" || install zip -y
+    - dpkg-query -W --showformat='${Status}\n' unzip | grep "install ok installed" || install unzip -y
+    - eval $(ssh-agent -s)
+    - ssh-add <(echo "$KYUE_INSTANCE_KEY")
+  script:
+    - echo "Creating ZIP file for $ZIP_FILE"
+    - zip -r $ZIP_FILE *
+    - ls -lah
+    - sftp -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST <<< $'put '"$ZIP_FILE"
+    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'yes | sudo unzip '"$ZIP_FILE"' -d '"$KYUE_DEPLOY_TEMP"
+    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'sudo rsync -av '"$KYUE_DEPLOY_TEMP $KYUE_DEPLOY_DIR"
+    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'cd '"$KYUE_DEPLOY_DIR"' && sudo $(which npm) install && sudo $(which npm) run '"$KYUE_BUILD_COMMAND"
+    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'pm2 restart '"$KYUE_PM2_NAME"
+    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'sudo chown -R '"$KYUE_INSTANCE_OWNED"' '"$KYUE_DEPLOY_DIR"
+    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'sudo chmod -R 755 '"$KYUE_DEPLOY_DIR"
+    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'sudo rm -rf '"$KYUE_DEPLOY_TEMP"
+    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'sudo rm -f '"$ZIP_FILE"
+    - rm -f $ZIP_FILE
+  only:
+    - staging

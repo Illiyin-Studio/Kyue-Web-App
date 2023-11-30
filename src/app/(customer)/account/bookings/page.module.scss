@@ -1290,3 +1290,264 @@
     }
   }
 }
+.receipt{
+  display: block;
+  min-height: 100vh;
+  
+
+  .receiptWrap{
+    display: flex;
+    flex-direction: column;
+    padding: toRem(24);
+    min-height: 100vh;
+    h1{
+      display: block;
+      color: $dark;
+    }
+  }
+  .receiptHeader{
+    @include flex(column, center, center);
+    gap: toRem(16);
+    margin-bottom: toRem(32);
+  }
+  .receiptBody{
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+    padding: toRem(20) toRem(16);
+    border-radius: 12px;
+    background: $dark-10;
+    margin-bottom: toRem(16);
+    .receiptBodyHeader{
+      display: flex;
+      justify-content: space-between;
+      gap: toRem(8);
+      .receiptBodyHeaderTitle{
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-122;
+        color: $dark;
+      }
+      .receiptBodyHeaderBookingRef{
+        display: flex;
+        flex-direction: row;
+        gap: toRem(8);
+        align-items: center;
+        .receiptBodyHeaderText{
+          font-size: $font-size-sm;
+          font-weight: $font-weight-base;
+          line-height: $line-height-122;
+          color: $dark-50;
+        }
+        .receiptBodyHeaderValue{
+          font-size: $font-size-sm;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-122;
+          color: $dark;
+        }
+      }
+    }
+    .divider{
+      width: 100%;
+      display: block;
+      height: 1px;
+      background-color: $dark-20;
+    }
+    .receiptBodyDetail{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(12);
+      .receiptBodyDetailHeader{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        .receiptBodyDetailHeaderPlace{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(8);
+          .receiptBodyDetailHeaderPlaceSrc{
+            width: toRem(20);
+            height: toRem(20);
+            border-radius: toRem(8);
+            object-fit: cover;
+          }
+          .receiptBodyDetailHeaderPlaceName{
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-125;
+            color: $dark;
+          }
+          .checkoutContentPlaceSrc {
+            width: toRem(24);
+            height: toRem(24);
+            border-radius: toRem(8);
+            object-fit: cover;
+          }
+
+          .checkoutContentPlaceImageHandler{
+            background-color: $dark-40;
+            width: toRem(24);
+            height: toRem(24);
+            border-radius: toRem(8);
+            display: flex;
+            justify-content: center;
+
+            span{
+              font-size: $font-size-xs;
+              font-weight: $font-weight-normal;
+              color: white;
+              height: auto;
+              margin: auto;
+            }
+          }
+        }
+        .receiptBodyDetailHeaderBadge{
+          .receiptBodyDetailHeaderBadgeValue{
+            padding: toRem(4) toRem(8);
+            border-radius: toRem(64);
+            
+            font-size: $font-size-xs;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-133;
+            &.primary{
+              background-color: $babyblue;
+              color: $white;
+            }
+          }
+        }
+      }
+      .receiptBodyDetailGroups{
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        .receiptBodyDetailItem{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(4);
+          .receiptBodyDetailItemTitle{
+            font-size: $font-size-sm;
+            font-weight: $font-weight-base;
+            line-height: $line-height-157;
+            color: $dark-50;
+          }
+          .receiptBodyDetailItemValue{
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-129;
+            color: $dark;
+          }
+        }
+      }
+    }
+    .receiptBodyServices{
+      display: flex;
+      flex-direction: column;
+      gap: toRem(16);
+      .receiptBodyServicesItem{
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        .receiptBodyServicesItemName{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(4);
+          .receiptBodyServicesItemTitle{
+            font-size: $font-size-sm;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-129;
+            color: $dark;
+          }
+          .receiptBodyServicesItemDuration{
+            display: flex;
+            align-items: center;
+            gap: toRem(8);
+
+            font-size: $font-size-sm;
+            font-weight: $font-weight-base;
+            line-height: $line-height-157;
+            color: $dark-50;
+            .divider{
+              display: block;
+              width: toRem(4);
+              height: toRem(4);
+              background-color: $dark-50;
+              border-radius: 100%;
+            }
+          }
+        }
+        .receiptBodyServicesItemPrice{
+          .receiptBodyServicesItemPriceValue{
+            font-size: $font-size-sm;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-129;
+            color: $dark;
+          }
+        }
+      }
+    }
+    .receiptBodyNotes{
+      padding: toRem(12) toRem(16);
+      border-radius: toRem(12);
+      border: 1px solid $dark-20;
+      background-color: $white;
+      .receiptBodyNotesDetail{
+        font-size: $font-size-sm;
+        font-weight: $font-weight-base;
+        line-height: $line-height-157;
+        color: $dark;
+      }
+    }
+    .receiptBodyTotal{
+      @include flex(column, stretch);
+      width: 100%;
+      gap: toRem(12);
+      
+      .receiptBodyTotalInner{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .receiptBodyTotalDetail{
+        font-size: $font-size-base;
+        font-weight: $font-weight-base;
+        color: $dark-50;
+      }
+      .receiptBodyTotalName{
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-122;
+        color: $dark;
+      }
+      .receiptBodyTotalValue{
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-122;
+        color: $babyblue;
+      }
+    }
+  }
+  .receiptFooter{
+    margin-top: auto;
+    padding: toRem(32) toRem(8) 0;
+    border-top: toRem(1) solid $dark-20;
+    @include flex(row, center, space-between);
+
+    .receiptFooterDownload{
+      @include flex(row);
+      gap: toRem(8);
+    }
+  }
+}
+@media screen {
+  .receipt{
+    display: none;
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+    overflow: hidden;
+    left: 0;
+    z-index: -1;
+  }
+}

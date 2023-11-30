@@ -42,10 +42,10 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
                       <IconSaved className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconSaved}`} />
                       <span>Saved</span>
                     </Link>
-                    <Link href="/account/messages" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
+                    {/* <Link href="/account/messages" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
                       <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />
                       <span>Messages</span>
-                    </Link>
+                    </Link> */}
                     <Link href="/account" className={`${styles.headerMenuItem} ${styles.headerMenuItemAdmin}`}>
                       <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />
                       <span>Account</span>
@@ -63,10 +63,10 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
                       <IconSaved className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconSaved}`} />
                       <span>Saved</span>
                     </Link>
-                    <Link href="/account/messages" className={styles.headerMenuItem}>
+                    {/* <Link href="/account/messages" className={styles.headerMenuItem}>
                       <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />
                       <span>Messages</span>
-                    </Link>
+                    </Link> */}
                     <Link href="/account" className={styles.headerMenuItem}>
                       <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />
                       <span>Account</span>

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import styles from '../../page.module.scss'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -8,12 +8,14 @@ import { callAPI } from '@/lib/axiosHelper'
 import { SearchResult } from './types'
 import defaultProfileImage from '@/assets/images/default-profile.jpg'
 import { City, getCities } from '@/db/countriesAndCities'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
+import reactStringReplace from 'react-string-replace'
 
 const cities = getCities()
 
 const SearchForm = () => {
   const router = useRouter()
+  const pathname = usePathname()
 
   const [isVisible, setIsVisible] = useState<boolean>(false)
   const [isLocationVisible, setIsLocationVisible] = useState<boolean>(false)
@@ -58,6 +60,15 @@ const SearchForm = () => {
     }
   }, [dopdownLocationRef])
 
+  const createQueryString = useCallback(
+    (name: string, value: string) => {
+      const params = new URLSearchParams('')
+      params.set(name, value)
+
+      return params.toString()
+    },
+    []
+  )
 
   const [search, setSearch] = useState<string>('')
   const [searchPayload, setSearchPayload] = useState<string>('')
@@ -72,6 +83,12 @@ const SearchForm = () => {
   const [locationCountry, setLocationCountry] = useState<string>('')
   const [locationResult, setLocationResult] = useState<City[]>([])
   const [recentSearch, setRecentSearch] = useState<string[]>([])
+
+  useEffect(() => {
+    let oldRecentSearch = JSON.parse(localStorage.getItem('recentSearch') || '[]')
+    setRecentSearch(oldRecentSearch)
+  }, [])
+
 
   useEffect(() => {
     const delayDebounceFn = setTimeout(async () => {
@@ -117,7 +134,9 @@ const SearchForm = () => {
   const handleRemoveRecentSearch = (value: string) => {
     let oldRecentSearch: string[] = JSON.parse(localStorage.getItem('recentSearch') || '[]')
 
-    setRecentSearch(oldRecentSearch.filter((search) => search !== value))
+    let newRecentSearch = oldRecentSearch.filter((search) => search !== value)
+    setRecentSearch(newRecentSearch)
+    localStorage.setItem('recentSearch', JSON.stringify(newRecentSearch))
   }
 
   useEffect(() => {
@@ -126,8 +145,11 @@ const SearchForm = () => {
     let oldRecentSearch: string[] = JSON.parse(localStorage.getItem('recentSearch') || '[]')
     oldRecentSearch = oldRecentSearch.slice(0, 3)
 
-    setRecentSearch([`${locationCity}${locationCountry ? `, ${locationCountry}` : ''}`, ...oldRecentSearch])
-  }, [locationCity])
+    let value = `${locationCity}${locationCountry ? `, ${locationCountry}` : ''}`
+    let newRecentSearch = [...(!oldRecentSearch.includes(value) ? [value] : []), ...oldRecentSearch]
+    setRecentSearch(newRecentSearch)
+    localStorage.setItem('recentSearch', JSON.stringify(newRecentSearch))
+  }, [locationCity, locationCountry])
 
 
   return (
@@ -189,18 +211,15 @@ const SearchForm = () => {
                 <div className={styles.autoCompleteGroups}>
                   {searchResult.service.map(({ name_service }, index) => (
                     <div onClick={() => {
-                      router.push(`/search?q=${name_service}`)
+                      router.push('/search' + '?' + createQueryString('q', name_service || '') + (locationCity ? '&' + createQueryString('l', `${locationCity}${locationCountry ? `, ${locationCountry}` : ''}`) : ''))
                     }} key={`search-service-${index}`} className={styles.autoCompleteItems}>
                       <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      {/* <p className={styles.autoCompleteItemsName} style={{ textTransform: 'capitalize' }}>{searchPayload.trim() && name_service.toLowerCase().includes(searchPayload.toLowerCase().trim()) ? (
-                        <>
-                          {name_service.toLowerCase().split(searchPayload.toLocaleLowerCase().trim())?.[0] || ''}<span className={styles.bold}>{searchPayload.toLowerCase().trim()}</span>{name_service.toLowerCase().split(searchPayload.toLocaleLowerCase().trim())?.[1] || ''}
-                        </>
-                      ) : name_service}</p> */}
-                      <p className={styles.autoCompleteItemsName} style={{ textTransform: 'capitalize' }}>{name_service}</p>
+                      <p className={styles.autoCompleteItemsName} style={{ textTransform: 'capitalize' }}>{reactStringReplace(name_service, searchPayload, (match, i) => (
+                        <span className={styles.bold}>{match}</span>
+                      ))}</p>
                     </div>
                   ))}
                 </div>
@@ -266,8 +285,8 @@ const SearchForm = () => {
               {recentSearch.map((search, index) => (
                 <div onClick={() => {
                   setLocation(search || '')
-                  setLocationCity(search.split(', ')?.[0] || '')
-                  setLocationCountry(search.split(', ')?.[1] || '')
+                  setLocationCity((search.split(',')?.[0] || '').trim() || '')
+                  setLocationCountry((search.split(',')?.[1] || '').trim() || '')
                   handleFormLocationBlur()
                 }} key={`recent-search-${index}`} className={styles.dropdownRecentSearchItems}>
                   <svg className={styles.formDropdownIcon} width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">

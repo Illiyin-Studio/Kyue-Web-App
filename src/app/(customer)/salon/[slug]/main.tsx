@@ -14,25 +14,16 @@ import styles from './page.module.scss'
 import featuredImageOne from '@/assets/images/illustration/booking-featured-image-1.png'
 import featuredImageTwo from '@/assets/images/illustration/booking-featured-image-2.png'
 import featuredImageThree from '@/assets/images/illustration/booking-featured-image-3.png'
-import IconStar from '@/assets/images/icons/icon-star.svg'
 import IconStarSM from '@/assets/images/icons/icon-star-sm.svg'
 import IconStar16 from '@/assets/images/icons/icon-star-16.svg'
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import IconStar20 from '@/assets/images/icons/icon-star-20.svg'
 import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg'
 import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png'
-import bookingStaffTwo from '@/assets/images/illustration/booking-staff-2.png'
-import bookingStaffThree from '@/assets/images/illustration/booking-staff-3.png'
-import bookingStaffFour from '@/assets/images/illustration/booking-staff-4.png'
-import bookingReviewOne from '@/assets/images/illustration/booking-review-1.png'
-import bookingReviewTwo from '@/assets/images/illustration/booking-review-2.png'
-import bookingReviewThree from '@/assets/images/illustration/booking-review-3.png'
 import { usePathname, useRouter } from "next/navigation"
-import useFetch from "@/hooks/useFetch"
-import { log } from "console"
 import { callAPI } from "@/lib/axiosHelper"
 import moment from "moment"
-import { getSession, useSession } from "next-auth/react"
+import { useSession } from "next-auth/react"
 
 interface Props {
     data: {
@@ -66,6 +57,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     const [partnerCategory, setPartnerCategory] = useState<any[]>([])
     const [partnerAvailability, setPartnerAvailability] = useState<any[]>([])
     const [review, setReview] = useState<any[]>([])
+    const [latitude, setLatitude] = useState<string>('')
+    const [longitude, setLongitude] = useState<string>('')
 
     const dummyItems: { url: string | StaticImageData }[] = [{ url: featuredImageOne }, { url: featuredImageTwo }, { url: featuredImageThree }, { url: featuredImageOne }]
 
@@ -170,6 +163,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     const [selectedPrice, setSelectedPrice] = useState<number[]>([])
     const [totalPrice, setTotalPrice] = useState<number>(0)
     const [isActiveSelected, setisActiveSelected] = useState<Boolean>(false)
+    const [isClosed, setIsClosed] = useState<Boolean>(false)
     const [isMoreReview, setisMoreReview] = useState<Boolean>(false)
     const [isBookmarked, setisBookmarked] = useState<Boolean>(false)
 
@@ -194,16 +188,16 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
         const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0)
         setTotalPrice(sumPrice)
 
-        if (updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
+        const findDayAvailability = partnerAvailability.find(item => {
+            return item.short_day == moment().format('dddd').substring(0, 3)
+        })
+        findDayAvailability.status === 0 ? setIsClosed(true) : setIsClosed(false)
+
+        if (findDayAvailability.status === 0 || updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
             setisActiveSelected(false)
         } else {
             setisActiveSelected(true)
         }
-    }
-
-    const resetState = () => {
-        setSelectedItems([])
-        setisActiveSelected(false)
     }
 
     useEffect(() => {
@@ -218,6 +212,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
     useEffect(() => {
         data?.company_name && setCompanyName(data.company_name)
+        data?.latitude && setLatitude(data.latitude)
+        data?.longitude && setLongitude(data.longitude)
         data?.star_rating && setStarRating(data.star_rating)
         data?.review && setReview(data.review)
         data?.distance && setDistance(Math.round((data.distance + Number.EPSILON) * 100) / 100)
@@ -356,8 +352,12 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                     <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
                                                     <p>{distance} miles from you</p>
                                                 </div>
-                                                <span className={styles.dots}></span>
-                                                <Link href="#" className={styles.bookingDetailAddressDistanceLink}>View on Map</Link>
+                                                {(latitude && longitude) && (
+                                                    <>
+                                                        <span className={styles.dots}></span>
+                                                        <Link href={`https://maps.google.com/?q=${latitude},${longitude}`} target="_blank" className={styles.bookingDetailAddressDistanceLink}>View on Map</Link>
+                                                    </>
+                                                )}
                                             </div>
                                         </div>
                                         <div className={styles.bookingDetailAbout}>
@@ -490,6 +490,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                     )}
                                                 </div>
                                             )}
+                                            {review.length == 0 && (<p>There are no review yet.</p>)}
                                         </div>
                                     </div>
                                 </div>
@@ -516,6 +517,9 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                         <p className={styles.bookingTotalPriceValueText}>£{totalPrice.toFixed(2)}</p>
                                                     </div>
                                                 </div>
+                                                {(isClosed && selectedItems.length > 0) && (
+                                                    <p>This partner is closed for today.</p>
+                                                )}
                                                 <Button onClick={() => isActiveSelected && router.push(pathName + '/book')} variant="primary" className={`${styles.bookingHoursSubmit} ${isActiveSelected ? styles.active : styles.disabled}`}>Book Now</Button>
                                             </div>
                                         </div>

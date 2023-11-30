@@ -251,7 +251,7 @@ const Page = () => {
               ))}
 
               {categories?.length > 8 && (
-                <Link href="#" className={styles.featureItem}>
+                <Link href="/salons" className={styles.featureItem}>
                   <div className={styles.featureItemIcon}>
                     <IconMore className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconMore}`} />
                   </div>
@@ -271,7 +271,7 @@ const Page = () => {
             <Col xs={12} className={styles.popularContentCol}>
               <div className={styles.popularHeader}>
                 <h3 className={styles.popularTitle}>Popular Near You</h3>
-                <Link href="/staging" className={styles.popularViewAll}>View All</Link>
+                <Link href="/salons" className={styles.popularViewAll}>View All</Link>
               </div>
               <div className={`${"slickHomepage"} ${styles.popularSlideWrapper}`}>
                 <Slider {...sliderPopular}>
@@ -310,7 +310,7 @@ const Page = () => {
             <Col xs={12} className={styles.topRatedContentCol}>
               <div className={styles.topRatedHeader}>
                 <h3 className={styles.topRatedTitle}>Top Rated</h3>
-                <Link href="/staging" className={styles.topRatedViewAll}>View All</Link>
+                <Link href="/salons" className={styles.topRatedViewAll}>View All</Link>
               </div>
               <div className={`${"slickHomepage"} ${styles.topRatedSlideWrapper}`}>
                 <Slider {...sliderTopRated}>
