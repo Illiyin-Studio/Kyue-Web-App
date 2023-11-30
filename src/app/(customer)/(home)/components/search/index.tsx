@@ -9,6 +9,7 @@ import { SearchResult } from './types'
 import defaultProfileImage from '@/assets/images/default-profile.jpg'
 import { City, getCities } from '@/db/countriesAndCities'
 import { usePathname, useRouter } from 'next/navigation'
+import reactStringReplace from 'react-string-replace'
 
 const cities = getCities()
 
@@ -216,12 +217,9 @@ const SearchForm = () => {
                         <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      {/* <p className={styles.autoCompleteItemsName} style={{ textTransform: 'capitalize' }}>{searchPayload.trim() && name_service.toLowerCase().includes(searchPayload.toLowerCase().trim()) ? (
-                        <>
-                          {name_service.toLowerCase().split(searchPayload.toLocaleLowerCase().trim())?.[0] || ''}<span className={styles.bold}>{searchPayload.toLowerCase().trim()}</span>{name_service.toLowerCase().split(searchPayload.toLocaleLowerCase().trim())?.[1] || ''}
-                        </>
-                      ) : name_service}</p> */}
-                      <p className={styles.autoCompleteItemsName} style={{ textTransform: 'capitalize' }}>{name_service}</p>
+                      <p className={styles.autoCompleteItemsName} style={{ textTransform: 'capitalize' }}>{reactStringReplace(name_service, searchPayload, (match, i) => (
+                        <span className={styles.bold}>{match}</span>
+                      ))}</p>
                     </div>
                   ))}
                 </div>

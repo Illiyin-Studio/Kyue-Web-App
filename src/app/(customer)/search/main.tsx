@@ -22,6 +22,7 @@ import { SearchListResultItem, SearchResult } from "./types"
 import { GoogleMapsWrapper, Marker } from "./components/googleMaps"
 import { useSession } from "next-auth/react"
 import { reverseGeocoding } from "@/lib/geocoding"
+import reactStringReplace from "react-string-replace"
 
 
 interface Props {
@@ -507,7 +508,9 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
                                       <path d="M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                       <path d="M13.7031 13.7031L17.5 17.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                     </svg>
-                                    <p className={styles.autoCompleteItemsName} style={{ textTransform: 'capitalize' }}>{name_service}</p>
+                                    <p className={styles.autoCompleteItemsName} style={{ textTransform: 'capitalize' }}>{reactStringReplace(name_service, searchPayload, (match, i) => (
+                                      <span className={styles.bold}>{match}</span>
+                                    ))}</p>
                                   </div>
                                 ))}
                               </div>
