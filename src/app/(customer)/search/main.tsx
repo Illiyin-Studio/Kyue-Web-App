@@ -12,6 +12,7 @@ import IconFilter from '@/assets/images/icons/icon-filter.svg'
 import IconMapTrifold from '@/assets/images/icons/MapTrifold.svg'
 import IconStar from '@/assets/images/icons/icon-star.svg'
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
+import IconNavArrow from '@/assets/images/icons/icon-navigation-arrow.svg'
 import defaultProfileImage from '@/assets/images/default-profile.jpg'
 import placeholderImage from '@/assets/images/placeholder.png'
 import { callAPI } from "@/lib/axiosHelper"
@@ -20,6 +21,7 @@ import { City, getCities } from '@/db/countriesAndCities'
 import { SearchListResultItem, SearchResult } from "./types"
 import { GoogleMapsWrapper, Marker } from "./components/googleMaps"
 import { useSession } from "next-auth/react"
+import { reverseGeocoding } from "@/lib/geocoding"
 
 
 interface Props {
@@ -149,6 +151,7 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
   const [searchResult, setSearchResult] = useState<SearchResult | null>(null)
   const [searchListResult, setSearchListResult] = useState<SearchListResultItem[]>([])
 
+  const [loadingCurrentLocation, setLoadingCurrentLocation] = useState<boolean>(false)
   const [loadingLocation, setLoadingLocation] = useState<boolean>(false)
   const [locationCity, setLocationCity] = useState<string>(((searchLocation || '').split(',')?.[0] || '').trim() || '')
   const [locationCountry, setLocationCountry] = useState<string>(((searchLocation || '').split(',')?.[1] || '').trim() || '')
@@ -334,6 +337,51 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
   }, [locationCity])
 
 
+  const handleClickCurrentLocation = async () => {
+    if (!latLong) return
+
+    setLoadingCurrentLocation(true)
+
+    try {
+      const response: any = await reverseGeocoding({
+        lat: latLong.latitude,
+        lng: latLong.longitude,
+        key: geocodingAPIKey
+      })
+
+      let resultCity = ''
+      let resultCountry = ''
+
+      if (response?.results?.length) {
+        response?.results.map((result: any) => {
+          const { city, country } = result?.address_components.reduce(
+            (acc: any, component: any) => {
+              if (component.types.includes('locality'))
+                acc.city = component.long_name
+              else if (component.types.includes('country'))
+                acc.country = component.long_name
+              return acc
+            }, {}
+          )
+
+          if (city) resultCity = city
+          if (country) resultCountry = country
+        })
+      }
+
+      if (resultCity) {
+        setLocation(`${resultCity}${resultCountry ? `, ${resultCountry}` : ''}`)
+        setLocationCity(resultCity)
+        if (resultCountry) setLocationCountry(resultCountry)
+        handleFormLocationBlur()
+      }
+    } catch (error: any) {
+      setError('Geocoder failed error. ' + error?.message || '')
+    } finally {
+      setLoadingCurrentLocation(false)
+    }
+  }
+
 
   //Handle Toggle Filter Dropdown / pop up class
   const toggleFilterClass = () => {
@@ -494,7 +542,23 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
                         </div>
                       )}
                     </div>
-                    <div ref={dropdownLocationRef} className={`${styles.searchFormDropdownLocation} ${(isLocationVisible && (!!locationResult.length || !!locationRecentSearch.length)) ? styles.active : styles.hidden}`}>
+                    <div ref={dropdownLocationRef} className={`${styles.searchFormDropdownLocation} ${(isLocationVisible && (!!locationResult.length || !!locationRecentSearch.length || !!latLong)) ? styles.active : styles.hidden}`}>
+                      {!!latLong && (
+                        <div onClick={handleClickCurrentLocation} className={styles.inputTextDropdownAutoCompleteHeader}>
+                          {loadingCurrentLocation ? (
+                            <div className={`${styles.searchLocationIcon} ${styles.searchFormLoader}`}>
+                              <div className={styles.loader}>
+                                <svg className={styles.circularLoader} viewBox="25 25 50 50" >
+                                  <circle className={styles.loaderPath} cx="50" cy="50" r="20" fill="none" stroke="#66C1EE" strokeWidth="2" />
+                                </svg>
+                              </div>
+                            </div>
+                          ) : (
+                            <IconNavArrow />
+                          )}
+                          <p className={styles.autoCompleteTitleBlue}>Current Location</p>
+                        </div>
+                      )}
                       {!!locationResult.length && (
                         <div className={styles.inputTextDropdownAutoComplete}>
                           <p className={styles.autoCompleteTitle}>Location</p>
@@ -575,120 +639,124 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
                         </>
                       ))))}
                     </div>
-                    <div className={styles.searchUtilitiesWrapper}>
-                      <Link href="#" onClick={handleMapHide} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesList} ${isMapVisible ? "d-flex" : "d-none"}`}>
-                        <IconRows className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconRows}`} />
-                        List
-                      </Link>
-                      {!!latLong && (
-                        <Link href="#" onClick={handleMapShow} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesList} ${isMapVisible ? "d-none" : "d-flex"}`}>
-                          <IconMapTrifold className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconMapTrifold}`} />
-                          Maps
+                    {!error && (
+                      <div className={styles.searchUtilitiesWrapper}>
+                        <Link href="#" onClick={handleMapHide} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesList} ${isMapVisible ? "d-flex" : "d-none"}`}>
+                          <IconRows className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconRows}`} />
+                          List
                         </Link>
-                      )}
-                      {!!latLong && (
-                        <Link href="#" onClick={toggleFilterClass} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesFilter}`}>
-                          <IconFilter className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconFilter}`} />
-                          Filter
-                        </Link>
-                      )}
-                      <div ref={dropdownFilterRef} className={`${styles.dropdownFilter} ${isFilterActive ? styles.active : styles.hidden}`}>
-                        <form className={styles.dropdownFilterForm}>
-                          <div className={styles.filterHeader}>
-                            <h4>Filter</h4>
-                            <Link href={'#'} onClick={() => {
-                              setFilter(defaultFilter)
-                              setFilterPayload(defaultFilter)
-                            }} className={styles.filterClearAll} style={{ cursor: 'pointer' }}>
-                              Clear Filter
-                            </Link>
-                          </div>
-                          <div className={styles.filterContent}>
-                            <div className={styles.filterContentSort}>
-                              <p className={styles.filterContentTitle}>Sort By</p>
-                              {sortItems.map((sort, index) => (
-                                <div key={`filter-sort-by-${index}`} className={styles.filterSortRadio}>
-                                  <input
-                                    checked={filter.sort === index}
-                                    onChange={(e) => e.target.checked && setFilter(prevState => ({ ...prevState, sort: index }))}
-                                    type="radio"
-                                    id={`filter-sort-by-${sort}`}
-                                    name={`filter-sort-by-${sort}`}
-                                    value={sort}
-                                    className={styles.filterSortRadioInput} />
-                                  <label htmlFor={`filter-sort-by-${sort}`} className={styles.filterSortRadioLabel}>{sort}</label>
-                                </div>
-                              ))}
+                        {!!latLong && (
+                          <Link href="#" onClick={handleMapShow} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesList} ${isMapVisible ? "d-none" : "d-flex"}`}>
+                            <IconMapTrifold className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconMapTrifold}`} />
+                            Maps
+                          </Link>
+                        )}
+                        {!!latLong && (
+                          <Link href="#" onClick={toggleFilterClass} className={`${styles.searchUtilitiesButton} ${styles.searchUtilitiesFilter}`}>
+                            <IconFilter className={`svgr-icon ${styles.searchUtilitiesIcon} ${styles.IconFilter}`} />
+                            Filter
+                          </Link>
+                        )}
+                        <div ref={dropdownFilterRef} className={`${styles.dropdownFilter} ${isFilterActive ? styles.active : styles.hidden}`}>
+                          <form className={styles.dropdownFilterForm}>
+                            <div className={styles.filterHeader}>
+                              <h4>Filter</h4>
+                              <Link href={'#'} onClick={() => {
+                                setFilter(defaultFilter)
+                                setFilterPayload(defaultFilter)
+                              }} className={styles.filterClearAll} style={{ cursor: 'pointer' }}>
+                                Clear Filter
+                              </Link>
                             </div>
-                            <span className={styles.divider}></span>
-                            <div className={styles.filterContentPrice}>
-                              <p className={styles.filterContentTitle}>Price</p>
-                              <div className={styles.filterPrice}>
-                                <div className={styles.filterPriceItem}>
-                                  <Form.Label className={styles.filterPriceLabel} htmlFor="minimumPrice">Min Price</Form.Label>
-                                  <InputGroup className={`${styles.filterPriceInput} ${styles.filterPriceInputMinimum}`}>
-                                    <InputGroup.Text>£</InputGroup.Text>
-                                    <Form.Control
-                                      value={filter.min || ''}
-                                      onChange={(e) => setFilter(prevState => ({ ...prevState, min: parseFloat(e.target.value) }))}
-                                      id="minimumPrice" type="number" min="0" placeholder="0" aria-label="Amount (to the nearest pound sterling)" />
-                                  </InputGroup>
-                                </div>
-                                <div className={styles.filterPriceItem}>
-                                  <Form.Label className={styles.filterPriceLabel} htmlFor="maximumPrice">Max Price</Form.Label>
-                                  <InputGroup className={`${styles.filterPriceInput} ${styles.filterPriceInputMaximum}`}>
-                                    <InputGroup.Text>£</InputGroup.Text>
-                                    <Form.Control
-                                      value={filter.max || ''}
-                                      onChange={(e) => setFilter(prevState => ({ ...prevState, max: parseFloat(e.target.value) }))}
-                                      id="maximumPrice" type="number" min="0" placeholder="0" aria-label="Amount (to the nearest pound sterling)" />
-                                  </InputGroup>
+                            <div className={styles.filterContent}>
+                              <div className={styles.filterContentSort}>
+                                <p className={styles.filterContentTitle}>Sort By</p>
+                                {sortItems.map((sort, index) => (
+                                  <div key={`filter-sort-by-${index}`} className={styles.filterSortRadio}>
+                                    <input
+                                      checked={filter.sort === index}
+                                      onChange={(e) => e.target.checked && setFilter(prevState => ({ ...prevState, sort: index }))}
+                                      type="radio"
+                                      id={`filter-sort-by-${sort}`}
+                                      name={`filter-sort-by-${sort}`}
+                                      value={sort}
+                                      className={styles.filterSortRadioInput} />
+                                    <label htmlFor={`filter-sort-by-${sort}`} className={styles.filterSortRadioLabel}>{sort}</label>
+                                  </div>
+                                ))}
+                              </div>
+                              <span className={styles.divider}></span>
+                              <div className={styles.filterContentPrice}>
+                                <p className={styles.filterContentTitle}>Price</p>
+                                <div className={styles.filterPrice}>
+                                  <div className={styles.filterPriceItem}>
+                                    <Form.Label className={styles.filterPriceLabel} htmlFor="minimumPrice">Min Price</Form.Label>
+                                    <InputGroup className={`${styles.filterPriceInput} ${styles.filterPriceInputMinimum}`}>
+                                      <InputGroup.Text>£</InputGroup.Text>
+                                      <Form.Control
+                                        value={filter.min || ''}
+                                        onChange={(e) => setFilter(prevState => ({ ...prevState, min: parseFloat(e.target.value) }))}
+                                        id="minimumPrice" type="number" min="0" placeholder="0" aria-label="Amount (to the nearest pound sterling)" />
+                                    </InputGroup>
+                                  </div>
+                                  <div className={styles.filterPriceItem}>
+                                    <Form.Label className={styles.filterPriceLabel} htmlFor="maximumPrice">Max Price</Form.Label>
+                                    <InputGroup className={`${styles.filterPriceInput} ${styles.filterPriceInputMaximum}`}>
+                                      <InputGroup.Text>£</InputGroup.Text>
+                                      <Form.Control
+                                        value={filter.max || ''}
+                                        onChange={(e) => setFilter(prevState => ({ ...prevState, max: parseFloat(e.target.value) }))}
+                                        id="maximumPrice" type="number" min="0" placeholder="0" aria-label="Amount (to the nearest pound sterling)" />
+                                    </InputGroup>
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
-                          <div className={styles.filterFooter}>
-                            <Button onClick={() => {
-                              setFilterPayload(filter)
-                              toggleFilterClass()
-                            }} type="button" variant="dark" className={styles.buttonDark}>Apply</Button>
-                          </div>
-                        </form>
+                            <div className={styles.filterFooter}>
+                              <Button onClick={() => {
+                                setFilterPayload(filter)
+                                toggleFilterClass()
+                              }} type="button" variant="dark" className={styles.buttonDark}>Apply</Button>
+                            </div>
+                          </form>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
-                <div className={`${styles.searchMain} ${isMapVisible ? styles.mapsView : styles.listView}`}>
-                  {!!searchListResult.length && searchListResult.map(({ uuid, company_name, profile_icon, address, country, star_rating, distance }, index) => (
-                    <Link href={`/salon/${uuid}`} key={`search-result-partner-list-${index}`} className={styles.searchItem}>
-                      <Image className={styles.searchItemThumbnails} src={profile_icon || placeholderImage} priority={true} alt='' width={150} height={150} />
-                      <div className={styles.searchItemWrapper}>
-                        <div className={styles.searchItemContent}>
-                          <h4>{company_name || 'Unknown Name'}</h4>
-                          <p>{address}{country ? `, ${country}` : ''}</p>
-                        </div>
-                        <div className={styles.searchItemRatingLocation}>
-                          <div className={styles.searchItemRating}>
-                            <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
-                            <p>{star_rating || 'Unrated'}</p>
+                {!error && (
+                  <div className={`${styles.searchMain} ${isMapVisible ? styles.mapsView : styles.listView}`}>
+                    {!!searchListResult.length && searchListResult.map(({ uuid, company_name, profile_icon, address, country, star_rating, distance }, index) => (
+                      <Link href={`/salon/${uuid}`} key={`search-result-partner-list-${index}`} className={styles.searchItem}>
+                        <Image className={styles.searchItemThumbnails} src={profile_icon || placeholderImage} priority={true} alt='' width={150} height={150} />
+                        <div className={styles.searchItemWrapper}>
+                          <div className={styles.searchItemContent}>
+                            <h4>{company_name || 'Unknown Name'}</h4>
+                            <p>{address}{country ? `, ${country}` : ''}</p>
                           </div>
-                          <span></span>
-                          <div className={styles.searchItemLocation}>
-                            <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                            <p>{distance ? parseFloat((distance || 0).toFixed(2)) + ' miles' : 'Unknown'}</p>
+                          <div className={styles.searchItemRatingLocation}>
+                            <div className={styles.searchItemRating}>
+                              <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                              <p>{star_rating || 'Unrated'}</p>
+                            </div>
+                            <span></span>
+                            <div className={styles.searchItemLocation}>
+                              <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                              <p>{distance ? parseFloat((distance || 0).toFixed(2)) + ' miles' : 'Unknown'}</p>
+                            </div>
+                          </div>
+                          <div className={styles.searchItemLinks}>
+                            View Details
+                            <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                              <path className={styles.searchItemPathIcon} d="M11.25 4.375L16.875 10L11.25 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
                           </div>
                         </div>
-                        <div className={styles.searchItemLinks}>
-                          View Details
-                          <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path className={styles.searchItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path className={styles.searchItemPathIcon} d="M11.25 4.375L16.875 10L11.25 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
               {/* -- End Of : Section Search  -- */}
             </Col>

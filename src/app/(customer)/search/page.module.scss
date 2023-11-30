@@ -375,6 +375,21 @@
       display: flex;
     }
 
+    .inputTextDropdownAutoCompleteHeader {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      cursor: pointer;
+      color: $babyblue;
+      gap: toRem(8);
+      width: 100%;
+
+      svg {
+        width: toRem(20);
+        height: toRem(20);
+      }
+    }
+
     .inputTextDropdownAutoComplete,
     .autoCompleteGroups,
     .dropdownRecentSearch,
@@ -385,7 +400,13 @@
       width: 100%;
     }
 
-    .autoCompleteTitle,
+    .autoCompleteTitleBlue {
+      color: $babyblue;
+      font-weight: $font-weight-semibold;
+      font-size: toRem(16);
+      line-height: 1.5;
+    }
+
     .dropdownRecentSearchTitle {
       font-size: 14px;
       color: $dark-50;
