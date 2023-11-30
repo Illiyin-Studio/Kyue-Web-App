@@ -22,6 +22,11 @@ import { GoogleMapsWrapper, Marker } from "./components/googleMaps"
 import { useSession } from "next-auth/react"
 
 
+interface Props {
+  googleMapsAPIKey: string
+  geocodingAPIKey: string
+}
+
 interface SearchHistory {
   id_history_search: number
   id_customer: number
@@ -33,7 +38,7 @@ const cities = getCities()
 const sortItems = ['Recommend', 'Top Rate', 'Highest Price', 'Lowest Price', 'Newest']
 
 
-const Page = () => {
+const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
   const { data: session, status } = useSession()
   const router = useRouter()
   const pathname = usePathname()
@@ -695,6 +700,7 @@ const Page = () => {
           <div className={`${styles.maps} ${isMapVisible ? styles.active : styles.hidden}`}>
             <div className={styles.mapsIframe}>
               <GoogleMapsWrapper
+                googleMapsAPIKey={googleMapsAPIKey}
                 defaultCenter={{ lat: latLong?.latitude || 0, lng: latLong?.longitude || 0 }}
                 defaultZoom={12}
                 searchListResult={searchListResult.filter(({ latitude: lat, longitude: lng }) => lat && lng)}

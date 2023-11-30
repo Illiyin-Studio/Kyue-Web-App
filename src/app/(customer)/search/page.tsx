@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   description: 'Your complete booking solution to find and book appointments for beauty, wellness & fitness services.',
 }
 
-const Page = () => <Main />
+const Page = () => {
+  console.log(process.env.GOOGLE_MAPS_API_KEY);
+
+  return <Main googleMapsAPIKey={process.env.GOOGLE_MAPS_API_KEY || ''} />
+}
 
 export default Page

@@ -11,13 +11,14 @@ import { SearchListResultItem } from "../types";
 
 
 interface GoogleMapsWrapperProps {
+  googleMapsAPIKey: string
   defaultCenter: google.maps.LatLngLiteral
   defaultZoom: number
   searchListResult?: SearchListResultItem[]
   children?: React.ReactNode
 }
 
-export const GoogleMapsWrapper = ({ defaultCenter, defaultZoom, searchListResult, children }: GoogleMapsWrapperProps) => {
+export const GoogleMapsWrapper = ({ googleMapsAPIKey, defaultCenter, defaultZoom, searchListResult, children }: GoogleMapsWrapperProps) => {
   const [clicks, setClicks] = React.useState<google.maps.LatLng[]>([]);
   const [zoom, setZoom] = React.useState(defaultZoom); // initial zoom
   const [center, setCenter] = React.useState<google.maps.LatLngLiteral>(defaultCenter);
@@ -33,8 +34,9 @@ export const GoogleMapsWrapper = ({ defaultCenter, defaultZoom, searchListResult
     setCenter(m.getCenter()!.toJSON());
   };
 
+
   return (
-    <Wrapper apiKey={process.env.GOOGLE_MAPS_API_KEY || ''}>
+    <Wrapper apiKey={googleMapsAPIKey}>
       <Map
         map={map}
         setMap={setMap}
