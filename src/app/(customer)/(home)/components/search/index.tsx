@@ -85,7 +85,7 @@ const SearchForm = () => {
   const [recentSearch, setRecentSearch] = useState<string[]>([])
 
   useEffect(() => {
-    let oldRecentSearch = JSON.parse(localStorage.getItem('recentSearch') || '[]')
+    let oldRecentSearch = JSON.parse(localStorage.getItem('locationRecentSearch') || '[]')
     setRecentSearch(oldRecentSearch)
   }, [])
 
@@ -132,23 +132,23 @@ const SearchForm = () => {
 
 
   const handleRemoveRecentSearch = (value: string) => {
-    let oldRecentSearch: string[] = JSON.parse(localStorage.getItem('recentSearch') || '[]')
+    let oldRecentSearch: string[] = JSON.parse(localStorage.getItem('locationRecentSearch') || '[]')
 
     let newRecentSearch = oldRecentSearch.filter((search) => search !== value)
     setRecentSearch(newRecentSearch)
-    localStorage.setItem('recentSearch', JSON.stringify(newRecentSearch))
+    localStorage.setItem('locationRecentSearch', JSON.stringify(newRecentSearch))
   }
 
   useEffect(() => {
     if (!locationCity) return
 
-    let oldRecentSearch: string[] = JSON.parse(localStorage.getItem('recentSearch') || '[]')
+    let oldRecentSearch: string[] = JSON.parse(localStorage.getItem('locationRecentSearch') || '[]')
     oldRecentSearch = oldRecentSearch.slice(0, 3)
 
     let value = `${locationCity}${locationCountry ? `, ${locationCountry}` : ''}`
     let newRecentSearch = [...(!oldRecentSearch.includes(value) ? [value] : []), ...oldRecentSearch]
     setRecentSearch(newRecentSearch)
-    localStorage.setItem('recentSearch', JSON.stringify(newRecentSearch))
+    localStorage.setItem('locationRecentSearch', JSON.stringify(newRecentSearch))
   }, [locationCity, locationCountry])
 
 
