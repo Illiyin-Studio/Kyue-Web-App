@@ -180,10 +180,10 @@ const Page = () => {
                   <div className={styles.leftMainContentBottomChartDropwdown}>
                     <p>Payment Type</p>
                     <DropdownButton id="dropdown-basic-button" className={styles.leftMainContentBottomChartToggle} title="All">
-                      <Dropdown.Item value="0" href="#">Apple Pay</Dropdown.Item>
-                      <Dropdown.Item value="1" href="#">Google Pay</Dropdown.Item>
-                      <Dropdown.Item value="2" href="#">Credit Card</Dropdown.Item>
-                      <Dropdown.Item value="3" href="#">Cash</Dropdown.Item>
+                      <Dropdown.Item href="#">Apple Pay</Dropdown.Item>
+                      <Dropdown.Item href="#">Google Pay</Dropdown.Item>
+                      <Dropdown.Item href="#">Credit Card</Dropdown.Item>
+                      <Dropdown.Item href="#">Cash</Dropdown.Item>
                     </DropdownButton>
                   </div>
                 </div>

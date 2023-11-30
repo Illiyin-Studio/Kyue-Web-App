@@ -241,7 +241,7 @@ const Page = () => {
                   <div className={styles.cashflowAnalyticsChartDropwdown}>
                     <p>Period</p>
                     <DropdownButton id="dropdown-basic-button" className={styles.cashflowAnalyticsChartToggle} title="This Month">
-                      <Dropdown.Item value="a" href="#">Action</Dropdown.Item>
+                      <Dropdown.Item href="#">Action</Dropdown.Item>
                       <Dropdown.Item href="#">Another action</Dropdown.Item>
                       <Dropdown.Item href="#">Something else</Dropdown.Item>
                     </DropdownButton>
@@ -291,7 +291,7 @@ const Page = () => {
                   <div className={styles.appointmentAnalyticsChartDropwdown}>
                     <p>Period</p>
                     <DropdownButton id="dropdown-basic-button" className={styles.appointmentAnalyticsChartToggle} title="This Month">
-                      <Dropdown.Item value="a" href="#">Action</Dropdown.Item>
+                      <Dropdown.Item href="#">Action</Dropdown.Item>
                       <Dropdown.Item href="#">Another action</Dropdown.Item>
                       <Dropdown.Item href="#">Something else</Dropdown.Item>
                     </DropdownButton>
@@ -439,7 +439,7 @@ const Page = () => {
                   <div className={styles.servicePopularityChartDropwdown}>
                     <p>Period</p>
                     <DropdownButton id="dropdown-basic-button" className={styles.servicePopularityChartToggle} title="This Month">
-                      <Dropdown.Item value="a" href="#">Action</Dropdown.Item>
+                      <Dropdown.Item href="#">Action</Dropdown.Item>
                       <Dropdown.Item href="#">Another action</Dropdown.Item>
                       <Dropdown.Item href="#">Something else</Dropdown.Item>
                     </DropdownButton>

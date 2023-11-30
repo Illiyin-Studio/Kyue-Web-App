@@ -14,9 +14,9 @@ const Page = () => {
           <div className={styles.termsSettingsHeaderWrap}>
             <p className={styles.termsSettingsHeaderValue}>Payment Services</p>
             <DropdownButton id="dropdown-basic-button" className={styles.termsSettingsHeaderDropdown} title="SP pays 0.75% + 25p & customer pays 0.75% + 25p">
-              <Dropdown.Item href="#" name="" value="">Action</Dropdown.Item>
-              <Dropdown.Item href="#" name="" value="">Another action</Dropdown.Item>
-              <Dropdown.Item href="#" name="" value="">Something else</Dropdown.Item>
+              <Dropdown.Item href="#">Action</Dropdown.Item>
+              <Dropdown.Item href="#">Another action</Dropdown.Item>
+              <Dropdown.Item href="#">Something else</Dropdown.Item>
             </DropdownButton>
           </div>
         </div>
