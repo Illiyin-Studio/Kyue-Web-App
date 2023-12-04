@@ -299,7 +299,12 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
       setAllService(getAllService)
     })()
 
+    data && console.log(data?.partner_availability)
+
+
   }, [data])
+
+  const disabledDate = (current: any) => (partnerAvailability.find(x => (x.number_of_week === moment(current).day())).status === 0)
 
   const retrievePartner = async () => {
     setError('')
@@ -382,7 +387,6 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                   <h2>Booking</h2>
                 </div>
                 <div className={styles.bookingPlace}>
-                  {/* <Image className={styles.bookingPlaceThumbnails} src={salonFive} priority={true} alt='' width={150} height={150} /> */}
                   {profileIcon != '' ? (<Image className={styles.bookingPlaceThumbnails} src={salonFive} priority={true} alt='' width={150} height={150} />) : (
                     <div className={styles.bookingPlaceThumbnailsSpan}>
                       <span>{companyName.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
@@ -416,7 +420,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                             <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
                           )}
                           <div className={styles.staffProfile}>
-                            {item.profile_icon != null ? (<Image className={styles.staffProfileSrc} src={item.profile_icon} alt='' />) : (
+                            {item.profile_icon != null ? (<Image className={styles.staffProfileSrc} src={item.profile_icon} width={100} height={100} alt='' />) : (
                               <div className={styles.staffProfileSpan}>
                                 <span>{item.name.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
                               </div>
@@ -526,7 +530,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentDate} ${"modalContentDate"}`}>
               {/* <DateRange ranges={selectedDate} onChange={handleSelect} /> */}
-              <Calendar onChange={handleDateChange} date={selectedDate} minDate={moment().toDate()} />
+              {/* <Calendar onChange={handleDateChange} date={selectedDate} disabledDates={[moment('2023-12-05').toDate(), {},]} minDate={moment().toDate()} /> */}
+              <Calendar onChange={handleDateChange} date={selectedDate} disabledDay={disabledDate} minDate={moment().toDate()} />
 
               <div className={styles.divider}></div>
               <Tab.Container id="bookingTimes" defaultActiveKey={activeTab} onSelect={handleTabChange}>
@@ -559,62 +564,62 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                     <Tab.Content className={styles.bookingTimesTabContent}>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="morning">
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="morning-09:30" name="bookingTimesRadio" value="morning-09:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '09:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '09:30') ? true : false} /><label htmlFor="morning-09:30" className={styles.bookingTimesRadioLabel}>09:30</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="morning-09:30" name="bookingTimesRadio" value="morning-09:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '09:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '09:30') ? true : false} /><label htmlFor="morning-09:30" className={styles.bookingTimesRadioLabel}>09:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="morning-09:45" name="bookingTimesRadio" value="morning-09:45" className={styles.bookingTimesRadioInput} checked={selectedTime == '09:45'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '09:45') ? true : false} /><label htmlFor="morning-09:45" className={styles.bookingTimesRadioLabel}>09:45</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="morning-09:45" name="bookingTimesRadio" value="morning-09:45" className={styles.bookingTimesRadioInput} checked={selectedTime == '09:45'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '09:45') ? true : false} /><label htmlFor="morning-09:45" className={styles.bookingTimesRadioLabel}>09:45</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="morning-10:00" name="bookingTimesRadio" value="morning-10:00" className={styles.bookingTimesRadioInput} checked={selectedTime == '10:00'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '10:00') ? true : false} /><label htmlFor="morning-10:00" className={styles.bookingTimesRadioLabel}>10:00</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="morning-10:00" name="bookingTimesRadio" value="morning-10:00" className={styles.bookingTimesRadioInput} checked={selectedTime == '10:00'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '10:00') ? true : false} /><label htmlFor="morning-10:00" className={styles.bookingTimesRadioLabel}>10:00</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="morning-10:30" name="bookingTimesRadio" value="morning-10:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '10:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '10:30') ? true : false} /><label htmlFor="morning-10:30" className={styles.bookingTimesRadioLabel}>10:30</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="morning-10:30" name="bookingTimesRadio" value="morning-10:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '10:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '10:30') ? true : false} /><label htmlFor="morning-10:30" className={styles.bookingTimesRadioLabel}>10:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="morning-10:45" name="bookingTimesRadio" value="morning-10:45" className={styles.bookingTimesRadioInput} checked={selectedTime == '10:45'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '10:45') ? true : false} /><label htmlFor="morning-10:45" className={styles.bookingTimesRadioLabel}>10:45</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="morning-10:45" name="bookingTimesRadio" value="morning-10:45" className={styles.bookingTimesRadioInput} checked={selectedTime == '10:45'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '10:45') ? true : false} /><label htmlFor="morning-10:45" className={styles.bookingTimesRadioLabel}>10:45</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="morning-11:00" name="bookingTimesRadio" value="morning-11:00" className={styles.bookingTimesRadioInput} checked={selectedTime == '11:00'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '11:00') ? true : false} /><label htmlFor="morning-11:00" className={styles.bookingTimesRadioLabel}>11:00</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="morning-11:00" name="bookingTimesRadio" value="morning-11:00" className={styles.bookingTimesRadioInput} checked={selectedTime == '11:00'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '11:00') ? true : false} /><label htmlFor="morning-11:00" className={styles.bookingTimesRadioLabel}>11:00</label>
                         </div>
                       </Tab.Pane>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="afternoon">
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="afternoon-12:45" name="bookingTimesRadio" value="afternoon-12:45" className={styles.bookingTimesRadioInput} checked={selectedTime == '12:45'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '12:45') ? true : false} /><label htmlFor="afternoon-12:45" className={styles.bookingTimesRadioLabel}>12:45</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="afternoon-12:45" name="bookingTimesRadio" value="afternoon-12:45" className={styles.bookingTimesRadioInput} checked={selectedTime == '12:45'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '12:45') ? true : false} /><label htmlFor="afternoon-12:45" className={styles.bookingTimesRadioLabel}>12:45</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="afternoon-13:15" name="bookingTimesRadio" value="afternoon-13:15" className={styles.bookingTimesRadioInput} checked={selectedTime == '13:15'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '13:15') ? true : false} /><label htmlFor="afternoon-13:15" className={styles.bookingTimesRadioLabel}>13:15</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="afternoon-13:15" name="bookingTimesRadio" value="afternoon-13:15" className={styles.bookingTimesRadioInput} checked={selectedTime == '13:15'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '13:15') ? true : false} /><label htmlFor="afternoon-13:15" className={styles.bookingTimesRadioLabel}>13:15</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="afternoon-13:30" name="bookingTimesRadio" value="afternoon-13:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '13:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '13:30') ? true : false} /><label htmlFor="afternoon-13:30" className={styles.bookingTimesRadioLabel}>13:30</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="afternoon-13:30" name="bookingTimesRadio" value="afternoon-13:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '13:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '13:30') ? true : false} /><label htmlFor="afternoon-13:30" className={styles.bookingTimesRadioLabel}>13:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="afternoon-14:00" name="bookingTimesRadio" value="afternoon-14:00" className={styles.bookingTimesRadioInput} checked={selectedTime == '14:00'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '14:00') ? true : false} /><label htmlFor="afternoon-14:00" className={styles.bookingTimesRadioLabel}>14:00</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="afternoon-14:00" name="bookingTimesRadio" value="afternoon-14:00" className={styles.bookingTimesRadioInput} checked={selectedTime == '14:00'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '14:00') ? true : false} /><label htmlFor="afternoon-14:00" className={styles.bookingTimesRadioLabel}>14:00</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="afternoon-14:15" name="bookingTimesRadio" value="afternoon-14:15" className={styles.bookingTimesRadioInput} checked={selectedTime == '14:15'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '14:15') ? true : false} /><label htmlFor="afternoon-14:15" className={styles.bookingTimesRadioLabel}>14:15</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="afternoon-14:15" name="bookingTimesRadio" value="afternoon-14:15" className={styles.bookingTimesRadioInput} checked={selectedTime == '14:15'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '14:15') ? true : false} /><label htmlFor="afternoon-14:15" className={styles.bookingTimesRadioLabel}>14:15</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="afternoon-14:30" name="bookingTimesRadio" value="afternoon-14:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '14:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '14:30') ? true : false} /><label htmlFor="afternoon-14:30" className={styles.bookingTimesRadioLabel}>14:30</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="afternoon-14:30" name="bookingTimesRadio" value="afternoon-14:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '14:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '14:30') ? true : false} /><label htmlFor="afternoon-14:30" className={styles.bookingTimesRadioLabel}>14:30</label>
                         </div>
                       </Tab.Pane>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="evening">
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="evening-16:30" name="bookingTimesRadio" value="evening-16:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '16:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '16:30') ? true : false} /><label htmlFor="evening-16:30" className={styles.bookingTimesRadioLabel}>16:30</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="evening-16:30" name="bookingTimesRadio" value="evening-16:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '16:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '16:30') ? true : false} /><label htmlFor="evening-16:30" className={styles.bookingTimesRadioLabel}>16:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="evening-16:50" name="bookingTimesRadio" value="evening-16:50" className={styles.bookingTimesRadioInput} checked={selectedTime == '16:50'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '16:50') ? true : false} /><label htmlFor="evening-16:50" className={styles.bookingTimesRadioLabel}>16:50</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="evening-16:50" name="bookingTimesRadio" value="evening-16:50" className={styles.bookingTimesRadioInput} checked={selectedTime == '16:50'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '16:50') ? true : false} /><label htmlFor="evening-16:50" className={styles.bookingTimesRadioLabel}>16:50</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="evening-17:30" name="bookingTimesRadio" value="evening-17:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '17:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '17:30') ? true : false} /><label htmlFor="evening-17:30" className={styles.bookingTimesRadioLabel}>17:30</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="evening-17:30" name="bookingTimesRadio" value="evening-17:30" className={styles.bookingTimesRadioInput} checked={selectedTime == '17:30'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '17:30') ? true : false} /><label htmlFor="evening-17:30" className={styles.bookingTimesRadioLabel}>17:30</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="evening-17:55" name="bookingTimesRadio" value="evening-17:55" className={styles.bookingTimesRadioInput} checked={selectedTime == '17:55'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '17:55') ? true : false} /><label htmlFor="evening-17:55" className={styles.bookingTimesRadioLabel}>17:55</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="evening-17:55" name="bookingTimesRadio" value="evening-17:55" className={styles.bookingTimesRadioInput} checked={selectedTime == '17:55'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '17:55') ? true : false} /><label htmlFor="evening-17:55" className={styles.bookingTimesRadioLabel}>17:55</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="evening-18:25" name="bookingTimesRadio" value="evening-18:25" className={styles.bookingTimesRadioInput} checked={selectedTime == '18:25'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '18:25') ? true : false} /><label htmlFor="evening-18:25" className={styles.bookingTimesRadioLabel}>18:25</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="evening-18:25" name="bookingTimesRadio" value="evening-18:25" className={styles.bookingTimesRadioInput} checked={selectedTime == '18:25'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '18:25') ? true : false} /><label htmlFor="evening-18:25" className={styles.bookingTimesRadioLabel}>18:25</label>
                         </div>
                         <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={()=>{}} onClick={handleTimeChange} id="evening-18:45" name="bookingTimesRadio" value="evening-18:45" className={styles.bookingTimesRadioInput} checked={selectedTime == '18:45'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '18:45') ? true : false} /><label htmlFor="evening-18:45" className={styles.bookingTimesRadioLabel}>18:45</label>
+                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="evening-18:45" name="bookingTimesRadio" value="evening-18:45" className={styles.bookingTimesRadioInput} checked={selectedTime == '18:45'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '18:45') ? true : false} /><label htmlFor="evening-18:45" className={styles.bookingTimesRadioLabel}>18:45</label>
                         </div>
                       </Tab.Pane>
                     </Tab.Content>

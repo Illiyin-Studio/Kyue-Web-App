@@ -164,6 +164,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     const [totalPrice, setTotalPrice] = useState<number>(0)
     const [isActiveSelected, setisActiveSelected] = useState<Boolean>(false)
     const [isClosed, setIsClosed] = useState<Boolean>(false)
+    const [closedSpan, setClosedSpan] = useState<String>('')
     const [isMoreReview, setisMoreReview] = useState<Boolean>(false)
     const [isBookmarked, setisBookmarked] = useState<Boolean>(false)
 
@@ -190,10 +191,12 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
         const findDayAvailability = partnerAvailability.find(item => {
             return item.short_day == moment().format('dddd').substring(0, 3)
-        })
-        findDayAvailability.status === 0 ? setIsClosed(true) : setIsClosed(false)
+        });
 
-        if (findDayAvailability.status === 0 || updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
+        (findDayAvailability.status === 0 || staff.length === 0) ? setIsClosed(true) : setIsClosed(false)
+        findDayAvailability.status === 0 ? setClosedSpan('This partner is closed for today.') : setClosedSpan('This partner have no staff available now.')
+
+        if (findDayAvailability.status === 0 || staff.length === 0 || updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
             setisActiveSelected(false)
         } else {
             setisActiveSelected(true)
@@ -518,7 +521,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                                     </div>
                                                 </div>
                                                 {(isClosed && selectedItems.length > 0) && (
-                                                    <p>This partner is closed for today.</p>
+                                                    <p>{closedSpan}</p>
                                                 )}
                                                 <Button onClick={() => isActiveSelected && router.push(pathName + '/book')} variant="primary" className={`${styles.bookingHoursSubmit} ${isActiveSelected ? styles.active : styles.disabled}`}>Book Now</Button>
                                             </div>
