@@ -14,6 +14,8 @@ import 'react-date-range/dist/theme/default.css' // theme css file
 import { callAPI } from '@/lib/axiosHelper'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
+import IconEye from '@/assets/images/icons/icon-eye.svg'
+import IconEyeSlash from '@/assets/images/icons/icon-eye-slash.svg'
 
 type Inputs = {
   fullname: string,
@@ -33,6 +35,7 @@ const Page = () => {
   const handleModalDateShow = () => setModalDate(true)
 
   // Our form states
+  const [showPassword, setShowPassword] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
 
@@ -129,14 +132,23 @@ const Page = () => {
                   </div>
                   <div className={styles.formGroup}>
                     <label>Password</label>
-                    <input
-                      {...register('password')}
-                      required
-                      type="password"
-                      className={errors.password && styles.error}
-                      placeholder='Your Password'
-                      autoComplete="off"
-                    />
+                    <div className={styles.passwordField}>
+                      <input
+                        {...register('password')}
+                        required
+                        type={showPassword ? 'text' : 'password'}
+                        className={errors.password && styles.error}
+                        placeholder='Your Password'
+                        autoComplete="off"
+                      />
+                      <div onClick={() => setShowPassword(!showPassword)} className={styles.passwordToggleIcon}>
+                          {showPassword ? (
+                              <IconEyeSlash className={`svgr-icon`} />
+                          ) : (
+                              <IconEye className={`svgr-icon`} />
+                          )}
+                      </div>
+                    </div>
                   </div>
                   <div className={styles.formGroup}>
                     <label>Date of Birth</label>
