@@ -116,6 +116,9 @@ const Page = () => {
     setSelectedItemCancel(partnerData)
     setModalCancel(true)
   }
+  const [ModalDeveloped, setModalDeveloped] = useState(false)
+  const handleModalDevelopedClose = () => setModalDeveloped(false)
+  const handleModalDevelopedShow = () => {setModalDeveloped(true)}
   const handleModalRescheduledShowFromCancel = () => {
     console.log("NICE")
     console.log(selectedItemCancel, 'selectedItemCancel')
@@ -375,7 +378,7 @@ const Page = () => {
                                 </div>
                               </div>
                               <div className={styles.myBookingsItemHeaderRight}>
-                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReport}`}>
+                                <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReport}`} onClick={handleModalDevelopedShow}>
                                   <IconWarning className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconWarning}`} />
                                 </Link>
                                 <Link href="#" className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkDelete}`}>
@@ -518,6 +521,30 @@ const Page = () => {
         </Tab.Container>
       </div >
 
+      {/* Start Of : Modal Cancel  */}
+      <Modal show={ModalDeveloped} onHide={handleModalDevelopedClose} animation={true} centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`
+        }
+        contentClassName={`${styles.modalCancelContainer}`}>
+        <div className={`${styles.modalWrapper} ${styles.modalCancelWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4></h4>
+            <button className={styles.modalClose} onClick={() => { handleModalDevelopedClose() }}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentCancel}`}>
+              <h4 className={`${styles.modalContentCancelTitle}`}>Feature Will Be Developed Soon</h4>
+              <p className={`${styles.modalContentCancelSubtitle}`}>Exciting Feature in Progress! Stay tuned for updates as we enhance your experience. 🚀</p>
+              <div className={`${styles.modalContentCancelButtonWrapper}`}>
+                <Button type="button" variant="dark" onClick={handleModalDevelopedClose} disabled={loading} >Got it!</Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Cancel  */}
       {/* Start Of : Modal Cancel  */}
       <Modal show={ModalCancel} onHide={handleModalCancelClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.modalCancel}`

@@ -140,6 +140,27 @@
           }
         }
 
+        .passwordField {
+          width: 100%;
+          position: relative;
+        
+          input {
+            width: 100%;
+            padding-right: calc(16px + 20px + 16px) !important;
+          }
+        
+          .passwordToggleIcon {
+            color: $dark;
+            position: absolute;
+            top: 50%;
+            right: toRem(16);
+            width: toRem(20);
+            height: toRem(20);
+            transform: translateY(-50%);
+            cursor: pointer;
+          }
+        }
+
         .formOtp {
           @include flex(row, stretch);
           justify-content: space-between;
