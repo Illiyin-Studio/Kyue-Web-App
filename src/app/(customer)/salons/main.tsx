@@ -29,9 +29,34 @@ interface Props {
   data: any
 }
 
-const Page = ({ data }: Props) => {
+const Page = () => {
 
-  console.log('data', data);
+  const [salonData, setSalonData] = useState<any>(null)
+  const [salonLoading, setSalonLoading] = useState<boolean>(false)
+
+  const [location, setLocation] = useState<any>(null)
+
+  useEffect(() => {
+    let getLocationStorage: any = localStorage.getItem('location')
+    let locationStorage = JSON.parse(getLocationStorage)
+    console.log('Location Storage', locationStorage);
+
+    locationStorage && setLocation(locationStorage)
+  }, [])
+
+  const payload = {
+    lat: location?.latitude,
+    lng: location?.longitude,
+    // id_category: id_customer,
+  }
+
+  useEffect(() => {
+    const fetchSalonData = async () => {
+      const { status, data: result, ok, error } = await callAPI('/customer/store', 'POST', payload)
+    }
+
+    fetchSalonData()
+  })
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
