@@ -5,34 +5,30 @@ import InnerLayout from '../components/layout'
 import { Button, Container, Row, Col, Form, InputGroup } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter } from "next/router"
-import { useSession } from "next-auth/react"
-import useFetch from "@/hooks/useFetch"
+import { useSearchParams } from "next/navigation"
 
 import styles from './page.module.scss'
-import IconRows from '@/assets/images/icons/icon-rows.svg'
-import IconArrowRight from '@/assets/images/icons/icon-arrow-right.svg'
-import IconFilter from '@/assets/images/icons/icon-filter.svg'
-import IconMapTrifold from '@/assets/images/icons/MapTrifold.svg'
 import IconStar from '@/assets/images/icons/icon-star.svg'
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
-import salonOne from '@/assets/images/illustration/salon-1.png'
-import salonFour from '@/assets/images/illustration/salon-4.png'
 import salonFive from '@/assets/images/illustration/salon-5.png'
-import salonSix from '@/assets/images/illustration/salon-6.png'
-import venueOne from '@/assets/images/illustration/venue-1.png'
-import venueTwo from '@/assets/images/illustration/venue-2.png'
-import venueThird from '@/assets/images/illustration/venue-3.png'
 import { callAPI } from "@/lib/axiosHelper"
-
-interface Props {
-  data: any
-}
 
 const Page = () => {
 
   const [salonData, setSalonData] = useState<any>(null)
   const [salonLoading, setSalonLoading] = useState<boolean>(false)
+  const [salonOk, setSalonOk] = useState<boolean>(false)
+
+  const searchParams = useSearchParams()
+  const searchQuery = searchParams.get('q')
+
+  const [search, setSearch] = useState<any>(null)
+
+  useEffect(() => {
+    if (searchQuery) {
+      setSearch(searchQuery)
+    }
+  }, [searchQuery])
 
   const [location, setLocation] = useState<any>(null)
 
@@ -44,19 +40,32 @@ const Page = () => {
     locationStorage && setLocation(locationStorage)
   }, [])
 
+
   const payload = {
+    id_category: parseInt(search),
     lat: location?.latitude,
-    lng: location?.longitude,
-    // id_category: id_customer,
+    lng: location?.longitude
   }
 
   useEffect(() => {
+    if (salonData) return
     const fetchSalonData = async () => {
-      const { status, data: result, ok, error } = await callAPI('/customer/store', 'POST', payload)
-    }
+      setSalonLoading(true)
+      const { data, ok, error } = await callAPI('/homepage/salon-list', 'POST', payload)
+      if (ok) {
+        setSalonData(data)
+        setSalonOk(true)
+      } else {
+        console.log(error);
 
+      }
+      setSalonLoading(false)
+    }
     fetchSalonData()
   })
+
+  console.log('Salon Data', salonData);
+
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
@@ -67,12 +76,12 @@ const Page = () => {
             <Col xs={12} className={styles.mainContentCol}>
               <div className={`${styles.salons} ${styles.listView}`}>
                 <div className={`${styles.salonsMain} ${styles.listView}`}>
-                  {data.map((partner: any, index: number) => (
+                  {salonData && salonData.map((partner: any, index: number) => (
                     <div key={index} className={styles.salonsItem}>
                       {/* {partner.profile_icon
-                        ? < Image className={styles.salonsItemThumbnails} src={partner.profile_icon} priority={true} alt='' width={150} height={150} />
-                        : < Image className={styles.salonsItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150} />
-                      } */}
+                          ? < Image className={styles.salonsItemThumbnails} src={partner.profile_icon} priority={true} alt='' width={150} height={150} />
+                          : < Image className={styles.salonsItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150} />
+                        } */}
                       <Image className={styles.salonsItemThumbnails} src={partner.profile_icon ?? salonFive} priority={true} alt='' width={150} height={150} />
 
                       <div className={styles.salonsItemWrapper}>
@@ -88,7 +97,7 @@ const Page = () => {
                           <span></span>
                           <div className={styles.salonsItemLocation}>
                             <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                            {/* <p>{partner.distance.toFixed(2)} miles</p> */}
+                            <p>{partner.distance ? partner.distance.toFixed(2) : '0'} miles</p>
                           </div>
                         </div>
                         <Link href={`/salon/${partner.uuid}`} className={styles.salonsItemLinks}>
