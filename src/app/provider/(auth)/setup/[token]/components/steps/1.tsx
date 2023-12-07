@@ -15,6 +15,7 @@ import IconCheck from '@/assets/images/icons/icon-check.svg'
 
 import _countriesAndCities from '@/db/countries+cities.json'
 import { CountriesAndCities } from '../../../../../../../../types/types'
+import { reverseGeocoding } from '@/lib/geocoding'
 const countriesAndCities = _countriesAndCities as CountriesAndCities[]
 const modifiedCities: { id: string, city: string, country: string }[] = []
 countriesAndCities.map(({ id: countryID, name: country, cities }) => {
@@ -24,6 +25,7 @@ countriesAndCities.map(({ id: countryID, name: country, cities }) => {
 })
 
 interface Props {
+  geocodingAPIKey: string
   email: string
   data: {
     company_name: string
@@ -42,7 +44,7 @@ type Inputs = {
   city: string
 }
 
-const Step1 = ({ email, data, onDataChange }: Props) => {
+const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
   const [countryCode, setCountryCode] = useState<string>('GB')
   const [showCityDropdown, setShowCityDropdown] = useState<boolean>(false)
   const [cityID, setCityID] = useState<string | null>(null)
@@ -64,7 +66,8 @@ const Step1 = ({ email, data, onDataChange }: Props) => {
   useEffect(() => {
     if (watchCity) {
       const value = watchCity.toLowerCase().trim()
-      const options = modifiedCities.filter(({ city, country }) => city.toLowerCase().includes(value) || country.toLowerCase().includes(value)).slice(0, 5)
+      const options = modifiedCities.filter(({ city }) => city.toLowerCase().includes(value)).slice(0, 5)
+
       setCitiesOptions(options)
     } else {
       setCitiesOptions([])
@@ -91,7 +94,77 @@ const Step1 = ({ email, data, onDataChange }: Props) => {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
-  }, [cityDropdownRef, cityID])
+  }, [cityDropdownRef, cityID, citiesOptions])
+
+  // Current location config
+  const [latLong, setLatLong] = useState<{ latitude: number, longitude: number } | null>(null)
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        const latLong = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude
+        }
+        setLatLong(latLong)
+        localStorage.setItem('location', JSON.stringify(latLong))
+      },
+      () => {
+        const backupLocation = localStorage.getItem('location')
+        const backupLocationJSON = JSON.parse(backupLocation || '{}')
+
+        if (backupLocationJSON?.latitude && backupLocationJSON?.longitude) {
+          return setLatLong({
+            latitude: backupLocationJSON.latitude,
+            longitude: backupLocationJSON.longitude
+          })
+        }
+      }
+    )
+  }, [])
+
+  const handleClickCurrentLocation = async () => {
+    if (!latLong) return
+
+    try {
+      const response: any = await reverseGeocoding({
+        lat: latLong.latitude,
+        lng: latLong.longitude,
+        key: geocodingAPIKey
+      })
+
+      let resultCity = ''
+
+      if (response?.results?.length) {
+        response?.results.map((result: any) => {
+          const { city } = result?.address_components.reduce(
+            (acc: any, component: any) => {
+              if (component.types.includes('locality'))
+                acc.city = component.long_name
+              return acc
+            }, {}
+          )
+
+          if (city) resultCity = city
+        })
+      }
+
+      if (resultCity) {
+        const city = modifiedCities.find(({ city }) => city.toLowerCase().trim() === resultCity.toLowerCase().trim())
+
+        if (city?.id) {
+          setCityID(city.id)
+          setValue('city', resultCity)
+          return
+        }
+      }
+
+      setError('Sorry, we can\'t find your location.')
+    } catch (error: any) {
+      setError('Geocoder failed error. ' + error?.message || '')
+    } finally {
+      setShowCityDropdown(false)
+    }
+  }
 
 
   return (
@@ -147,12 +220,14 @@ const Step1 = ({ email, data, onDataChange }: Props) => {
               autoComplete="off"
             />
             <IconMapPin className={`svgr-icon ${styles.formInputIcon}`} />
-            <div ref={cityDropdownRef} className={`${styles.heroFormDropdownLocation} ${showCityDropdown ? styles.active : styles.hidden}`}>
-              <div className={styles.inputTextDropdownAutoCompleteHeader}>
-                <IconNavArrow />
-                <p className={styles.autoCompleteTitle}>Current Location</p>
-              </div>
-              {citiesOptions.length ? (
+            <div ref={cityDropdownRef} className={`${styles.heroFormDropdownLocation} ${showCityDropdown && (!!latLong || !!citiesOptions.length) ? styles.active : styles.hidden}`}>
+              {!!latLong && (
+                <div onClick={handleClickCurrentLocation} className={styles.inputTextDropdownAutoCompleteHeader} style={{ cursor: 'pointer' }}>
+                  <IconNavArrow />
+                  <p className={styles.autoCompleteTitle}>Current Location</p>
+                </div>
+              )}
+              {!!citiesOptions.length ? (
                 <>
                   <div className={styles.dropdownDivider} />
                   <div className={styles.dropdownRecentSearch}>
