@@ -46,6 +46,14 @@ const Page = ({ session }: Props) => {
             <p className={`${styles.emptyContentSubtitle}`}>Please wait while we fetch your booking notifications, they'll be here shortly.</p>
           </div>
         </div>
+      ) : (!data.length ? (
+        <div className={`${styles.empty}`}>
+          <IllustrationDateEmpty className={`svgr-icon ${styles.emptyIllustration}`} />
+          <div className={`${styles.emptyContent}`}>
+            <h4 className={`${styles.emptyContentTitle}`}>You don't have notifications</h4>
+            <p className={`${styles.emptyContentSubtitle}`}>Have fun with the dashboard! Any updates will show up here</p>
+          </div>
+        </div>
       ) : (
         <div className={`${styles.mainWrapper} ${styles.notifications}`}>
           {data.map((item, index) => (
@@ -74,7 +82,7 @@ const Page = ({ session }: Props) => {
             <p className={styles.notificationsItemNotifDate}>Apr 17, 2023</p>
           </div> */}
         </div>
-      )}
+      ))}
     </div>
   )
 }
