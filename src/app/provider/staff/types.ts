@@ -29,6 +29,7 @@ export interface Staff {
   }[],
   staff_specialization: {
     id_staff_specialization: number,
+    id_category: number,
     category: string,
     color: string
   }[],
@@ -53,4 +54,14 @@ export interface PartnerCategory {
     id_category: number,
     category: string
   },
+}
+
+export interface PartnerAvailability {
+  id_partner_availability: number,
+  number_of_week: number,
+  day: string,
+  short_day: string,
+  status: number,
+  start_time: string,
+  end_time: string
 }
