@@ -84,6 +84,8 @@
         .salonsItemThumbnails{
           border-radius: toRem(8);
           object-fit: cover;
+          min-height: toRem(200);
+          height: 100%;
         }
         .salonsItemContent{
           display: flex;

@@ -32,7 +32,7 @@ const Page = async ({ params: { token } }: { params: { token: string } }) => {
     token
   }
 
-  return <Main {...data} />
+  return <Main {...data} geocodingAPIKey={process.env.GEOCODING_API_KEY || ''} />
 }
 
 export default Page

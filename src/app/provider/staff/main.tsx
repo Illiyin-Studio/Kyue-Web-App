@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useRef, MouseEventHandler, Fragment } from "react"
+import React, { useState, useEffect, useRef, MouseEventHandler, Fragment, useCallback } from "react"
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal, Dropdown, DropdownButton } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
@@ -20,7 +20,7 @@ import Pencil from '@/assets/images/icons/Pencil.svg'
 import EditIcon from '@/assets/images/icons/Pencil.svg'
 import SaveIcon from '@/assets/images/icons/IconCheck.svg'
 import { Session } from "next-auth"
-import { PartnerCategory, Staff, StaffList } from "./types"
+import { PartnerAvailability, PartnerCategory, Staff, StaffList } from "./types"
 import { callAPI } from "@/lib/axiosHelper"
 import defaultProfileImage from '@/assets/images/default-profile.jpg'
 import { SubmitHandler, useForm } from 'react-hook-form'
@@ -54,12 +54,36 @@ const Page = ({ session }: Props) => {
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
   const [data, setData] = useState<StaffList[]>([])
+  const [partnerAvailabilities, setPartnerAvailabilities] = useState<PartnerAvailability[] | null>(null)
   const [groupedStaff, setGroupedStaff] = useState<{ [key: string]: StaffList[] }>(initialGroupedStaff)
 
   const [loadingSelectedStaff, setLoadingSelectedStaff] = useState<boolean>(true)
   const [errorSelectedStaff, setErrorSelectedStaff] = useState<string>('')
   const [selectedStaff, setSelectedStaff] = useState<StaffList | null>(null)
   const [selectedStaffData, setSelectedStaffData] = useState<Staff | null>()
+
+  const fetchInitialData = async () => {
+    setError('')
+    setLoading(true)
+
+    // Prepare our payload
+    const payload = {
+      id_partner: session.user.id
+    }
+
+    // Let's hit the API
+    const [{ ok, data, error }, { ok: availOK, data: availData, error: availError }] = await Promise.all([
+      callAPI('/partner-staff/list', 'POST', payload, true),
+      callAPI('/partner-settings/show-availability', 'POST', payload, true)
+    ])
+
+    if (ok && availOK) {
+      setData(data?.length ? data as StaffList[] : [])
+      setPartnerAvailabilities(availData?.length ? availData as PartnerAvailability[] : [])
+    } else setError(error || availError || 'Unknown error')
+
+    setLoading(false)
+  }
 
   const fetchStaffList = async () => {
     setError('')
@@ -80,7 +104,7 @@ const Page = ({ session }: Props) => {
   }
 
   useEffect(() => {
-    fetchStaffList()
+    fetchInitialData()
   }, [])
 
   useEffect(() => {
@@ -310,23 +334,27 @@ const Page = ({ session }: Props) => {
 
 
       {/* Start Of : Modal Add New Staff */}
-      <AddStaffModal
-        show={ModalAddStaff}
-        onHide={handleModalAddStaffClose}
-        sessionID={session.user.id}
-        reloadStaffList={fetchStaffList}
-      />
+      {!!partnerAvailabilities && (
+        <AddStaffModal
+          show={ModalAddStaff}
+          onHide={handleModalAddStaffClose}
+          sessionID={session.user.id}
+          reloadStaffList={fetchStaffList}
+          partnerAvailabilities={partnerAvailabilities}
+        />
+      )}
       {/* End Of : Modal Add New Staff */}
 
 
       {/* Start Of : Modal Edit Staff */}
-      {!!selectedStaffData && (
+      {(!!selectedStaffData && !!partnerAvailabilities) && (
         <EditStaffModal
           show={ModalEditStaff}
           onHide={handleModalEditStaffClose}
           staff={selectedStaffData}
           sessionID={session.user.id}
           reloadStaffList={fetchStaffList}
+          partnerAvailabilities={partnerAvailabilities}
         />
       )}
       {/* End Of : Modal Edit Staff */}
@@ -356,9 +384,10 @@ interface AddStaffModalProps {
   onHide?: () => void
   sessionID: string
   reloadStaffList: () => void
+  partnerAvailabilities: PartnerAvailability[]
 }
 
-const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffModalProps) => {
+const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList, partnerAvailabilities }: AddStaffModalProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
   const { register, handleSubmit, formState: { errors }, reset } = useForm<NewStaffInputs>()
@@ -403,9 +432,9 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffMod
   const weekdaysShort = moment.weekdaysShort()
   weekdaysShort.map((day, index) => {
     initialAvailabilites[day] = {
-      start: '09:00',
-      end: '17:00',
-      on: !!(index !== 0 && index !== weekdaysShort.length - 1),
+      start: partnerAvailabilities?.[index]?.start_time ? moment(partnerAvailabilities[index].start_time || '00:00:00', 'HH:mm:ss').format('HH:mm') : '09:00',
+      end: partnerAvailabilities?.[index]?.end_time ? moment(partnerAvailabilities[index].end_time || '00:00:00', 'HH:mm:ss').format('HH:mm') : '17:00',
+      on: partnerAvailabilities?.[index]?.status === 1,
       isEditable: false
     }
   })
@@ -572,10 +601,10 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffMod
                     {weekdaysShort.map((day, index) => (
                       <div key={`add-staff-availability-${index}`} className={`${styles.hourAvailabilityItem}`}>
                         <input
-                          checked={!!availabilites?.[day].on}
-                          onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], on: e.target.checked } }))}
+                          checked={!initialAvailabilites[day]?.on ? false : !!availabilites?.[day].on}
+                          onChange={(e) => !!initialAvailabilites[day]?.on && setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], on: e.target.checked } }))}
                           type="checkbox" id={`add-staff-availability-${index}`} className={styles.hourAvailabilityItemInput} />
-                        <label htmlFor={`add-staff-availability-${index}`} className={styles.hourAvailabilityItemLabel}>
+                        <label htmlFor={`add-staff-availability-${index}`} className={styles.hourAvailabilityItemLabel} style={{ cursor: !initialAvailabilites[day]?.on ? 'default' : 'pointer' }}>
                           <span className={styles.checkBox}>
                             <IconCheck className={`svgr-icon ${styles.checkBoxIcon} ${styles.IconCheck}`} />
                           </span>
@@ -585,12 +614,26 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList }: AddStaffMod
                               <>
                                 <input
                                   value={availabilites?.[day].start || '09:00'}
-                                  onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))}
+                                  min={moment(partnerAvailabilities[index].start_time, 'HH:mm:ss').isValid() ? moment(partnerAvailabilities[index].start_time, 'HH:mm:ss').format('HH:mm') : undefined}
+                                  onChange={(e) => {
+                                    if (moment(e.target.min, 'HH:mm').isValid() && moment(e.target.value, 'HH:mm').isValid()) {
+                                      if (moment(e.target.min, 'HH:mm').isSameOrBefore(moment(e.target.value, 'HH:mm'))) setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))
+                                    } else {
+                                      setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))
+                                    }
+                                  }}
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                                 <div style={{ paddingLeft: 12, paddingRight: 12 }}> - </div>
                                 <input
                                   value={availabilites?.[day].end || '17:00'}
-                                  onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))}
+                                  max={moment(partnerAvailabilities[index].end_time, 'HH:mm:ss').isValid() ? moment(partnerAvailabilities[index].end_time, 'HH:mm:ss').format('HH:mm') : undefined}
+                                  onChange={(e) => {
+                                    if (moment(e.target.value, 'HH:mm').isValid() && moment(e.target.max, 'HH:mm').isValid()) {
+                                      if (moment(e.target.value, 'HH:mm').isSameOrBefore(moment(e.target.max, 'HH:mm'))) setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))
+                                    } else {
+                                      setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))
+                                    }
+                                  }}
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                               </>
                             ) : (
@@ -687,9 +730,10 @@ interface EditStaffModalProps {
   staff: Staff
   sessionID: string
   reloadStaffList: () => void
+  partnerAvailabilities: PartnerAvailability[]
 }
 
-const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: EditStaffModalProps) => {
+const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partnerAvailabilities }: EditStaffModalProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
   const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<NewStaffInputs>()
@@ -735,9 +779,9 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
   const initialAvailabilites: Availabilities = {}
   weekdaysShort.map((day, index) => {
     initialAvailabilites[day] = {
-      start: '00:00',
-      end: '00:00',
-      on: !!(index !== 0 && index !== weekdaysShort.length - 1),
+      start: partnerAvailabilities?.[index]?.start_time ? moment(partnerAvailabilities[index].start_time || '00:00:00', 'HH:mm:ss').format('HH:mm') : '09:00',
+      end: partnerAvailabilities?.[index]?.end_time ? moment(partnerAvailabilities[index].end_time || '00:00:00', 'HH:mm:ss').format('HH:mm') : '17:00',
+      on: partnerAvailabilities?.[index]?.status === 1,
       isEditable: false
     }
   })
@@ -830,16 +874,15 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
     const initialSpecializations: PartnerCategory[] = staff.staff_specialization.map((specialization) => ({
       id_partner_category: specialization.id_staff_specialization,
       id_partner: Number(sessionID),
-      id_category: specialization.id_staff_specialization,
+      id_category: specialization.id_category,
       color: specialization.color,
       categories: {
-        id_category: specialization.id_staff_specialization,
+        id_category: specialization.id_category,
         category: specialization.category,
       }
     }))
     setSelectedSpecializations(initialSpecializations)
   }, [staff])
-
 
   return (
     <>
@@ -912,7 +955,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
                       <div key={`add-staff-availability-${index}`} className={`${styles.hourAvailabilityItem}`}>
                         <input
                           checked={!!availabilites?.[day].on}
-                          onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], on: e.target.checked } }))}
+                          onChange={(e) => !(!initialAvailabilites[day]?.on && e.target.checked) && setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], on: e.target.checked } }))}
                           type="checkbox" id={`add-staff-availability-${index}`} className={styles.hourAvailabilityItemInput} />
                         <label htmlFor={`add-staff-availability-${index}`} className={styles.hourAvailabilityItemLabel}>
                           <span className={styles.checkBox}>
@@ -924,12 +967,26 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
                               <>
                                 <input
                                   value={availabilites?.[day].start || '00:00'}
-                                  onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))}
+                                  min={moment(partnerAvailabilities[index].start_time, 'HH:mm:ss').isValid() ? moment(partnerAvailabilities[index].start_time, 'HH:mm:ss').format('HH:mm') : undefined}
+                                  onChange={(e) => {
+                                    if (moment(e.target.min, 'HH:mm').isValid() && moment(e.target.value, 'HH:mm').isValid()) {
+                                      if (moment(e.target.min, 'HH:mm').isSameOrBefore(moment(e.target.value, 'HH:mm'))) setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))
+                                    } else {
+                                      setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))
+                                    }
+                                  }}
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                                 <div style={{ paddingLeft: 12, paddingRight: 12 }}> - </div>
                                 <input
                                   value={availabilites?.[day].end || '00:00'}
-                                  onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))}
+                                  max={moment(partnerAvailabilities[index].end_time, 'HH:mm:ss').isValid() ? moment(partnerAvailabilities[index].end_time, 'HH:mm:ss').format('HH:mm') : undefined}
+                                  onChange={(e) => {
+                                    if (moment(e.target.value, 'HH:mm').isValid() && moment(e.target.max, 'HH:mm').isValid()) {
+                                      if (moment(e.target.value, 'HH:mm').isSameOrBefore(moment(e.target.max, 'HH:mm'))) setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))
+                                    } else {
+                                      setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))
+                                    }
+                                  }}
                                   type="time" style={{ border: 'none', outline: 'none', padding: 0 }} />
                               </>
                             ) : (
@@ -969,12 +1026,12 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList }: Edi
                               className={styles.specializationSelectDropdownInput}
                               onChange={(e) => {
                                 if (e.target.checked) {
-                                  if (!(selectedSpecializations.findIndex(({ categories }) => categories.id_category === category.id_category) > -1)) setSelectedSpecializations(prevState => [...prevState, category])
+                                  if (!(selectedSpecializations.findIndex(({ id_category }) => id_category === category.id_category) > -1)) setSelectedSpecializations(prevState => [...prevState, category])
                                 } else {
-                                  setSelectedSpecializations(prevState => prevState.filter(({ categories }) => categories.id_category !== category.id_category))
+                                  setSelectedSpecializations(prevState => prevState.filter(({ id_category }) => id_category !== category.id_category))
                                 }
                               }}
-                              checked={selectedSpecializations.findIndex(({ categories }) => categories.id_category === category.id_category) > -1}
+                              checked={selectedSpecializations.findIndex(({ id_category }) => id_category === category.id_category) > -1}
                             />
                             <label
                               htmlFor={`editStaffSpecialization${index}`}

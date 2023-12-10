@@ -240,7 +240,7 @@ const Page = () => {
             <Col xs={12} className={styles.heroFeatureCol}>
               {(categoriesOk && !isCategoriesLoading) && (categories.map((item: any, index: number) => {
                 if (index < 8) return (
-                  <Link href="#" className={styles.featureItem} key={index}>
+                  <Link href={`/salons/?q=${item.id_category}`} className={styles.featureItem} key={index}>
                     <div className={styles.featureItemIcon}>
                       <Image className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconHaircut}`} src={item.icon} alt='' width={100} height={100} />
                     </div>
