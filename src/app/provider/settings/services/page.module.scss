@@ -1,171 +1,230 @@
-.serviceSettingWrapper{
-    @include flex(column);
+.serviceSettingWrapper {
+  @include flex(column);
+  width: 100%;
+
+  .service {
     width: 100%;
+    @include flex(column);
+    gap: toRem(32);
 
-    .service{
-        width: 100%;
-        @include flex(column);
-        gap: toRem(32);
+    .serviceHeader {
+      @include flex(row, center, space-between);
+      .serviceHeaderLeft {
+        @include flex(column, flex-start, flex-start);
+        gap: toRem(8);
+      }
+      .serviceHeaderTitle {
+        font-size: $font-size-xxl;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-133;
+        color: $dark;
+      }
+      .serviceHeaderSubtitle {
+        font-size: $font-size-base;
+        font-weight: $font-weight-normal;
+        line-height: $line-height-150;
+        color: $dark-50;
+      }
+    }
+    .serviceWrapper {
+      @include flex(column);
+      gap: toRem(24);
+      width: 100%;
+    }
+    .serviceCard {
+      @include flex(column, stretch, flex-start);
+      height: max-content;
+      padding: toRem(16) toRem(12);
+      border-radius: toRem(12);
+      gap: toRem(16);
+      background-color: $white;
+      width: 100%;
 
-        .serviceHeader{
-          @include flex(row, center, space-between);
-          .serviceHeaderLeft{
-            @include flex(column, flex-start, flex-start);
-            gap: toRem(8);
-          }
-          .serviceHeaderTitle{
-            font-size: $font-size-xxl;
-            font-weight: $font-weight-bold;
-            line-height: $line-height-133;
+      .serviceCardHeader {
+        @include flex(row, center, space-between);
+        padding: toRem(12);
+        border-radius: toRem(12);
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+
+        .serviceCardHeaderBG {
+          position: absolute;
+          z-index: -1;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          border-radius: toRem(12);
+          background-color: $babyblue;
+          opacity: 0.1;
+        }
+
+        .serviceCardHeaderIcon {
+          width: toRem(24);
+          height: toRem(24);
+        }
+        .serviceCardHeaderTitle {
+          @include flex(row, center, flex-start);
+          gap: toRem(8);
+
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-125;
+          color: $dark;
+        }
+        .serviceCardEdit {
+          .serviceCardEditIcon {
+            width: toRem(24);
+            height: toRem(24);
             color: $dark;
           }
-          .serviceHeaderSubtitle{
-            font-size: $font-size-base;
-            font-weight: $font-weight-normal;
-            line-height: $line-height-150;
-            color: $dark-50;
-          }
         }
-        .serviceWrapper{
-          @include flex(column);
-          gap: toRem(24);
-          width: 100%;
-        }
-        .serviceCard{
-          @include flex(column, stretch, flex-start);
-          height: max-content; 
-          padding: toRem(16) toRem(12);
-          border-radius: toRem(12);
-          gap: toRem(16);
-          background-color: $white;
-            width: 100%;
 
-          .serviceCardHeader{
-            @include flex(row, center, space-between);
-            padding: toRem(12);
-            border-radius: toRem(12);
-            .serviceCardHeaderIcon{
-              width: toRem(24);
-              height: toRem(24);
-            }
-            .serviceCardHeaderTitle{
-              @include flex(row, center, flex-start);
-              gap: toRem(8);
-      
-              font-size: $font-size-base;
-              font-weight: $font-weight-semibold;
-              line-height: $line-height-125;
-              color: $dark;
-            }
-            .serviceCardEdit{
-              .serviceCardEditIcon{
-                width: toRem(24);
-                height: toRem(24);
-                color: $dark;
-              }
-            }
-      
-            &.babyblue{
-              background-color: rgba($babyblue, 0.1);
-            }
-            &.blue{
-              background-color: rgba($blue, 0.1);
-            }
-            &.red{
-              background-color: rgba($red, 0.1);
-            }
-            &.aquamarine{
-              background-color: rgba($aquamarine, 0.1);
-            }
-            &.orange{
-              background-color: rgba($orange, 0.1);
-            }
-            &.dark{
-              background-color: rgba($dark, 0.1);
-            }
-          }
-          .serviceCardGroup{
-            @include flex(column, stretch, flex-start);
-            gap: toRem(16);
-            .serviceCardItem{
-              @include flex(row, flex-start, space-between);
-              .serviceCardItemContent{
-                @include flex(column, flex-start, flex-start);
-                gap: toRem(4);
-              }
-              .serviceCardItemName{
-                font-size: $font-size-base;
-                font-weight: $font-weight-semibold;
-                line-height: $line-height-125;
-                color: $dark;
-              }
-              .serviceCardItemPriceAndStaff{
-                position: relative;
-                @include flex(row, center, flex-start);
-                gap: toRem(8);
-                .serviceCardItemPrice{
-                  font-size: $font-size-sm;
-                  font-weight: $font-weight-normal;
-                  line-height: $line-height-157;
-                  color: $dark-50;
-                }
-                .divider{
-                  width: toRem(4);
-                  height: toRem(4);
-                  border-radius: 100%;
-                  background-color: $dark-50;
-                }
-                .serviceCardItemStaff{
-                  position: relative;
-                  @include flex(row, center, flex-start);
-                  .serviceCardItemStaffImage{
-                    border-radius: toRem(8);
-                    width: toRem(20);
-                    height: toRem(20);
-                    object-fit: cover;
-                    border: 2px solid $white;
-                    margin-left: toRem(-8);
-                    &:first-child{
-                      margin-left: 0;
-                    }
-                  }
-                  .serviceCardItemStaffMore{
-                    font-size: $font-size-xs;
-                    font-weight: $font-weight-normal;
-                    line-height: $line-height-150;
-                    color: $dark-50;
-                    margin-left: toRem(4);
-                  }
-                }
-              }
-              .serviceCardItemEdit{
-                .serviceCardItemEditIcon{
-                  width: toRem(20);
-                  height: toRem(20);
-                  color: $dark;
-                }
-              }
-            }
-            .divider{
-              width: 100%;
-              height: toRem(1);
-              background-color: $dark-20;
-            }
-          }
-          .serviceCardAddService{
-            @include flex(row, center, center);
-            gap: toRem(8);
-            padding: toRem(8);
-      
-            font-size: $font-size-base;
-            line-height: $line-height-125;
-            font-weight: $font-weight-bold;
-            color: $babyblue;
-            border-radius: toRem(8);
-            &:hover{
-              color: $babyblue-50;
-            }
-          }
+        &.babyblue {
+          background-color: rgba($babyblue, 0.1);
+        }
+        &.blue {
+          background-color: rgba($blue, 0.1);
+        }
+        &.red {
+          background-color: rgba($red, 0.1);
+        }
+        &.aquamarine {
+          background-color: rgba($aquamarine, 0.1);
+        }
+        &.orange {
+          background-color: rgba($orange, 0.1);
+        }
+        &.dark {
+          background-color: rgba($dark, 0.1);
         }
       }
+      .serviceCardGroup {
+        @include flex(column, stretch, flex-start);
+        gap: toRem(16);
+        .serviceCardItem {
+          @include flex(row, flex-start, space-between);
+          .serviceCardItemContent {
+            @include flex(column, flex-start, flex-start);
+            gap: toRem(4);
+          }
+          .serviceCardItemName {
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-125;
+            color: $dark;
+          }
+          .serviceCardItemPriceAndStaff {
+            position: relative;
+            @include flex(row, center, flex-start);
+            gap: toRem(8);
+            .serviceCardItemPrice {
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-157;
+              color: $dark-50;
+            }
+            .divider {
+              width: toRem(4);
+              height: toRem(4);
+              border-radius: 100%;
+              background-color: $dark-50;
+            }
+            .serviceCardItemStaff {
+              position: relative;
+              @include flex(row, center, flex-start);
+              .serviceCardItemStaffImage {
+                border-radius: toRem(8);
+                width: toRem(20);
+                height: toRem(20);
+                object-fit: cover;
+                border: 2px solid $white;
+                margin-left: toRem(-8);
+                &:first-child {
+                  margin-left: 0;
+                }
+              }
+              .serviceCardItemStaffMore {
+                font-size: $font-size-xs;
+                font-weight: $font-weight-normal;
+                line-height: $line-height-150;
+                color: $dark-50;
+                margin-left: toRem(4);
+              }
+            }
+          }
+          .serviceCardItemEdit {
+            .serviceCardItemEditIcon {
+              width: toRem(20);
+              height: toRem(20);
+              color: $dark;
+            }
+          }
+        }
+        .divider {
+          width: 100%;
+          height: toRem(1);
+          background-color: $dark-20;
+        }
+      }
+      .serviceCardAddService {
+        @include flex(row, center, center);
+        gap: toRem(8);
+        padding: toRem(8);
+
+        font-size: $font-size-base;
+        line-height: $line-height-125;
+        font-weight: $font-weight-bold;
+        color: $babyblue;
+        border-radius: toRem(8);
+        &:hover {
+          color: $babyblue-50;
+        }
+      }
+    }
+  }
+}
+
+.empty {
+  position: relative;
+  @include flex(column, center center);
+  gap: toRem(16);
+  padding: toRem(24);
+  background-color: $white;
+  text-align: center;
+
+  .emptyIllustration {
+    width: toRem(80);
+    height: toRem(80);
+    margin: 0 auto;
+  }
+
+  .emptyContent {
+    margin: 0 auto;
+    width: 100%;
+    @include flex(column, center center);
+    text-align: center;
+    gap: toRem(8);
+
+    .emptyContentTitle {
+      max-width: toRem(244);
+      margin: 0 auto;
+    }
+
+    .emptyContentSubtitle {
+      max-width: toRem(276);
+      margin: 0 auto;
+      font-size: $font-size-base;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-150;
+      color: $dark-40;
+    }
+  }
+
+  .emptyButton {
+    margin: 0 auto;
+    padding: toRem(14) toRem(32);
+    width: max-content;
+  }
 }
