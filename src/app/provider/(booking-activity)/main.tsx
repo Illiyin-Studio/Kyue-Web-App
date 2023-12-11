@@ -964,7 +964,7 @@ const Page = ({ session }: Props) => {
               <div className={`${styles.modalContentBookingDetail}`}>
                 <div className={styles.bookingDetailProfile}>
                   <div className={styles.bookingDetailProfileHeader}>
-                    <p className={styles.bookingDetailProfileDate}>{moment(modalBookingDetailData?.datetime).format('dddd, d MMMM YYYY')}</p>
+                    <p className={styles.bookingDetailProfileDate}>{moment(modalBookingDetailData?.datetime).format('dddd, DD MMMM YYYY')}</p>
                     <p className={`${styles.bookingDetailProfileLabel} ${styles[BOOKING_STATUS_STYLE[modalBookingDetailData?.status || 0]]}`}>{BOOKING_STATUS[modalBookingDetailData?.status || 0]}</p>
                   </div>
                   <div className={styles.bookingDetailProfileBody}>
