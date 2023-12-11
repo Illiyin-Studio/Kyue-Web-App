@@ -673,7 +673,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
               <h4>Create your account to continue the booking process</h4>
               <div className={`${styles.modalContentConfrimButtonWrapper}`}>
                 <Button href="/signup" variant="dark" className={`${styles.modalContentConfrimButtonCreate}`}>Create Account</Button>
-                <Button href="/signin" variant="link" className={`${styles.modalContentConfrimButtonLogin}`}>Login</Button>
+                <Button href={`/signin?callbackurl=${uuid}`} variant="link" className={`${styles.modalContentConfrimButtonLogin}`}>Login</Button>
               </div>
             </div>
           </div>
