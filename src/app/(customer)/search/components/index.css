@@ -32,3 +32,17 @@
 .marker-details__desc {
   margin-top: 4px;
 }
+
+.gmnoprint:not(.gm-bundled-control),
+.gmnoscreen,
+.gm-style-cc {
+  display: none !important;
+}
+
+.gm-style img[alt="Google"] {
+  display: none !important;
+}
+
+.gmnoprint.gm-bundled-control .gmnoprint{
+  display: block !important;
+}

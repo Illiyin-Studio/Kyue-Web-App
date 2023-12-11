@@ -46,6 +46,11 @@ export const GoogleMapsWrapper = ({ googleMapsAPIKey, defaultCenter, defaultZoom
         onIdle={onIdle}
         zoom={zoom}
         minZoom={5}
+        mapTypeControl={false}
+        streetViewControl={false}
+        rotateControl={false}
+        scaleControl={false}
+        fullscreenControl={false}
         style={{ flexGrow: "1", height: "100%" }}
       >
         {!!children && children}
