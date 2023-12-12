@@ -16,14 +16,6 @@ interface Props {
 }
 
 const Page = ({ session }: Props) => {
-  const paymentServiceOptions = [
-    "SP pays 0.75% + 25p & customer pays 0.75% + 25p",
-    "SP pays 1% + 10p & customer pays 0.5% + 20p",
-    "SP pays 0.25% + 30p & customer pays 0.5% + 15p",
-    "SP pays 1.5% + 10p & customer pays 1.5% + 10p",
-    "SP pays 1% + 5p & customer pays 2% + 5p"
-  ]
-
   const cancellationOptions = [
     12,
     24,
@@ -40,10 +32,9 @@ const Page = ({ session }: Props) => {
   const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
   const [errorSubmission, setErrorSubmission] = useState<string>('')
 
-  const [selectedPaymentService, setSelectedPaymentService] = useState<string>(paymentServiceOptions[0])
   const [splitFeePercentage, setSplitFeePercentage] = useState<number>(splitFeePercentageMax / 2)
   const [splitFeeAmount, setSplitFeeAmount] = useState<number>(splitFeeAmountMax / 2)
-  const [selectedCancellations, setSelectedCancellations] = useState<number[]>([])
+  const [selectedCancellation, setSelectedCancellation] = useState<number>()
   const [otherPolicies, setOtherPolicies] = useState<string>('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -174,15 +165,11 @@ const Page = ({ session }: Props) => {
                     {cancellationOptions.map((value, index) => (
                       <div key={`cancellation-${index}`} className={`${styles.policiesItems}`}>
                         <input
-                          checked={selectedCancellations.includes(value)}
+                          checked={selectedCancellation === value}
                           onChange={(e) => {
-                            if (e.target.checked) {
-                              if (!selectedCancellations.includes(value)) setSelectedCancellations(prevState => [...prevState, value])
-                            } else {
-                              setSelectedCancellations(prevState => prevState.filter((prevValue) => prevValue !== value))
-                            }
+                            if (e.target.checked) setSelectedCancellation(value)
                           }}
-                          type="checkbox" name="cancellation-policies" id={`cancellation-${index}`} value={value} className={styles.policiesInput} /><label htmlFor={`cancellation-${index}`} className={styles.policiesLabel}>{value} Hr</label>
+                          type="radio" name="cancellation-policies" id={`cancellation-${index}`} value={value} className={styles.policiesInput} /><label htmlFor={`cancellation-${index}`} className={styles.policiesLabel}>{value} Hr</label>
                       </div>
                     ))}
                   </div>
