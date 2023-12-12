@@ -1,659 +1,770 @@
 .termsSettingsWrap {
+  @include flex(column);
+  gap: toRem(24);
+  width: 100%;
+
+  .termsSettingsImage {
     @include flex(column);
-    gap: toRem(24);
+    gap: toRem(12);
     width: 100%;
 
+    .termsSettingsImageContainer {
+      @include flex(row);
+      flex-wrap: wrap;
+      gap: toRem(16);
+      position: relative;
+    }
 
-    .termsSettingsImage {
-        @include flex(column);
-        gap: toRem(12);
+    .termsSettingsImageWrap {
+      @include flex(row);
+      gap: toRem(16);
+      position: relative;
+    }
+
+    .termsSettingsImageItem {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      overflow: hidden;
+      justify-content: center;
+      border-radius: 12px;
+      width: 72px;
+      height: 72px;
+      padding: 14px 16px;
+      color: black;
+
+      .termsSettingsImageXMark {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        padding: 2px;
+        border-radius: 48px;
+        top: 0;
+        transform: translate(5px, -5px);
+        right: 0;
+        color: #ffffff;
+        background: var(--base-color-dark-100, #162238);
+      }
+
+      &.Dashed {
+        background: var(--white, #fff);
+        border: 2px dashed var(--base-color-dark-20, #e0e3eb);
+      }
+
+      img {
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+  }
+
+  .termsSettingsButton {
+    color: $dark;
+    border-radius: $border-radius-lg;
+    background: $white;
+    border: toRem(1) solid $dark-20;
+    width: 100%;
+    max-width: toRem(335);
+    font-size: $font-size-sm;
+  }
+
+  .termsSettingsButtonBottom {
+    width: 100%;
+    max-width: toRem(160);
+  }
+
+  .termsSettingsHeader {
+    @include flex(column, flex-start);
+    gap: toRem(16);
+
+    .termsSettingsHeaderImage {
+      width: toRem(100);
+      height: toRem(100);
+      border-radius: 100%;
+      overflow: hidden;
+      background-color: $babyblue-30;
+
+      img {
         width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
 
+    .termsSettingsHeaderValue {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-bold;
+    }
 
-        .termsSettingsImageContainer {
-            @include flex(row);
-            flex-wrap: wrap;
-            gap: toRem(16);
-            position: relative;
+    .termsSettingsHeaderDesc {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-base;
+    }
+  }
 
-        }
+  .termsSettings {
+    @include flex(column, flex-start);
+    border-radius: $border-radius-lg;
+    background: $white;
+    width: 100%;
+    gap: toRem(24);
+    padding: toRem(24);
 
-        .termsSettingsImageWrap {
-            @include flex(row);
-            gap: toRem(16);
-            position: relative;
+    .formBody {
+      @include flex(column, stretch);
+      gap: toRem(16);
+      width: 100%;
 
-        }
+      .formGroup {
+        position: relative;
+        @include flex(column, stretch);
+        gap: toRem(12);
 
-        .termsSettingsImageItem {
+        .heroFormDropdownLocation {
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          transform: translateY(calc(100% + toRem(16)));
+
+          background-color: $white;
+          display: none;
+          visibility: hidden;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+          overflow: hidden;
+          padding: toRem(24);
+          opacity: 0;
+          width: 100%;
+          z-index: 10;
+          gap: toRem(24);
+          border-radius: toRem(12);
+          box-shadow: toRem(2) toRem(8) toRem(80) toRem(0) rgba($black, 0.08);
+
+          &.active {
+            opacity: 1;
+            visibility: visible;
             display: flex;
+          }
+
+          .inputTextDropdownAutoCompleteHeader {
+            display: flex;
+            flex-direction: row;
             align-items: center;
             cursor: pointer;
-            overflow: hidden;
-            justify-content: center;
-            border-radius: 12px;
-            width: 72px;
-            height: 72px;
-            padding: 14px 16px;
-            color: black;
+            color: $babyblue;
+            gap: toRem(8);
+            width: 100%;
 
+            svg {
+              width: toRem(20);
+              height: toRem(20);
+            }
+          }
 
-            .termsSettingsImageXMark {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                position: absolute;
-                width: 16px;
-                height: 16px;
-                padding: 2px;
-                border-radius: 48px;
-                top: 0;
-                transform: translate(5px, -5px);
-                right: 0;
-                color: #FFFFFF;
-                background: var(--base-color-dark-100, #162238);
+          .inputTextDropdownAutoComplete,
+          .autoCompleteGroups,
+          .dropdownRecentSearch,
+          .dropdownRecentSearchGroups {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+          }
+
+          .autoCompleteTitle,
+          .dropdownRecentSearchTitle {
+            color: $babyblue;
+            font-weight: $font-weight-semibold;
+            font-size: toRem(16);
+            line-height: 1.5;
+          }
+
+          .inputTextDropdownAutoComplete,
+          .dropdownRecentSearch {
+            gap: toRem(8);
+          }
+
+          .autoCompleteGroups,
+          .dropdownRecentSearchGroups {
+            gap: toRem(20);
+          }
+
+          .autoCompleteItems {
+            display: flex;
+            width: 100%;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: toRem(12);
+            cursor: pointer;
+
+            .autoCompleteItemsName {
+              color: $dark;
+
+              .bold {
+                font-weight: 600;
+                line-height: 1.25;
+              }
             }
 
-            &.Dashed {
-                background: var(--white, #FFF);
-                border: 2px dashed var(--base-color-dark-20, #E0E3EB);
+            &:hover {
+              .autoCompleteItemsName {
+                color: $babyblue;
+              }
+            }
+          }
+
+          .dropdownDivider {
+            width: 100%;
+            height: 1px;
+            background: $dark-20;
+            display: block;
+          }
+
+          .dropdownRecentSearchItems:first-child {
+            .dropdownRecentSearchName {
+              color: $babyblue;
+              font-weight: $font-weight-bold;
+
+              &:hover {
+                color: $babyblue;
+              }
             }
 
-            img {
-                object-fit: cover;
-                object-position: center;
+            svg {
+              color: $babyblue;
             }
+          }
+
+          .dropdownRecentSearchItems {
+            display: flex;
+            width: 100%;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: toRem(12);
+            cursor: pointer;
+
+            .dropdownRecentSearchName {
+              color: $dark;
+              font-weight: $font-weight-semibold;
+
+              &:hover {
+                color: $babyblue;
+              }
+            }
+
+            .recentSearchIcon {
+              margin-left: auto;
+
+              &:hover {
+                svg {
+                  path {
+                    stroke: $red;
+                  }
+                }
+              }
+            }
+          }
         }
-    }
 
-    .termsSettingsButton {
-        color: $dark;
-        border-radius: $border-radius-lg;
-        background: $white;
-        border: toRem(1) solid $dark-20;
-        width: 100%;
-        max-width: toRem(335);
-        font-size: $font-size-sm;
-    }
+        input {
+          width: 100%;
+          padding: toRem(14) toRem(16);
+          border-radius: toRem(12);
+          border: toRem(1) solid $dark-20;
+          background: $white;
+          flex: 1 1 auto;
+          appearance: none;
 
-    .termsSettingsButtonBottom {
-        width: 100%;
-        max-width: toRem(160);
-    }
+          &::-webkit-outer-spin-button,
+          &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+          }
+        }
 
-    .termsSettingsHeader {
-        @include flex(column, flex-start);
+        label {
+          color: $dark;
+          font-weight: $font-weight-semibold;
+        }
+
+        input::placeholder {
+          color: $dark-50;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-base;
+          letter-spacing: toRem(-0.28);
+        }
+
+        .formInputIcon {
+          color: $dark;
+          position: absolute;
+          right: toRem(16);
+          top: 70%;
+          transform: translateY(-50%);
+        }
+      }
+
+      .formOtp {
+        @include flex(row, stretch);
+        justify-content: space-between;
+
+        input {
+          cursor: pointer;
+          background: $white;
+          font-size: $h4-font-size;
+          font-weight: $font-weight-semibold;
+          text-align: center;
+          text-transform: capitalize;
+          flex: 1 1 auto;
+          max-width: toRem(64);
+          max-height: toRem(64);
+          padding: toRem(16) 0;
+          border-radius: toRem(12);
+          border: toRem(1) solid $dark-20;
+        }
+      }
+
+      .formInterest {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(24);
+
+        .formInterestItem {
+          @include flex(row, center, space-between);
+          cursor: pointer;
+        }
+
+        .formInterestContent {
+          @include flex(row, center);
+          gap: toRem(8);
+          font-size: $font-size-lg;
+          font-weight: $font-weight-semibold;
+          color: $black;
+        }
+
+        input[type="checkbox"] {
+          cursor: pointer;
+          padding: toRem(4);
+          border-radius: toRem(4);
+        }
+      }
+
+      .formHeard {
+        position: relative;
+        display: flex;
+        flex-direction: column;
         gap: toRem(16);
 
-        .termsSettingsHeaderImage {
-            width: toRem(100);
-            height: toRem(100);
-            border-radius: 100%;
-            overflow: hidden;
-            background-color: $babyblue-30;
-
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
+        .formHeardWrap {
+          @include flex(row, center, space-between);
+          cursor: pointer;
         }
 
-        .termsSettingsHeaderValue {
-            font-size: $font-size-sm;
-            font-weight: $font-weight-bold;
+        .formHeardItem {
+          @include flex(row, center);
+          gap: toRem(16);
+          cursor: pointer;
+
+          .formHeardForm {
+            border: 0;
+            height: toRem(19);
+            margin-left: toRem(8);
+            width: 100%;
+            max-width: toRem(153);
+            border-bottom: toRem(1) solid #c8cdd8;
+          }
+
+          input[type="text"] {
+            cursor: pointer;
+          }
         }
 
-        .termsSettingsHeaderDesc {
-            font-size: $font-size-sm;
-            font-weight: $font-weight-base;
+        .formHeardContent {
+          @include flex(row, center);
+          font-size: $font-size-base;
+          font-weight: $font-weight-base;
+          color: $dark;
+
+          &.Gray {
+            color: $dark-50;
+          }
+
+          p:first-child {
+            width: 64px;
+          }
         }
 
+        input[type="checkbox"] {
+          margin-top: unset;
+          border-radius: toRem(4);
+          cursor: pointer;
+        }
 
+        .formHeardIcon {
+          cursor: pointer;
+          color: $dark;
+        }
+      }
+
+      ::-webkit-scrollbar {
+        display: block;
+        width: toRem(6);
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        border-radius: 24px;
+        background: $dark-30;
+      }
+
+      .formCheck {
+        @include flex(row);
+        gap: toRem(8);
+        cursor: pointer;
+
+        input[type="checkbox"] {
+          margin-top: unset;
+          cursor: pointer;
+          width: 100%;
+          border-radius: toRem(4);
+          max-width: toRem(24);
+        }
+      }
     }
 
-    .termsSettings {
-        @include flex(column, flex-start);
-        border-radius: $border-radius-lg;
-        background: $white;
+    .termsSettingsItem {
+      align-self: flex-start;
+
+      &.stretch {
+        align-self: stretch;
+      }
+
+      .termsSettingsTextareaWrapper {
         width: 100%;
+        position: relative;
+      }
+
+      .termsSettingsTextarea {
+        width: 100%;
+        resize: none;
+      }
+
+      .termsSettingsTextareaIndicator {
+        position: absolute;
+        right: toRem(16);
+        bottom: toRem(12);
+        color: $dark-50;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-base;
+        line-height: $line-height-157;
+        letter-spacing: -0.02em;
+        text-align: right;
+      }
+    }
+
+    .termsSettingsHeaderWrap {
+      @include flex(column);
+      gap: toRem(12);
+
+      .policies {
+        .policiesGroups {
+          @include flex(row, center, flex-start);
+          column-gap: toRem(8);
+          row-gap: toRem(16);
+          flex-wrap: wrap;
+
+          .policiesItems {
+            .policiesInput {
+              display: none;
+            }
+
+            .policiesLabel {
+              cursor: pointer;
+              padding: toRem(8) toRem(16);
+              width: 100%;
+              @include flex(row, center, center);
+              border: 1px solid $dark-20;
+              border-radius: toRem(40);
+              background: $white;
+              color: $dark;
+
+              font-size: $font-size-sm;
+              font-weight: $font-weight-normal;
+              line-height: $line-height-142;
+            }
+
+            .policiesInput:checked + .policiesLabel {
+              background: $babyblue-30;
+              border: 1px solid $babyblue;
+              font-weight: $font-weight-bold;
+              line-height: $line-height-129;
+              color: $babyblue;
+            }
+          }
+        }
+      }
+
+      .termsSettingsHeaderDropdown {
+        button {
+          @include flex(row, center, center);
+          padding: toRem(14) toRem(16);
+          font-size: $font-size-sm;
+          border-radius: toRem(80);
+          border: toRem(1) solid $dark-20;
+          background: $white;
+          color: $dark;
+          font-weight: $font-weight-semibold;
+
+          &:after {
+            width: toRem(18);
+            height: toRem(18);
+            border: 0;
+            margin-left: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.75 4.5L6 8.25L2.25 4.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+          }
+        }
+      }
+
+      textarea {
+        width: toRem(335);
+        max-height: toRem(124);
+        height: toRem(124);
+        padding: toRem(12) toRem(16);
+        border-radius: $border-radius-lg;
+        border: toRem(1) solid $dark-20;
+        background: $white;
+
+        &::placeholder {
+          font-size: $font-size-sm;
+        }
+      }
+    }
+
+    .termsSettingsHeaderValue {
+      color: $dark;
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      line-height: $line-height-125;
+    }
+
+    .termsSettingsSeparator {
+      width: 100%;
+      height: toRem(1);
+      background-color: $dark-20;
+    }
+
+    .termsSettingsContent {
+      @include flex(column, flex-start);
+      align-self: stretch;
+      gap: toRem(16);
+
+      .formMain {
+        width: 100%;
+      }
+
+      .formWrapper {
+        @include flex(column, stretch);
         gap: toRem(24);
-        padding: toRem(24);
+        border-radius: toRem(12);
+        width: 100%;
+        background-color: $white;
 
         .formBody {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: toRem(16);
+
+          .formGroup {
             @include flex(column, stretch);
-            gap: toRem(16);
-            width: 100%;
-
-            .formGroup {
-                position: relative;
-                @include flex(column, stretch);
-                gap: toRem(12);
-
-                .heroFormDropdownLocation {
-                    position: absolute;
-                    right: 0;
-                    bottom: 0;
-                    transform: translateY(calc(100% + toRem(16)));
-
-                    background-color: $white;
-                    display: none;
-                    visibility: hidden;
-                    flex-direction: column;
-                    align-items: flex-start;
-                    justify-content: flex-start;
-                    overflow: hidden;
-                    padding: toRem(24);
-                    opacity: 0;
-                    width: 100%;
-                    z-index: 10;
-                    gap: toRem(24);
-                    border-radius: toRem(12);
-                    box-shadow: toRem(2) toRem(8) toRem(80) toRem(0) rgba($black, 0.08);
-
-                    &.active {
-                        opacity: 1;
-                        visibility: visible;
-                        display: flex;
-                    }
-
-                    .inputTextDropdownAutoCompleteHeader {
-                        display: flex;
-                        flex-direction: row;
-                        align-items: center;
-                        cursor: pointer;
-                        color: $babyblue;
-                        gap: toRem(8);
-                        width: 100%;
-
-                        svg {
-                            width: toRem(20);
-                            height: toRem(20);
-                        }
-                    }
-
-                    .inputTextDropdownAutoComplete,
-                    .autoCompleteGroups,
-                    .dropdownRecentSearch,
-                    .dropdownRecentSearchGroups {
-                        display: flex;
-                        flex-direction: column;
-                        align-items: flex-start;
-                        width: 100%;
-
-
-                    }
-
-                    .autoCompleteTitle,
-                    .dropdownRecentSearchTitle {
-                        color: $babyblue;
-                        font-weight: $font-weight-semibold;
-                        font-size: toRem(16);
-                        line-height: 1.5;
-                    }
-
-                    .inputTextDropdownAutoComplete,
-                    .dropdownRecentSearch {
-                        gap: toRem(8);
-                    }
-
-                    .autoCompleteGroups,
-                    .dropdownRecentSearchGroups {
-                        gap: toRem(20);
-                    }
-
-                    .autoCompleteItems {
-                        display: flex;
-                        width: 100%;
-                        flex-direction: row;
-                        align-items: flex-start;
-                        gap: toRem(12);
-                        cursor: pointer;
-
-                        .autoCompleteItemsName {
-                            color: $dark;
-
-                            .bold {
-                                font-weight: 600;
-                                line-height: 1.25;
-                            }
-                        }
-
-                        &:hover {
-                            .autoCompleteItemsName {
-                                color: $babyblue;
-                            }
-                        }
-                    }
-
-                    .dropdownDivider {
-                        width: 100%;
-                        height: 1px;
-                        background: $dark-20;
-                        display: block;
-                    }
-
-                    .dropdownRecentSearchItems:first-child {
-
-                        .dropdownRecentSearchName {
-                            color: $babyblue;
-                            font-weight: $font-weight-bold;
-
-                            &:hover {
-                                color: $babyblue;
-                            }
-                        }
-
-                        svg {
-                            color: $babyblue;
-                        }
-                    }
-
-                    .dropdownRecentSearchItems {
-                        display: flex;
-                        width: 100%;
-                        flex-direction: row;
-                        align-items: flex-start;
-                        gap: toRem(12);
-                        cursor: pointer;
-
-
-                        .dropdownRecentSearchName {
-                            color: $dark;
-                            font-weight: $font-weight-semibold;
-
-                            &:hover {
-                                color: $babyblue;
-                            }
-                        }
-
-                        .recentSearchIcon {
-                            margin-left: auto;
-
-                            &:hover {
-                                svg {
-                                    path {
-                                        stroke: $red;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                input {
-                    width: 100%;
-                    padding: toRem(14) toRem(16);
-                    border-radius: toRem(12);
-                    border: toRem(1) solid $dark-20;
-                    background: $white;
-                    flex: 1 1 auto;
-                    appearance: none;
-
-                    &::-webkit-outer-spin-button,
-                    &::-webkit-inner-spin-button {
-                        -webkit-appearance: none;
-                        margin: 0;
-                    }
-                }
-
-                label {
-                    color: $dark;
-                    font-weight: $font-weight-semibold;
-                }
-
-                input::placeholder {
-                    color: $dark-50;
-                    font-size: $font-size-sm;
-                    font-weight: $font-weight-base;
-                    letter-spacing: toRem(-0.28);
-                }
-
-                .formInputIcon {
-                    color: $dark;
-                    position: absolute;
-                    right: toRem(16);
-                    top: 70%;
-                    transform: translateY(-50%);
-                }
-
-            }
-
-
-            .formOtp {
-                @include flex(row, stretch);
-                justify-content: space-between;
-
-                input {
-                    cursor: pointer;
-                    background: $white;
-                    font-size: $h4-font-size;
-                    font-weight: $font-weight-semibold;
-                    text-align: center;
-                    text-transform: capitalize;
-                    flex: 1 1 auto;
-                    max-width: toRem(64);
-                    max-height: toRem(64);
-                    padding: toRem(16) 0;
-                    border-radius: toRem(12);
-                    border: toRem(1) solid $dark-20;
-                }
-            }
-
-            .formInterest {
-                position: relative;
-                display: flex;
-                flex-direction: column;
-                gap: toRem(24);
-
-                .formInterestItem {
-                    @include flex(row, center, space-between);
-                    cursor: pointer;
-                }
-
-                .formInterestContent {
-                    @include flex(row, center);
-                    gap: toRem(8);
-                    font-size: $font-size-lg;
-                    font-weight: $font-weight-semibold;
-                    color: $black;
-                }
-
-                input[type='checkbox'] {
-                    cursor: pointer;
-                    padding: toRem(4);
-                    border-radius: toRem(4);
-                }
-
-            }
-
-            .formHeard {
-                position: relative;
-                display: flex;
-                flex-direction: column;
-                gap: toRem(16);
-
-                .formHeardWrap {
-                    @include flex(row, center, space-between);
-                    cursor: pointer;
-                }
-
-                .formHeardItem {
-                    @include flex(row, center);
-                    gap: toRem(16);
-                    cursor: pointer;
-
-                    .formHeardForm {
-                        border: 0;
-                        height: toRem(19);
-                        margin-left: toRem(8);
-                        width: 100%;
-                        max-width: toRem(153);
-                        border-bottom: toRem(1) solid #C8CDD8;
-                    }
-
-                    input[type="text"] {
-                        cursor: pointer;
-                    }
-                }
-
-                .formHeardContent {
-                    @include flex(row, center);
-                    font-size: $font-size-base;
-                    font-weight: $font-weight-base;
-                    color: $dark;
-
-                    &.Gray {
-                        color: $dark-50;
-
-                    }
-
-                    p:first-child {
-                        width: 64px;
-                    }
-                }
-
-                input[type='checkbox'] {
-                    margin-top: unset;
-                    border-radius: toRem(4);
-                    cursor: pointer;
-                }
-
-                .formHeardIcon {
-                    cursor: pointer;
-                    color: $dark;
-                }
-
-            }
-
-            ::-webkit-scrollbar {
-                display: block;
-                width: toRem(6);
-            }
-
-            ::-webkit-scrollbar-track {
-                background: transparent;
-            }
-
-            ::-webkit-scrollbar-thumb {
-                border-radius: 24px;
-                background: $dark-30;
-            }
-
-            .formCheck {
-                @include flex(row);
-                gap: toRem(8);
-                cursor: pointer;
-
-                input[type='checkbox'] {
-                    margin-top: unset;
-                    cursor: pointer;
-                    width: 100%;
-                    border-radius: toRem(4);
-                    max-width: toRem(24);
-                }
-            }
-
-        }
-
-        .termsSettingsHeaderWrap {
-            @include flex(column);
             gap: toRem(12);
 
-            .policies {
-                .policiesGroups {
-                    @include flex(row, center, flex-start);
-                    column-gap: toRem(8);
-                    row-gap: toRem(16);
-                    flex-wrap: wrap;
-
-                    .policiesItems {
-                        .policiesInput {
-                            display: none;
-                        }
-
-                        .policiesLabel {
-                            cursor: pointer;
-                            padding: toRem(8) toRem(16);
-                            width: 100%;
-                            @include flex(row, center, center);
-                            border: 1px solid $dark-20;
-                            border-radius: toRem(40);
-                            background: $white;
-                            color: $dark;
-
-                            font-size: $font-size-sm;
-                            font-weight: $font-weight-normal;
-                            line-height: $line-height-142;
-                        }
-
-                        .policiesInput:checked+.policiesLabel {
-                            background: $babyblue-30;
-                            border: 1px solid $babyblue;
-                            font-weight: $font-weight-bold;
-                            line-height: $line-height-129;
-                            color: $babyblue;
-                        }
-                    }
-                }
+            label {
+              color: $dark;
+              font-weight: $font-weight-semibold;
             }
 
-            .termsSettingsHeaderDropdown {
-                button {
-                    @include flex(row, center, center);
-                    padding: toRem(14) toRem(16);
-                    font-size: $font-size-sm;
-                    border-radius: toRem(80);
-                    border: toRem(1) solid $dark-20;
-                    background: $white;
-                    color: $dark;
-                    font-weight: $font-weight-semibold;
-
-                    &:after {
-                        width: toRem(18);
-                        height: toRem(18);
-                        border: 0;
-                        margin-left: 0;
-                        background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.75 4.5L6 8.25L2.25 4.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-                    }
-                }
+            input {
+              padding: toRem(14) toRem(16);
+              border-radius: toRem(12);
+              border: toRem(1) solid $dark-20;
+              background: $white;
             }
 
-            textarea {
-                width: toRem(335);
-                max-height: toRem(124);
-                height: toRem(124);
-                padding: toRem(12) toRem(16);
-                border-radius: $border-radius-lg;
-                border: toRem(1) solid $dark-20;
-                background: $white;
-
-                &::placeholder {
-                    font-size: $font-size-sm;
-                }
+            input::placeholder {
+              color: $dark-50;
+              font-size: $font-size-sm;
+              font-weight: $font-weight-base;
+              letter-spacing: toRem(-0.28);
             }
-        }
+          }
 
-
-
-        .termsSettingsHeaderValue {
+          .formForgotPass {
+            text-align: right;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-base;
             color: $dark;
-            font-size: $font-size-lg;
-            font-weight: $font-weight-bold;
+          }
         }
 
-        .termsSettingsSeparator {
-            width: 100%;
-            height: toRem(1);
-            background-color: $dark-20;
+        .formFooter {
+          @include flex(column, stretch);
+          gap: toRem(8);
+
+          .formFooterCta {
+            padding: toRem(14) toRem(32);
+            text-align: center;
+
+            a {
+              color: $black;
+              font-weight: $font-weight-semibold;
+            }
+          }
         }
 
-        .termsSettingsContent {
-            @include flex(column, flex-start);
-            align-self: stretch;
-            gap: toRem(16);
-
-            .formMain {
-                width: 100%;
-            }
-
-            .formWrapper {
-                @include flex(column, stretch);
-                gap: toRem(24);
-                border-radius: toRem(12);
-                width: 100%;
-                background-color: $white;
-
-                .formBody {
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: toRem(16);
-
-                    .formGroup {
-                        @include flex(column, stretch);
-                        gap: toRem(12);
-
-                        label {
-                            color: $dark;
-                            font-weight: $font-weight-semibold;
-                        }
-
-                        input {
-                            padding: toRem(14) toRem(16);
-                            border-radius: toRem(12);
-                            border: toRem(1) solid $dark-20;
-                            background: $white;
-                        }
-
-                        input::placeholder {
-                            color: $dark-50;
-                            font-size: $font-size-sm;
-                            font-weight: $font-weight-base;
-                            letter-spacing: toRem(-0.28);
-                        }
-                    }
-
-                    .formForgotPass {
-                        text-align: right;
-                        font-size: $font-size-sm;
-                        font-weight: $font-weight-base;
-                        color: $dark;
-                    }
-
-
-                }
-
-                .formFooter {
-                    @include flex(column, stretch);
-                    gap: toRem(8);
-
-                    .formFooterCta {
-                        padding: toRem(14) toRem(32);
-                        text-align: center;
-
-                        a {
-                            color: $black;
-                            font-weight: $font-weight-semibold;
-                        }
-                    }
-                }
-
-
-                h4 {
-                    text-align: center;
-                }
-            }
-
-            .termsSettingsIcon {
-                color: $dark;
-            }
-
-            .termsSettingsToggle {
-                border: 0;
-                background: unset;
-                padding: 0;
-            }
-
-            .termsSettingsContentItem {
-                @include flex(row, flex-start, space-between);
-                align-self: stretch;
-            }
-
-            .termsSettingsContentLabel {
-                font-size: $font-size-sm;
-                font-weight: $font-weight-base;
-            }
-
-            .termsSettingsContentValue {
-                color: $dark;
-                font-size: $font-size-base;
-                font-weight: $font-weight-semibold;
-            }
+        h4 {
+          text-align: center;
         }
+      }
+
+      .termsSettingsIcon {
+        color: $dark;
+      }
+
+      .termsSettingsToggle {
+        border: 0;
+        background: unset;
+        padding: 0;
+      }
+
+      .termsSettingsContentItem {
+        @include flex(row, flex-start, space-between);
+        align-self: stretch;
+      }
+
+      .termsSettingsContentLabel {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-base;
+      }
+
+      .termsSettingsContentValue {
+        color: $dark;
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+      }
     }
+
+    .splitFee {
+      align-self: stretch;
+      @include flex(column, stretch, start);
+      row-gap: toRem(12);
+
+      .splitFeeItem {
+        @include flex(column, stretch, start);
+
+        .splitFeeItemHeader {
+          color: $dark;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-129;
+          letter-spacing: -0.02em;
+          text-align: center;
+        }
+
+        .splitFeeItemIndicator {
+          @include flex(row, center, space-between);
+
+          .splitFeeItemIndicatorValue {
+            color: $dark;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-129;
+            letter-spacing: -0.02em;
+
+            &:last-child {
+              text-align: right;
+            }
+          }
+
+          .splitFeeItemIndicatorLabel {
+            color: $dark-50;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-base;
+            line-height: $line-height-157;
+            letter-spacing: -0.02em;
+
+            &:last-child {
+              text-align: right;
+            }
+          }
+        }
+      }
+
+      //* Move it to global components if necessary
+      .slider {
+        position: relative;
+        width: 100%;
+        height: 28px;
+
+        .sliderTrack {
+          top: 4px;
+          height: 20px;
+          background-color: $babyblue;
+          border-radius: 999px;
+          // border-radius: 999px 0 0 999px;
+          background-image: url("data:image/svg+xml,%3Csvg width='381' height='20' viewBox='0 0 381 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 -0.875977 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 6.29883 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 13.4746 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 20.6494 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 27.8252 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 35 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 42.1758 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 49.3506 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 56.5264 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 63.7012 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 70.877 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 78.0518 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 85.2275 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 92.4023 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 99.5781 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 106.753 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 113.929 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 121.104 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 128.279 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 135.454 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 142.63 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 149.805 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 156.98 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 164.155 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 171.331 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 178.506 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 185.682 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 192.856 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 200.032 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 207.207 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 214.383 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 221.558 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 228.733 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 235.908 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 243.084 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 250.259 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 257.435 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 264.609 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 271.785 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 278.96 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 286.136 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 293.311 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 300.486 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 307.661 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 314.837 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 322.012 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 329.188 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 336.362 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 343.538 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 350.713 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 357.889 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 365.063 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 372.239 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(-0.487618 0.873057 -0.991839 -0.1275 379.414 -13)' stroke='%2381D1F9' stroke-width='1.5'/%3E%3C/svg%3E%0A");
+          // background-size: auto 100%;
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.12);
+
+          &[class*="-1"] {
+            background-image: url("data:image/svg+xml,%3Csvg width='381' height='20' viewBox='0 0 381 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 373.007 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 365.832 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 358.656 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 351.481 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 344.306 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 337.131 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 329.955 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 322.78 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 315.604 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 308.43 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 301.254 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 294.079 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 286.903 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 279.729 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 272.553 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 265.378 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 258.202 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 251.027 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 243.852 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 236.677 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 229.501 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 222.326 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 215.15 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 207.976 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 200.8 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 193.625 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 186.449 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 179.274 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 172.099 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 164.924 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 157.748 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 150.573 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 143.397 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 136.223 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 129.047 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 121.872 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 114.696 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 107.521 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 100.346 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 93.1709 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 85.9951 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 78.8203 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 71.6445 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 64.4697 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 57.2939 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 50.1191 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 42.9434 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 35.7686 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 28.5928 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 21.418 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 14.2422 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 7.06738 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 -0.108398 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3Cline y1='-0.75' x2='51.6292' y2='-0.75' transform='matrix(0.487618 0.873057 0.991839 -0.1275 -7.2832 -13)' stroke='%2357CDB1' stroke-width='1.5'/%3E%3C/svg%3E%0A");
+            background-color: $aquamarine;
+            border-radius: 999px;
+            // border-radius: 0 999px 999px 0;
+          }
+        }
+
+        .sliderThumb {
+          top: 1px;
+          width: 32px;
+          height: 26px;
+          box-shadow: none !important;
+          outline: none !important;
+          border: none !important;
+          color: transparent !important;
+          text-indent: -9999px;
+          line-height: 0;
+          @include flex(row, center, center);
+
+          &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='34' viewBox='0 0 40 34' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg filter='url(%23filter0_d_5122_30208)'%3E%3Crect x='4' width='32' height='26' rx='13' fill='%23162238'/%3E%3Crect x='4.75' y='0.75' width='30.5' height='24.5' rx='12.25' stroke='white' stroke-width='1.5'/%3E%3C/g%3E%3Cpath d='M16 8V18' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M24 8V18' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Cdefs%3E%3Cfilter id='filter0_d_5122_30208' x='0' y='0' width='40' height='34' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/%3E%3CfeOffset dy='4'/%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3CfeComposite in2='hardAlpha' operator='out'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0'/%3E%3CfeBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_5122_30208'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='effect1_dropShadow_5122_30208' result='shape'/%3E%3C/filter%3E%3C/defs%3E%3C/svg%3E%0A");
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: scale(1.3) translateY(12%);
+          }
+        }
+      }
+    }
+  }
 }
 
 .formError {
-    text-align: left;
-    color: $danger;
+  text-align: left;
+  color: $danger;
 }
