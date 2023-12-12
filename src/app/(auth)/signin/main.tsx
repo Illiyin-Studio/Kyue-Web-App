@@ -10,7 +10,7 @@ import IconEyeSlash from '@/assets/images/icons/icon-eye-slash.svg'
 import styles from './page.module.scss'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { getSession, signIn, useSession } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 type Inputs = {
     email: string,
@@ -18,6 +18,8 @@ type Inputs = {
 }
 
 const Page = () => {
+    const params = useSearchParams()
+    const callbackurl = params.get('callbackurl') ?? ''
     const router = useRouter()
 
     const [showPassword, setShowPassword] = useState<boolean>(false)
@@ -47,7 +49,7 @@ const Page = () => {
         }
 
         const session = await getSession()
-        router.push(session?.user?.newUser ? '/setup' : '/')
+        router.push(session?.user?.newUser ? '/setup' : (callbackurl !== '' ? `/salon/${callbackurl}/book` : '/'))
     }
 
     return (

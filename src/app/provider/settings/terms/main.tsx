@@ -8,6 +8,7 @@ import DropdownButton from 'react-bootstrap/DropdownButton';
 import { Session } from 'next-auth';
 import { callAPI } from '@/lib/axiosHelper';
 import LoadingState from '../../components/loading';
+import ReactSlider from 'react-slider'
 
 
 interface Props {
@@ -15,14 +16,6 @@ interface Props {
 }
 
 const Page = ({ session }: Props) => {
-  const paymentServiceOptions = [
-    "SP pays 0.75% + 25p & customer pays 0.75% + 25p",
-    "SP pays 1% + 10p & customer pays 0.5% + 20p",
-    "SP pays 0.25% + 30p & customer pays 0.5% + 15p",
-    "SP pays 1.5% + 10p & customer pays 1.5% + 10p",
-    "SP pays 1% + 5p & customer pays 2% + 5p"
-  ]
-
   const cancellationOptions = [
     12,
     24,
@@ -30,14 +23,18 @@ const Page = ({ session }: Props) => {
     72,
   ]
 
+  const splitFeePercentageMax = 1.5
+  const splitFeeAmountMax = 50
+
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
 
   const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
   const [errorSubmission, setErrorSubmission] = useState<string>('')
 
-  const [selectedPaymentService, setSelectedPaymentService] = useState<string>(paymentServiceOptions[0])
-  const [selectedCancellations, setSelectedCancellations] = useState<number[]>([])
+  const [splitFeePercentage, setSplitFeePercentage] = useState<number>(splitFeePercentageMax / 2)
+  const [splitFeeAmount, setSplitFeeAmount] = useState<number>(splitFeeAmountMax / 2)
+  const [selectedCancellation, setSelectedCancellation] = useState<number>()
   const [otherPolicies, setOtherPolicies] = useState<string>('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -102,14 +99,62 @@ const Page = ({ session }: Props) => {
             style={{ alignItems: 'flex-start', textAlign: 'left', margin: 0, padding: 0 }} />
         ) : (
           <>
-            <div className={styles.termsSettingsItem}>
+            <div className={`${styles.termsSettingsItem} ${styles.stretch}`}>
               <div className={styles.termsSettingsHeaderWrap}>
                 <p className={styles.termsSettingsHeaderValue}>Payment Services</p>
-                <DropdownButton id="dropdown-basic-button" className={styles.termsSettingsHeaderDropdown} title={selectedPaymentService}>
-                  {paymentServiceOptions.map((value, index) => (
-                    <Dropdown.Item key={`payment-service-${index}`} onClick={() => setSelectedPaymentService(value)}>{value}</Dropdown.Item>
-                  ))}
-                </DropdownButton>
+                <div className={styles.splitFee}>
+                  {/* Split Fee Percentage */}
+                  <div className={styles.splitFeeItem}>
+                    <div className={styles.splitFeeItemHeader}>Percentage : {parseFloat((splitFeePercentageMax).toFixed(2))}%</div>
+                    <div className={styles.splitFeeItemBody}>
+                      <div className={styles.splitFeeItemIndicator}>
+                        <div className={styles.splitFeeItemIndicatorValue}>{parseFloat((splitFeePercentage).toFixed(2))}%</div>
+                        <div className={styles.splitFeeItemIndicatorValue}>{parseFloat((splitFeePercentageMax - splitFeePercentage).toFixed(2))}%</div>
+                      </div>
+                      <ReactSlider
+                        className={styles.slider}
+                        thumbClassName={styles.sliderThumb}
+                        trackClassName={styles.sliderTrack}
+                        value={splitFeePercentage}
+                        onChange={(value) => setSplitFeePercentage(value)}
+                        min={0}
+                        max={splitFeePercentageMax}
+                        step={0.01}
+                        renderThumb={(props, state) => <div {...props}>{state.valueNow}</div>}
+                      />
+                      <div className={styles.splitFeeItemIndicator}>
+                        <div className={styles.splitFeeItemIndicatorLabel}>Partner</div>
+                        <div className={styles.splitFeeItemIndicatorLabel}>Customer</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Split Fee Fixed Amount */}
+                  <div className={styles.splitFeeItem}>
+                    <div className={styles.splitFeeItemHeader}>Fixed Amount : {parseFloat((splitFeeAmountMax).toFixed(2))}p</div>
+                    <div className={styles.splitFeeItemBody}>
+                      <div className={styles.splitFeeItemIndicator}>
+                        <div className={styles.splitFeeItemIndicatorValue}>{parseFloat((splitFeeAmount).toFixed(2))}p</div>
+                        <div className={styles.splitFeeItemIndicatorValue}>{parseFloat((splitFeeAmountMax - splitFeeAmount).toFixed(2))}p</div>
+                      </div>
+                      <ReactSlider
+                        className={styles.slider}
+                        thumbClassName={styles.sliderThumb}
+                        trackClassName={styles.sliderTrack}
+                        value={splitFeeAmount}
+                        onChange={(value) => setSplitFeeAmount(value)}
+                        min={0}
+                        max={splitFeeAmountMax}
+                        step={1}
+                        renderThumb={(props, state) => <div {...props}>{state.valueNow}</div>}
+                      />
+                      <div className={styles.splitFeeItemIndicator}>
+                        <div className={styles.splitFeeItemIndicatorLabel}>Partner</div>
+                        <div className={styles.splitFeeItemIndicatorLabel}>Customer</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div className={styles.termsSettingsItem}>
@@ -120,27 +165,32 @@ const Page = ({ session }: Props) => {
                     {cancellationOptions.map((value, index) => (
                       <div key={`cancellation-${index}`} className={`${styles.policiesItems}`}>
                         <input
-                          checked={selectedCancellations.includes(value)}
+                          checked={selectedCancellation === value}
                           onChange={(e) => {
-                            if (e.target.checked) {
-                              if (!selectedCancellations.includes(value)) setSelectedCancellations(prevState => [...prevState, value])
-                            } else {
-                              setSelectedCancellations(prevState => prevState.filter((prevValue) => prevValue !== value))
-                            }
+                            if (e.target.checked) setSelectedCancellation(value)
                           }}
-                          type="checkbox" name="cancellation-policies" id={`cancellation-${index}`} value={value} className={styles.policiesInput} /><label htmlFor={`cancellation-${index}`} className={styles.policiesLabel}>{value} Hr</label>
+                          type="radio" name="cancellation-policies" id={`cancellation-${index}`} value={value} className={styles.policiesInput} /><label htmlFor={`cancellation-${index}`} className={styles.policiesLabel}>{value} Hr</label>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
             </div>
-            <div className={styles.termsSettingsItem}>
+            <div className={`${styles.termsSettingsItem} ${styles.stretch}`}>
               <div className={styles.termsSettingsHeaderWrap}>
                 <p className={styles.termsSettingsHeaderValue}>Other policies</p>
-                <textarea
-                  onChange={(e) => setOtherPolicies(e.target.value)}
-                  className={styles.termsSettingsTextarea} name="other-policies" placeholder='Describe Policies'>{otherPolicies}</textarea>
+                {(() => {
+                  const maxLength = 250
+
+                  return (
+                    <div className={styles.termsSettingsTextareaWrapper}>
+                      <textarea
+                        onChange={(e) => setOtherPolicies(e.target.value)}
+                        className={styles.termsSettingsTextarea} name="other-policies" placeholder='Describe Policies' maxLength={maxLength}>{otherPolicies}</textarea>
+                      <div className={styles.termsSettingsTextareaIndicator}>{otherPolicies.length}/{maxLength}</div>
+                    </div>
+                  )
+                })()}
               </div>
             </div>
 
