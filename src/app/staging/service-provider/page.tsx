@@ -35,21 +35,83 @@ import IconTanning from '@/assets/images/icons/IconTanning.svg'
 import IconPlus from '@/assets/images/icons/IconPlus.svg'
 import IconMinus from '@/assets/images/icons/IconMinus.svg'
 import IconHighlight from '@/assets/images/icons/IconHighlight.svg'
+import IconCaretLeft from '@/assets/images/icons/IconCaretLeft.svg'
+import IconCaretRight from '@/assets/images/icons/IconCaretRight.svg'
 import IconArrowCta from '@/assets/images/icons/IconArrowCta.svg'
 import SocmedFB from '@/assets/images/icons/icon-fb.svg'
 import SocmedIG from '@/assets/images/icons/icon-ig.svg'
 import SocmedLinkedin from '@/assets/images/icons/icon-linkedin.svg'
 import SocmedTwitter from '@/assets/images/icons/icon-twitter.svg'
+import IconList from '@/assets/images/icons/icon-list.svg'
+import XMark from '@/assets/images/icons/XMark.svg'
 import IllustrationPaymentOne from '@/assets/images/illustration/IllustrationPayment--1.png'
 import IllustrationPaymentTwo from '@/assets/images/illustration/IllustrationPayment--2.png'
 import IllustrationCta from '@/assets/images/illustration/IllustrationCta.png'
 
 const Page = () => {
+  const [isMobileWrapperOpen, setMobileWrapperOpen] = useState(false);
+
+  const handleToggleMobileWrapper = (event : any) => {
+    event.preventDefault();
+    setMobileWrapperOpen(!isMobileWrapperOpen);
+  };
+
+  
+
+  useEffect(() => {
+    const handleWindowResize = () => {
+      const currentWidth = window.innerWidth;
+
+      // Take action based on the width difference
+      if (currentWidth > 767) {
+        setMobileWrapperOpen(false); // Close mobile wrapper when width is reduced
+      }
+    };
+
+    // Add event listener for window resize
+    window.addEventListener('resize', handleWindowResize);
+
+    // Remove the event listener when the component unmounts
+    return () => {
+      window.removeEventListener('resize', handleWindowResize);
+    };
+  }, []); // Empty dependency array ensures that the effect runs only once on mount
+
+
   //Active NavTab
   const [activeTab, setActiveTab] = useState('manage_bookings');
   const handleTabChange = (eventKey: any) => {
     setActiveTab(eventKey);
   };
+
+  const handlePrevTab = () => {
+    // Get the index of the current active tab
+    const currentIndex = tabs.findIndex((tab) => tab.eventKey === activeTab);
+
+    // If not the first tab, set the previous tab as active
+    if (currentIndex > 0) {
+      const prevTab = tabs[currentIndex - 1];
+      setActiveTab(prevTab.eventKey);
+    }
+  };
+
+  const handleNextTab = () => {
+    // Get the index of the current active tab
+    const currentIndex = tabs.findIndex((tab) => tab.eventKey === activeTab);
+
+    // If not the last tab, set the next tab as active
+    if (currentIndex < tabs.length - 1) {
+      const nextTab = tabs[currentIndex + 1];
+      setActiveTab(nextTab.eventKey);
+    }
+  };  
+
+  const tabs = [
+    { eventKey: 'manage_bookings', label: 'Manage Bookings', icon: <IconDate className={`svgr-icon ${styles.IconDate} ${styles.featuresMobileHeaderIcon}`} /> },
+    { eventKey: 'organize_services', label: 'Organize Services', icon: <IconRows className={`svgr-icon ${styles.IconRows} ${styles.featuresMobileHeaderIcon}`} /> },
+    { eventKey: 'business_analytics', label: 'Business Analytics', icon: <IconChartBar className={`svgr-icon ${styles.IconChartBar} ${styles.featuresMobileHeaderIcon}`} /> },
+    { eventKey: 'receive_payments', label: 'Receive Payments', icon: <IconWallet className={`svgr-icon ${styles.IconWallet} ${styles.featuresMobileHeaderIcon}`} /> },
+  ];
 
   const [accordionIconToggle, setAccordionIconToggle] = useState<{
     '0': boolean;
@@ -73,22 +135,36 @@ const Page = () => {
     <header className={`${styles.header}`}>
       <Container className={styles.headerContainer}>
         <Row className={styles.headerRow}>
-          <Col xs={6} className={styles.headerImageCol}>
+          <Col xs={10} md={10} lg={6} className={styles.headerImageCol}>
             <Link href="/staging" className={styles.headerImageWrapper}>
               <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
             <span className={styles.divider}></span>
             <span className={styles.headerLabel}>SERVICE PROVIDER</span>
           </Col>
-          <Col xs={6} className={styles.headerButtonCol}>
+          <Col xs={2} md={2} lg={6} className={styles.headerButtonCol}>
             <div className={styles.headerButtonWrapper}>
               <Button href="/staging/signin" variant="link" className={styles.buttonLink}>Login</Button>
               <Button href="/staging/signup" variant="outline-dark" className={styles.buttonDark}>Create Account</Button>
+            </div>
+            <div className={styles.headerButtonMobile}>
+              <a href="#" className={styles.headerButtonMobileLink} onClick={handleToggleMobileWrapper}>
+                <IconList className={`svgr-icon ${styles.headerButtonMobileLinkSrc} ${styles.IconList}`} />
+              </a>
             </div>
           </Col>
         </Row>
       </Container>
     </header>
+    <div className={`${styles.headerMobileWrapper} ${isMobileWrapperOpen ? styles.active : ""}`} >
+      <a href="#" className={styles.headerMobileWrapperClose} onClick={handleToggleMobileWrapper}>
+        <XMark className={`svgr-icon ${styles.headerMobileWrapperCloseSrc} ${styles.XMark}`} />
+      </a>
+      <div className={styles.headerMobileContent}>
+        <Button href="/staging/signin" variant="link" className={styles.buttonLink}>Login</Button>
+        <Button href="/staging/signup" variant="outline-dark" className={styles.buttonDark}>Create Account</Button>
+      </div>
+    </div>
     <section className={styles.hero}>
       <Container className={styles.heroContainer}>
         <Row className={styles.heroRow}>
@@ -129,6 +205,28 @@ const Page = () => {
       <Container className={styles.featuresContainer}>
         <Row className={styles.featuresRow}>
           <Col xs={12} className={styles.featuresCol}>
+            <div className={styles.featuresMobileHeader}>
+              <div className={styles.featuresMobileHeaderLeft}>
+                {tabs.map((tab) => (
+                  <React.Fragment key={tab.eventKey}>
+                    {activeTab === tab.eventKey && (
+                      <>
+                        {tab.icon}
+                        {tab.label}
+                      </>
+                    )}
+                  </React.Fragment>
+                ))}              
+              </div>
+              <div className={styles.featuresMobileHeaderRight}>
+                <button className={`${styles.featuresMobileNavButton} ${styles.featuresMobileNavButtonLeft}  ${activeTab === tabs[0].eventKey ? styles.disabled : ""}`} onClick={handlePrevTab}>
+                  <IconCaretLeft className={`svgr-icon ${styles.featuresMobileNavButtonIcon} ${styles.IconCaretLeft}`} />
+                </button>
+                <button className={`${styles.featuresMobileNavButton} ${styles.featuresMobileNavButtonRight} ${activeTab === tabs[tabs.length - 1].eventKey ? styles.disabled : ""}`} onClick={handleNextTab}>
+                  <IconCaretRight className={`svgr-icon ${styles.featuresMobileNavButtonIcon} ${styles.IconCaretRight}`} />
+                </button>
+              </div>              
+            </div>
             <Tab.Container id="features" defaultActiveKey={activeTab} onSelect={handleTabChange}>
               <Nav variant="pills" className={`${styles.featuresNavHeader} ${"flex-column"}`}>
                 <Nav.Item className={`${styles.featuresNavHeaderItem} ${activeTab === "manage_bookings" ? styles.active : ""}`}>
@@ -196,8 +294,8 @@ const Page = () => {
         <Row className={styles.servicesRow}>
           <Col xs={12} className={styles.servicesCol}>
             <div className={styles.servicesHeader}>
-              <h2 className={styles.servicesHeaderTitle}>Organise all of your services easily.</h2>
-              <p className={styles.servicesHeaderSubitle}>Make adjustments to your services anytime and allow your customers to make bookings 24/7.</p>
+              <h2 className={styles.servicesHeaderTitle}>The complete booking solution</h2>
+              <p className={styles.servicesHeaderSubitle}>Pick a business type to get started for free</p>
             </div>
             <div className={styles.servicesGroups}>
               <a href="#" className={styles.servicesItem}>
@@ -312,7 +410,7 @@ const Page = () => {
                   <p className={styles.paymentsCardSubtitle}>Send promotional texts and emails to clients</p>
                 </div>
                 <div className={styles.paymentsCardDetail}>
-                  <p className={styles.paymentsCardDetailName}>£0.05 / text  +  £0.02 / email</p>
+                  <p className={styles.paymentsCardDetailName}>£0.05 <span>/text</span> +  £0.02 <span>/email</span></p>
                   <p className={styles.paymentsCardDetailDesc}>Calculated based on the number of text messages or emails you choose to send</p>
                 </div>
               </div>
@@ -326,9 +424,7 @@ const Page = () => {
         <Row className={styles.faqRow}>
           <Col xs={12} className={styles.faqCol}>
             <div className={styles.faqHeader}>
-              <h2 className={styles.faqHeaderTitle}>
-                Optional paid features
-              </h2>
+              <h2 className={styles.faqHeaderTitle}>Frequently Asked Questions</h2>
             </div>
             <Accordion className={styles.faqAccordion} defaultActiveKey={['0','1','2']} alwaysOpen>
               <Accordion.Item className={styles.faqAccordionItem} eventKey="0">
