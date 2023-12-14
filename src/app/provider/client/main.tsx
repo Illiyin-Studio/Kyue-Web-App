@@ -140,7 +140,6 @@ const Page = ({ session }: Props) => {
               <h4>Client List</h4>
               <p>You have no client.</p>
             </div>
-            <Button variant="dark" className={`${styles.sidebarClientHeader} ${styles.sidebarClientHeaderButton}`}>Add New Client</Button>
           </div>
         ) : (!!Object.keys(groupedClient).length ? (
           <>
@@ -149,7 +148,6 @@ const Page = ({ session }: Props) => {
                 <h4>Client List</h4>
                 <p>You have {data.length} client</p>
               </div>
-              <Button variant="dark" className={`${styles.sidebarClientHeader} ${styles.sidebarClientHeaderButton}`}>Add New Client</Button>
             </div>
             <div className={styles.sidebarClientSearch}>
               <div className={styles.sidebarClientField}>
