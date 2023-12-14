@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from "react"
-import { useSearchParams } from "next/navigation"
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Accordion  } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
@@ -47,6 +46,8 @@ import XMark from '@/assets/images/icons/XMark.svg'
 import IllustrationPaymentOne from '@/assets/images/illustration/IllustrationPayment--1.png'
 import IllustrationPaymentTwo from '@/assets/images/illustration/IllustrationPayment--2.png'
 import IllustrationCta from '@/assets/images/illustration/IllustrationCta.png'
+import PatternHeroServiceProviderLeft from '@/assets/images/pattern/patternHeroServiceProviderLeft.png'
+import PatternHeroServiceProviderRight from '@/assets/images/pattern/patternHeroServiceProviderRight.png'
 
 const Page = () => {
   const [isMobileWrapperOpen, setMobileWrapperOpen] = useState(false);
@@ -167,6 +168,8 @@ const Page = () => {
     </div>
     <section className={styles.hero}>
       <Container className={styles.heroContainer}>
+        <Image src={PatternHeroServiceProviderLeft} className={styles.heroPatternLeft} priority={true} placeholder='empty' alt='Kyue Logo' width={425.11} height={420.17} />
+        <Image src={PatternHeroServiceProviderRight} className={styles.heroPatternRight} priority={true} placeholder='empty' alt='Kyue Logo' width={420} height={415.12} />
         <Row className={styles.heroRow}>
           <Col xs={12} className={styles.heroCol}>
             <div className={styles.heroWrapper}>
@@ -512,8 +515,8 @@ const Page = () => {
             <div className={styles.footerBottom}>
               <p>© 2023 Kyue. All Rights Reserved</p>
               <div className={styles.footerBottomLink}>
-                <Link href={"#"}>Terms of Service</Link>
                 <Link href={"#"}>Privacy Policy</Link>
+                <Link href={"#"}>Terms of Service</Link>
               </div>
             </div>
           </Col>
