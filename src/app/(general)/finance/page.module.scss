@@ -1,0 +1,24 @@
+.main {
+    position: relative;
+    height: 80vh;
+  
+    .mainContainer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 80%;
+  
+      .comingSoonTitle {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+  
+      .comingSoonText {
+        font-size: 2rem;
+        color: #555;
+        margin-bottom: 20px;
+      }
+    }
+  }
+  
