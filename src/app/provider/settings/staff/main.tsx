@@ -114,7 +114,7 @@ const Page = ({ session }: Props) => {
               <div key={`grouped-staff-${key}`} className={`${styles.staffListGroups}`}>
                 <p className={styles.staffListGroupsTitle}>{key.toUpperCase()}</p>
                 {groupedStaff[key].map((staff, staffIndex) => (
-                  <Link key={`staff-${key}-${index}-${staffIndex}`} href={'/staff'} type="button" variant="" className={`${styles.staffListItem}`}>
+                  <Link key={`staff-${key}-${index}-${staffIndex}`} href={'/staff'} type="button" className={`${styles.staffListItem}`}>
                     <Image className={`${styles.staffListItemSrc}`} src={staff.profile_icon || defaultProfileImage} width={300} height={300} placeholder='empty' alt={staff.name} />
                     <div className={`${styles.staffListItemContent}`}>
                       <p className={`${styles.staffListItemTitle}`}>{staff.name}</p>
