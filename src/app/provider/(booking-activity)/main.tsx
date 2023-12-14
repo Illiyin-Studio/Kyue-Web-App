@@ -217,9 +217,9 @@ const Page = ({ session }: Props) => {
   }, [mappedSelectedDate, showDateTable, filterEmployee, filterServices]);
 
 
-  // Handle cancel booking
-  const [loadingCancel, setLoadingCancel] = useState<boolean>(false)
-  const handleCancel = async (id_booking: number) => {
+  // Handle update booking status
+  const [loadingUpdateBookingStatus, setLoadingUpdateBookingStatus] = useState<boolean>(false)
+  const handleUpdateBookingStatus = async (id_booking: number, status: 'confirm' | 'completed' | 'cancel') => {
     // Reset the error message
     setError('')
 
@@ -229,21 +229,21 @@ const Page = ({ session }: Props) => {
     }
 
     // Enable our loading indicator
-    setLoadingCancel(true)
+    setLoadingUpdateBookingStatus(true)
 
     // Let's hit the API
-    const { ok, error } = await callAPI('/partner-homepage/cancel', 'POST', payload, true)
+    const { ok, error } = await callAPI('/partner-homepage/' + status, 'POST', payload, true)
 
     // You just need the 'ok' indicator to detect is it success or not
     if (ok) {
-      setModalBookingDetailData((prevState: any) => ({ ...prevState, status: 4 }))
+      setModalBookingDetailData((prevState: any) => ({ ...prevState, status: status === 'confirm' ? 2 : (status === 'completed' ? 3 : 4) }))
     } else {
       // Set our error state
       setError(error || 'Unknown error')
     }
 
     // Disable our loading indicator
-    setLoadingCancel(false)
+    setLoadingUpdateBookingStatus(false)
   }
 
 
@@ -1034,24 +1034,48 @@ const Page = ({ session }: Props) => {
                     <p className={styles.bookingNotesDetail}>{modalBookingDetailData.comment}</p>
                   </div>
                 )}
-                <div className={styles.divider}></div>
-                <div className={styles.bookingDetailFooter}>
-                  <Button
-                    disabled={modalBookingDetailData?.status === 4 || loadingCancel}
-                    onClick={() => modalBookingDetailData?.id_booking && handleCancel(modalBookingDetailData.id_booking)}
-                    type="button" variant="" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailCancel}`}>
-                    <span>
-                      <IconXMark className={`svgr-icon ${styles.bookingDetailFooterLinkIcon} ${styles.IconXMark}`} />
-                    </span>
-                    <p className={styles.bookingDetailFooterLinkText}>Cancel</p>
-                  </Button>
-                  <Button type="button" variant="" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailReschedule}`}>
-                    <span>
-                      <IconDateBlank className={`svgr-icon ${styles.bookingDetailFooterLinkIcon} ${styles.IconDateBlank}`} />
-                    </span>
-                    <p className={styles.bookingDetailFooterLinkText}>Reschedule</p>
-                  </Button>
-                </div>
+                {(modalBookingDetailData?.status === 1 || modalBookingDetailData?.status === 2) && (
+                  <>
+                    <div className={styles.divider}></div>
+                    <div className={styles.bookingDetailFooter}>
+                      {modalBookingDetailData?.status === 1 && (
+                        <>
+                          <Button
+                            disabled={loadingUpdateBookingStatus}
+                            onClick={() => modalBookingDetailData?.id_booking && handleUpdateBookingStatus(modalBookingDetailData.id_booking, 'cancel')}
+                            type="button" variant="" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailCancel}`}>
+                            <span>
+                              <IconXMark className={`svgr-icon ${styles.bookingDetailFooterLinkIcon} ${styles.IconXMark}`} />
+                            </span>
+                            <p className={styles.bookingDetailFooterLinkText}>Cancel</p>
+                          </Button>
+                          <Button
+                            disabled={loadingUpdateBookingStatus}
+                            onClick={() => modalBookingDetailData?.id_booking && handleUpdateBookingStatus(modalBookingDetailData.id_booking, 'confirm')}
+                            type="button" variant="" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailAcceptOrConfirm}`}>
+                            <span>
+                              <IconCheck className={`svgr-icon ${styles.bookingDetailFooterLinkIcon} ${styles.IconDateBlank}`} />
+                            </span>
+                            <p className={styles.bookingDetailFooterLinkText}>Accept</p>
+                          </Button>
+                        </>
+                      )}
+                      {modalBookingDetailData?.status === 2 && (
+                        <>
+                          <Button
+                            disabled={loadingUpdateBookingStatus}
+                            onClick={() => modalBookingDetailData?.id_booking && handleUpdateBookingStatus(modalBookingDetailData.id_booking, 'completed')}
+                            type="button" variant="" className={`${styles.bookingDetailFooterLink} ${styles.bookingDetailAcceptOrConfirm}`}>
+                            <span>
+                              <IconCheck className={`svgr-icon ${styles.bookingDetailFooterLinkIcon} ${styles.IconDateBlank}`} />
+                            </span>
+                            <p className={styles.bookingDetailFooterLinkText}>Complete</p>
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
