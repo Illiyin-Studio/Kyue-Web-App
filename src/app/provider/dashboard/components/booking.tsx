@@ -13,7 +13,7 @@ interface Props {
   session: Session
 }
 
-const BOOKING_STATUS = ['Unknown Status', 'Need Acc From Partner', 'Accepted ', 'Completed', 'Cancelled']
+const BOOKING_STATUS = ['Waiting Payment', 'Need Acc From Partner', 'Accepted ', 'Completed', 'Cancelled']
 const BOOKING_STATUS_STYLE = ['unknown', 'pending', 'accepted ', 'completed', 'cancelled']
 
 const BookingActivity = ({ session }: Props) => {
