@@ -1,172 +1,174 @@
-.clientSettingWrap {
-    @include flex(column);
-    width: 100%;
+.sidebarClient {
+  position: relative;
+  width: 100%;
+  border-radius: toRem(12);
+  // height: max-content;
+  display: flex;
+  flex-direction: column;
+  gap: toRem(32);
 
-    .clientList {
-        position: relative;
-        width: 100%;
-        border-radius: toRem(12);
-        height: max-content;
-        display: flex;
-        flex-direction: column;
-        gap: toRem(32);
+  .sidebarClientHeader {
+    @include flex(row, flex-start, space-between);
 
-        .clientListHeader {
-            @include flex(row, flex-start, space-between);
-        }
-
-        .clientListHeaderDesc {
-            @include flex(column);
-            gap: toRem(8);
-        }
-
-        .clientListSearch {
-            display: flex;
-            align-items: center;
-            border-radius: toRem(12);
-            background: $white;
-
-            .clientListField {
-                padding: toRem(14) toRem(16);
-                width: 100%;
-                display: flex;
-                align-items: center;
-                gap: toRem(8);
-                align-self: stretch;
-                border-radius: toRem(12);
-                background: $white;
-
-                input {
-                    width: 100%;
-                    border: none;
-
-                    &:focus-visible {
-                        outline: none;
-                    }
-                }
-            }
-        }
-
-        .clientListWrapper {
-            display: flex;
-            flex-direction: column;
-            gap: toRem(24);
-
-            .clientListGroup {
-                display: flex;
-                flex-direction: column;
-                gap: toRem(16);
-
-                .clientListGroupTitle {
-                    font-size: $font-size-lg;
-                    font-weight: $font-weight-base;
-                    line-height: $line-height-122;
-                    color: $dark;
-                }
-
-                .clientListItem {
-                    display: flex;
-                    align-items: center;
-                    flex-direction: row;
-                    gap: toRem(8);
-                    padding: toRem(16);
-                    border: 1px solid $dark-20;
-                    border-radius: toRem(12);
-
-                    img {
-                        border-radius: 12px;
-                        object-fit: cover;
-                        object-position: top center;
-                    }
-
-                    .clientListItemWrap {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 4px;
-                    }
-
-
-                    .clientListItemName {
-                        font-size: $font-size-base;
-                        font-weight: $font-weight-semibold;
-                        line-height: $line-height-125;
-                        color: $dark;
-                    }
-
-                    .clientListItemMail {
-                        color: $dark-50;
-                        font-size: $font-size-sm;
-                        font-weight: $font-weight-base;
-                    }
-
-                    .clientListItemSrc {
-                        width: toRem(20);
-                        height: toRem(20);
-
-                        path {
-                            stroke: $babyblue;
-                        }
-
-                        &.CaretRight {
-                            margin-left: auto;
-
-                            path {
-                                stroke: $dark;
-                            }
-                        }
-                    }
-
-                    &:hover {
-                        border: 1px solid $babyblue;
-                        background: $babyblue;
-
-                        .clientListItemName {
-                            color: $white;
-                        }
-
-                        .clientListItemMail {
-                            color: $dark-20;
-                        }
-
-                        .clientListItemSrc {
-                            path {
-                                stroke: $white;
-                            }
-
-                            &.CaretRight {
-                                path {
-                                    stroke: $white;
-                                }
-                            }
-                        }
-                    }
-
-                    &.active {
-                        border: 1px solid $babyblue;
-                        background: $babyblue;
-
-                        .clientListItemName {
-                            color: $white;
-                        }
-
-                        .clientListItemMail {
-                            color: $dark-20;
-                        }
-
-                        .clientListItemSrc {
-                            path {
-                                stroke: $white;
-                            }
-
-                            &.CaretRight {
-                                path {
-                                    stroke: $white;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
+    &.sidebarClientHeaderButton {
+      max-height: toRem(48);
     }
+  }
+
+  .sidebarClientHeaderDesc {
+    @include flex(column);
+    gap: toRem(8);
+  }
+
+  .sidebarClientSearch {
+    display: flex;
+    align-items: center;
+    border-radius: toRem(12);
+    background: $white;
+
+    .sidebarClientField {
+      padding: toRem(14) toRem(16);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: toRem(8);
+      align-self: stretch;
+      border-radius: toRem(12);
+      background: $white;
+
+      input {
+        width: 100%;
+        border: none;
+
+        &:focus-visible {
+          outline: none;
+        }
+      }
+    }
+  }
+
+  .sidebarClientWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+
+    .sidebarClientGroup {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(16);
+
+      .sidebarClientGroupTitle {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-base;
+        line-height: $line-height-122;
+        color: $dark;
+      }
+
+      .sidebarClientItem {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        gap: toRem(8);
+        padding: toRem(16);
+        border: 1px solid $dark-20;
+        border-radius: toRem(12);
+
+        img {
+          border-radius: 12px;
+          object-fit: cover;
+          object-position: top center;
+          width: toRem(40);
+          height: toRem(40);
+        }
+
+        .sidebarClientItemWrap {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .sidebarClientItemName {
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-125;
+          color: $dark;
+          text-align: left;
+          text-transform: capitalize;
+        }
+
+        .sidebarClientItemMail {
+          color: $dark-50;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-base;
+        }
+
+        .sidebarClientItemSrc {
+          width: toRem(20);
+          height: toRem(20);
+
+          path {
+            stroke: $babyblue;
+          }
+
+          &.CaretRight {
+            margin-left: auto;
+
+            path {
+              stroke: $dark;
+            }
+          }
+        }
+
+        &:hover {
+          border: 1px solid $babyblue;
+          background: $babyblue;
+
+          .sidebarClientItemName {
+            color: $white;
+          }
+
+          .sidebarClientItemMail {
+            color: $dark-20;
+          }
+
+          .sidebarClientItemSrc {
+            path {
+              stroke: $white;
+            }
+
+            &.CaretRight {
+              path {
+                stroke: $white;
+              }
+            }
+          }
+        }
+
+        &.active {
+          border: 1px solid $babyblue;
+          background: $babyblue;
+
+          .sidebarClientItemName {
+            color: $white;
+          }
+
+          .sidebarClientItemMail {
+            color: $dark-20;
+          }
+
+          .sidebarClientItemSrc {
+            path {
+              stroke: $white;
+            }
+
+            &.CaretRight {
+              path {
+                stroke: $white;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
