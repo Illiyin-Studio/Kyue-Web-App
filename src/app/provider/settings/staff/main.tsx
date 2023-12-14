@@ -91,7 +91,7 @@ const Page = ({ session }: Props) => {
             <p className={styles.staffListHeaderSubtitle}>You have no staff.</p>
           </div>
           <div className={`${styles.staffListHeaderRight}`}>
-            <Button variant="dark" className={`${styles.staffListHeaderRightButton} ${styles.button}`} onClick={() => router.push('/staff')}>Add New Staff</Button>
+            <Button variant="dark" className={`${styles.staffListHeaderRightButton} ${styles.button}`} onClick={() => router.push('/provider/staff')}>Add New Staff</Button>
           </div>
         </div>
       ) : (!!Object.keys(groupedStaff).length ? (
@@ -102,7 +102,7 @@ const Page = ({ session }: Props) => {
               <p className={styles.staffListHeaderSubtitle}>You have {data.length} staff</p>
             </div>
             <div className={`${styles.staffListHeaderRight}`}>
-              <Button variant="dark" className={`${styles.staffListHeaderRightButton} ${styles.button}`} onClick={() => router.push('/staff')}>Add New Staff</Button>
+              <Button variant="dark" className={`${styles.staffListHeaderRightButton} ${styles.button}`} onClick={() => router.push('/provider/staff')}>Add New Staff</Button>
             </div>
           </div>
           <div className={`${styles.staffListSearch}`}>
@@ -114,7 +114,7 @@ const Page = ({ session }: Props) => {
               <div key={`grouped-staff-${key}`} className={`${styles.staffListGroups}`}>
                 <p className={styles.staffListGroupsTitle}>{key.toUpperCase()}</p>
                 {groupedStaff[key].map((staff, staffIndex) => (
-                  <Link key={`staff-${key}-${index}-${staffIndex}`} href={'/staff'} type="button" className={`${styles.staffListItem}`}>
+                  <Link key={`staff-${key}-${index}-${staffIndex}`} href={'/provider/staff'} type="button" className={`${styles.staffListItem}`}>
                     <Image className={`${styles.staffListItemSrc}`} src={staff.profile_icon || defaultProfileImage} width={300} height={300} placeholder='empty' alt={staff.name} />
                     <div className={`${styles.staffListItemContent}`}>
                       <p className={`${styles.staffListItemTitle}`}>{staff.name}</p>
