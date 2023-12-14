@@ -5,6 +5,7 @@ import InnerLayout from '@/app/(customer)/components/layout'
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
+import Script from "next/script"
 import { useReactToPrint } from 'react-to-print';
 
 import styles from './page.module.scss'
@@ -60,6 +61,71 @@ const Page = ({ data }: Props) => {
   const router = useRouter()
   const pathName = usePathname()
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
+
+  // for mollie payment
+  // const mollieClient = createMollieClient({ apiKey: 'test_wmbWQ6rsckz7B9bnSqjTw7hfvdCmTj' });
+  const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
+  const [creditCardData, setCreditCardData] = useState({
+    number: '',
+    name: '',
+    expiry: '',
+    cvc: '',
+  });
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setCreditCardData({
+      ...creditCardData,
+      [name]: value,
+    });
+  };
+  const handleCreditCardPayment = async () => {
+    try {
+      const cardToken = JSON.stringify({
+        holderName: creditCardData.name,
+        number: creditCardData.number,
+        expiryMonth: creditCardData.expiry.split('/')[0],
+        expiryYear: creditCardData.expiry.split('/')[1],
+        cvc: creditCardData.cvc,
+      });
+      // Create a payment using Mollie API with Credit Card method
+      // const payment = await mollieClient.payments.get('tr_8WhJKGmgBy');
+      // const payment = await mollieClient.payments.create({
+      //   amount: {
+      //     currency: 'EUR',
+      //     value: '10.00', // Change this to the desired amount
+      //   },
+      //   description: 'Payment for your order',
+      //   redirectUrl: 'http://example.com/success', // Change this to your success URL
+      //   webhookUrl: 'http://example.com/webhook', // Change this to your webhook URL
+      //   method: PaymentMethod.creditcard,
+      //   cardToken: cardToken,
+      // });
+
+      // Get the payment URL and redirect the user
+      // setPaymentUrl(payment.getPaymentUrl());
+    } catch (error) {
+      console.error('Error creating credit card payment:', error);
+    }
+  };
+
+  const [mollieInitialized, setMollieInitialized] = useState<boolean>(false)   
+  const [mollieCreditEntered, setMollieCreditEntered] = useState<boolean>(false)   
+  const [mollieMethodEntered, setMollieMethodEntered] = useState<boolean>(false)
+
+  useEffect(() => {
+    if(mollieCreditEntered&&mollieInitialized){
+      const initMollie = (window as any)?.initMollie
+      if(initMollie) initMollie()
+    }
+  }, [mollieCreditEntered,mollieInitialized])
+
+  useEffect(() => {
+    if(mollieMethodEntered&&mollieInitialized){
+      const initMollie = (window as any)?.paymentMollie
+      if(initMollie) initMollie()
+    }
+  }, [mollieMethodEntered,mollieInitialized])
+
 
   const { data: session, status } = useSession()
   useEffect(() => {
@@ -344,7 +410,7 @@ const Page = ({ data }: Props) => {
       </div>
       {/* End Of : Receipt PDF  */}
       {/* Start Of : Modal Payment Method  */}
-      <Modal show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true}
+      <Modal onEnter={()=>setMollieMethodEntered(true)} onExit={()=>setMollieMethodEntered(false)} show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalPaymentMethod}`}
         contentClassName={`${styles.ModalPaymentMethodContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalPaymentMethodWrapper}`}>
@@ -355,7 +421,7 @@ const Page = ({ data }: Props) => {
             </button>
           </div>
           <div className={styles.modalContent}>
-            <div className={`${styles.modalContentPaymentMethod}`}>
+            <form id="paymentMethodForm" className={`${styles.modalContentPaymentMethod}`}>
               <div className={`${styles.modalContentPaymentMethodItem} ${styles.modalBookingInformation}`}>
                 <p className={styles.modalContentPaymentMethodItemTitle}>Booking Information</p>
                 <div className={styles.modalBookingInformationGroups}>
@@ -381,7 +447,7 @@ const Page = ({ data }: Props) => {
                 <p className={styles.modalContentPaymentMethodItemTitle}>Select Payment</p>
                 <div className={styles.modalSelectPaymentGroups}>
                   <div className={styles.modalSelectPaymentItem}>
-                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow() }}>
+                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow(); }}>
                       <div className={styles.modalSelectPaymentItemIcon}>
                         <IconCreditCard className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconCreditCard}`} />
                       </div>
@@ -405,8 +471,8 @@ const Page = ({ data }: Props) => {
                     </label>
                   </div>
                   <div className={styles.modalSelectPaymentItem}>
-                    <input type="radio" id="IconMoney" name="selectPayment" value="IconMoney" />
-                    <label className={styles.modalSelectPaymentItemLabel} htmlFor="IconMoney">
+                    <input type="radio" id="payVenue" name="selectPayment" value="payVenue" />
+                    <label className={styles.modalSelectPaymentItemLabel} htmlFor="payVenue">
                       <div className={styles.modalSelectPaymentItemIcon}>
                         <IconMoney className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconMoney}`} />
                       </div>
@@ -418,15 +484,17 @@ const Page = ({ data }: Props) => {
                     </label>
                   </div>
                 </div>
+                <Button type="submit" variant="dark" id="paymenMethodFormSubmit" className={`${styles.bookingConfrimButton}`}>Confirm</Button>
               </div>
-            </div>
+            </form>
           </div>
         </div>
       </Modal>
       {/* End Of : Modal Payment Method  */}
 
+
       {/* Start Of : Modal Credit Card  */}
-      <Modal show={ModalCreditCard} onHide={handleModalCreditCardClose} animation={true} centered={true}
+      <Modal onEnter={()=>setMollieCreditEntered(true)} onExit={()=>setMollieCreditEntered(false)} show={ModalCreditCard} onHide={handleModalCreditCardClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalCreditCard}`}
         contentClassName={`${styles.ModalCreditCardContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalCreditCardWrapper}`}>
@@ -438,43 +506,62 @@ const Page = ({ data }: Props) => {
           </div>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentCreditCard}`}>
-              <div className={`${styles.modalContentCreditCardHeader}`}>
-                <Link href="#" onClick={(e) => { e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow() }} className={styles.bookingHeaderBack}>
+              <Link href="#" onClick={(e) => { e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow(); }} className={`${styles.modalContentCreditCardHeader}`}>
+                <div className={styles.bookingHeaderBack}>
                   <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />
-                </Link>
+                </div>
                 <p className={styles.modalContentCreditCardHeaderTitle}>Credit Card / Debit</p>
-              </div>
-              <div className={`${styles.modalContentCreditCardContent}`}>
+              </Link>
+              <form id="creditCardForm" className={`${styles.modalContentCreditCardContent} mollie-form`}>
                 <p className={styles.modalContentCreditCardContentTitle}>Card Information</p>
                 <div className={`${styles.modalContentCreditCardGroups}`}>
                   <div className={`${styles.modalContentCreditCardItem}`}>
-                    <label className={styles.modalContentCreditCardItemLabel} htmlFor="NameCard">Name on Card</label>
-                    <input className={styles.modalContentCreditCardItemInput} type="text" id="NameCard" name="NameCard" placeholder="Your name on card" autoComplete="off" />
+                    <label className={styles.modalContentCreditCardItemLabel} htmlFor="CreditCardHolder">Name on Card</label>
+                    <div className={styles.modalContentCreditCardItemGroup}>
+                      <div id="CreditCardHolder"></div>
+                      <p id="CreditCardHolderError" className="field-error"></p>
+                    </div>
                   </div>
                   <div className={`${styles.modalContentCreditCardItem}`}>
-                    <label className={styles.modalContentCreditCardItemLabel} htmlFor="CardInformation">Card Information
+                    <label className={styles.modalContentCreditCardItemLabel} htmlFor="CreditCardNumber">Card Information
                       <div className={styles.modalContentCreditCardItemLabelIcon}>
                         <IconVisa className={`svgr-icon ${styles.IconVisa}`} />
                         <IconMasterCard className={`svgr-icon ${styles.IconMasterCard}`} />
                       </div>
                     </label>
-                    <input className={styles.modalContentCreditCardItemInput} type="text" id="CardInformation" name="CardInformation" placeholder="1234 1234 1234 1234" autoComplete="off" />
+                    <div  className={styles.modalContentCreditCardItemGroup}>
+                      <div id="CreditCardNumber"></div>
+                      <p id="CreditCardNumberError" className="field-error"></p>
+                    </div>
                     <div className={styles.modalContentCreditCardItemMonthCVC}>
-                      <input className={styles.modalContentCreditCardItemInput} type="text" id="MMYY" name="MMYY" placeholder="MM/YY" autoComplete="off" />
-                      <input className={styles.modalContentCreditCardItemInput} type="text" id="CVC" name="CVC" placeholder="CVC" autoComplete="off" />
+                      <div className={`${styles.modalContentCreditCardItem}`}>
+                        <label className={styles.modalContentCreditCardItemLabel} htmlFor="CreditCardExpiry">Expiry date</label>
+                        <div>
+                          <div id="CreditCardExpiry"></div>
+                          <p id="CreditCardExpiryError" className="field-error"></p>
+                        </div>
+                      </div>
+                      <div className={`${styles.modalContentCreditCardItem}`}>
+                        <label className={styles.modalContentCreditCardItemLabel} htmlFor="CreditCardVerification">CVC</label>
+                        <div>
+                          <div id="CreditCardVerification"></div>
+                          <p id="CreditCardVerificationError" className="field-error"></p>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                  <div className={`${styles.modalContentCreditCardItem}`}>
-                    <label className={styles.modalContentCreditCardItemLabel} htmlFor="CountryRegion">Country or Region</label>
-                    <input className={styles.modalContentCreditCardItemInput} type="text" id="CountryRegion" name="CountryRegion" placeholder="United Kingdom" autoComplete="off" />
+                  <div id="form-error" className="field-error" role="alert"></div>
+                  <div className={`${styles.modalContentCreditCardItem}`}>                    
+                    <Button type="submit" variant="dark" id="creditCardFormSubmit" className={`${styles.bookingConfrimButton}`}>Confirm</Button>
                   </div>
                 </div>
-              </div>
+              </form>
             </div>
           </div>
         </div>
       </Modal>
       {/* End Of : Modal Credit Card  */}
+
 
       {/* Start Of : Modal Success Checkout  */}
       <Modal show={ModalSuccess} onHide={handleModalSuccessClose} animation={true} centered={true}
@@ -555,6 +642,10 @@ const Page = ({ data }: Props) => {
         </div>
       </Modal>
       {/* End Of : Modal Success Checkout  */}
+      <Script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" />
+      <Script type="text/javascript" src="https://js.mollie.com/v1/mollie.js" />
+      <Script type="text/javascript" src="/js/molliePayment.js" onReady={()=>setMollieInitialized(true)} />
+
     </InnerLayout>
   )
 }

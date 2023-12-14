@@ -35,6 +35,9 @@
 
 body {
   letter-spacing: -0.02em;
+  &.bodyServiceProvider{
+    overflow-x: hidden;
+  }
 }
 
 // section {}
