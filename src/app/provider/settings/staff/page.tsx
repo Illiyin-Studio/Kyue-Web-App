@@ -1,12 +1,19 @@
-'use client'
+import { Metadata } from "next";
+import Main from "./main";
+import { notFound } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 
-import React from 'react'
-import styles from './page.module.scss'
+export const metadata: Metadata = {
+  title: 'Staff - Business Settings | Kyue - The Complete Booking Solution',
+  description: 'Your complete booking solution to find and book appointments for beauty, wellness & fitness services.',
+}
 
-const Page = () => {
-  return (
-    <div>On Progress {'<'}Waiting Design{'>'}</div>
-  )
+const Page = async () => {
+  const authorization = await getServerSession(authOptions)
+  if (!authorization?.user) return notFound()
+
+  return <Main session={authorization} />
 }
 
 export default Page
