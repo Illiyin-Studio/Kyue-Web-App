@@ -76,8 +76,8 @@ const Page = () => {
 
   const { data: session, status } = useSession()
   useEffect(() => {
+    if (session?.user.role === "provider") router.replace('/provider')
     if (status === 'authenticated') setIsLoggedIn(true)
-    // else router.replace('/signin')
   }, [session])
 
   useEffect(() => {
@@ -116,8 +116,6 @@ const Page = () => {
     const { status, data: result, ok, error } = await callAPI('/homepage/popular-near-you', 'POST', payload)
 
     result && setPopularNearYou(result)
-
-    console.log(result, "resultPopular")
   }
 
   const retrieveTopRated = async (loc: any) => {
@@ -130,8 +128,6 @@ const Page = () => {
     const { status, data: result, ok, error } = await callAPI('/homepage/top-rated', 'POST', payload)
 
     result && setTopRated(result)
-
-    console.log(result, "resultTopRated")
   }
 
   const retrieveRecentlyViewed = async (loc: any, rec: any) => {
@@ -144,15 +140,12 @@ const Page = () => {
     const { status, data: result, ok, error } = await callAPI('/homepage/recently-viewed', 'POST', payload)
 
     result && setRecentlyViewed(result)
-
-    console.log(result, "resultRecentlyViewed")
   }
 
   const saveRecentlyViewed = (newViewed: number = 0) => {
     const storageRecentlyViewed = localStorage.getItem('recentlyViewed')
     if (storageRecentlyViewed == 'undefined') localStorage.removeItem('recentlyViewed')
     storageRecentlyViewed && setRecentlyViewedStorage(JSON.parse(storageRecentlyViewed))
-    console.log(storageRecentlyViewed, "storageRecentlyViewed")
 
     if (newViewed !== 0) {
       if (!storageRecentlyViewed) {

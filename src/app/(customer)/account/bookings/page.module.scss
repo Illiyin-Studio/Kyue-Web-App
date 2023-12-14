@@ -241,6 +241,10 @@
                 background-color: $aquamarine;
               }
 
+              &.waiting {
+                background-color: $warning;
+              }
+
               &.canceled {
                 background-color: $red;
               }
