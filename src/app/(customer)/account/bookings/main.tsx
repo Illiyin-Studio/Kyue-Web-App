@@ -8,7 +8,7 @@ import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css"
-import { useReactToPrint } from 'react-to-print';
+import { useReactToPrint } from 'react-to-print'
 
 import { Calendar } from 'react-date-range'
 import 'react-date-range/dist/styles.css' // main style file
@@ -118,11 +118,8 @@ const Page = () => {
   }
   const [ModalDeveloped, setModalDeveloped] = useState(false)
   const handleModalDevelopedClose = () => setModalDeveloped(false)
-  const handleModalDevelopedShow = () => {setModalDeveloped(true)}
+  const handleModalDevelopedShow = () => { setModalDeveloped(true) }
   const handleModalRescheduledShowFromCancel = () => {
-    console.log("NICE")
-    console.log(selectedItemCancel, 'selectedItemCancel')
-
     setItemReschedule(selectedItemCancel)
     setIdBookingModal(selectedItemCancel?.id_booking)
     setModalRescheduled(true)
@@ -210,6 +207,8 @@ const Page = () => {
     result.upcoming.length > 0 ? setUpcomingEmpty(false) : setUpcomingEmpty(true)
     result.previous.length > 0 ? setPreviousEmpty(false) : setPreviousEmpty(true)
     setMyBookings(result)
+    console.log(result)
+
   }
 
   const durationFormatter = (input: number) => {
@@ -329,7 +328,7 @@ const Page = () => {
                   {!upcomingEmpty && (
                     <div className={styles.myBookingsGroups}>
                       {myBookings?.upcoming.length > 0 && myBookings?.upcoming.map((item: any, index: number) => {
-                        return(
+                        return (
                           <BookingItem item={item} handleModalCancelShow={(item => { handleModalCancelShow(item) })} handleModalRescheduledShow={(item => { handleModalRescheduledShow(item) })} key={index} />
                         )
                       })}
@@ -437,8 +436,12 @@ const Page = () => {
                                   {item.status === 4 && (
                                     <>
                                       <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
-                                        <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
-                                        <p>Paid {item.payment_type === 1 ? "with Credit Card" : (item.payment_type === 2 ? "with Apple Pay" : (item.payment_type === 3 ? "with Google Pay" : "at Revenue"))}</p>
+                                        {item.payment_type === 2 ? (
+                                          <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
+                                        ) : (
+                                          <IconMoney className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
+                                        )}
+                                        <p>{item.payment_type === 1 ? "Paid with Credit Card" : (item.payment_type === 2 ? "Paid with Apple Pay" : (item.payment_type === 3 ? "Paid with Google Pay" : (item.payment_type === 4 ? "Paid at Venue" : "Please select payment")))}</p>
                                       </Link>
                                       <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
                                         <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
