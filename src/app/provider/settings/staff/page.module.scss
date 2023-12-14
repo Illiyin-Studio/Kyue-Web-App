@@ -1,0 +1,129 @@
+//section Staff List
+.staffList {
+  @include flex(column, stretch, flex-start);
+  gap: toRem(32);
+  flex: 1;
+  width: 100%;
+
+  .staffListHeader {
+    @include flex(row, flex-start, space-between);
+    gap: toRem(16);
+
+    .staffListHeaderSubtitle {
+      font-size: $font-size-base;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-150;
+      color: $dark-50;
+    }
+  }
+
+  .staffListSearch {
+    @include flex(column, stretch, flex-start);
+    position: relative;
+
+    .staffListSearchSrc {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: toRem(16);
+      margin: auto 0;
+      width: toRem(20);
+      height: toRem(20);
+      color: $dark;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .staffListSearchInput {
+      position: relative;
+      border: 1px solid transparent;
+      outline: none;
+
+      padding: toRem(14) toRem(16);
+      padding-left: toRem(44);
+      border-radius: toRem(12);
+
+      &:focus,
+      &:focus-visible,
+      &:focus-within {
+        border: 1px solid $dark;
+      }
+    }
+  }
+
+  .staffListWrapper {
+    @include flex(column, stretch, flex-start);
+    gap: toRem(32);
+
+    .staffListGroups {
+      @include flex(column, stretch, flex-start);
+      gap: toRem(16);
+
+      .staffListItem {
+        @include flex(row, center, flex-start);
+        gap: toRem(8);
+        padding: toRem(16);
+        background-color: transparent;
+        border-radius: toRem(12);
+        background-color: $white;
+
+        .staffListItemSrc {
+          width: toRem(40);
+          height: toRem(40);
+          border-radius: toRem(8);
+          object-fit: cover;
+        }
+
+        .staffListItemContent {
+          @include flex(column, flex-start, flex-start);
+          gap: toRem(4);
+        }
+
+        .staffListItemTitle {
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-125;
+          color: $dark;
+        }
+
+        .staffListItemSubtitle {
+          font-size: $font-size-sm;
+          font-weight: $font-weight-normal;
+          line-height: $line-height-157;
+          color: $dark-50;
+        }
+
+        .staffListItemArrow {
+          margin-left: auto;
+          width: toRem(24);
+          height: toRem(24);
+          color: $dark;
+        }
+
+        &.active,
+        &:hover {
+          background-color: $babyblue;
+
+          .staffListItemTitle {
+            color: $white;
+          }
+
+          .staffListItemSubtitle {
+            color: $dark-20;
+          }
+
+          .staffListItemArrow {
+            color: $white;
+          }
+        }
+      }
+    }
+
+    .staffListGroupsTitle {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-129;
+      color: $dark;
+    }
+  }
+}

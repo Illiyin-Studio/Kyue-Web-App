@@ -150,7 +150,7 @@
                 color: $dark;
 
                 &::before {
-                  content: '';
+                  content: "";
                   position: absolute;
                   top: toRem(-7);
                   left: 0;
@@ -731,7 +731,6 @@
     overflow-y: auto;
     overflow-x: hidden;
 
-
     scrollbar-color: $babyblue $white;
     scrollbar-width: thin;
     scroll-behavior: smooth;
@@ -845,7 +844,7 @@
                   line-height: $line-height-142;
                 }
 
-                .filterServicesInput:checked+.filterServicesLabel {
+                .filterServicesInput:checked + .filterServicesLabel {
                   background: $babyblue-30;
                   border: 1px solid $babyblue;
                   font-weight: $font-weight-bold;
@@ -882,7 +881,7 @@
                   border-radius: toRem(8);
                 }
 
-                .filterEmployeeInput:checked+.filterEmployeeLabel {
+                .filterEmployeeInput:checked + .filterEmployeeLabel {
                   background: $babyblue-30;
                   border: 1px solid $babyblue;
                   font-weight: $font-weight-bold;
@@ -958,7 +957,7 @@
               }
             }
 
-            .filterServicesInput:checked+.filterServicesLabel {
+            .filterServicesInput:checked + .filterServicesLabel {
               .checkBox {
                 background: $babyblue;
                 border: 1px solid $babyblue;
@@ -1037,7 +1036,7 @@
               }
             }
 
-            .filterEmployeeInput:checked+.filterEmployeeLabel {
+            .filterEmployeeInput:checked + .filterEmployeeLabel {
               .checkBox {
                 background: $babyblue;
                 border: 1px solid $babyblue;
@@ -1321,15 +1320,15 @@
               }
             }
 
-            &.bookingDetailReschedule {
+            &.bookingDetailAcceptOrConfirm {
               &:hover {
-                color: $babyblue;
+                color: $aquamarine;
 
                 span {
-                  border: 1px solid $babyblue;
+                  border: 1px solid $aquamarine;
 
                   .bookingDetailFooterLinkIcon {
-                    color: $babyblue;
+                    color: $aquamarine;
                   }
                 }
               }

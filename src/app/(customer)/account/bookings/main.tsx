@@ -343,7 +343,7 @@ const Page = () => {
                         <h4 className={styles.emptyWrapperContentTitle}>You don’t have any upcoming bookings</h4>
                         <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
                       </div>
-                      <Button href="#" variant="dark" className={styles.emptyWrapperButton}>Search Service</Button>
+                      <Button href="/search" variant="dark" className={styles.emptyWrapperButton}>Search Service</Button>
                     </div>
                   )}
                 </Tab.Pane>
@@ -511,7 +511,7 @@ const Page = () => {
                         <h4 className={styles.emptyWrapperContentTitle}>You don’t have any previous bookings</h4>
                         <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
                       </div>
-                      <Button href="#" variant="dark" className={styles.emptyWrapperButton}>Search Service</Button>
+                      <Button href="/search" variant="dark" className={styles.emptyWrapperButton}>Search Service</Button>
                     </div>
                   )}
                 </Tab.Pane>
