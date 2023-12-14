@@ -15,7 +15,7 @@
       display: grid !important;
       grid-template-columns: 1fr;
 
-      &>div {
+      & > div {
         height: inherit !important;
       }
 
@@ -63,7 +63,7 @@
         display: none;
       }
 
-      &>svg {
+      & > svg {
         position: relative;
       }
     }
@@ -226,8 +226,8 @@
         align-items: center;
         justify-content: center;
         gap: toRem(8);
-        border-left: 1px solid rgba($dark-20, .3);
-        border-right: 1px solid rgba($dark-20, .3);
+        border-left: 1px solid rgba($dark-20, 0.3);
+        border-right: 1px solid rgba($dark-20, 0.3);
 
         font-size: $font-size-sm;
         font-weight: 300;
@@ -270,7 +270,6 @@
   }
 }
 
-
 //Icons
 .iconStar {
   &--orange {
@@ -292,7 +291,6 @@
   }
 }
 
-
 //DatePicker
 .modalContentDate {
   .rdrCalendarWrapper {
@@ -304,7 +302,6 @@
       padding: 0;
 
       .rdrMonthAndYearPickers {
-
         .rdrMonthPicker,
         .rdrYearPicker {
           select {
@@ -435,102 +432,104 @@
 }
 
 // Phone input
-  .PhoneInput {
-    position: relative;
-    
-    .PhoneInputCountry {
-      position: absolute;
-      width: toRem(64);
-      max-height: 100%;
-      z-index: 1;
-      top: toRem(8);
-      bottom: toRem(8);
-      left: toRem(16);
+.PhoneInput {
+  position: relative;
 
-      select {
-        position: relative;
-        appearance: none;
-        width: 100%;
-        height: 100%;
-        padding: 0 toRem(12) 0 toRem(16);
-        border-radius: 0;
-        border: none !important;
-        outline: none !important;
-        box-shadow: none !important;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        text-indent: 1px;
-        text-overflow: '';
-        opacity: 0;
+  .PhoneInputCountry {
+    position: absolute;
+    width: toRem(64);
+    max-height: 100%;
+    z-index: 1;
+    top: toRem(8);
+    bottom: toRem(8);
+    left: toRem(16);
 
-        &::-ms-expand {
-          display: none;
-        }
+    select {
+      position: relative;
+      appearance: none;
+      width: 100%;
+      height: 100%;
+      padding: 0 toRem(12) 0 toRem(16);
+      border-radius: 0;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      text-indent: 1px;
+      text-overflow: '';
+      opacity: 0;
+
+      &::-ms-expand {
+        display: none;
       }
-
-      .PhoneInputCountryIcon {
-        display: block !important;
-        position: absolute;
-        right: 0;
-        top: 0;
-        transform: translate(-32px,5px);
-        width: 22px;
-        height: 100%;
-      }
-
-
     }
 
-    input.PhoneInputInput {
-      padding-left: toRem(92) !important;
-    }
-
-    .PhoneInputDivider {
-      height: 20px;
-      left: 0;
-      transform: translate(70px,16px);
+    .PhoneInputCountryIcon {
+      display: block !important;
       position: absolute;
-      z-index: 10;
-      border-right: 1px solid #C8CDD8;
+      right: 0;
+      top: 0;
+      transform: translate(-32px, 5px);
+      width: 22px;
+      height: 100%;
     }
-    
   }
+
+  input.PhoneInputInput {
+    padding-left: toRem(92) !important;
+  }
+
+  .PhoneInputDivider {
+    height: 20px;
+    left: 0;
+    transform: translate(70px, 16px);
+    position: absolute;
+    z-index: 10;
+    border-right: 1px solid #c8cdd8;
+  }
+}
 
 // Country Dropdown
-  .dropdownFlags {
-    width: 100%;
-    border-radius: toRem(12);
-    border: toRem(1) solid $dark-20;
-    background: $white;
-    flex: 1 1 auto;
-    appearance: none;
-    padding-bottom: unset !important;
+.dropdownFlags {
+  width: 100%;
+  border-radius: toRem(12);
+  border: toRem(1) solid $dark-20;
+  background: $white;
+  flex: 1 1 auto;
+  appearance: none;
+  padding-bottom: unset !important;
 
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      -webkit-appearance: none;
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  button {
+    padding: toRem(14) toRem(16);
+    border: unset;
+    appearance: none;
+    -webkit-appearance: none;
+
+    &:after {
+      width: toRem(16);
+      height: toRem(16);
+      border: 0;
+      margin-left: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.75 4.5L6 8.25L2.25 4.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A") !important;
+    }
+
+    // Remove margin on Selected Value
+    & > span {
       margin: 0;
     }
+  }
 
-    button {
-      padding: toRem(14) toRem(16);
-      border: unset;
-      appearance: none;
-      -webkit-appearance: none;
-
-      &:after {
-        width: toRem(16);
-        height: toRem(16);
-        border: 0;
-        margin-left: 0;
-        background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.75 4.5L6 8.25L2.25 4.5' stroke='%23162238' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A") !important;
-      }
-    }
-
-    ul {
-      overflow-x: hidden !important;
-      input {
-        max-width: 96% !important;
-      }
+  ul {
+    overflow-x: hidden !important;
+    input {
+      max-width: 96% !important;
     }
   }
+}
