@@ -1,46 +1,46 @@
-'use client'
+'use client';
 
-import React, { useState, useEffect, useRef } from "react"
-import InnerLayout from '@/app/staging/(customer)/components/layout'
-import { Button, Container, Row, Col, Tab, Tabs, Modal } from 'react-bootstrap'
-import Image, { StaticImageData } from 'next/image'
-import Link from 'next/link'
+import React, { useState, useEffect, useRef } from 'react';
+import InnerLayout from '@/app/staging/(customer)/components/layout';
+import { Button, Container, Row, Col, Tab, Tabs, Modal } from 'react-bootstrap';
+import Image, { StaticImageData } from 'next/image';
+import Link from 'next/link';
 
-import Slider, { Settings } from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import Slider, { Settings } from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
-import styles from './page.module.scss'
-import featuredImageOne from '@/assets/images/illustration/booking-featured-image-1.png'
-import featuredImageTwo from '@/assets/images/illustration/booking-featured-image-2.png'
-import featuredImageThree from '@/assets/images/illustration/booking-featured-image-3.png'
-import IconStar from '@/assets/images/icons/icon-star.svg'
-import IconStarSM from '@/assets/images/icons/icon-star-sm.svg'
-import IconStar16 from '@/assets/images/icons/icon-star-16.svg'
-import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
-import IconStar20 from '@/assets/images/icons/icon-star-20.svg'
-import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg'
-import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png'
-import bookingStaffTwo from '@/assets/images/illustration/booking-staff-2.png'
-import bookingStaffThree from '@/assets/images/illustration/booking-staff-3.png'
-import bookingStaffFour from '@/assets/images/illustration/booking-staff-4.png'
-import bookingReviewOne from '@/assets/images/illustration/booking-review-1.png'
-import bookingReviewTwo from '@/assets/images/illustration/booking-review-2.png'
-import bookingReviewThree from '@/assets/images/illustration/booking-review-3.png'
-import { usePathname, useRouter } from "next/navigation"
+import styles from './page.module.scss';
+import featuredImageOne from '@/assets/images/illustration/booking-featured-image-1.png';
+import featuredImageTwo from '@/assets/images/illustration/booking-featured-image-2.png';
+import featuredImageThree from '@/assets/images/illustration/booking-featured-image-3.png';
+import IconStar from '@/assets/images/icons/icon-star.svg';
+import IconStarSM from '@/assets/images/icons/icon-star-sm.svg';
+import IconStar16 from '@/assets/images/icons/icon-star-16.svg';
+import IconXMark from '@/assets/images/icons/icon-x-mark.svg';
+import IconStar20 from '@/assets/images/icons/icon-star-20.svg';
+import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg';
+import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png';
+import bookingStaffTwo from '@/assets/images/illustration/booking-staff-2.png';
+import bookingStaffThree from '@/assets/images/illustration/booking-staff-3.png';
+import bookingStaffFour from '@/assets/images/illustration/booking-staff-4.png';
+import bookingReviewOne from '@/assets/images/illustration/booking-review-1.png';
+import bookingReviewTwo from '@/assets/images/illustration/booking-review-2.png';
+import bookingReviewThree from '@/assets/images/illustration/booking-review-3.png';
+import { usePathname, useRouter } from 'next/navigation';
 
 const Page = () => {
-  const router = useRouter()
-  const pathName = usePathname()
+  const router = useRouter();
+  const pathName = usePathname();
 
-  const dummyItems: { url: string | StaticImageData }[] = [{ url: featuredImageOne }, { url: featuredImageTwo }, { url: featuredImageThree }, { url: featuredImageOne }]
+  const dummyItems: { url: string | StaticImageData }[] = [{ url: featuredImageOne }, { url: featuredImageTwo }, { url: featuredImageThree }, { url: featuredImageOne }];
 
   //for readmore state
   const [readMore, setReadMore] = useState(false);
   const toggleReadMore = () => {
     setReadMore(!readMore);
   };
-  //for modal pop up 
+  //for modal pop up
   const [ModalSlider, setModalSlider] = useState(false);
   const handleModalSliderClose = () => setModalSlider(false);
   const handleModalSliderShow = () => setModalSlider(true);
@@ -49,7 +49,7 @@ const Page = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [clickedImageIndex, setClickedImageIndex] = useState(0);
 
-  //for slider 
+  //for slider
   const sliderRef: any = useRef(null);
   const [sliderInitialized, setSliderInitialized] = useState(false);
   const navSliderRef: any = useRef(null);
@@ -127,10 +127,9 @@ const Page = () => {
     variableWidth: true,
     centerMode: true,
     autoplay: false,
-    nextArrow: <button className="slick-next" />,
-    prevArrow: <button className="slick-prev" />,
+    nextArrow: <button className='slick-next' />,
+    prevArrow: <button className='slick-prev' />,
   };
-
 
   //Selected State and function
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -171,12 +170,16 @@ const Page = () => {
             <Col xs={12} className={styles.mainContentCol}>
               {/* -- Start Of : Section Featured Image  -- */}
               <div className={styles.featuredImage}>
-                {dummyItems.filter((_, index) => index < 3).map(({ url }, index) => (
-                  <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href="#" onClick={() => openModal(index)}>
-                    <Image className={styles.featuredImageSrc} src={url} alt='' />
-                  </Link>
-                ))}
-                <span className={styles.featuredImageCount}>{activeSlide + 1}/{dummyItems.length}</span>
+                {dummyItems
+                  .filter((_, index) => index < 3)
+                  .map(({ url }, index) => (
+                    <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href='#' onClick={() => openModal(index)}>
+                      <Image className={styles.featuredImageSrc} src={url} alt='' />
+                    </Link>
+                  ))}
+                <span className={styles.featuredImageCount}>
+                  {activeSlide + 1}/{dummyItems.length}
+                </span>
               </div>
               {/* -- End Of : Section Featured Image  -- */}
               {/* -- Start Of : Section Content  -- */}
@@ -189,21 +192,30 @@ const Page = () => {
                         <div className={styles.bookingDetailRating}>
                           <IconStar20 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar20}`} />
                           <p className={styles.bookingDetailRatingValue}>5.0</p>
-                          <Link href="#" className={styles.bookingDetailRatingReview}>(12 Reviews)</Link>
+                          <Link href='#' className={styles.bookingDetailRatingReview}>
+                            (12 Reviews)
+                          </Link>
                         </div>
                       </div>
                       <div className={styles.bookingDetailBookmark}>
-                        <Link href="#" className={styles.bookingDetailBookmarkLink}>
+                        {/* <Link href="#" className={styles.bookingDetailBookmarkLink}>
                           <svg width={32} height={32} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path className={styles.bookingDetailBookmarkIconStrokePath} d="M9.66887 25.2345L5.64348 28.6184C5.49771 28.741 5.31998 28.8193 5.1312 28.8443C4.94241 28.8693 4.75042 28.8399 4.57779 28.7595C4.40516 28.6791 4.25908 28.551 4.15673 28.3905C4.05437 28.2299 4 28.0434 4 27.853V8C4 7.73478 4.10536 7.48043 4.29289 7.29289C4.48043 7.10536 4.73478 7 5 7H27C27.2652 7 27.5196 7.10536 27.7071 7.29289C27.8946 7.48043 28 7.73478 28 8V24C28 24.2652 27.8946 24.5196 27.7071 24.7071C27.5196 24.8946 27.2652 25 27 25H10.3123C10.0769 25 9.84907 25.0831 9.66887 25.2345Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                             <path className={styles.bookingDetailBookmarkIconFillPath} d="M16 17.25C16.6904 17.25 17.25 16.6904 17.25 16C17.25 15.3096 16.6904 14.75 16 14.75C15.3096 14.75 14.75 15.3096 14.75 16C14.75 16.6904 15.3096 17.25 16 17.25Z" fill="#162238" />
                             <path className={styles.bookingDetailBookmarkIconFillPath} d="M22 17.25C22.6904 17.25 23.25 16.6904 23.25 16C23.25 15.3096 22.6904 14.75 22 14.75C21.3096 14.75 20.75 15.3096 20.75 16C20.75 16.6904 21.3096 17.25 22 17.25Z" fill="#162238" />
                             <path className={styles.bookingDetailBookmarkIconFillPath} d="M10 17.25C10.6904 17.25 11.25 16.6904 11.25 16C11.25 15.3096 10.6904 14.75 10 14.75C9.30964 14.75 8.75 15.3096 8.75 16C8.75 16.6904 9.30964 17.25 10 17.25Z" fill="#162238" />
                           </svg>
-                        </Link>
-                        <Link href="#" className={`${styles.bookingDetailBookmarkLink} ${isBookmarked ? styles.active : `` }`}>
-                          <svg width={32} height={32} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path className={styles.bookingDetailBookmarkIconStrokePath} d="M24 28L15.9991 23L8 28V6C8 5.73478 8.10536 5.48043 8.29289 5.29289C8.48043 5.10536 8.73478 5 9 5H23C23.2652 5 23.5196 5.10536 23.7071 5.29289C23.8946 5.48043 24 5.73478 24 6V28Z" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </Link> */}
+                        <Link href='#' className={`${styles.bookingDetailBookmarkLink} ${isBookmarked ? styles.active : ``}`}>
+                          <svg width={32} height={32} viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                            <path
+                              className={styles.bookingDetailBookmarkIconStrokePath}
+                              d='M24 28L15.9991 23L8 28V6C8 5.73478 8.10536 5.48043 8.29289 5.29289C8.48043 5.10536 8.73478 5 9 5H23C23.2652 5 23.5196 5.10536 23.7071 5.29289C23.8946 5.48043 24 5.73478 24 6V28Z'
+                              stroke='#162238'
+                              strokeWidth='1.5'
+                              strokeLinecap='round'
+                              strokeLinejoin='round'
+                            />
                           </svg>
                         </Link>
                       </div>
@@ -216,7 +228,9 @@ const Page = () => {
                           <p>0.5 miles from you</p>
                         </div>
                         <span className={styles.dots}></span>
-                        <Link href="#" className={styles.bookingDetailAddressDistanceLink}>View on Map</Link>
+                        <Link href='#' className={styles.bookingDetailAddressDistanceLink}>
+                          View on Map
+                        </Link>
                       </div>
                     </div>
                     <div className={styles.bookingDetailAbout}>
@@ -292,8 +306,8 @@ const Page = () => {
                   <div className={styles.bookingServices}>
                     <p className={styles.bookingServicesTitle}>Our Service</p>
                     <div className={`${styles.bookingServicesTabsWrapper} ${'kyueNavTab'}`}>
-                      <Tabs defaultActiveKey="all" id="ourServices" className={styles.bookingServicesTabs}>
-                        <Tab eventKey="all" title="All">
+                      <Tabs defaultActiveKey='all' id='ourServices' className={styles.bookingServicesTabs}>
+                        <Tab eventKey='all' title='All'>
                           <div className={`${styles.bookingServicesTabsItem} ${selectedItems.includes('blow-dry') && styles.active}`}>
                             <div className={styles.bookingServicesLeft}>
                               <p className={styles.bookingServicesName}>Blow Dry</p>
@@ -303,8 +317,16 @@ const Page = () => {
                               <div className={styles.bookingServicesPriceWrapper}>
                                 <p className={styles.bookingServicesPrice}>£45.00</p>
                               </div>
-                              <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('blow-dry') ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick('blow-dry') }}
-                              > {selectedItems.includes('blow-dry') ? 'Selected' : 'Select'} </Button>
+                              <Button
+                                href='#'
+                                className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('blow-dry') ? styles.active : ''}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handleSelectButtonClick('blow-dry');
+                                }}>
+                                {' '}
+                                {selectedItems.includes('blow-dry') ? 'Selected' : 'Select'}{' '}
+                              </Button>
                             </div>
                           </div>
                           <div className={`${styles.bookingServicesTabsItem} ${selectedItems.includes('hair-cut') && styles.active}`}>
@@ -317,21 +339,29 @@ const Page = () => {
                                 <p className={styles.bookingServicesPrice}>£45.00</p>
                                 <p className={styles.bookingServicesDiscount}>-£12.00</p>
                               </div>
-                              <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('hair-cut') ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick('hair-cut') }}
-                              > {selectedItems.includes('hair-cut') ? 'Selected' : 'Select'} </Button>
+                              <Button
+                                href='#'
+                                className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes('hair-cut') ? styles.active : ''}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handleSelectButtonClick('hair-cut');
+                                }}>
+                                {' '}
+                                {selectedItems.includes('hair-cut') ? 'Selected' : 'Select'}{' '}
+                              </Button>
                             </div>
                           </div>
                         </Tab>
-                        <Tab eventKey="haircut" title="Haircut">
+                        <Tab eventKey='haircut' title='Haircut'>
                           Tab content for Haircut
                         </Tab>
-                        <Tab eventKey="facial" title="Facial">
+                        <Tab eventKey='facial' title='Facial'>
                           Tab content for Facial
                         </Tab>
-                        <Tab eventKey="nail" title="Nail">
+                        <Tab eventKey='nail' title='Nail'>
                           Tab content for Nail
                         </Tab>
-                        <Tab eventKey="cosmetologist" title="Cosmetologist">
+                        <Tab eventKey='cosmetologist' title='Cosmetologist'>
                           Tab content for Cosmetologist
                         </Tab>
                       </Tabs>
@@ -413,38 +443,49 @@ const Page = () => {
                             </div>
                           </div>
                           <div className={styles.reviewDetail}>
-                            <p className={`${styles.reviewDetailText}`}>I made my appointment on the day but was late due to work. But Kylie accommodated to me and was very courteous{readMore ? '' : '...'}  {readMore && <span> Additional text goes here Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum congue tempus massa, tempor suscipit mi laoreet id. Suspendisse mi arcu, ultricies ac tempor a, maximus nec enim. In facilisis ullamcorper ligula dapibus lobortis. Aliquam erat volutpat. Suspendisse tortor arcu, sagittis ut tellus vel, pharetra pellentesque tellus.</span>} <span onClick={toggleReadMore} className={styles.reviewDetailReadMore}>{readMore ? 'Read Less' : 'Read More'} </span></p>
+                            <p className={`${styles.reviewDetailText}`}>
+                              I made my appointment on the day but was late due to work. But Kylie accommodated to me and was very courteous{readMore ? '' : '...'}{' '}
+                              {readMore && (
+                                <span>
+                                  {' '}
+                                  Additional text goes here Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum congue tempus massa, tempor suscipit mi laoreet id. Suspendisse mi arcu, ultricies ac tempor a, maximus nec
+                                  enim. In facilisis ullamcorper ligula dapibus lobortis. Aliquam erat volutpat. Suspendisse tortor arcu, sagittis ut tellus vel, pharetra pellentesque tellus.
+                                </span>
+                              )}{' '}
+                              <span onClick={toggleReadMore} className={styles.reviewDetailReadMore}>
+                                {readMore ? 'Read Less' : 'Read More'}{' '}
+                              </span>
+                            </p>
                           </div>
                         </div>
                       </div>
                       <div className={styles.divider}></div>
-                      {isMoreReview && 
-                      (
+                      {isMoreReview && (
                         <>
                           <div className={styles.bookingReviewItem}>
-                        <div className={styles.reviewProfile}>
-                          <Image className={styles.reviewProfileSrc} src={bookingReviewOne} alt='' />
-                        </div>
-                        <div className={styles.reviewContent}>
-                          <div className={styles.reviewHeader}>
-                            <div className={styles.reviewNameRating}>
-                              <p className={styles.reviewName}>Jennie Whang</p>
-                              <div className={styles.reviewRating}>
-                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
-                                <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
+                            <div className={styles.reviewProfile}>
+                              <Image className={styles.reviewProfileSrc} src={bookingReviewOne} alt='' />
+                            </div>
+                            <div className={styles.reviewContent}>
+                              <div className={styles.reviewHeader}>
+                                <div className={styles.reviewNameRating}>
+                                  <p className={styles.reviewName}>Jennie Whang</p>
+                                  <div className={styles.reviewRating}>
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`} />
+                                    <IconStarSM className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`} />
+                                  </div>
+                                </div>
+                                <div className={styles.reviewDates}>
+                                  <p className={styles.reviewDatesText}>2 days ago</p>
+                                </div>
+                              </div>
+                              <div className={styles.reviewDetail}>
+                                <p className={styles.reviewDetailText}>The place was clean, great serivce, stall are friendly. I will certainly recommend to my friends and visit again! ;)</p>
                               </div>
                             </div>
-                            <div className={styles.reviewDates}>
-                              <p className={styles.reviewDatesText}>2 days ago</p>
-                            </div>
-                          </div>
-                          <div className={styles.reviewDetail}>
-                            <p className={styles.reviewDetailText}>The place was clean, great serivce, stall are friendly. I will certainly recommend to my friends and visit again! ;)</p>
-                          </div>
-                        </div>
                           </div>
                           <div className={styles.divider}></div>
                           <div className={styles.bookingReviewItem}>
@@ -494,7 +535,19 @@ const Page = () => {
                                 </div>
                               </div>
                               <div className={styles.reviewDetail}>
-                                <p className={`${styles.reviewDetailText}`}>I made my appointment on the day but was late due to work. But Kylie accommodated to me and was very courteous{readMore ? '' : '...'}  {readMore && <span> Additional text goes here Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum congue tempus massa, tempor suscipit mi laoreet id. Suspendisse mi arcu, ultricies ac tempor a, maximus nec enim. In facilisis ullamcorper ligula dapibus lobortis. Aliquam erat volutpat. Suspendisse tortor arcu, sagittis ut tellus vel, pharetra pellentesque tellus.</span>} <span onClick={toggleReadMore} className={styles.reviewDetailReadMore}>{readMore ? 'Read Less' : 'Read More'} </span></p>
+                                <p className={`${styles.reviewDetailText}`}>
+                                  I made my appointment on the day but was late due to work. But Kylie accommodated to me and was very courteous{readMore ? '' : '...'}{' '}
+                                  {readMore && (
+                                    <span>
+                                      {' '}
+                                      Additional text goes here Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum congue tempus massa, tempor suscipit mi laoreet id. Suspendisse mi arcu, ultricies ac tempor a, maximus nec
+                                      enim. In facilisis ullamcorper ligula dapibus lobortis. Aliquam erat volutpat. Suspendisse tortor arcu, sagittis ut tellus vel, pharetra pellentesque tellus.
+                                    </span>
+                                  )}{' '}
+                                  <span onClick={toggleReadMore} className={styles.reviewDetailReadMore}>
+                                    {readMore ? 'Read Less' : 'Read More'}{' '}
+                                  </span>
+                                </p>
                               </div>
                             </div>
                           </div>
@@ -502,10 +555,14 @@ const Page = () => {
                       )}
                       <div className={styles.showMore}>
                         {isMoreReview && (
-                          <button type="button" onClick={() => setisMoreReview(false)} className={styles.showMoreButton}>Show Less</button>
+                          <button type='button' onClick={() => setisMoreReview(false)} className={styles.showMoreButton}>
+                            Show Less
+                          </button>
                         )}
                         {!isMoreReview && (
-                          <button type="button" onClick={() => setisMoreReview(true)} className={styles.showMoreButton}>Show More</button>
+                          <button type='button' onClick={() => setisMoreReview(true)} className={styles.showMoreButton}>
+                            Show More
+                          </button>
                         )}
                       </div>
                     </div>
@@ -556,7 +613,9 @@ const Page = () => {
                             <p className={styles.bookingTotalPriceValueText}>£45.00</p>
                           </div>
                         </div>
-                        <Button onClick={() => isActiveSelected && router.push(pathName + '/book')} variant="primary" className={`${styles.bookingHoursSubmit} ${isActiveSelected ? styles.active : styles.disabled}`}>Book Now</Button>
+                        <Button onClick={() => isActiveSelected && router.push(pathName + '/book')} variant='primary' className={`${styles.bookingHoursSubmit} ${isActiveSelected ? styles.active : styles.disabled}`}>
+                          Book Now
+                        </Button>
                       </div>
                     </div>
                   </div>
@@ -569,19 +628,21 @@ const Page = () => {
       </section>
       {/* -- End Of : Section Main  -- */}
       {/* Start Of : Modal Slider  */}
-      <Modal show={ModalSlider} onHide={handleModalSliderClose} animation={true} centered={true}
-        dialogClassName={`${styles.modalBootstrap} ${styles.ModalSlider}`}
-        contentClassName={`${styles.ModalSliderContainer} ${"sliderPopup"}`}>
+      <Modal show={ModalSlider} onHide={handleModalSliderClose} animation={true} centered={true} dialogClassName={`${styles.modalBootstrap} ${styles.ModalSlider}`} contentClassName={`${styles.ModalSliderContainer} ${'sliderPopup'}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalSliderWrapper}`}>
           <div className={styles.modalHeader}>
             <h4></h4>
-            <button className={styles.modalClose} onClick={() => { handleModalSliderClose() }}>
+            <button
+              className={styles.modalClose}
+              onClick={() => {
+                handleModalSliderClose();
+              }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
           </div>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentSlider}`}>
-              <div className={`${styles.modalSliderMain} ${"sliderPopupMain"}`}>
+              <div className={`${styles.modalSliderMain} ${'sliderPopupMain'}`}>
                 <Slider className={styles.MainSlider} {...modalSliderSettings} ref={sliderRef} beforeChange={handleSlideChange}>
                   {dummyItems.map(({ url }, index) => (
                     <div key={index}>
@@ -590,9 +651,11 @@ const Page = () => {
                   ))}
                   {/* Add more images here */}
                 </Slider>
-                <span className={styles.modalSliderMainCount}>{activeSlide + 1}/{dummyItems.length}</span>
+                <span className={styles.modalSliderMainCount}>
+                  {activeSlide + 1}/{dummyItems.length}
+                </span>
               </div>
-              <div className={`${styles.modalSliderNav} ${"sliderPopupNav"}`}>
+              <div className={`${styles.modalSliderNav} ${'sliderPopupNav'}`}>
                 <Slider className={styles.NavSlider} ref={navSliderRef} {...navSliderSettings}>
                   {dummyItems.map(({ url }, index) => (
                     <div key={index}>
@@ -607,7 +670,7 @@ const Page = () => {
       </Modal>
       {/* End Of : Modal Slider  */}
     </InnerLayout>
-  )
-}
+  );
+};
 
-export default Page
+export default Page;
