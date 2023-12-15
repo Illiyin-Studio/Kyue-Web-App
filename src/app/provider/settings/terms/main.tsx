@@ -3,12 +3,11 @@
 import React, { useEffect, useState } from 'react'
 import styles from './page.module.scss'
 import { Button } from 'react-bootstrap'
-import Dropdown from 'react-bootstrap/Dropdown';
-import DropdownButton from 'react-bootstrap/DropdownButton';
 import { Session } from 'next-auth';
 import { callAPI } from '@/lib/axiosHelper';
 import LoadingState from '../../components/loading';
 import ReactSlider from 'react-slider'
+import { TermsOfPaymentData } from './types';
 
 
 interface Props {
@@ -26,6 +25,7 @@ const Page = ({ session }: Props) => {
   const splitFeePercentageMax = 1.5
   const splitFeeAmountMax = 50
 
+  const [data, setData] = useState<TermsOfPaymentData>()
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
 
@@ -46,12 +46,17 @@ const Page = ({ session }: Props) => {
     // Prepare our payload
     const payload = {
       id_partner: session.user.id,
+      tax_percentage: splitFeePercentageMax - (splitFeePercentage || 0),
+      tax_peni: splitFeeAmountMax - (splitFeeAmount || 0),
+      cancellation_policy: selectedCancellation || null,
+      other_policy: otherPolicies || ''
     }
 
     // Let's hit the API
-    const { data: result, ok, error } = await callAPI('/partner-settings/terms', 'POST', payload, true)
+    const { data: result, ok, error } = await callAPI('/partner-settings/update-terms-payment', 'POST', payload, true)
 
     if (ok) {
+      setData(result)
     } else {
       setErrorSubmission(error || 'Unknown error')
     }
@@ -60,29 +65,44 @@ const Page = ({ session }: Props) => {
   }
 
   useEffect(() => {
-    setLoading(false)
-    // (async () => {
-    //   setError('')
-    //   setLoading(true)
+    (async () => {
+      setError('')
+      setLoading(true)
 
-    //   // Prepare our payload
-    //   const payload = {
-    //     id_partner: session.user.id
-    //   }
+      // Prepare our payload
+      const payload = {
+        id_partner: session.user.id
+      }
 
-    //   // Let's hit the API
-    //   const { data: result, ok, error } = await callAPI('/partner-settings/terms', 'POST', payload, true)
+      // Let's hit the API
+      const { data: result, ok, error } = await callAPI('/partner-settings/show-terms-payment', 'POST', payload, true)
 
-    //   if (ok && result) {
-    //     // TODO: Insert the result to the data
-    //   } else {
-    //     setError(error || 'Unknown error')
-    //   }
+      if (ok && result) {
+        setData(result as TermsOfPaymentData)
+      } else {
+        setError(error || 'Unknown error')
+      }
 
-    //   setLoading(false)
-    // })()
+      setLoading(false)
+      setErrorSubmission('asd')
+    })()
   }, [])
 
+  useEffect(() => {
+    if (!data) return
+
+    setSplitFeePercentage(splitFeePercentageMax - (data.tax_percentage || 0))
+    setSplitFeeAmount(splitFeeAmountMax - (data.tax_peni || 0))
+
+    if (data.cancellation_policy) {
+      const findOption = cancellationOptions.find((value) => value === data.cancellation_policy)
+      if (!findOption) cancellationOptions.push(data.cancellation_policy)
+
+      setSelectedCancellation(data.cancellation_policy)
+    }
+
+    if (data.other_policy) setOtherPolicies(data.other_policy)
+  }, [data])
 
   return (
     <div className={styles.termsSettingsWrap}>
@@ -92,7 +112,7 @@ const Page = ({ session }: Props) => {
             title="Loading the data..."
             description="Please wait while we fetch the data, they'll be here shortly."
             style={{ alignItems: 'flex-start', textAlign: 'left', margin: 0, padding: 0 }} />
-        ) : (error ? (
+        ) : ((error || errorSubmission) ? (
           <LoadingState
             title="Oops, we hit a snag!"
             description="Please try refreshing the page, and we'll have your data back on track soon!"
@@ -185,6 +205,7 @@ const Page = ({ session }: Props) => {
                   return (
                     <div className={styles.termsSettingsTextareaWrapper}>
                       <textarea
+                        value={otherPolicies}
                         onChange={(e) => setOtherPolicies(e.target.value)}
                         className={styles.termsSettingsTextarea} name="other-policies" placeholder='Describe Policies' maxLength={maxLength}>{otherPolicies}</textarea>
                       <div className={styles.termsSettingsTextareaIndicator}>{otherPolicies.length}/{maxLength}</div>
