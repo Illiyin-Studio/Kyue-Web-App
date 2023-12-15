@@ -1,5 +1,6 @@
 export interface NotificationItem {
   id_booking: number,
+  status: number,
   id_customer: number,
   notification: number,
   formatted_datetime: string,
