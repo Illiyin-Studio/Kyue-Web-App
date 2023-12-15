@@ -84,7 +84,6 @@ const Page = ({ session }: Props) => {
       }
 
       setLoading(false)
-      setErrorSubmission('asd')
     })()
   }, [])
 
