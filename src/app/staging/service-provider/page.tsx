@@ -37,6 +37,7 @@ import IconHighlight from '@/assets/images/icons/IconHighlight.svg'
 import IconCaretLeft from '@/assets/images/icons/IconCaretLeft.svg'
 import IconCaretRight from '@/assets/images/icons/IconCaretRight.svg'
 import IconArrowCta from '@/assets/images/icons/IconArrowCta.svg'
+import IconArrowHeroServiceProvider from '@/assets/images/icons/IconArrowHeroServiceProvider.svg'
 import SocmedFB from '@/assets/images/icons/icon-fb.svg'
 import SocmedIG from '@/assets/images/icons/icon-ig.svg'
 import SocmedLinkedin from '@/assets/images/icons/icon-linkedin.svg'
@@ -198,6 +199,7 @@ const Page = () => {
               <Button href="/staging/signup" variant="dark" className={styles.heroButton}>Get Started</Button>
             </div>
             <div className={styles.heroIllustration}>
+              <IconArrowHeroServiceProvider className={`svgr-icon ${styles.heroIllustrationIcon} ${styles.IconArrowHeroServiceProvider}`} />
               <Image className={styles.heroIllustrationSrc} src={BrowserIllustration} priority={true} placeholder='empty' alt='Hero Illustration' width={1000} height={612.5} />
             </div>
           </Col>

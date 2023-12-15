@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import { Button, Container, Row, Col } from 'react-bootstrap';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -17,8 +17,27 @@ interface HeaderProps {
 }
 
 const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
+
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const isScrolled = window.scrollY > 100;
+      setScrolled(isScrolled);
+    };
+
+    // Attach the scroll event listener when the component mounts
+    window.addEventListener('scroll', handleScroll);
+
+    // Clean up the event listener when the component unmounts
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []); // Empty dependency array ensures that the effect runs only once during component mount
+
+
   return (
-    <header className={`${styles.header} ${isAdmin && styles.headerAdmin}`}>
+    <header className={`${styles.header} ${isAdmin && styles.headerAdmin} ${scrolled && styles.scrolled}`}>
       <Container className={styles.headerContainer}>
         <Row className={styles.headerRow}>
           <Col xs={6} className={styles.headerImageCol}>
@@ -26,7 +45,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
               <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
             <span className={styles.divider}></span>
-            <Button href='/provider' variant='outline-warning' className={`${styles.btnListBusiness} ${styles.buttonWarning}`}>
+            <Button href='/provider' variant='outline-danger' className={`${styles.btnListBusiness} ${styles.buttonWarning}`}>
               List Your Business
             </Button>
           </Col>

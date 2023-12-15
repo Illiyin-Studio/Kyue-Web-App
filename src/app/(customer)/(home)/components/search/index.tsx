@@ -170,7 +170,7 @@ const SearchForm = () => {
               <path d="M13.7031 13.7031L17.5 17.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           )}
-          <input value={search} onChange={(e) => setSearch(e.target.value)} onFocus={handleFormFocus} onClick={handleFormFocus} className={styles.heroFormText} type="text" name="place" id="place" placeholder='What are you looking for?' autoComplete="off" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} onFocus={handleFormFocus} onClick={handleFormFocus} className={styles.heroFormText} type="text" name="place" id="place" placeholder='Search for services' autoComplete="off" />
         </div>
         <span></span>
         <div className={styles.heroLocationWrapper}>

@@ -225,9 +225,6 @@ const Page = () => {
         <div className={styles.heroPattern}>
           <Image className={styles.heroPatternSrc} src={heroPattern} priority={false} placeholder='empty' alt='' width={714.78} height={529} />
         </div>
-        <div className={styles.heroIllustration}>
-          <Image className={styles.heroIllustrationSrc} src={heroIllustration} priority={false} placeholder='empty' alt='Hero Illustration' width={548.61} height={623.42} />
-        </div>
         <Container className={styles.heroContainer}>
           <Row className={styles.heroRow}>
             <Col xs={12} className={styles.heroContentCol}>
@@ -313,30 +310,34 @@ const Page = () => {
                 <Link href="/salons" className={styles.topRatedViewAll}>View All</Link>
               </div>
               <div className={`${"slickHomepage"} ${styles.topRatedSlideWrapper}`}>
-                <Slider {...sliderTopRated}>
-                  {topRated && topRated.map((item: any, index: number) => (
-                    <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.topRatedSlideItem} key={index}>
-                      <Image src={item.profile_icon ?? salonOne} priority={true} alt='' width={100} height={100} />
-                      <div className={styles.slideItemWrapper}>
-                        <div className={styles.slideItemContent}>
-                          <h4>{item.company_name}</h4>
-                          <p>{item.address}</p>
-                        </div>
-                        <div className={styles.slideItemRatingLocation}>
-                          <div className={styles.slideItemRating}>
-                            <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
-                            <p>{item.star_rating}</p>
+                {topRated && topRated.length > 0 ? (
+                  <Slider {...sliderTopRated}>
+                    {topRated && topRated.map((item: any, index: number) => (
+                      <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.topRatedSlideItem} key={index}>
+                        <Image src={item.profile_icon ?? salonOne} priority={true} alt='' width={100} height={100} />
+                        <div className={styles.slideItemWrapper}>
+                          <div className={styles.slideItemContent}>
+                            <h4>{item.company_name}</h4>
+                            <p>{item.address}</p>
                           </div>
-                          <span></span>
-                          <div className={styles.slideItemLocation}>
-                            <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
-                            <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
+                          <div className={styles.slideItemRatingLocation}>
+                            <div className={styles.slideItemRating}>
+                              <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                              <p>{item.star_rating}</p>
+                            </div>
+                            <span></span>
+                            <div className={styles.slideItemLocation}>
+                              <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
+                              <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </Link>
-                  ))}
-                </Slider>
+                      </Link>
+                    ))}
+                  </Slider>                  
+                ) : (
+                  <p className={styles.topRatedNoData}>We dont have any Top Rated Salon currently</p>
+                )}
               </div>
             </Col>
           </Row>
