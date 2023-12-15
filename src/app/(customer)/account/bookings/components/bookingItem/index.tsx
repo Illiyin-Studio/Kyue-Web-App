@@ -120,7 +120,7 @@ const BookingItem = ({ item, handleModalRescheduledShow, handleModalCancelShow }
                 {item.status === 0 ? (
                   <span className={`${styles.checkoutContentStatus} ${styles.waiting}`}>Waiting Payment</span>
                 ) : (item.status === 1 ? (
-                  <span className={`${styles.checkoutContentStatus} ${styles.waiting}`}>Waiting Confirmation</span>
+                  <span className={`${styles.checkoutContentStatus} ${styles.waiting}`}>Need Acc</span>
                 ) : (
                   <span className={styles.checkoutContentStatus}>Confirmed</span>
                 )
