@@ -518,7 +518,7 @@
           gap: toRem(8);
 
           &:hover {
-            opacity: .8;
+            opacity: 0.8;
           }
 
           .featureItemIcon {
@@ -590,7 +590,7 @@
       border-radius: toRem(12);
 
       @include media-breakpoint-down(xxl) {
-        width: calc(((map-get($container-max-widths, "xl") - 40px) / 4) - 24px) !important;
+        width: calc(((map-get($container-max-widths, 'xl') - 40px) / 4) - 24px) !important;
       }
 
       .popularSlideItemImg {
@@ -703,7 +703,7 @@
       border-radius: toRem(12);
 
       @include media-breakpoint-down(xxl) {
-        width: calc(((map-get($container-max-widths, "xl") - 40px) / 3) - 24px) !important;
+        width: calc(((map-get($container-max-widths, 'xl') - 40px) / 3) - 24px) !important;
       }
 
       .slideItemWrapper {
@@ -791,6 +791,19 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-column-gap: toRem(32);
+
+    // Text Style for Empty Recent
+    .emptyRecentText {
+      @include flex();
+      grid-column-start: 1;
+      grid-column-end: 4;
+      font-style: normal;
+      font-weight: 400;
+      font-size: toRem(16);
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: $dark-70;
+    }
 
     .recentViewItem {
       width: 100%;

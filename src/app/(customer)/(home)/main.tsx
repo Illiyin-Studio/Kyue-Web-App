@@ -1,172 +1,164 @@
-'use client'
-import React, { useEffect, useState } from "react"
-import InnerLayout from '../components/layout'
-import { Button, Container, Row, Col, Form } from 'react-bootstrap'
-import Image from 'next/image'
-import Link from 'next/link'
+'use client';
+import React, { useEffect, useState } from 'react';
+import InnerLayout from '../components/layout';
+import { Button, Container, Row, Col, Form } from 'react-bootstrap';
+import Image from 'next/image';
+import Link from 'next/link';
 
-import Slider, { Settings } from "react-slick"
-import "slick-carousel/slick/slick.css"
-import "slick-carousel/slick/slick-theme.css"
+import Slider, { Settings } from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
-import styles from './page.module.scss'
-import titlePattern from '@/assets/images/pattern/homepage-hero-pattern-4.png'
-import heroPattern from '@/assets/images/pattern/homepage-hero-pattern-big.png'
-import heroIllustration from '@/assets/images/illustration/homepage-hero-illustration.png'
-import IconMore from '@/assets/images/icons/icon-more.svg'
-import IconStar from '@/assets/images/icons/icon-star.svg'
-import IconStar16 from '@/assets/images/icons/icon-star-16.svg'
-import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg'
-import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
-import salonOne from '@/assets/images/illustration/salon-1.png'
-import venueOne from '@/assets/images/illustration/venue-1.png'
-import venueTwo from '@/assets/images/illustration/venue-2.png'
-import venueThird from '@/assets/images/illustration/venue-3.png'
-import { Metadata } from "next"
-import { useRouter } from "next/navigation"
-import { useSession } from "next-auth/react"
-import { callAPI } from "@/lib/axiosHelper"
-import useFetch from "@/hooks/useFetch"
-import SearchForm from "./components/search"
+import styles from './page.module.scss';
+import titlePattern from '@/assets/images/pattern/homepage-hero-pattern-4.png';
+import heroPattern from '@/assets/images/pattern/homepage-hero-pattern-big.png';
+import heroIllustration from '@/assets/images/illustration/homepage-hero-illustration.png';
+import IconMore from '@/assets/images/icons/icon-more.svg';
+import IconStar from '@/assets/images/icons/icon-star.svg';
+import IconStar16 from '@/assets/images/icons/icon-star-16.svg';
+import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg';
+import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg';
+import salonOne from '@/assets/images/illustration/salon-1.png';
+import venueOne from '@/assets/images/illustration/venue-1.png';
+import venueTwo from '@/assets/images/illustration/venue-2.png';
+import venueThird from '@/assets/images/illustration/venue-3.png';
+import { Metadata } from 'next';
+import { useRouter } from 'next/navigation';
+import { useSession } from 'next-auth/react';
+import { callAPI } from '@/lib/axiosHelper';
+import useFetch from '@/hooks/useFetch';
+import SearchForm from './components/search';
 
-function NextArrow(props: {
-  className?: string
-  onClick?: () => void
-}) {
-  const { className, onClick } = props
+function NextArrow(props: { className?: string; onClick?: () => void }) {
+  const { className, onClick } = props;
   return (
     <div className={`${className} ${styles.slickArrow} ${styles.slickNext}`} onClick={onClick}>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9 4.5L16.5 12L9 19.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+      <svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+        <path d='M9 4.5L16.5 12L9 19.5' stroke='#162238' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'></path>
       </svg>
     </div>
-  )
+  );
 }
 
-function PrevArrow(props: {
-  className?: string
-  onClick?: () => void
-}) {
-  const { className, onClick } = props
+function PrevArrow(props: { className?: string; onClick?: () => void }) {
+  const { className, onClick } = props;
   return (
     <div className={`${className} ${styles.slickArrow} ${styles.slickPrev}`} onClick={onClick}>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 19.5L7.5 12L15 4.5" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+      <svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+        <path d='M15 19.5L7.5 12L15 4.5' stroke='#162238' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'></path>
       </svg>
     </div>
-  )
+  );
 }
 
 export const metadata: Metadata = {
   title: '...',
   description: '...',
-}
+};
 
 const Page = () => {
-  const router = useRouter()
-  const [loading, setLoading] = useState<boolean>(false)
-  const [error, setError] = useState<string>('')
+  const router = useRouter();
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string>('');
 
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
-  const [location, setLocation] = useState<any>()
-  const [popularNearYou, setPopularNearYou] = useState<any>()
-  const [topRated, setTopRated] = useState<any>()
-  const [recentlyViewed, setRecentlyViewed] = useState<any>([])
-  const [recentlyViewedStorage, setRecentlyViewedStorage] = useState<any>([])
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+  const [location, setLocation] = useState<any>();
+  const [popularNearYou, setPopularNearYou] = useState<any>();
+  const [topRated, setTopRated] = useState<any>();
+  const [recentlyViewed, setRecentlyViewed] = useState<any>([]);
+  const [recentlyViewedStorage, setRecentlyViewedStorage] = useState<any>([]);
 
-  const { data: session, status } = useSession()
+  const { data: session, status } = useSession();
   useEffect(() => {
-    if (session?.user.role === "provider") router.replace('/provider')
-    if (status === 'authenticated') setIsLoggedIn(true)
-  }, [session])
+    if (session?.user.role === 'provider') router.replace('/provider');
+    if (status === 'authenticated') setIsLoggedIn(true);
+  }, [session]);
 
   useEffect(() => {
     if ('geolocation' in navigator) {
       // Retrieve latitude & longitude coordinates from `navigator.geolocation` Web API
       navigator.geolocation.getCurrentPosition(({ coords }) => {
-        const { latitude, longitude } = coords
-        setLocation({ latitude, longitude })
-        localStorage.setItem('location', JSON.stringify({ latitude, longitude }))
-      })
+        const { latitude, longitude } = coords;
+        setLocation({ latitude, longitude });
+        localStorage.setItem('location', JSON.stringify({ latitude, longitude }));
+      });
     }
 
-    saveRecentlyViewed()
-  }, [])
+    saveRecentlyViewed();
+  }, []);
 
-  const { ok: categoriesOk, loading: isCategoriesLoading, data: categories } = useFetch('/homepage/list-categories', 'GET')
-
-  useEffect(() => {
-    location && retrievePopularNearYou(location)
-    location && retrieveTopRated(location)
-
-  }, [location])
+  const { ok: categoriesOk, loading: isCategoriesLoading, data: categories } = useFetch('/homepage/list-categories', 'GET');
 
   useEffect(() => {
-    (location && recentlyViewedStorage.length > 0) && retrieveRecentlyViewed(location, recentlyViewedStorage)
+    location && retrievePopularNearYou(location);
+    location && retrieveTopRated(location);
+  }, [location]);
 
-  }, [recentlyViewedStorage, location])
+  useEffect(() => {
+    location && recentlyViewedStorage.length > 0 && retrieveRecentlyViewed(location, recentlyViewedStorage);
+  }, [recentlyViewedStorage, location]);
 
   const retrievePopularNearYou = async (loc: any) => {
     const payload = {
       lat: loc.latitude,
       lng: loc.longitude,
       limit: 8,
-    }
+    };
 
-    const { status, data: result, ok, error } = await callAPI('/homepage/popular-near-you', 'POST', payload)
+    const { status, data: result, ok, error } = await callAPI('/homepage/popular-near-you', 'POST', payload);
 
-    result && setPopularNearYou(result)
-  }
+    result && setPopularNearYou(result);
+  };
 
   const retrieveTopRated = async (loc: any) => {
     const payload = {
       lat: loc.latitude,
       lng: loc.longitude,
       limit: 6,
-    }
+    };
 
-    const { status, data: result, ok, error } = await callAPI('/homepage/top-rated', 'POST', payload)
+    const { status, data: result, ok, error } = await callAPI('/homepage/top-rated', 'POST', payload);
 
-    result && setTopRated(result)
-  }
+    result && setTopRated(result);
+  };
 
   const retrieveRecentlyViewed = async (loc: any, rec: any) => {
     const payload = {
       lat: loc.latitude,
       lng: loc.longitude,
       id_partner: rec,
-    }
+    };
 
-    const { status, data: result, ok, error } = await callAPI('/homepage/recently-viewed', 'POST', payload)
+    const { status, data: result, ok, error } = await callAPI('/homepage/recently-viewed', 'POST', payload);
 
-    result && setRecentlyViewed(result)
-  }
+    result && setRecentlyViewed(result);
+  };
 
   const saveRecentlyViewed = (newViewed: number = 0) => {
-    const storageRecentlyViewed = localStorage.getItem('recentlyViewed')
-    if (storageRecentlyViewed == 'undefined') localStorage.removeItem('recentlyViewed')
-    storageRecentlyViewed && setRecentlyViewedStorage(JSON.parse(storageRecentlyViewed))
+    const storageRecentlyViewed = localStorage.getItem('recentlyViewed');
+    if (storageRecentlyViewed == 'undefined') localStorage.removeItem('recentlyViewed');
+    storageRecentlyViewed && setRecentlyViewedStorage(JSON.parse(storageRecentlyViewed));
 
     if (newViewed !== 0) {
       if (!storageRecentlyViewed) {
-        let arrayStorageRecent = [newViewed]
-        localStorage.setItem('recentlyViewed', JSON.stringify(arrayStorageRecent))
-        setRecentlyViewedStorage(arrayStorageRecent)
+        let arrayStorageRecent = [newViewed];
+        localStorage.setItem('recentlyViewed', JSON.stringify(arrayStorageRecent));
+        setRecentlyViewedStorage(arrayStorageRecent);
       } else {
-        let arrayStorageRecent = JSON.parse(storageRecentlyViewed)
-        const indexRecentViewed = arrayStorageRecent.indexOf(newViewed)
-        indexRecentViewed != -1 && arrayStorageRecent.splice(newViewed, 1)
-        arrayStorageRecent = [newViewed].concat(arrayStorageRecent)
-        localStorage.setItem('recentlyViewed', JSON.stringify(arrayStorageRecent))
-        setRecentlyViewedStorage(arrayStorageRecent)
+        let arrayStorageRecent = JSON.parse(storageRecentlyViewed);
+        const indexRecentViewed = arrayStorageRecent.indexOf(newViewed);
+        indexRecentViewed != -1 && arrayStorageRecent.splice(newViewed, 1);
+        arrayStorageRecent = [newViewed].concat(arrayStorageRecent);
+        localStorage.setItem('recentlyViewed', JSON.stringify(arrayStorageRecent));
+        setRecentlyViewedStorage(arrayStorageRecent);
       }
     }
-  }
+  };
 
   const sliderPopular: Settings = {
     arrows: true,
     infinite: true,
-    lazyLoad: "ondemand",
+    lazyLoad: 'ondemand',
     speed: 500,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
@@ -181,15 +173,15 @@ const Page = () => {
           infinite: true,
           slidesToShow: 4,
           slidesToScroll: 4,
-          variableWidth: true
-        }
-      }
-    ]
-  }
+          variableWidth: true,
+        },
+      },
+    ],
+  };
   const sliderTopRated: Settings = {
     arrows: true,
     infinite: true,
-    lazyLoad: "ondemand",
+    lazyLoad: 'ondemand',
     speed: 500,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
@@ -204,17 +196,16 @@ const Page = () => {
           infinite: true,
           slidesToShow: 3,
           slidesToScroll: 3,
-          variableWidth: true
-        }
-      }
-    ]
-  }
+          variableWidth: true,
+        },
+      },
+    ],
+  };
   return (
     <InnerLayout isAdmin={false} isLoggedIn={isLoggedIn}>
       {/* -- Start Of : Section Hero  -- */}
       <section className={styles.hero}>
-        <div className={styles.heroBackground}>
-        </div>
+        <div className={styles.heroBackground}></div>
         <div className={styles.heroPattern}>
           <Image className={styles.heroPatternSrc} src={heroPattern} priority={false} placeholder='empty' alt='' width={714.78} height={529} />
         </div>
@@ -224,27 +215,30 @@ const Page = () => {
         <Container className={styles.heroContainer}>
           <Row className={styles.heroRow}>
             <Col xs={12} className={styles.heroContentCol}>
-              <h1 className={styles.heroTitle}>The Complete <span>booking solution</span>
+              <h1 className={styles.heroTitle}>
+                The Complete <span>booking solution</span>
                 <Image className={styles.heroTitlePattern} src={titlePattern} priority={false} placeholder='empty' alt='' width={488} height={14.97} />
               </h1>
               <p className={styles.heroDesc}>Find and book appointments for beauty, wellness & fitness services.</p>
               <SearchForm />
             </Col>
             <Col xs={12} className={styles.heroFeatureCol}>
-              {(categoriesOk && !isCategoriesLoading) && (categories.map((item: any, index: number) => {
-                if (index < 8) return (
-                  <Link href={`/salons/?q=${item.id_category}`} className={styles.featureItem} key={index}>
-                    <div className={styles.featureItemIcon}>
-                      <Image className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconHaircut}`} src={item.icon} alt='' width={100} height={100} />
-                    </div>
-                    <p>{item.category}</p>
-                  </Link>
-                )
-              }
-              ))}
+              {categoriesOk &&
+                !isCategoriesLoading &&
+                categories.map((item: any, index: number) => {
+                  if (index < 8)
+                    return (
+                      <Link href={`/salons/?q=${item.id_category}`} className={styles.featureItem} key={index}>
+                        <div className={styles.featureItemIcon}>
+                          <Image className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconHaircut}`} src={item.icon} alt='' width={100} height={100} />
+                        </div>
+                        <p>{item.category}</p>
+                      </Link>
+                    );
+                })}
 
               {categories?.length > 8 && (
-                <Link href="/salons" className={styles.featureItem}>
+                <Link href='/salons' className={styles.featureItem}>
                   <div className={styles.featureItemIcon}>
                     <IconMore className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconMore}`} />
                   </div>
@@ -264,30 +258,33 @@ const Page = () => {
             <Col xs={12} className={styles.popularContentCol}>
               <div className={styles.popularHeader}>
                 <h3 className={styles.popularTitle}>Popular Near You</h3>
-                <Link href="/salons" className={styles.popularViewAll}>View All</Link>
+                <Link href='/salons' className={styles.popularViewAll}>
+                  View All
+                </Link>
               </div>
-              <div className={`${"slickHomepage"} ${styles.popularSlideWrapper}`}>
+              <div className={`${'slickHomepage'} ${styles.popularSlideWrapper}`}>
                 <Slider {...sliderPopular}>
-                  {popularNearYou && popularNearYou.map((item: any, index: number) => (
-                    <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.popularSlideItem} key={index}>
-                      <Image className={styles.popularSlideItemImg} src={item.profile_icon ?? salonOne} priority={true} alt='' width={256} height={210} />
-                      <div className={styles.slideItemContent}>
-                        <h4>{item.company_name}</h4>
-                        <p>{item.address}</p>
-                      </div>
-                      <div className={styles.slideItemRatingLocation}>
-                        <div className={styles.slideItemRating}>
-                          <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
-                          <p>{item.star_rating}</p>
+                  {popularNearYou &&
+                    popularNearYou.map((item: any, index: number) => (
+                      <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.popularSlideItem} key={index}>
+                        <Image className={styles.popularSlideItemImg} src={item.profile_icon ?? salonOne} priority={true} alt='' width={256} height={210} />
+                        <div className={styles.slideItemContent}>
+                          <h4>{item.company_name}</h4>
+                          <p>{item.address}</p>
                         </div>
-                        <span></span>
-                        <div className={styles.slideItemLocation}>
-                          <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                          <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
+                        <div className={styles.slideItemRatingLocation}>
+                          <div className={styles.slideItemRating}>
+                            <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                            <p>{item.star_rating}</p>
+                          </div>
+                          <span></span>
+                          <div className={styles.slideItemLocation}>
+                            <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                            <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
+                          </div>
                         </div>
-                      </div>
-                    </Link>
-                  ))}
+                      </Link>
+                    ))}
                 </Slider>
               </div>
             </Col>
@@ -303,32 +300,35 @@ const Page = () => {
             <Col xs={12} className={styles.topRatedContentCol}>
               <div className={styles.topRatedHeader}>
                 <h3 className={styles.topRatedTitle}>Top Rated</h3>
-                <Link href="/salons" className={styles.topRatedViewAll}>View All</Link>
+                <Link href='/salons' className={styles.topRatedViewAll}>
+                  View All
+                </Link>
               </div>
-              <div className={`${"slickHomepage"} ${styles.topRatedSlideWrapper}`}>
+              <div className={`${'slickHomepage'} ${styles.topRatedSlideWrapper}`}>
                 <Slider {...sliderTopRated}>
-                  {topRated && topRated.map((item: any, index: number) => (
-                    <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.topRatedSlideItem} key={index}>
-                      <Image src={item.profile_icon ?? salonOne} priority={true} alt='' width={100} height={100} />
-                      <div className={styles.slideItemWrapper}>
-                        <div className={styles.slideItemContent}>
-                          <h4>{item.company_name}</h4>
-                          <p>{item.address}</p>
-                        </div>
-                        <div className={styles.slideItemRatingLocation}>
-                          <div className={styles.slideItemRating}>
-                            <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
-                            <p>{item.star_rating}</p>
+                  {topRated &&
+                    topRated.map((item: any, index: number) => (
+                      <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.topRatedSlideItem} key={index}>
+                        <Image src={item.profile_icon ?? salonOne} priority={true} alt='' width={100} height={100} />
+                        <div className={styles.slideItemWrapper}>
+                          <div className={styles.slideItemContent}>
+                            <h4>{item.company_name}</h4>
+                            <p>{item.address}</p>
                           </div>
-                          <span></span>
-                          <div className={styles.slideItemLocation}>
-                            <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
-                            <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
+                          <div className={styles.slideItemRatingLocation}>
+                            <div className={styles.slideItemRating}>
+                              <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
+                              <p>{item.star_rating}</p>
+                            </div>
+                            <span></span>
+                            <div className={styles.slideItemLocation}>
+                              <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
+                              <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </Link>
-                  ))}
+                      </Link>
+                    ))}
                 </Slider>
               </div>
             </Col>
@@ -346,29 +346,31 @@ const Page = () => {
                 <h3 className={styles.recentViewTitle}>Recently Viewed</h3>
               </div>
               <div className={styles.recentViewWrapper}>
-                {recentlyViewed && recentlyViewed.map((item: any, index: number) => {
-                  if (index < 4)
-                    return (
-                      <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.recentViewItem} key={index}>
-                        <Image className={styles.recentViewItemImg} src={item.profile_icon ?? salonOne} priority={true} alt='' width={256} height={210} />
-                        <div className={styles.ItemContent}>
-                          <h4>{item.company_name}</h4>
-                          <p>{item.address}</p>
-                        </div>
-                        <div className={styles.ItemRatingLocation}>
-                          <div className={styles.ItemRating}>
-                            <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
-                            <p>{item.star_rating}</p>
+                {recentlyViewed.length > 0 &&
+                  recentlyViewed.map((item: any, index: number) => {
+                    if (index < 4)
+                      return (
+                        <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.recentViewItem} key={index}>
+                          <Image className={styles.recentViewItemImg} src={item.profile_icon ?? salonOne} priority={true} alt='' width={256} height={210} />
+                          <div className={styles.ItemContent}>
+                            <h4>{item.company_name}</h4>
+                            <p>{item.address}</p>
                           </div>
-                          <span></span>
-                          <div className={styles.ItemLocation}>
-                            <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                            <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
+                          <div className={styles.ItemRatingLocation}>
+                            <div className={styles.ItemRating}>
+                              <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                              <p>{item.star_rating}</p>
+                            </div>
+                            <span></span>
+                            <div className={styles.ItemLocation}>
+                              <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+                              <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
+                            </div>
                           </div>
-                        </div>
-                      </Link>
-                    )
-                })}
+                        </Link>
+                      );
+                  })}
+                {recentlyViewed.length === 0 && <p className={styles.emptyRecentText}>Visit our salons to discover and avail of the best deals!</p>}
               </div>
             </Col>
           </Row>
@@ -376,7 +378,7 @@ const Page = () => {
       </section>
       {/* -- End Of : Section RecentView  -- */}
     </InnerLayout>
-  )
-}
+  );
+};
 
-export default Page
+export default Page;
