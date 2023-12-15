@@ -255,7 +255,7 @@ const SearchForm = ({ geocodingAPIKey }: Props) => {
             type='text'
             name='placeName'
             id='placeName'
-            placeholder='What are you looking for?'
+            placeholder='Search for services'
             autoComplete='off'
           />
         </div>
