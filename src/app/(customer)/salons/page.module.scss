@@ -17,7 +17,7 @@
   //salons section
   .salons{
     position: relative;
-    padding: toRem(32) 0 toRem(64);
+    padding: calc(toRem(32) + toRem(98)) 0 toRem(64);
     z-index: 1;
     width: toRem(562);
     

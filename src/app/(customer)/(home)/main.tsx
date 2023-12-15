@@ -218,9 +218,6 @@ const Page = () => {
         <div className={styles.heroPattern}>
           <Image className={styles.heroPatternSrc} src={heroPattern} priority={false} placeholder='empty' alt='' width={714.78} height={529} />
         </div>
-        <div className={styles.heroIllustration}>
-          <Image className={styles.heroIllustrationSrc} src={heroIllustration} priority={false} placeholder='empty' alt='Hero Illustration' width={548.61} height={623.42} />
-        </div>
         <Container className={styles.heroContainer}>
           <Row className={styles.heroRow}>
             <Col xs={12} className={styles.heroContentCol}>
@@ -317,7 +314,7 @@ const Page = () => {
                         </div>
                         <div className={styles.slideItemRatingLocation}>
                           <div className={styles.slideItemRating}>
-                            <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
+                            <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
                             <p>{item.star_rating}</p>
                           </div>
                           <span></span>
@@ -329,7 +326,7 @@ const Page = () => {
                       </div>
                     </Link>
                   ))}
-                </Slider>
+                </Slider> 
               </div>
             </Col>
           </Row>
