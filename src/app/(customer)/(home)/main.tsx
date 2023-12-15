@@ -310,34 +310,30 @@ const Page = () => {
                 <Link href="/salons" className={styles.topRatedViewAll}>View All</Link>
               </div>
               <div className={`${"slickHomepage"} ${styles.topRatedSlideWrapper}`}>
-                {topRated && topRated.length > 0 ? (
-                  <Slider {...sliderTopRated}>
-                    {topRated && topRated.map((item: any, index: number) => (
-                      <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.topRatedSlideItem} key={index}>
-                        <Image src={item.profile_icon ?? salonOne} priority={true} alt='' width={100} height={100} />
-                        <div className={styles.slideItemWrapper}>
-                          <div className={styles.slideItemContent}>
-                            <h4>{item.company_name}</h4>
-                            <p>{item.address}</p>
+                <Slider {...sliderTopRated}>
+                  {topRated && topRated.map((item: any, index: number) => (
+                    <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.topRatedSlideItem} key={index}>
+                      <Image src={item.profile_icon ?? salonOne} priority={true} alt='' width={100} height={100} />
+                      <div className={styles.slideItemWrapper}>
+                        <div className={styles.slideItemContent}>
+                          <h4>{item.company_name}</h4>
+                          <p>{item.address}</p>
+                        </div>
+                        <div className={styles.slideItemRatingLocation}>
+                          <div className={styles.slideItemRating}>
+                            <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+                            <p>{item.star_rating}</p>
                           </div>
-                          <div className={styles.slideItemRatingLocation}>
-                            <div className={styles.slideItemRating}>
-                              <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
-                              <p>{item.star_rating}</p>
-                            </div>
-                            <span></span>
-                            <div className={styles.slideItemLocation}>
-                              <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
-                              <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
-                            </div>
+                          <span></span>
+                          <div className={styles.slideItemLocation}>
+                            <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
+                            <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
                           </div>
                         </div>
-                      </Link>
-                    ))}
-                  </Slider>                  
-                ) : (
-                  <p className={styles.topRatedNoData}>We dont have any Top Rated Salon currently</p>
-                )}
+                      </div>
+                    </Link>
+                  ))}
+                </Slider> 
               </div>
             </Col>
           </Row>
