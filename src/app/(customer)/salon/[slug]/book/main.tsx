@@ -268,9 +268,9 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [review, setReview] = useState<any[]>([])
   const [allService, setAllService] = useState<any[]>([])
 
-  const [selectedMorningTime, setSelectedMorningTime] = useState('');
-  const [selectedEveningTime, setSelectedEveningTime] = useState('');
-  const [selectedNightTime, setSelectedNightTime] = useState('');
+  const [selectedMorningTime, setSelectedMorningTime] = useState('')
+  const [selectedEveningTime, setSelectedEveningTime] = useState('')
+  const [selectedNightTime, setSelectedNightTime] = useState('')
 
   useEffect(() => {
     let getLocationStorage: any = localStorage.getItem('location')
@@ -304,26 +304,27 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     })()
 
     data && console.log(data?.partner_availability)
+    data && console.log(data?.staff)
 
 
   }, [data])
 
-  const generateTimeOptions = (startHour:any, endHour:any, interval:any) => {
-    const options = [];
+  const generateTimeOptions = (startHour: any, endHour: any, interval: any) => {
+    const options = []
     for (let hour = startHour; hour <= endHour; hour++) {
       for (let minute = 0; minute < 60; minute += interval) {
-        const formattedHour = hour.toString().padStart(2, '0');
-        const formattedMinute = minute.toString().padStart(2, '0');
-        const time = `${formattedHour}:${formattedMinute}`;
-        options.push({ label: time, value: time });
+        const formattedHour = hour.toString().padStart(2, '0')
+        const formattedMinute = minute.toString().padStart(2, '0')
+        const time = `${formattedHour}:${formattedMinute}`
+        options.push({ label: time, value: time })
       }
     }
-    return options;
-  };
+    return options
+  }
 
-  const morningOptions = generateTimeOptions(7, 11, 15);
-  const eveningOptions = generateTimeOptions(12, 17, 15);
-  const nightOptions = generateTimeOptions(18, 22, 15);
+  const morningOptions = generateTimeOptions(7, 11, 15)
+  const eveningOptions = generateTimeOptions(12, 17, 15)
+  const nightOptions = generateTimeOptions(18, 22, 15)
 
   const disabledDate = (current: any) => (partnerAvailability.find(x => (x.number_of_week === moment(current).day())).status === 0)
 
@@ -585,7 +586,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                     <Tab.Content className={styles.bookingTimesTabContent}>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="morning">
                         {morningOptions.map((option, index) => (
-                          <div className={styles.bookingTimesItem}  key={index}>
+                          <div className={styles.bookingTimesItem} key={index}>
                             <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`morning-${option.value}`} name="bookingTimesRadio" value={`morning-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) ? true : false} /><label htmlFor={`morning-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
                           </div>
                         ))}
@@ -595,14 +596,14 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                       </Tab.Pane>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="afternoon">
                         {eveningOptions.map((option, index) => (
-                          <div className={styles.bookingTimesItem}  key={index}>
+                          <div className={styles.bookingTimesItem} key={index}>
                             <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`afternoon-${option.value}`} name="bookingTimesRadio" value={`afternoon-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) ? true : false} /><label htmlFor={`afternoon-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
                           </div>
                         ))}
                       </Tab.Pane>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="evening">
                         {nightOptions.map((option, index) => (
-                          <div className={styles.bookingTimesItem}  key={index}>
+                          <div className={styles.bookingTimesItem} key={index}>
                             <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`evening-${option.value}`} name="bookingTimesRadio" value={`evening-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) ? true : false} /><label htmlFor={`evening-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
                           </div>
                         ))}
