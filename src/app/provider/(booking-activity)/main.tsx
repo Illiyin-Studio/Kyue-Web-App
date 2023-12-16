@@ -1034,11 +1034,11 @@ const Page = ({ session }: Props) => {
                     <p className={styles.bookingNotesDetail}>{modalBookingDetailData.comment}</p>
                   </div>
                 )}
-                {(modalBookingDetailData?.status === 1 || modalBookingDetailData?.status === 2) && (
+                {(modalBookingDetailData?.status === 0 || modalBookingDetailData?.status === 1 || modalBookingDetailData?.status === 2) && (
                   <>
                     <div className={styles.divider}></div>
                     <div className={styles.bookingDetailFooter}>
-                      {modalBookingDetailData?.status === 1 && (
+                      {modalBookingDetailData?.status === 0 && (
                         <>
                           <Button
                             disabled={loadingUpdateBookingStatus}
@@ -1049,6 +1049,10 @@ const Page = ({ session }: Props) => {
                             </span>
                             <p className={styles.bookingDetailFooterLinkText}>Cancel</p>
                           </Button>
+                        </>
+                      )}
+                      {modalBookingDetailData?.status === 1 && (
+                        <>
                           <Button
                             disabled={loadingUpdateBookingStatus}
                             onClick={() => modalBookingDetailData?.id_booking && handleUpdateBookingStatus(modalBookingDetailData.id_booking, 'confirm')}

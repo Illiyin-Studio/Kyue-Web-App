@@ -340,6 +340,32 @@
           }
         }
         .heroIllustration{
+          position: relative;
+          .heroIllustrationIcon{
+            position: absolute;
+            right: toRem(-60);
+            bottom: toRem(675);
+            height: toRem(183);
+            width: toRem(183);
+            aspect-ratio: 1 / 1;
+            color: $dark;
+            pointer-events: none;
+            @include media-breakpoint-down(xl){
+              right: toRem(-84);
+              bottom: toRem(610);
+            }
+            @include media-breakpoint-down(lg){
+              right: toRem(-86);
+              bottom: toRem(480);
+            }
+            @include media-breakpoint-down(md){
+              right: toRem(-82);
+              bottom: toRem(400);
+            }
+            @include media-breakpoint-down(sm){
+              display: none;
+            }
+          }
           .heroIllustrationSrc{
             aspect-ratio: 1000 / 612.5;
             width: toRem(1000);

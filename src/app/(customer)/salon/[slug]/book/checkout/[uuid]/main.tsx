@@ -6,7 +6,7 @@ import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal } from 'react-bootst
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import Script from "next/script"
-import { useReactToPrint } from 'react-to-print';
+import { useReactToPrint } from 'react-to-print'
 
 import styles from './page.module.scss'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
@@ -64,20 +64,20 @@ const Page = ({ data }: Props) => {
 
   // for mollie payment
   // const mollieClient = createMollieClient({ apiKey: 'test_wmbWQ6rsckz7B9bnSqjTw7hfvdCmTj' });
-  const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
+  const [paymentUrl, setPaymentUrl] = useState<string | null>(null)
   const [creditCardData, setCreditCardData] = useState({
     number: '',
     name: '',
     expiry: '',
     cvc: '',
-  });
+  })
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target
     setCreditCardData({
       ...creditCardData,
       [name]: value,
-    });
-  };
+    })
+  }
   const handleCreditCardPayment = async () => {
     try {
       const cardToken = JSON.stringify({
@@ -86,7 +86,7 @@ const Page = ({ data }: Props) => {
         expiryMonth: creditCardData.expiry.split('/')[0],
         expiryYear: creditCardData.expiry.split('/')[1],
         cvc: creditCardData.cvc,
-      });
+      })
       // Create a payment using Mollie API with Credit Card method
       // const payment = await mollieClient.payments.get('tr_8WhJKGmgBy');
       // const payment = await mollieClient.payments.create({
@@ -104,27 +104,27 @@ const Page = ({ data }: Props) => {
       // Get the payment URL and redirect the user
       // setPaymentUrl(payment.getPaymentUrl());
     } catch (error) {
-      console.error('Error creating credit card payment:', error);
+      console.error('Error creating credit card payment:', error)
     }
-  };
+  }
 
-  const [mollieInitialized, setMollieInitialized] = useState<boolean>(false)   
-  const [mollieCreditEntered, setMollieCreditEntered] = useState<boolean>(false)   
+  const [mollieInitialized, setMollieInitialized] = useState<boolean>(false)
+  const [mollieCreditEntered, setMollieCreditEntered] = useState<boolean>(false)
   const [mollieMethodEntered, setMollieMethodEntered] = useState<boolean>(false)
 
   useEffect(() => {
-    if(mollieCreditEntered&&mollieInitialized){
+    if (mollieCreditEntered && mollieInitialized) {
       const initMollie = (window as any)?.initMollie
-      if(initMollie) initMollie()
+      if (initMollie) initMollie()
     }
-  }, [mollieCreditEntered,mollieInitialized])
+  }, [mollieCreditEntered, mollieInitialized])
 
   useEffect(() => {
-    if(mollieMethodEntered&&mollieInitialized){
+    if (mollieMethodEntered && mollieInitialized) {
       const initMollie = (window as any)?.paymentMollie
-      if(initMollie) initMollie()
+      if (initMollie) initMollie()
     }
-  }, [mollieMethodEntered,mollieInitialized])
+  }, [mollieMethodEntered, mollieInitialized])
 
 
   const { data: session, status } = useSession()
@@ -185,15 +185,15 @@ const Page = ({ data }: Props) => {
       }
     }
   }
-  `;
+  `
 
   // Handle print
-  const componentRef = useRef<HTMLDivElement>(null);
+  const componentRef = useRef<HTMLDivElement>(null)
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
     documentTitle: `receipt-${data.booking_code}.pdf`,
     pageStyle
-  });
+  })
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={isLoggedIn} hideFooter={true}>
@@ -329,7 +329,7 @@ const Page = ({ data }: Props) => {
         <main className={styles.receiptWrap} >
           <div className={styles.receiptHeader}>
             <div className={styles.receiptHeaderIcon}>
-              <Image src={kyueLogo} alt="kyueLogo"/>
+              <Image src={kyueLogo} alt="kyueLogo" />
             </div>
             <h1>Thanks For Your Booking!</h1>
           </div>
@@ -363,7 +363,7 @@ const Page = ({ data }: Props) => {
             <div className={`${styles.divider}`}></div>
             <div className={`${styles.receiptBodyServices}`}>
               {data.many_booking_service.map((item: any, index: number) => {
-                return(
+                return (
                   <div className={`${styles.receiptBodyServicesItem}`} key={index}>
                     <div className={`${styles.receiptBodyServicesItemName}`}>
                       <p className={styles.receiptBodyServicesItemTitle}>{item.one_partner_service.name_service ?? '-'}</p>
@@ -399,7 +399,7 @@ const Page = ({ data }: Props) => {
             <p>© 2023 Kyue. All Rights Reserved</p>
             <div className={`${styles.receiptFooterDownload}`}>
               <Link href="/" className={styles.DownloadAppItem}>
-                <AppStore className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.AppStore}`} />     
+                <AppStore className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.AppStore}`} />
               </Link>
               <Link href="/" className={styles.DownloadAppItem}>
                 <GooglePlay className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.GooglePlay}`} />
@@ -410,7 +410,7 @@ const Page = ({ data }: Props) => {
       </div>
       {/* End Of : Receipt PDF  */}
       {/* Start Of : Modal Payment Method  */}
-      <Modal onEnter={()=>setMollieMethodEntered(true)} onExit={()=>setMollieMethodEntered(false)} show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true}
+      <Modal onEnter={() => setMollieMethodEntered(true)} onExit={() => setMollieMethodEntered(false)} show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalPaymentMethod}`}
         contentClassName={`${styles.ModalPaymentMethodContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalPaymentMethodWrapper}`}>
@@ -447,7 +447,7 @@ const Page = ({ data }: Props) => {
                 <p className={styles.modalContentPaymentMethodItemTitle}>Select Payment</p>
                 <div className={styles.modalSelectPaymentGroups}>
                   <div className={styles.modalSelectPaymentItem}>
-                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow(); }}>
+                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow() }}>
                       <div className={styles.modalSelectPaymentItemIcon}>
                         <IconCreditCard className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconCreditCard}`} />
                       </div>
@@ -494,7 +494,7 @@ const Page = ({ data }: Props) => {
 
 
       {/* Start Of : Modal Credit Card  */}
-      <Modal onEnter={()=>setMollieCreditEntered(true)} onExit={()=>setMollieCreditEntered(false)} show={ModalCreditCard} onHide={handleModalCreditCardClose} animation={true} centered={true}
+      <Modal onEnter={() => setMollieCreditEntered(true)} onExit={() => setMollieCreditEntered(false)} show={ModalCreditCard} onHide={handleModalCreditCardClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalCreditCard}`}
         contentClassName={`${styles.ModalCreditCardContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalCreditCardWrapper}`}>
@@ -506,7 +506,7 @@ const Page = ({ data }: Props) => {
           </div>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentCreditCard}`}>
-              <Link href="#" onClick={(e) => { e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow(); }} className={`${styles.modalContentCreditCardHeader}`}>
+              <Link href="#" onClick={(e) => { e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow() }} className={`${styles.modalContentCreditCardHeader}`}>
                 <div className={styles.bookingHeaderBack}>
                   <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />
                 </div>
@@ -529,7 +529,7 @@ const Page = ({ data }: Props) => {
                         <IconMasterCard className={`svgr-icon ${styles.IconMasterCard}`} />
                       </div>
                     </label>
-                    <div  className={styles.modalContentCreditCardItemGroup}>
+                    <div className={styles.modalContentCreditCardItemGroup}>
                       <div id="CreditCardNumber"></div>
                       <p id="CreditCardNumberError" className="field-error"></p>
                     </div>
@@ -551,7 +551,7 @@ const Page = ({ data }: Props) => {
                     </div>
                   </div>
                   <div id="form-error" className="field-error" role="alert"></div>
-                  <div className={`${styles.modalContentCreditCardItem}`}>                    
+                  <div className={`${styles.modalContentCreditCardItem}`}>
                     <Button type="submit" variant="dark" id="creditCardFormSubmit" className={`${styles.bookingConfrimButton}`}>Confirm</Button>
                   </div>
                 </div>
@@ -631,7 +631,7 @@ const Page = ({ data }: Props) => {
                 </div>
               </div>
               <div className={`${styles.modalContentSuccessFooter}`}>
-                <Button href={"/staging/account/bookings"} variant="dark" className={`${styles.modalContentSuccessButton} ${styles.modalContentSuccessButtonViewBookings}`}>View my Bookings</Button>
+                <Button href={"/account/bookings"} variant="dark" className={`${styles.modalContentSuccessButton} ${styles.modalContentSuccessButtonViewBookings}`}>View my Bookings</Button>
                 <Link href="#" className={`${styles.modalContentSuccessDownloadInvoice}`} onClick={() => handlePrint()} >
                   <IconDownloadSimple className={`svgr-icon ${styles.modalContentSuccessDownloadInvoiceIcon} ${styles.IconDownloadSimple}`} />
                   Get PDF Invoice
@@ -644,7 +644,7 @@ const Page = ({ data }: Props) => {
       {/* End Of : Modal Success Checkout  */}
       <Script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" />
       <Script type="text/javascript" src="https://js.mollie.com/v1/mollie.js" />
-      <Script type="text/javascript" src="/js/molliePayment.js" onReady={()=>setMollieInitialized(true)} />
+      <Script type="text/javascript" src="/js/molliePayment.js" onReady={() => setMollieInitialized(true)} />
 
     </InnerLayout>
   )

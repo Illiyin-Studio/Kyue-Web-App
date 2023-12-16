@@ -10,10 +10,15 @@ import defaultProfileImage from '@/assets/images/default-profile.jpg';
 import { City, getCities } from '@/db/countriesAndCities';
 import { usePathname, useRouter } from 'next/navigation';
 import reactStringReplace from 'react-string-replace';
+import { reverseGeocoding } from '@/lib/geocoding';
+
+interface Props {
+  geocodingAPIKey: string
+}
 
 const cities = getCities();
 
-const SearchForm = () => {
+const SearchForm = ({ geocodingAPIKey }: Props) => {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -75,6 +80,7 @@ const SearchForm = () => {
   const [error, setError] = useState<string>('');
   const [searchResult, setSearchResult] = useState<SearchResult | null>(null);
 
+  const [latLong, setLatLong] = useState<{ latitude: number, longitude: number } | null>(null)
   const [loadingLocation, setLoadingLocation] = useState<boolean>(false);
   const [locationCity, setLocationCity] = useState<string>('');
   const [locationCountry, setLocationCountry] = useState<string>('');
@@ -118,7 +124,7 @@ const SearchForm = () => {
       setLoadingLocation(true);
 
       if (!location.trim()) setLocationResult([]);
-      else setLocationResult(cities.filter(({ city, country }) => city.toLowerCase().includes(location.toLowerCase().trim()) || country.toLowerCase().includes(location.toLowerCase().trim())).filter((_, index) => index < 4));
+      else setLocationResult(cities.filter(({ city, country }) => (city.toLowerCase().includes(location.toLowerCase().trim()) || country.toLowerCase().includes(location.toLowerCase().trim())) && (country.toLowerCase().trim() === 'united kingdom')).filter((_, index) => index < 4));
 
       setLoadingLocation(false);
     }, 500);
@@ -145,6 +151,76 @@ const SearchForm = () => {
     setRecentSearch(newRecentSearch);
     localStorage.setItem('locationRecentSearch', JSON.stringify(newRecentSearch));
   }, [locationCity, locationCountry]);
+
+  useEffect(() => {
+    (async () => {
+      await navigator.geolocation.getCurrentPosition(
+        async position => {
+          const latLong = {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude
+          }
+
+          setLatLong(latLong)
+          localStorage.setItem('location', JSON.stringify(latLong))
+        },
+        async () => {
+          const backupLocation = localStorage.getItem('location')
+          const backupLocationJSON = JSON.parse(backupLocation || '{}')
+
+          if (backupLocationJSON?.latitude && backupLocationJSON?.longitude) {
+            const latLong = {
+              latitude: backupLocationJSON.latitude,
+              longitude: backupLocationJSON.longitude
+            }
+
+            setLatLong(latLong)
+            return
+          }
+        }
+      )
+    })()
+  }, [])
+
+  useEffect(() => {
+    (async () => {
+      if (!latLong) return
+
+      const response: any = await reverseGeocoding({
+        lat: latLong.latitude,
+        lng: latLong.longitude,
+        key: geocodingAPIKey
+      })
+
+      let resultCity = ''
+      let resultCountry = ''
+
+      if (response?.results?.length) {
+        response?.results.map((result: any) => {
+          const { city, country } = result?.address_components.reduce(
+            (acc: any, component: any) => {
+              if (component.types.includes('locality'))
+                acc.city = component.long_name
+              else if (component.types.includes('country'))
+                acc.country = component.long_name
+              return acc
+            }, {}
+          )
+
+          if (city) resultCity = city
+          if (country) resultCountry = country
+        })
+      }
+
+      if (resultCity && resultCountry.toLowerCase().trim() === 'united kingdom') {
+        setLocation(`${resultCity}${resultCountry ? `, ${resultCountry}` : ''}`)
+        setLocationCity(resultCity)
+        if (resultCountry) setLocationCountry(resultCountry)
+      }
+    })()
+  }, [latLong])
+
+
 
   return (
     <div className={styles.heroFormWrapper}>
@@ -179,7 +255,7 @@ const SearchForm = () => {
             type='text'
             name='placeName'
             id='placeName'
-            placeholder='What are you looking for?'
+            placeholder='Search for services'
             autoComplete='off'
           />
         </div>
@@ -251,7 +327,7 @@ const SearchForm = () => {
                         router.push('/search' + '?' + createQueryString('q', name_service || '') + (locationCity ? '&' + createQueryString('l', `${locationCity}${locationCountry ? `, ${locationCountry}` : ''}`) : ''));
                       }}
                       className={styles.autoCompleteItems}>
-                      <svg className={styles.formDropdownIcon} width={20} height={20} viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                      <svg className={styles.formDropdownIcon} width={20} height={20} viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg' style={{ flex: 'none' }}>
                         <path
                           d='M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z'
                           stroke='#959EAE'
@@ -312,7 +388,7 @@ const SearchForm = () => {
                   }}
                   key={`search-location-${index}`}
                   className={styles.autoCompleteItems}>
-                  <svg className={styles.formDropdownIcon} width={20} height={20} viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                  <svg className={styles.formDropdownIcon} width={20} height={20} viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg' style={{ flex: 'none' }}>
                     <path
                       d='M9.0625 15.625C12.6869 15.625 15.625 12.6869 15.625 9.0625C15.625 5.43813 12.6869 2.5 9.0625 2.5C5.43813 2.5 2.5 5.43813 2.5 9.0625C2.5 12.6869 5.43813 15.625 9.0625 15.625Z'
                       stroke='#959EAE'
