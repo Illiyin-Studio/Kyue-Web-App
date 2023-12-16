@@ -230,6 +230,8 @@ const Page = ({ geocodingAPIKey }: Props) => {
                   if (index < 8)
                     return (
                       <Link href={`/salons/?q=${item.id_category}`} className={styles.featureItem} key={index}>
+                        {/* todo: enable after uuid category updated */}
+                        {/* // <Link href={`/salons/category/${item.uuid}`} className={styles.featureItem} key={index}> */}
                         <div className={styles.featureItemIcon}>
                           <Image className={`svgr-icon ${styles.featureItemIconSrc} ${styles.IconHaircut}`} src={item.icon} alt='' width={100} height={100} />
                         </div>
