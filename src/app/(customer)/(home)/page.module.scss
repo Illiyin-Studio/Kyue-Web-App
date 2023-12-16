@@ -807,6 +807,18 @@
 .recentView {
   padding: 0 0 toRem(64);
 
+  // Text Style for Empty Recent View
+  .recentViewEmpty {
+    font-style: normal;
+    font-weight: 400;
+    font-size: toRem(16);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: $dark-70;
+    grid-column-start: 1;
+    grid-column-end: 4;
+  }
+
   .recentViewHeader {
     display: flex;
     flex-direction: row;
