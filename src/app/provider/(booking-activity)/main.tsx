@@ -848,7 +848,7 @@ const Page = ({ session }: Props) => {
             <div className={styles.modalContent}>
               <div className={`${styles.modalContentFilterServices}`}>
                 <div className={`${styles.filterServicesGroups}`}>
-                  {filtersData.partner_service.map(({ id_partner_service, name_service }, index: number) => index < 6 && (
+                  {filtersData.partner_service.map(({ id_partner_service, name_service }, index: number) => (
                     <div key={`filter-service-${index}`} className={`${styles.filterServicesItems}`}>
                       <input
                         id={`filter-service-${index}`}
@@ -906,7 +906,7 @@ const Page = ({ session }: Props) => {
             <div className={styles.modalContent}>
               <div className={`${styles.modalContentFilterEmployee}`}>
                 <div className={`${styles.filterEmployeeGroups}`}>
-                  {filtersData.staff.map(({ id_staff, name, profile_icon }, index: number) => index < 3 && (
+                  {filtersData.staff.map(({ id_staff, name, profile_icon }, index: number) => (
                     <div key={`filter-employee-${index}`} className={`${styles.filterEmployeeItems}`}>
                       <input
                         id={`filter-employee-${index}`}
