@@ -14,6 +14,7 @@ import { callAPI } from '@/lib/axiosHelper'
 type wizardStep = 'setNewPass' | 'complete'
 interface Props {
   data: {
+    type_account: string,
     email: string,
     code: string,
   }
@@ -23,7 +24,7 @@ type Inputs = {
   confirmPassword: string,
 }
 
-const Page = ({ data: { email, code } }: Props) => {
+const Page = ({ data: { type_account, email, code } }: Props) => {
   const [currentStep, setCurrentStep] = useState<wizardStep>('setNewPass')
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
@@ -43,7 +44,7 @@ const Page = ({ data: { email, code } }: Props) => {
 
     setLoading(true)
 
-    const { status, data: result, ok, error } = await callAPI('/customer/forgot-password/submit', 'POST', payload)
+    const { status, data: result, ok, error } = await callAPI(`/${type_account}/forgot-password/submit`, 'POST', payload)
 
     setLoading(false)
 
