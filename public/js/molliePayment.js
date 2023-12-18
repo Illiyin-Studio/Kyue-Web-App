@@ -3,7 +3,7 @@ console.log("myScript.js is loaded and executed successfully.");
  * Initialize Mollie Components instance
  */
 function initMollie() {
-    console.log("success init")
+  console.log("success init");
   var mollie = Mollie(
     "pfl_ZUVXa4NG92", // You can find your Profile ID in the Dashboard (https://www.mollie.com/dashboard/developers/api-keys)
     {
@@ -18,12 +18,20 @@ function initMollie() {
   var form = document.getElementById("creditCardForm");
   var formError = document.getElementById("form-error");
   var submitButton = document.getElementById("creditCardFormSubmit");
+  var order = {
+    amount: {
+      currency: "GBP",
+      value: "19.25",
+    },
+    description: "Testing Mollie Using ajax 1",
+    redirectUrl: "https://your-redirect-url.com",
+    webhookUrl: "https://your-webhook-url.com",
+  };
 
   /**
    * Create card holder input
    */
   var cardHolder = mollie.createComponent("cardHolder");
-  console.log(cardHolder);
   cardHolder.mount("#CreditCardHolder");
   var cardHolderError = document.getElementById("CreditCardHolderError");
 
@@ -100,6 +108,7 @@ function initMollie() {
    * Submit handler
    */
   form.addEventListener("submit", function (event) {
+    console.log("form submited");
     event.preventDefault();
     disableForm();
 
@@ -127,9 +136,59 @@ function initMollie() {
       form.appendChild(tokenInput);
 
       // Re-submit form to the server
-      form.submit();
+      // form.submit();
+      console.log(form);
+      console.log(mollie);
     });
   });
+}
+
+function createPayment() {
+  var mollie = Mollie(
+    "pfl_ZUVXa4NG92", // You can find your Profile ID in the Dashboard (https://www.mollie.com/dashboard/developers/api-keys)
+    {
+      locale: "en_US", // Optional. If not provided, we will determine the users' language by looking at the document and/or userAgent.
+      testmode: true, // Set to true to enable test mode.
+    }
+  );
+  // Replace 'your-order-id' and 'your-amount' with actual order details
+  var order = {
+    amount: {
+      currency: "GBP",
+      value: "19.25",
+    },
+    description: "Testing Mollie Using ajax 1",
+    redirectUrl: "https://your-redirect-url.com",
+    webhookUrl: "https://your-webhook-url.com",
+  };
+
+  // Create a payment using Mollie API v2
+  mollie.payments
+    .create(order)
+    .then(function (response) {
+      // Send AJAX request to your server to handle the payment creation
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", "https://api.mollie.com/v2/payments", true);
+      xhr.setRequestHeader("Content-Type", "application/json");
+
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+          // Redirect the customer to the payment URL
+          // window.location.href = response.links.checkout;
+          console.log("payment sended");
+        } else {
+          // Handle error
+          console.error("Error creating payment on the server");
+        }
+      };
+
+      // Send the order details to your server
+      xhr.send(JSON.stringify(order));
+    })
+    .catch(function (error) {
+      // Handle Mollie API error
+      console.error("Error creating Mollie payment:", error);
+    });
 }
 
 function paymentMollie() {
@@ -156,7 +215,7 @@ function paymentMollie() {
    * Submit handler
    */
   form.addEventListener("submit", function (event) {
-    console.log("form submited")
+    console.log("form submited");
     event.preventDefault();
     disableForm();
 
