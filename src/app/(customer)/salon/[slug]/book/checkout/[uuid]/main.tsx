@@ -9,6 +9,7 @@ import Script from "next/script"
 import { useReactToPrint } from 'react-to-print'
 
 import styles from './page.module.scss'
+import './mollieComponent.css'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
 import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
 import AppStore from '@/assets/images/buttons/app-store-button.svg'
@@ -32,6 +33,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useSession } from "next-auth/react"
 import moment from "moment"
 import { callAPI } from "@/lib/axiosHelper"
+import { createMolliePayment } from "@/app/api/mollie/payment"
 
 interface Props {
   data: any
@@ -125,6 +127,27 @@ const Page = ({ data }: Props) => {
       if (initMollie) initMollie()
     }
   }, [mollieMethodEntered, mollieInitialized])
+
+  // useEffect(() => {
+  //   const initiatePayment = async () => {
+  //     try {
+  //         const paymentResult = await createMolliePayment();;
+          
+
+  //       if (paymentResult) {
+          
+  //         console.log('Payment response:', paymentResult);
+  //         // Handle the response as needed
+  //       } else {
+  //         console.error('Error initiating payment:');
+  //       }
+  //     } catch (error) {
+  //       console.error('Error initiating payment:', error);
+  //     }
+  //   };
+
+  //   initiatePayment();
+  // }, []);
 
 
   const { data: session, status } = useSession()
@@ -519,7 +542,7 @@ const Page = ({ data }: Props) => {
                     <label className={styles.modalContentCreditCardItemLabel} htmlFor="CreditCardHolder">Name on Card</label>
                     <div className={styles.modalContentCreditCardItemGroup}>
                       <div id="CreditCardHolder"></div>
-                      <p id="CreditCardHolderError" className="field-error"></p>
+                      <p id="CreditCardHolderError" className="field-error" role="alert"></p>
                     </div>
                   </div>
                   <div className={`${styles.modalContentCreditCardItem}`}>
