@@ -13,8 +13,6 @@ import IconMoney from '@/assets/images/icons/icon-money-24x24.svg'
 import IconApplePay from '@/assets/images/icons/icon-apple-pay-20x20.svg'
 import IconDownload from '@/assets/images/icons/icon-download-simple.svg'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
-import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
-import AppStore from '@/assets/images/buttons/app-store-button.svg'
 
 interface Props {
   item: any,
@@ -291,14 +289,6 @@ const ReceiptComponent = ({ data, refComponent }: ReceiptProps) => {
         </div>
         <div className={`${styles.receiptFooter}`}>
           <p>© 2023 Kyue. All Rights Reserved</p>
-          <div className={`${styles.receiptFooterDownload}`}>
-            <Link href="/" className={styles.DownloadAppItem}>
-              <AppStore className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.AppStore}`} />
-            </Link>
-            <Link href="/" className={styles.DownloadAppItem}>
-              <GooglePlay className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.GooglePlay}`} />
-            </Link>
-          </div>
         </div>
       </main>
     </div>

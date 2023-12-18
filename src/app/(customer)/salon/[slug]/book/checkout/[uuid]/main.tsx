@@ -420,14 +420,6 @@ const Page = ({ data }: Props) => {
           </div>
           <div className={`${styles.receiptFooter}`}>
             <p>© 2023 Kyue. All Rights Reserved</p>
-            <div className={`${styles.receiptFooterDownload}`}>
-              <Link href="/" className={styles.DownloadAppItem}>
-                <AppStore className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.AppStore}`} />
-              </Link>
-              <Link href="/" className={styles.DownloadAppItem}>
-                <GooglePlay className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.GooglePlay}`} />
-              </Link>
-            </div>
           </div>
         </main>
       </div>
