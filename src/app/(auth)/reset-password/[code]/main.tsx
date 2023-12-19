@@ -115,7 +115,7 @@ const Page = ({ data: { type_account, email, code } }: Props) => {
                     <p className={styles.successTextDetail}>Your password has been successfully reset. Click below to login magically.</p>
                   </div>
                 </div>
-                <Button variant="dark" className='' type='button' href={'/signin'}>Go to Sign In</Button>
+                <Button variant="dark" className='' type='button' href={type_account === 'partner' ? '/provider/signin' : '/signin'}>Go to Sign In</Button>
               </div>
             )}
           </form>
