@@ -33,7 +33,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useSession } from "next-auth/react"
 import moment from "moment"
 import { callAPI } from "@/lib/axiosHelper"
-import { createMolliePayment } from "@/app/api/mollie/payment"
 
 interface Props {
   data: any
@@ -80,35 +79,6 @@ const Page = ({ data }: Props) => {
       [name]: value,
     })
   }
-  const handleCreditCardPayment = async () => {
-    try {
-      const cardToken = JSON.stringify({
-        holderName: creditCardData.name,
-        number: creditCardData.number,
-        expiryMonth: creditCardData.expiry.split('/')[0],
-        expiryYear: creditCardData.expiry.split('/')[1],
-        cvc: creditCardData.cvc,
-      })
-      // Create a payment using Mollie API with Credit Card method
-      // const payment = await mollieClient.payments.get('tr_8WhJKGmgBy');
-      // const payment = await mollieClient.payments.create({
-      //   amount: {
-      //     currency: 'EUR',
-      //     value: '10.00', // Change this to the desired amount
-      //   },
-      //   description: 'Payment for your order',
-      //   redirectUrl: 'http://example.com/success', // Change this to your success URL
-      //   webhookUrl: 'http://example.com/webhook', // Change this to your webhook URL
-      //   method: PaymentMethod.creditcard,
-      //   cardToken: cardToken,
-      // });
-
-      // Get the payment URL and redirect the user
-      // setPaymentUrl(payment.getPaymentUrl());
-    } catch (error) {
-      console.error('Error creating credit card payment:', error)
-    }
-  }
 
   const [mollieInitialized, setMollieInitialized] = useState<boolean>(false)
   const [mollieCreditEntered, setMollieCreditEntered] = useState<boolean>(false)
@@ -119,23 +89,27 @@ const Page = ({ data }: Props) => {
       const initMollie = (window as any)?.initMollie
       if (initMollie) initMollie()
     }
+
+    handleCreditCardPayment().then(data => {
+      console.log(data, "data")
+    })
   }, [mollieCreditEntered, mollieInitialized])
 
-  useEffect(() => {
-    if (mollieMethodEntered && mollieInitialized) {
-      const initMollie = (window as any)?.paymentMollie
-      if (initMollie) initMollie()
-    }
-  }, [mollieMethodEntered, mollieInitialized])
+  // useEffect(() => {
+  //   if (mollieMethodEntered && mollieInitialized) {
+  //     const initMollie = (window as any)?.paymentMollie
+  //     if (initMollie) initMollie()
+  //   }
+  // }, [mollieMethodEntered, mollieInitialized])
 
   // useEffect(() => {
   //   const initiatePayment = async () => {
   //     try {
   //         const paymentResult = await createMolliePayment();;
-          
+
 
   //       if (paymentResult) {
-          
+
   //         console.log('Payment response:', paymentResult);
   //         // Handle the response as needed
   //       } else {
@@ -162,6 +136,38 @@ const Page = ({ data }: Props) => {
   const datetime = `${splittedDatetime.length > 1 ? splittedDatetime[0] : ''}${splittedDatetime.length > 1 ? ',' : ''} ${moment(data.datetime).format('DD MMM YYYY')} at ${splittedDatetime[1] ?? time}`
   const duration = data.many_booking_service.reduce((pv: any, cv: any) => parseInt(pv) + parseInt(cv.one_partner_service.duration), 0)
   const uuid = data.uuid
+
+  const handleCreditCardPayment = async () => {
+    try {
+      const cardToken = JSON.stringify({
+        holderName: creditCardData.name,
+        number: creditCardData.number,
+        expiryMonth: creditCardData.expiry.split('/')[0],
+        expiryYear: creditCardData.expiry.split('/')[1],
+        cvc: creditCardData.cvc,
+      })
+
+      const payload = {
+        test: "test",
+        booking_uuid: uuid,
+        booking_code: data?.booking_code,
+        total_payment: data?.total_payment,
+      }
+      const url = '/api/mollie'
+      const method = 'POST'
+      const response = await fetch(url, {
+        method: method,
+        body: JSON.stringify(payload),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+
+      return response.json()
+    } catch (error) {
+      console.error('Error creating credit card payment:', error)
+    }
+  }
 
   const durationFormatter = (input: number) => {
     input *= 2
