@@ -46,18 +46,16 @@ const Page = ({ data: { uuid } }: Props) => {
   }, []);
 
   const payload = {
-    // id_category: parseInt(search),
+    uuid,
     lat: location?.latitude,
     lng: location?.longitude,
-    uuid,
   };
 
   useEffect(() => {
     if (salonData) return;
     const fetchSalonData = async () => {
       setSalonLoading(true);
-      // todo: change API
-      const { data, ok, error } = await callAPI('/homepage/salon-list', 'POST', payload);
+      const { data, ok, error } = await callAPI('/homepage/salon-list-v2', 'POST', payload);
       if (ok) {
         setSalonData(data);
         setSalonOk(true);
@@ -76,13 +74,13 @@ const Page = ({ data: { uuid } }: Props) => {
       {/* -- Start Of : Section Main  -- */}
       <section className={styles.main}>
         <Container className={styles.mainContainer}>
-          <h4>Salons Category Here</h4>
+          <h4>{salonData.category_name}</h4>
           <Row className={styles.mainRow}>
             <Col xs={12} className={styles.mainContentCol}>
               <div className={`${styles.salons} ${styles.listView}`}>
                 <div className={`${styles.salonsMain} ${styles.listView}`}>
-                  {salonData &&
-                    salonData.map((partner: any, index: number) => (
+                  {salonData.salon &&
+                    salonData.salon.map((partner: any, index: number) => (
                       <div key={index} className={styles.salonsItem}>
                         {/* {partner.profile_icon
                           ? < Image className={styles.salonsItemThumbnails} src={partner.profile_icon} priority={true} alt='' width={150} height={150} />

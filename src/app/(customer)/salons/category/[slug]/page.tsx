@@ -16,13 +16,14 @@ async function validateSalonCategory(slug: string) {
 
   // Let's hit the API
   // todo: change API
-  const { status, data, ok, error } = await callAPIFromServer('/partner/check', 'POST', payload);
+  const { status, data, ok, error } = await callAPIFromServer('/categories/show', 'POST', payload);
 
   // You just need the 'ok' indicator to detect is it success or not
   return ok && data ? data : null;
 }
 
 const Page = async ({ params: { slug } }: { params: { slug: string } }) => {
+  // const salonCategory = await validateSalonCategory(slug);
   const salonCategory = await validateSalonCategory(slug);
   if (!salonCategory) return notFound();
 
