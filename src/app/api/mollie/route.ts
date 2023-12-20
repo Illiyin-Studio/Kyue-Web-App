@@ -33,6 +33,7 @@ export async function POST(request: Request) {
       },
       description: `Booking - ${body.booking_uuid}`,
       redirectUrl: `https://api.kyue.app/payment-history/${body.booking_code}`,
+      cardToken: `${body.cc_token}`
     })
 
     return NextResponse.json({ data: payment, ok: true })

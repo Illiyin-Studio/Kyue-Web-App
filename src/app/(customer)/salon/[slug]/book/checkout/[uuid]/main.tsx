@@ -89,11 +89,82 @@ const Page = ({ data }: Props) => {
       const initMollie = (window as any)?.initMollie
       if (initMollie) initMollie()
     }
-
-    handleCreditCardPayment().then(data => {
-      console.log(data, "data")
-    })
+    if (mollieInitialized){
+      
+      // handleCreditCardPayment().then(data => {
+      //   console.log(data, "data")
+      // })
+    }
   }, [mollieCreditEntered, mollieInitialized])
+
+  useEffect(() => {
+    const form = document.getElementById('creditCardForm') as HTMLFormElement;
+
+    const handleSubmit = (event:React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      // Your logic to run when the form is submitted
+      console.log('Form submitted!');
+
+      setTimeout(() => {
+        console.log('start to get value');
+        
+        const inputValue = getInputValue(form);
+        // handleCreditCardPayment(inputValue)
+        handleCreditCardPayment(inputValue).then(data => {
+          console.log(data, "data")
+          // console.log(data.data._links.checkout.href, "link")
+          window.location.href = data.data._links.checkout.href;
+        })
+      }, 1000);
+    };
+
+    if (form) {
+      form.addEventListener('submit', handleSubmit as unknown as EventListener);
+
+      return () => {
+        // Remove the event listener when the component is unmounted
+        form.removeEventListener('submit', handleSubmit as unknown as EventListener);
+      };
+    }
+  }, [mollieCreditEntered, mollieInitialized]);
+
+  const getInputValue = (form: HTMLFormElement) => {
+    const inputElement = form.querySelector('#secretCreditCardToken') as HTMLInputElement | null;
+    return inputElement ? inputElement.value : null;
+  };
+
+  const handleCreditCardPayment = async (ccToken:any) => {
+    try {
+      const cardToken = JSON.stringify({
+        holderName: creditCardData.name,
+        number: creditCardData.number,
+        expiryMonth: creditCardData.expiry.split('/')[0],
+        expiryYear: creditCardData.expiry.split('/')[1],
+        cvc: creditCardData.cvc,
+      })
+
+      const payload = {
+        test: "test",
+        booking_uuid: uuid,
+        booking_code: data?.booking_code,
+        total_payment: data?.total_payment,
+        cc_token: ccToken,
+      }
+      const url = '/api/mollie'
+      const method = 'POST'
+      const response = await fetch(url, {
+        method: method,
+        body: JSON.stringify(payload),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+
+      return response.json()
+    } catch (error) {
+      console.error('Error creating credit card payment:', error)
+    }
+  }
 
   // useEffect(() => {
   //   if (mollieMethodEntered && mollieInitialized) {
@@ -136,38 +207,6 @@ const Page = ({ data }: Props) => {
   const datetime = `${splittedDatetime.length > 1 ? splittedDatetime[0] : ''}${splittedDatetime.length > 1 ? ',' : ''} ${moment(data.datetime).format('DD MMM YYYY')} at ${splittedDatetime[1] ?? time}`
   const duration = data.many_booking_service.reduce((pv: any, cv: any) => parseInt(pv) + parseInt(cv.one_partner_service.duration), 0)
   const uuid = data.uuid
-
-  const handleCreditCardPayment = async () => {
-    try {
-      const cardToken = JSON.stringify({
-        holderName: creditCardData.name,
-        number: creditCardData.number,
-        expiryMonth: creditCardData.expiry.split('/')[0],
-        expiryYear: creditCardData.expiry.split('/')[1],
-        cvc: creditCardData.cvc,
-      })
-
-      const payload = {
-        test: "test",
-        booking_uuid: uuid,
-        booking_code: data?.booking_code,
-        total_payment: data?.total_payment,
-      }
-      const url = '/api/mollie'
-      const method = 'POST'
-      const response = await fetch(url, {
-        method: method,
-        body: JSON.stringify(payload),
-        headers: {
-          "Content-Type": "application/json",
-        },
-      })
-
-      return response.json()
-    } catch (error) {
-      console.error('Error creating credit card payment:', error)
-    }
-  }
 
   const durationFormatter = (input: number) => {
     input *= 2
