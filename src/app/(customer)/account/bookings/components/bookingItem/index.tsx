@@ -156,7 +156,7 @@ const BookingItem = ({ item, handleModalRescheduledShow, handleModalCancelShow }
                 <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
                 <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£{item.total_payment.toFixed(2)}</p>
               </div>
-              <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
+              <Link href={item.payment_type == null ? `/salon/${item.partner.uuid}/book/checkout/${item.uuid}` : '#'} className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
                 {item.payment_type === 2 ? (
                   <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconMoney}`} />
                 ) : (

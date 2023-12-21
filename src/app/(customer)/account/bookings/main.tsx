@@ -1,153 +1,153 @@
-'use client';
+'use client'
 
-import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import InnerLayout from '@/app/staging/(customer)/components/layout';
-import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react-bootstrap';
-import Image, { StaticImageData } from 'next/image';
-import Link from 'next/link';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
-import { useReactToPrint } from 'react-to-print';
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import InnerLayout from '@/app/staging/(customer)/components/layout'
+import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react-bootstrap'
+import Image, { StaticImageData } from 'next/image'
+import Link from 'next/link'
+import DatePicker from 'react-datepicker'
+import 'react-datepicker/dist/react-datepicker.css'
+import { useReactToPrint } from 'react-to-print'
 
-import { Calendar } from 'react-date-range';
-import 'react-date-range/dist/styles.css'; // main style file
-import 'react-date-range/dist/theme/default.css'; // theme css file
+import { Calendar } from 'react-date-range'
+import 'react-date-range/dist/styles.css' // main style file
+import 'react-date-range/dist/theme/default.css' // theme css file
 
-import styles from './page.module.scss';
-import kyueLogo from '@/assets/images/logo-kyue-small.png';
-import GooglePlay from '@/assets/images/buttons/google-play-button.svg';
-import AppStore from '@/assets/images/buttons/app-store-button.svg';
-import salonOne from '@/assets/images/illustration/salon-1.png';
-import salonFive from '@/assets/images/illustration/salon-5.png';
-import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png';
-import IconAccount from '@/assets/images/icons/icon-account.svg';
-import IconDate from '@/assets/images/icons/icon-date--white.svg';
-import IconDateV2 from '@/assets/images/icons/icon-date-v2-20x20.svg';
-import IconChat from '@/assets/images/icons/icon-chat-20x20.svg';
-import IconXMark from '@/assets/images/icons/x-mark-20x20.svg';
-import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg';
-import IconSaved from '@/assets/images/icons/icon-saved.svg';
-import IconFaq from '@/assets/images/icons/icon-faq.svg';
-import IconShield from '@/assets/images/icons/icon-shield.svg';
-import CaretRight from '@/assets/images/icons/icon-caret-right.svg';
-import IconApplePay from '@/assets/images/icons/icon-apple-pay-20x20.svg';
-import IconMoney from '@/assets/images/icons/icon-money-24x24.svg';
-import IconDownload from '@/assets/images/icons/icon-download-simple.svg';
-import IconTrash from '@/assets/images/icons/icon-trash-20x20.svg';
-import IconWarning from '@/assets/images/icons/icon-warning-20x20.svg';
-import IconStar from '@/assets/images/icons/icon-star.svg';
-import IconStar32 from '@/assets/images/icons/icon-star-32.svg';
-import IconPlus from '@/assets/images/icons/icon-plus.svg';
-import IconXDelete from '@/assets/images/icons/icon-x-mark.svg';
-import IllustrationEmptyDate from '@/assets/images/icons/icon-date-success.svg';
-import IconMorning from '@/assets/images/icons/icon-morning.svg';
-import IconAfternoon from '@/assets/images/icons/icon-afternoon.svg';
-import IconEvening from '@/assets/images/icons/icon-evening.svg';
-import { useSession } from 'next-auth/react';
-import useFetch from '@/hooks/useFetch';
-import { callAPI } from '@/lib/axiosHelper';
-import { Logger } from 'sass';
-import moment from 'moment';
-import { read } from 'fs';
-import BookingItem from './components/bookingItem/index';
+import styles from './page.module.scss'
+import kyueLogo from '@/assets/images/logo-kyue-small.png'
+import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
+import AppStore from '@/assets/images/buttons/app-store-button.svg'
+import salonOne from '@/assets/images/illustration/salon-1.png'
+import salonFive from '@/assets/images/illustration/salon-5.png'
+import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
+import IconAccount from '@/assets/images/icons/icon-account.svg'
+import IconDate from '@/assets/images/icons/icon-date--white.svg'
+import IconDateV2 from '@/assets/images/icons/icon-date-v2-20x20.svg'
+import IconChat from '@/assets/images/icons/icon-chat-20x20.svg'
+import IconXMark from '@/assets/images/icons/x-mark-20x20.svg'
+import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
+import IconSaved from '@/assets/images/icons/icon-saved.svg'
+import IconFaq from '@/assets/images/icons/icon-faq.svg'
+import IconShield from '@/assets/images/icons/icon-shield.svg'
+import CaretRight from '@/assets/images/icons/icon-caret-right.svg'
+import IconApplePay from '@/assets/images/icons/icon-apple-pay-20x20.svg'
+import IconMoney from '@/assets/images/icons/icon-money-24x24.svg'
+import IconDownload from '@/assets/images/icons/icon-download-simple.svg'
+import IconTrash from '@/assets/images/icons/icon-trash-20x20.svg'
+import IconWarning from '@/assets/images/icons/icon-warning-20x20.svg'
+import IconStar from '@/assets/images/icons/icon-star.svg'
+import IconStar32 from '@/assets/images/icons/icon-star-32.svg'
+import IconPlus from '@/assets/images/icons/icon-plus.svg'
+import IconXDelete from '@/assets/images/icons/icon-x-mark.svg'
+import IllustrationEmptyDate from '@/assets/images/icons/icon-date-success.svg'
+import IconMorning from '@/assets/images/icons/icon-morning.svg'
+import IconAfternoon from '@/assets/images/icons/icon-afternoon.svg'
+import IconEvening from '@/assets/images/icons/icon-evening.svg'
+import { useSession } from 'next-auth/react'
+import useFetch from '@/hooks/useFetch'
+import { callAPI } from '@/lib/axiosHelper'
+import { Logger } from 'sass'
+import moment from 'moment'
+import { read } from 'fs'
+import BookingItem from './components/bookingItem/index'
 
 const Page = () => {
   //handle 'empty' query string
-  const searchParams = useSearchParams();
-  const [isEmpty, setIsEmpty] = useState(!!(searchParams && (searchParams.get('empty') || '') == 'true'));
+  const searchParams = useSearchParams()
+  const [isEmpty, setIsEmpty] = useState(!!(searchParams && (searchParams.get('empty') || '') == 'true'))
 
   //Datepicker
-  const [startDate, setStartDate] = useState<Date>();
+  const [startDate, setStartDate] = useState<Date>()
 
   // For date & time picker
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
-  const [selectedTime, setSelectedTime] = useState('');
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
+  const [selectedTime, setSelectedTime] = useState('')
   const handleDateChange = (item: Date) => {
-    setSelectedDate(item);
-    setSelectedTime('');
-  };
+    setSelectedDate(item)
+    setSelectedTime('')
+  }
 
   const handleTimeChange = (event: React.MouseEvent<HTMLInputElement, MouseEvent>) => {
-    const selectedTime = event.currentTarget.value.slice(-5);
-    setSelectedTime(selectedTime);
-  };
+    const selectedTime = event.currentTarget.value.slice(-5)
+    setSelectedTime(selectedTime)
+  }
   const formatDate = (date: Date): string => {
     const options: Intl.DateTimeFormatOptions = {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
-    };
-    const formattedDate = date.toLocaleDateString(undefined, options);
-    const [month, day, year] = formattedDate.split(' ');
-    return `${day} ${month} ${year}`;
-  };
+    }
+    const formattedDate = date.toLocaleDateString(undefined, options)
+    const [month, day, year] = formattedDate.split(' ')
+    return `${day} ${month} ${year}`
+  }
 
   //Active NavTab
-  const [activeTab, setActiveTab] = useState('upcoming');
+  const [activeTab, setActiveTab] = useState('upcoming')
   const handleTabChange = (eventKey: any) => {
-    setActiveTab(eventKey);
-  };
+    setActiveTab(eventKey)
+  }
 
   // Active Date Tab
-  const [activeDateTab, setActiveDateTab] = useState('morning');
+  const [activeDateTab, setActiveDateTab] = useState('morning')
   const handleDateTabChange = (eventKey: any) => {
-    setActiveDateTab(eventKey);
-  };
+    setActiveDateTab(eventKey)
+  }
 
   //text area count char
-  const [text, setText] = useState('');
-  const [count, setCount] = useState(0);
+  const [text, setText] = useState('')
+  const [count, setCount] = useState(0)
   const handleChange = (event: any) => {
-    const { value } = event.target;
-    setText(value);
-    setCount(value.length);
-  };
+    const { value } = event.target
+    setText(value)
+    setCount(value.length)
+  }
 
   //for modal pop up
-  const [ModalRescheduled, setModalRescheduled] = useState(false);
-  const [itemReschedule, setItemReschedule] = useState<any>(null);
-  const handleModalRescheduledClose = () => setModalRescheduled(false);
+  const [ModalRescheduled, setModalRescheduled] = useState(false)
+  const [itemReschedule, setItemReschedule] = useState<any>(null)
+  const handleModalRescheduledClose = () => setModalRescheduled(false)
   const handleModalRescheduledShow = (item: any) => {
-    setItemReschedule(item);
-    setIdBookingModal(item.id_booking);
-    setModalRescheduled(true);
-  };
+    setItemReschedule(item)
+    setIdBookingModal(item.id_booking)
+    setModalRescheduled(true)
+  }
 
-  const [ModalCancel, setModalCancel] = useState(false);
-  const [selectedItemCancel, setSelectedItemCancel] = useState<any>(null);
-  const handleModalCancelClose = () => setModalCancel(false);
+  const [ModalCancel, setModalCancel] = useState(false)
+  const [selectedItemCancel, setSelectedItemCancel] = useState<any>(null)
+  const handleModalCancelClose = () => setModalCancel(false)
   const handleModalCancelShow = (partnerData: any) => {
-    setIdBookingModal(partnerData?.id_booking);
-    setSelectedItemCancel(partnerData);
-    setModalCancel(true);
-  };
-  const [ModalDeveloped, setModalDeveloped] = useState(false);
-  const handleModalDevelopedClose = () => setModalDeveloped(false);
+    setIdBookingModal(partnerData?.id_booking)
+    setSelectedItemCancel(partnerData)
+    setModalCancel(true)
+  }
+  const [ModalDeveloped, setModalDeveloped] = useState(false)
+  const handleModalDevelopedClose = () => setModalDeveloped(false)
   const handleModalDevelopedShow = () => {
-    setModalDeveloped(true);
-  };
+    setModalDeveloped(true)
+  }
   const handleModalRescheduledShowFromCancel = () => {
-    setItemReschedule(selectedItemCancel);
-    setIdBookingModal(selectedItemCancel?.id_booking);
-    setModalRescheduled(true);
-  };
+    setItemReschedule(selectedItemCancel)
+    setIdBookingModal(selectedItemCancel?.id_booking)
+    setModalRescheduled(true)
+  }
 
-  const [ModalReview, setModalReview] = useState(false);
-  const handleModalReviewClose = () => setModalReview(false);
-  const [dataPartnerModalReview, setDataPartnerModalReview] = useState<any>(null);
-  const [idBookingModal, setIdBookingModal] = useState<number>();
+  const [ModalReview, setModalReview] = useState(false)
+  const handleModalReviewClose = () => setModalReview(false)
+  const [dataPartnerModalReview, setDataPartnerModalReview] = useState<any>(null)
+  const [idBookingModal, setIdBookingModal] = useState<number>()
   const handleModalReviewShow = (partnerData: any, idBooking: number) => {
-    setActiveStar(0);
-    setDataPartnerModalReview(partnerData);
-    setIdBookingModal(idBooking);
+    setActiveStar(0)
+    setDataPartnerModalReview(partnerData)
+    setIdBookingModal(idBooking)
 
-    setModalReview(true);
-  };
+    setModalReview(true)
+  }
 
-  const [ModalDate, setModalDate] = useState(false);
-  const handleModalDateClose = () => setModalDate(false);
-  const handleModalDateShow = () => setModalDate(true);
+  const [ModalDate, setModalDate] = useState(false)
+  const handleModalDateClose = () => setModalDate(false)
+  const handleModalDateShow = () => setModalDate(true)
 
   const generateTimeOptions = (startHour: any, endHour: any, interval: any) => {
     const options = []
@@ -167,88 +167,88 @@ const Page = () => {
   const nightOptions = generateTimeOptions(18, 22, 15)
 
   //For Review Star
-  const [hoverStar, setHoverStar] = useState<number | null>(null);
-  const [activeStar, setActiveStar] = useState<number | null>(0);
+  const [hoverStar, setHoverStar] = useState<number | null>(null)
+  const [activeStar, setActiveStar] = useState<number | null>(0)
 
   const handleStarHover = (starNumber: number | null) => {
     if (starNumber !== null) {
-      setHoverStar(starNumber); // Set the activeStar state when hovering
+      setHoverStar(starNumber) // Set the activeStar state when hovering
     } else {
-      setHoverStar(null); // Clear the activeStar state when leaving
+      setHoverStar(null) // Clear the activeStar state when leaving
     }
-  };
+  }
 
   const handleStarClick = (starNumber: number) => {
-    setActiveStar(starNumber);
-  };
+    setActiveStar(starNumber)
+  }
 
   //Function Upload Image / Videos Preview
-  const [files, setFiles] = useState<string[]>([]);
+  const [files, setFiles] = useState<string[]>([])
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       Array.from(e.target.files).map(async (item: any, index: number) => {
-        let reader = new FileReader();
-        reader.readAsDataURL(item);
+        let reader = new FileReader()
+        reader.readAsDataURL(item)
         reader.onload = () => {
-          reader.result && setFiles((currentFiles) => [...currentFiles, reader.result as string]);
-        };
+          reader.result && setFiles((currentFiles) => [...currentFiles, reader.result as string])
+        }
         reader.onerror = (error) => {
-          console.log('Error: ', error);
-        };
-      });
+          console.log('Error: ', error)
+        }
+      })
     }
-  };
+  }
 
   const handleRemoveFile = (fileIndex: number) => {
-    const updatedFiles = [...files];
-    updatedFiles.splice(fileIndex, 1);
-    setFiles(updatedFiles);
-  };
+    const updatedFiles = [...files]
+    updatedFiles.splice(fileIndex, 1)
+    setFiles(updatedFiles)
+  }
 
   //Active NavTab
-  const router = useRouter();
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [myBookings, setMyBookings] = useState<any>(null);
-  const [upcomingEmpty, setUpcomingEmpty] = useState<boolean>(false);
-  const [previousEmpty, setPreviousEmpty] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string>('');
-  const { data: session, status } = useSession();
+  const router = useRouter()
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
+  const [myBookings, setMyBookings] = useState<any>(null)
+  const [upcomingEmpty, setUpcomingEmpty] = useState<boolean>(false)
+  const [previousEmpty, setPreviousEmpty] = useState<boolean>(false)
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>('')
+  const { data: session, status } = useSession()
 
   useEffect(() => {
-    if (status === 'authenticated') setIsLoggedIn(true);
-    else router.replace('/');
+    if (status === 'authenticated') setIsLoggedIn(true)
+    else router.replace('/')
 
-    retrieveMyBookings();
-  }, [session]);
+    retrieveMyBookings()
+  }, [session])
 
   const retrieveMyBookings = async () => {
     const payload = {
       id_customer: session?.user.id,
-    };
-    const { status, data: result, ok, error } = await callAPI('/my-booking/show', 'POST', payload, true);
+    }
+    const { status, data: result, ok, error } = await callAPI('/my-booking/show', 'POST', payload, true)
 
-    result.upcoming.length > 0 ? setUpcomingEmpty(false) : setUpcomingEmpty(true);
-    result.previous.length > 0 ? setPreviousEmpty(false) : setPreviousEmpty(true);
-    setMyBookings(result);
-    console.log(result);
-  };
+    result.upcoming.length > 0 ? setUpcomingEmpty(false) : setUpcomingEmpty(true)
+    result.previous.length > 0 ? setPreviousEmpty(false) : setPreviousEmpty(true)
+    setMyBookings(result)
+    console.log(result)
+  }
 
   const durationFormatter = (input: number) => {
-    input *= 2;
-    const hours = Math.floor(input / 60);
-    const minutes = input % 60;
+    input *= 2
+    const hours = Math.floor(input / 60)
+    const minutes = input % 60
 
-    let durationText;
-    input >= 60 ? (durationText = `${hours}hr`) : (durationText = '');
-    if (minutes > 0) durationText += ` ${minutes}min`;
-    return durationText;
-  };
+    let durationText
+    input >= 60 ? (durationText = `${hours}hr`) : (durationText = '')
+    if (minutes > 0) durationText += ` ${minutes}min`
+    return durationText
+  }
 
   const onSubmit = async (e: any) => {
-    e.preventDefault();
-    setError('');
+    e.preventDefault()
+    setError('')
 
     const payload = {
       id_booking: idBookingModal,
@@ -256,71 +256,71 @@ const Page = () => {
       star_rating: activeStar,
       comment: text,
       assets: files,
-    };
+    }
 
-    setLoading(true);
+    setLoading(true)
 
-    const { status, data: result, ok, error } = await callAPI('/my-booking/leave-review', 'POST', payload, true);
-    await retrieveMyBookings();
+    const { status, data: result, ok, error } = await callAPI('/my-booking/leave-review', 'POST', payload, true)
+    await retrieveMyBookings()
 
-    setLoading(false);
+    setLoading(false)
 
     if (ok) {
-      setModalReview(false);
-      setFiles([]);
-      setText('');
-      setCount(0);
-      setActiveStar(0);
+      setModalReview(false)
+      setFiles([])
+      setText('')
+      setCount(0)
+      setActiveStar(0)
     }
-  };
+  }
 
   const onSubmitReschedule = async (e: any) => {
-    e.preventDefault();
-    setError('');
+    e.preventDefault()
+    setError('')
 
-    const date = moment(selectedDate).format('YYYY-MM-DD');
-    const rescheduleDate = `${date} ${selectedTime}`;
+    const date = moment(selectedDate).format('YYYY-MM-DD')
+    const rescheduleDate = `${date} ${selectedTime}`
 
     const payload = {
       id_booking: idBookingModal,
       datetime: rescheduleDate,
       comment: text,
-    };
+    }
 
-    setLoading(true);
+    setLoading(true)
 
-    const { status, data: result, ok, error } = await callAPI('/my-booking/reschedule', 'POST', payload, true);
-    await retrieveMyBookings();
+    const { status, data: result, ok, error } = await callAPI('/my-booking/reschedule', 'POST', payload, true)
+    await retrieveMyBookings()
 
-    setLoading(false);
+    setLoading(false)
 
     if (ok) {
-      setModalRescheduled(false);
-      setText('');
-      setCount(0);
-      setSelectedDate(undefined);
-      setSelectedTime('');
+      setModalRescheduled(false)
+      setText('')
+      setCount(0)
+      setSelectedDate(undefined)
+      setSelectedTime('')
     }
-  };
+  }
 
   const onCancel = async (e: any) => {
-    setError('');
+    setError('')
 
     const payload = {
       id_booking: idBookingModal,
-    };
+    }
 
-    setLoading(true);
+    setLoading(true)
 
-    const { status, data: result, ok, error } = await callAPI('/my-booking/cancel', 'POST', payload, true);
-    await retrieveMyBookings();
+    const { status, data: result, ok, error } = await callAPI('/my-booking/cancel', 'POST', payload, true)
+    await retrieveMyBookings()
 
-    setLoading(false);
+    setLoading(false)
 
     if (ok) {
-      setModalCancel(false);
+      setModalCancel(false)
     }
-  };
+  }
 
   return (
     <>
@@ -357,14 +357,14 @@ const Page = () => {
                             <BookingItem
                               item={item}
                               handleModalCancelShow={(item) => {
-                                handleModalCancelShow(item);
+                                handleModalCancelShow(item)
                               }}
                               handleModalRescheduledShow={(item) => {
-                                handleModalRescheduledShow(item);
+                                handleModalRescheduledShow(item)
                               }}
                               key={index}
                             />
-                          );
+                          )
                         })}
                     </div>
                   )}
@@ -387,18 +387,18 @@ const Page = () => {
                     <div className={styles.myBookingsGroups}>
                       {myBookings?.previous.length > 0 &&
                         myBookings?.previous.map((item: any, index: number) => {
-                          let datetimeCalendar: any = moment(item.datetime).calendar();
-                          const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes();
-                          let mergedCalendar;
+                          let datetimeCalendar: any = moment(item.datetime).calendar()
+                          const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
+                          let mergedCalendar
 
                           if (datetimeCalendar.includes(' at ')) {
-                            datetimeCalendar = datetimeCalendar.split(' at ');
-                            let dateCalendar = moment(item.datetime).format('DD MMM YYYY');
-                            mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`;
+                            datetimeCalendar = datetimeCalendar.split(' at ')
+                            let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                            mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
                           } else {
-                            let dateCalendar = moment(item.datetime).format('DD MMM YYYY');
-                            let timeCalendar = moment(item.datetime).format('HH:mm');
-                            mergedCalendar = `${dateCalendar} at ${timeCalendar}`;
+                            let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                            let timeCalendar = moment(item.datetime).format('HH:mm')
+                            mergedCalendar = `${dateCalendar} at ${timeCalendar}`
                           }
 
                           return (
@@ -474,7 +474,7 @@ const Page = () => {
                                     </div>
                                     {item.status === 4 && (
                                       <>
-                                        <Link href='#' className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
+                                        <Link href={item.payment_type == null ? `/salon/${item.partner.uuid}/book/checkout/${item.uuid}` : '#'} className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
                                           {item.payment_type === 2 ? (
                                             <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
                                           ) : (
@@ -484,12 +484,12 @@ const Page = () => {
                                             {item.payment_type === 1
                                               ? 'Paid with Credit Card'
                                               : item.payment_type === 2
-                                              ? 'Paid with Apple Pay'
-                                              : item.payment_type === 3
-                                              ? 'Paid with Google Pay'
-                                              : item.payment_type === 4
-                                              ? 'Paid at Venue'
-                                              : 'Please select payment'}
+                                                ? 'Paid with Apple Pay'
+                                                : item.payment_type === 3
+                                                  ? 'Paid with Google Pay'
+                                                  : item.payment_type === 4
+                                                    ? 'Paid at Venue'
+                                                    : 'Please select payment'}
                                           </p>
                                         </Link>
                                         <Link href='#' className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
@@ -509,8 +509,8 @@ const Page = () => {
                                         variant='link'
                                         className={styles.myBookingsItemContentTotalFooterReview}
                                         onClick={(e) => {
-                                          e.preventDefault();
-                                          handleModalReviewShow(item.partner, item.id_booking);
+                                          e.preventDefault()
+                                          handleModalReviewShow(item.partner, item.id_booking)
                                         }}>
                                         Leave a Review
                                       </Button>
@@ -536,8 +536,8 @@ const Page = () => {
                                       <div className={styles.myBookingsItemReviewContentHeaderProfileRating}>
                                         <div className={styles.bookingRating}>
                                           {new Array(5).fill(0).map((value, index) => {
-                                            if (index + 1 <= item.my_review?.star_rating) return <IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />;
-                                            else return <IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar} ${styles.disabled}`} />;
+                                            if (index + 1 <= item.my_review?.star_rating) return <IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                            else return <IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar} ${styles.disabled}`} />
                                           })}
                                         </div>
                                         <div className={styles.divider}></div>
@@ -555,20 +555,20 @@ const Page = () => {
                                             <div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
                                               <Image className={styles.myBookingsItemReviewContentFilesItemSrc} src={item.asset_url} placeholder='empty' alt={`asset-comment-${index}`} width={80} height={80} />
                                             </div>
-                                          );
+                                          )
                                         else
                                           return (
                                             <div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
                                               <video className={styles.myBookingsItemReviewContentFilesItemSrc} src={item.asset_url} autoPlay={true} loop={true} placeholder='empty' width={80} height={80} />
                                             </div>
-                                          );
+                                          )
                                       })}
                                     </div>
                                   </div>
                                 </div>
                               </div>
                             </div>
-                          );
+                          )
                         })}
                     </div>
                   )}
@@ -600,7 +600,7 @@ const Page = () => {
             <button
               className={styles.modalClose}
               onClick={() => {
-                handleModalDevelopedClose();
+                handleModalDevelopedClose()
               }}>
               <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
             </button>
@@ -627,7 +627,7 @@ const Page = () => {
             <button
               className={styles.modalClose}
               onClick={() => {
-                handleModalCancelClose();
+                handleModalCancelClose()
               }}>
               <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
             </button>
@@ -657,7 +657,7 @@ const Page = () => {
             <button
               className={styles.modalClose}
               onClick={() => {
-                handleModalReviewClose();
+                handleModalReviewClose()
               }}>
               <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
             </button>
@@ -728,9 +728,9 @@ const Page = () => {
                         <button
                           className={styles.filePreviewDelete}
                           onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            handleRemoveFile(index);
+                            e.preventDefault()
+                            e.stopPropagation()
+                            handleRemoveFile(index)
                           }}>
                           <IconXDelete className={`svgr-icon ${styles.filePreviewDeleteSrc} ${styles.IconXDelete}`} />
                         </button>
@@ -755,7 +755,7 @@ const Page = () => {
             <button
               className={styles.modalClose}
               onClick={() => {
-                handleModalRescheduledClose();
+                handleModalRescheduledClose()
               }}>
               <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
             </button>
@@ -807,8 +807,8 @@ const Page = () => {
                       href='#'
                       className={styles.bookingDateInput}
                       onClick={(e) => {
-                        e.preventDefault();
-                        handleModalDateShow();
+                        e.preventDefault()
+                        handleModalDateShow()
                       }}>
                       <div className={styles.bookingDateInputContent}>
                         <svg xmlns='http://www.w3.org/2000/svg' width={20} height={20} viewBox='0 0 20 20' fill='none'>
@@ -862,7 +862,7 @@ const Page = () => {
             <button
               className={styles.modalClose}
               onClick={() => {
-                handleModalDateClose();
+                handleModalDateClose()
               }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
@@ -930,7 +930,7 @@ const Page = () => {
             <div className={styles.modalContentSubmit}>
               <Button
                 onClick={() => {
-                  handleModalDateClose();
+                  handleModalDateClose()
                 }}
                 variant='dark'
                 className={`${styles.modalContentSubmitButton}`}>
@@ -942,7 +942,7 @@ const Page = () => {
       </Modal>
       {/* End Of : Modal Dates  */}
     </>
-  );
-};
+  )
+}
 
-export default Page;
+export default Page

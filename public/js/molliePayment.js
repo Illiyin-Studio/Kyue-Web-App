@@ -108,7 +108,6 @@ function initMollie() {
    * Submit handler
    */
   form.addEventListener("submit", function (event) {
-    console.log("form submited");
     event.preventDefault();
     disableForm();
 
@@ -131,14 +130,17 @@ function initMollie() {
       var tokenInput = document.createElement("input");
       tokenInput.setAttribute("name", "token");
       tokenInput.setAttribute("type", "hidden");
+      tokenInput.setAttribute("id", "secretCreditCardToken");
       tokenInput.setAttribute("value", token);
 
       form.appendChild(tokenInput);
 
       // Re-submit form to the server
       // form.submit();
-      console.log(form);
-      console.log(mollie);
+      console.log("token created");
+      // console.log(form);
+      // console.log(token);
+      // console.log(result);
     });
   });
 }

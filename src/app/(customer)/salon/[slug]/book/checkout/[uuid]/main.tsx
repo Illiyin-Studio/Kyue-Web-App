@@ -33,10 +33,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useSession } from "next-auth/react"
 import moment from "moment"
 import { callAPI } from "@/lib/axiosHelper"
-import { createMolliePayment } from "@/app/api/mollie/payment"
 
 interface Props {
-  data: any
+  data: any,
 }
 
 const Page = ({ data }: Props) => {
@@ -60,9 +59,14 @@ const Page = ({ data }: Props) => {
   const handleModalSuccessClose = () => setModalSuccess(false)
   const handleModalSuccessShow = () => setModalSuccess(true)
 
+  // for payment method
+  const [disablePaymentMethod, setDisablePaymentMethod] = useState(false)
+
   const router = useRouter()
   const pathName = usePathname()
+  const searchParams = useSearchParams()
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
+  const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
   // for mollie payment
   // const mollieClient = createMollieClient({ apiKey: 'test_wmbWQ6rsckz7B9bnSqjTw7hfvdCmTj' });
@@ -80,35 +84,6 @@ const Page = ({ data }: Props) => {
       [name]: value,
     })
   }
-  const handleCreditCardPayment = async () => {
-    try {
-      const cardToken = JSON.stringify({
-        holderName: creditCardData.name,
-        number: creditCardData.number,
-        expiryMonth: creditCardData.expiry.split('/')[0],
-        expiryYear: creditCardData.expiry.split('/')[1],
-        cvc: creditCardData.cvc,
-      })
-      // Create a payment using Mollie API with Credit Card method
-      // const payment = await mollieClient.payments.get('tr_8WhJKGmgBy');
-      // const payment = await mollieClient.payments.create({
-      //   amount: {
-      //     currency: 'EUR',
-      //     value: '10.00', // Change this to the desired amount
-      //   },
-      //   description: 'Payment for your order',
-      //   redirectUrl: 'http://example.com/success', // Change this to your success URL
-      //   webhookUrl: 'http://example.com/webhook', // Change this to your webhook URL
-      //   method: PaymentMethod.creditcard,
-      //   cardToken: cardToken,
-      // });
-
-      // Get the payment URL and redirect the user
-      // setPaymentUrl(payment.getPaymentUrl());
-    } catch (error) {
-      console.error('Error creating credit card payment:', error)
-    }
-  }
 
   const [mollieInitialized, setMollieInitialized] = useState<boolean>(false)
   const [mollieCreditEntered, setMollieCreditEntered] = useState<boolean>(false)
@@ -119,23 +94,109 @@ const Page = ({ data }: Props) => {
       const initMollie = (window as any)?.initMollie
       if (initMollie) initMollie()
     }
+    if (mollieInitialized){
+      
+      // handleCreditCardPayment().then(data => {
+      //   console.log(data, "data")
+      // })
+    }
   }, [mollieCreditEntered, mollieInitialized])
 
   useEffect(() => {
-    if (mollieMethodEntered && mollieInitialized) {
-      const initMollie = (window as any)?.paymentMollie
-      if (initMollie) initMollie()
+    const form = document.getElementById('creditCardForm') as HTMLFormElement;
+
+    const handleSubmit = async (event:React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      console.log('Form submitted!');
+      console.log('start to get value');
+      // const inputValue = await getInputValue(form);
+      // handleCreditCardPayment(inputValue)
+      const inputValue = await getInputValue(form)
+
+      handleCreditCardPayment(inputValue).then(data => {
+        console.log(data, "data")
+        // console.log(data.data._links.checkout.href, "link")
+        window.location.href = data.data._links.checkout.href;
+      })
+    };
+
+    if (form) {
+      form.addEventListener('submit', handleSubmit as unknown as EventListener);
+
+      return () => {
+        // Remove the event listener when the component is unmounted
+        form.removeEventListener('submit', handleSubmit as unknown as EventListener);
+      };
     }
-  }, [mollieMethodEntered, mollieInitialized])
+  }, [mollieCreditEntered, mollieInitialized]);
+
+  const getInputValue = async (form: HTMLFormElement) => {
+    return new Promise<string> ((resolve, reject) => {
+      const checkInputValue = () => {
+        console.log('start check input');
+        const inputElement = form.querySelector('#secretCreditCardToken') as HTMLInputElement | null;
+        
+        if (inputElement && inputElement.value !== null && inputElement.value !== undefined) {
+          console.log('token get', inputElement);
+          resolve(inputElement.value);
+        } else {
+          console.log('try to get token')
+          setTimeout(checkInputValue, 1000);
+        }
+      };
+      checkInputValue();
+    })
+  };
+
+  const handleCreditCardPayment = async (ccToken:any) => {
+    try {
+      const cardToken = JSON.stringify({
+        holderName: creditCardData.name,
+        number: creditCardData.number,
+        expiryMonth: creditCardData.expiry.split('/')[0],
+        expiryYear: creditCardData.expiry.split('/')[1],
+        cvc: creditCardData.cvc,
+      })
+
+      const payload = {
+        test: "test",
+        booking_uuid: uuid,
+        booking_code: data?.booking_code,
+        total_payment: data?.total_payment,
+        cc_token: ccToken,
+        redirectUrl: currentUrl
+      }
+      const url = '/api/mollie'
+      const method = 'POST'
+      const response = await fetch(url, {
+        method: method,
+        body: JSON.stringify(payload),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+
+      return response.json()
+    } catch (error) {
+      console.error('Error creating credit card payment:', error)
+    }
+  }
+
+  // useEffect(() => {
+  //   if (mollieMethodEntered && mollieInitialized) {
+  //     const initMollie = (window as any)?.paymentMollie
+  //     if (initMollie) initMollie()
+  //   }
+  // }, [mollieMethodEntered, mollieInitialized])
 
   // useEffect(() => {
   //   const initiatePayment = async () => {
   //     try {
   //         const paymentResult = await createMolliePayment();;
-          
+
 
   //       if (paymentResult) {
-          
+
   //         console.log('Payment response:', paymentResult);
   //         // Handle the response as needed
   //       } else {
@@ -149,6 +210,17 @@ const Page = ({ data }: Props) => {
   //   initiatePayment();
   // }, []);
 
+  useEffect(() => {
+    setCurrentUrl(window.location.href);
+    const paymentStatus = searchParams.get('paymentStatus')
+    if (paymentStatus === 'paid') {
+      handleModalSuccessShow();
+      setDisablePaymentMethod(true)
+      const baseUrl = window.location.pathname;
+      router.replace(baseUrl);
+    }
+    console.log(paymentStatus);
+  }, []);
 
   const { data: session, status } = useSession()
   useEffect(() => {
@@ -294,7 +366,7 @@ const Page = ({ data }: Props) => {
                         </div>
                       </div>
                     </div>
-                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodShow() }}>
+                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod} ${disablePaymentMethod && styles.methodDisabled}`} onClick={(e) => { e.preventDefault(); (!disablePaymentMethod && handleModalPaymentMethodShow()) }}>
                       <div className={styles.paymentMethodHeader}>
                         <p className={styles.paymentMethodHeaderTitle}>Payment Method</p>
                         <IconArrowRight className={`svgr-icon ${styles.IconArrowRight}`} />
@@ -321,14 +393,16 @@ const Page = ({ data }: Props) => {
               {/* -- End Of : Section Policies  -- */}
               {/* -- Start Of : Section TOS  -- */}
               <div className={styles.tos}>
-                <div className={styles.tosCheckbox}>
-                  <input type="checkbox" name="tos" id="tos" />
-                  <label htmlFor="tos">I agree to the <Link href="#" className={styles.tosLink}>Terms of Service</Link> and <Link href="#" className={styles.tosLink}>Cancelation Policy</Link>
-                    <div className={styles.checkboxLabelIcon}>
-                      <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
-                    </div>
-                  </label>
-                </div>
+                {!disablePaymentMethod && (
+                  <div className={styles.tosCheckbox}>
+                    <input type="checkbox" name="tos" id="tos" />
+                    <label htmlFor="tos">I agree to the <Link href="#" className={styles.tosLink}>Terms of Service</Link> and <Link href="#" className={styles.tosLink}>Cancelation Policy</Link>
+                      <div className={styles.checkboxLabelIcon}>
+                        <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
+                      </div>
+                    </label>
+                  </div>
+                )}
               </div>
               {/* -- End Of : Section TOS  -- */}
             </Col>
