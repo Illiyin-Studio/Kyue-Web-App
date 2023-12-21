@@ -85,6 +85,21 @@
         padding: toRem(24);
         border-radius: toRem(12);
         background-color: $white;
+
+        &.methodDisabled{
+          cursor: default;
+
+          &:hover{
+            .paymentMethodHeaderTitle{
+              color: $dark;
+            }
+            .IconArrowRight{
+              path{
+                stroke: $dark;
+              }
+            }
+          }
+        }
       }
     }
   }

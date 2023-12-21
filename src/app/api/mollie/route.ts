@@ -32,7 +32,8 @@ export async function POST(request: Request) {
         value: `${body.total_payment.toFixed(2)}`, // You must send the correct number of decimals, thus we enforce the use of strings
       },
       description: `Booking - ${body.booking_uuid}`,
-      redirectUrl: `https://api.kyue.app/payment-history/${body.booking_code}`,
+      redirectUrl: `${body.redirectUrl}?paymentStatus=paid`,
+      webhookUrl: `https://api.kyue.app/payment-history/${body.booking_code}`,
       cardToken: `${body.cc_token}`
     })
 

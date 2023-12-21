@@ -35,7 +35,7 @@ import moment from "moment"
 import { callAPI } from "@/lib/axiosHelper"
 
 interface Props {
-  data: any
+  data: any,
 }
 
 const Page = ({ data }: Props) => {
@@ -59,9 +59,14 @@ const Page = ({ data }: Props) => {
   const handleModalSuccessClose = () => setModalSuccess(false)
   const handleModalSuccessShow = () => setModalSuccess(true)
 
+  // for payment method
+  const [disablePaymentMethod, setDisablePaymentMethod] = useState(false)
+
   const router = useRouter()
   const pathName = usePathname()
+  const searchParams = useSearchParams()
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
+  const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
   // for mollie payment
   // const mollieClient = createMollieClient({ apiKey: 'test_wmbWQ6rsckz7B9bnSqjTw7hfvdCmTj' });
@@ -100,22 +105,19 @@ const Page = ({ data }: Props) => {
   useEffect(() => {
     const form = document.getElementById('creditCardForm') as HTMLFormElement;
 
-    const handleSubmit = (event:React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event:React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      // Your logic to run when the form is submitted
       console.log('Form submitted!');
+      console.log('start to get value');
+      // const inputValue = await getInputValue(form);
+      // handleCreditCardPayment(inputValue)
+      const inputValue = await getInputValue(form)
 
-      setTimeout(() => {
-        console.log('start to get value');
-        
-        const inputValue = getInputValue(form);
-        // handleCreditCardPayment(inputValue)
-        handleCreditCardPayment(inputValue).then(data => {
-          console.log(data, "data")
-          // console.log(data.data._links.checkout.href, "link")
-          window.location.href = data.data._links.checkout.href;
-        })
-      }, 1000);
+      handleCreditCardPayment(inputValue).then(data => {
+        console.log(data, "data")
+        // console.log(data.data._links.checkout.href, "link")
+        window.location.href = data.data._links.checkout.href;
+      })
     };
 
     if (form) {
@@ -128,9 +130,22 @@ const Page = ({ data }: Props) => {
     }
   }, [mollieCreditEntered, mollieInitialized]);
 
-  const getInputValue = (form: HTMLFormElement) => {
-    const inputElement = form.querySelector('#secretCreditCardToken') as HTMLInputElement | null;
-    return inputElement ? inputElement.value : null;
+  const getInputValue = async (form: HTMLFormElement) => {
+    return new Promise<string> ((resolve, reject) => {
+      const checkInputValue = () => {
+        console.log('start check input');
+        const inputElement = form.querySelector('#secretCreditCardToken') as HTMLInputElement | null;
+        
+        if (inputElement && inputElement.value !== null && inputElement.value !== undefined) {
+          console.log('token get', inputElement);
+          resolve(inputElement.value);
+        } else {
+          console.log('try to get token')
+          setTimeout(checkInputValue, 1000);
+        }
+      };
+      checkInputValue();
+    })
   };
 
   const handleCreditCardPayment = async (ccToken:any) => {
@@ -149,6 +164,7 @@ const Page = ({ data }: Props) => {
         booking_code: data?.booking_code,
         total_payment: data?.total_payment,
         cc_token: ccToken,
+        redirectUrl: currentUrl
       }
       const url = '/api/mollie'
       const method = 'POST'
@@ -194,6 +210,17 @@ const Page = ({ data }: Props) => {
   //   initiatePayment();
   // }, []);
 
+  useEffect(() => {
+    setCurrentUrl(window.location.href);
+    const paymentStatus = searchParams.get('paymentStatus')
+    if (paymentStatus === 'paid') {
+      handleModalSuccessShow();
+      setDisablePaymentMethod(true)
+      const baseUrl = window.location.pathname;
+      router.replace(baseUrl);
+    }
+    console.log(paymentStatus);
+  }, []);
 
   const { data: session, status } = useSession()
   useEffect(() => {
@@ -339,7 +366,7 @@ const Page = ({ data }: Props) => {
                         </div>
                       </div>
                     </div>
-                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodShow() }}>
+                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod} ${disablePaymentMethod && styles.methodDisabled}`} onClick={(e) => { e.preventDefault(); (!disablePaymentMethod && handleModalPaymentMethodShow()) }}>
                       <div className={styles.paymentMethodHeader}>
                         <p className={styles.paymentMethodHeaderTitle}>Payment Method</p>
                         <IconArrowRight className={`svgr-icon ${styles.IconArrowRight}`} />
@@ -366,14 +393,16 @@ const Page = ({ data }: Props) => {
               {/* -- End Of : Section Policies  -- */}
               {/* -- Start Of : Section TOS  -- */}
               <div className={styles.tos}>
-                <div className={styles.tosCheckbox}>
-                  <input type="checkbox" name="tos" id="tos" />
-                  <label htmlFor="tos">I agree to the <Link href="#" className={styles.tosLink}>Terms of Service</Link> and <Link href="#" className={styles.tosLink}>Cancelation Policy</Link>
-                    <div className={styles.checkboxLabelIcon}>
-                      <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
-                    </div>
-                  </label>
-                </div>
+                {!disablePaymentMethod && (
+                  <div className={styles.tosCheckbox}>
+                    <input type="checkbox" name="tos" id="tos" />
+                    <label htmlFor="tos">I agree to the <Link href="#" className={styles.tosLink}>Terms of Service</Link> and <Link href="#" className={styles.tosLink}>Cancelation Policy</Link>
+                      <div className={styles.checkboxLabelIcon}>
+                        <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
+                      </div>
+                    </label>
+                  </div>
+                )}
               </div>
               {/* -- End Of : Section TOS  -- */}
             </Col>
