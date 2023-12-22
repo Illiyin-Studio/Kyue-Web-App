@@ -28,7 +28,7 @@ packndeploy_nextjs:
     - sftp -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST <<< $'put '"$ZIP_FILE"
     - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'yes | sudo unzip '"$ZIP_FILE"' -d '"$KYUE_DEPLOY_TEMP"
     - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'sudo rsync -av '"$KYUE_DEPLOY_TEMP $KYUE_DEPLOY_DIR"
-    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'cd '"$KYUE_DEPLOY_DIR"' && sudo $(which npm) install && sudo $(which npm) run '"$KYUE_BUILD_COMMAND"
+    - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'cd '"$KYUE_DEPLOY_DIR"' && sudo $(which npm) install && NODE_ENV=$KYUE_ENV_TYPE sudo $(which npm) run '"$KYUE_BUILD_COMMAND"
     - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'pm2 restart '"$KYUE_PM2_NAME"
     - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'sudo chown -R '"$KYUE_INSTANCE_OWNED"' '"$KYUE_DEPLOY_DIR"
     - ssh -o StrictHostKeyChecking=no $KYUE_INSTANCE_USER@$KYUE_INSTANCE_HOST 'sudo chmod -R 755 '"$KYUE_DEPLOY_DIR"
