@@ -1,5 +1,5 @@
 'use client';
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button, Container, Row, Col } from 'react-bootstrap';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,6 +10,7 @@ import IconDate from '@/assets/images/icons/icon-date.svg';
 import IconSaved from '@/assets/images/icons/icon-saved.svg';
 import IconMessage from '@/assets/images/icons/icon-message.svg';
 import IconAccount from '@/assets/images/icons/icon-account.svg';
+import { useSession } from 'next-auth/react';
 
 interface HeaderProps {
   isAdmin?: boolean;
@@ -17,7 +18,7 @@ interface HeaderProps {
 }
 
 const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
-
+  const { data: session, status: sessionStatus } = useSession();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -49,7 +50,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
               List Your Business
             </Button>
           </Col>
-          {isLoggedIn ? (
+          {(session && session.user.role === 'user' && sessionStatus === 'authenticated') ? (
             <>
               {/* ADMIN */}
               {isAdmin ? (
