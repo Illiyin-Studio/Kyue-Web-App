@@ -48,7 +48,7 @@ const Layout = ({ children }: IProps) => {
     };
   } = {
     '(booking-activity)': {
-      link: '/provider',
+      link: '/provider/booking-activity',
       label: 'Booking Activity',
       icon: <IconDateBlank className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconDateBlank}`} />,
     },
