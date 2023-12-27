@@ -2,35 +2,19 @@
 
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import InnerLayout from '@/app/staging/(customer)/components/layout'
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
-import DatePicker from 'react-datepicker'
 import 'react-datepicker/dist/react-datepicker.css'
-import { useReactToPrint } from 'react-to-print'
 
 import { Calendar } from 'react-date-range'
 import 'react-date-range/dist/styles.css' // main style file
 import 'react-date-range/dist/theme/default.css' // theme css file
 
 import styles from './page.module.scss'
-import kyueLogo from '@/assets/images/logo-kyue-small.png'
-import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
-import AppStore from '@/assets/images/buttons/app-store-button.svg'
 import salonOne from '@/assets/images/illustration/salon-1.png'
-import salonFive from '@/assets/images/illustration/salon-5.png'
-import ProfilePicture from '@/assets/images/illustration/booking-staff-1.png'
-import IconAccount from '@/assets/images/icons/icon-account.svg'
-import IconDate from '@/assets/images/icons/icon-date--white.svg'
-import IconDateV2 from '@/assets/images/icons/icon-date-v2-20x20.svg'
-import IconChat from '@/assets/images/icons/icon-chat-20x20.svg'
 import IconXMark from '@/assets/images/icons/x-mark-20x20.svg'
 import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
-import IconSaved from '@/assets/images/icons/icon-saved.svg'
-import IconFaq from '@/assets/images/icons/icon-faq.svg'
-import IconShield from '@/assets/images/icons/icon-shield.svg'
-import CaretRight from '@/assets/images/icons/icon-caret-right.svg'
 import IconApplePay from '@/assets/images/icons/icon-apple-pay-20x20.svg'
 import IconMoney from '@/assets/images/icons/icon-money-24x24.svg'
 import IconDownload from '@/assets/images/icons/icon-download-simple.svg'
@@ -45,20 +29,14 @@ import IconMorning from '@/assets/images/icons/icon-morning.svg'
 import IconAfternoon from '@/assets/images/icons/icon-afternoon.svg'
 import IconEvening from '@/assets/images/icons/icon-evening.svg'
 import { useSession } from 'next-auth/react'
-import useFetch from '@/hooks/useFetch'
 import { callAPI } from '@/lib/axiosHelper'
-import { Logger } from 'sass'
 import moment from 'moment'
-import { read } from 'fs'
 import BookingItem from './components/bookingItem/index'
 
 const Page = () => {
   //handle 'empty' query string
   const searchParams = useSearchParams()
   const [isEmpty, setIsEmpty] = useState(!!(searchParams && (searchParams.get('empty') || '') == 'true'))
-
-  //Datepicker
-  const [startDate, setStartDate] = useState<Date>()
 
   // For date & time picker
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
@@ -802,7 +780,6 @@ const Page = () => {
                     Select Date and Time
                   </label>
                   <div className={styles.formGroupDatepicker}>
-                    {/* <DatePicker className={styles.formGroupDatepickerInput} selected={startDate} onChange={(date: Date) => setStartDate(date)} dateFormat="d MMMM yyyy" name={'userPasswordBirth'} id={'formUserPassword'} placeholderText='Rescheduled Date' /> */}
                     <Link
                       href='#'
                       className={styles.bookingDateInput}

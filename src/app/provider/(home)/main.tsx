@@ -147,7 +147,7 @@ const Page = ({ session }: Props) => {
       <Container className={styles.headerContainer}>
         <Row className={styles.headerRow}>
           <Col xs={10} md={10} lg={6} className={styles.headerImageCol}>
-            <Link href="/staging" className={styles.headerImageWrapper}>
+            <Link href="/provider" className={styles.headerImageWrapper}>
               <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
             <span className={styles.divider}></span>
