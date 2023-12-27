@@ -5,7 +5,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 
 export const metadata: Metadata = {
-  title: 'Booking Activity | Kyue - The Complete Booking Solution',
+  title: 'Kyue - The Complete Booking Solution',
   description: 'Your complete booking solution to find and book appointments for beauty, wellness & fitness services.',
 }
 

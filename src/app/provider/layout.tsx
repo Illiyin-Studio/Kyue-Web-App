@@ -47,8 +47,8 @@ const Layout = ({ children }: IProps) => {
       icon: React.ReactNode;
     };
   } = {
-    '(booking-activity)': {
-      link: '/provider',
+    'booking-activity': {
+      link: '/provider/booking-activity',
       label: 'Booking Activity',
       icon: <IconDateBlank className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconDateBlank}`} />,
     },
@@ -85,8 +85,8 @@ const Layout = ({ children }: IProps) => {
       pageTitle: string;
     };
   } = {
-    '(booking-activity)': {
-      link: '/provider',
+    'booking-activity': {
+      link: '/provider/booking-activity',
       pageTitle: 'Booking Activity',
     },
     dashboard: {
@@ -219,7 +219,7 @@ const Layout = ({ children }: IProps) => {
       <section className={styles.serviceProviderLayout}>
         {/* Start of : Sidebar */}
         <div className={`${styles.sidebar} ${styles.sidebarServiceProvider}`}>
-          <Link href='#' className={styles.sidebarLogo}>
+          <Link href='/provider' className={styles.sidebarLogo}>
             <LogoKyue className={`svgr-icon ${styles.sidebarLogoSrc} ${styles.LogoKyue}`} />
           </Link>
           <div className={styles.sidebarMenuGroups}>
