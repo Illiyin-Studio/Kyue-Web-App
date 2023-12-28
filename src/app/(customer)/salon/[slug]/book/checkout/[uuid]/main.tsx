@@ -226,7 +226,7 @@ const Page = ({ data }: Props) => {
   useEffect(() => {
     if (status === 'authenticated') setIsLoggedIn(true)
     else router.replace('/signin')
-    console.log('Booking status', data.status);
+    // console.log('Booking status', data.status);
   }, [session])
 
   let splittedDatetime = moment(data.datetime).calendar().split(' at ')
@@ -692,8 +692,15 @@ const Page = ({ data }: Props) => {
                           <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.primary}`}>
                             Need Acc
                           </p>
+                        ) : (data.status === 4 ? (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.canceled}`}>
+                            Canceled
+                          </p>
                         ) : (
-                          <span className={styles.checkoutContentStatus}>Confirmed</span>
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.success}`}>
+                            Completed
+                          </p>
+                        )
                         )
                         )}
                       </div>
