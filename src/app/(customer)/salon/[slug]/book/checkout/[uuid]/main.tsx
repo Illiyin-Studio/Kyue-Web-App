@@ -689,7 +689,7 @@ const Page = ({ data }: Props) => {
                             Waiting Payment
                           </p>
                         ) : (data.status === 1 ? (
-                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.primary}`}>
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.waiting}`}>
                             Need Acc
                           </p>
                         ) : (data.status === 4 ? (
