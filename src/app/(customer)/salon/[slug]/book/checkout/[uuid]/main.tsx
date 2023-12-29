@@ -94,8 +94,8 @@ const Page = ({ data }: Props) => {
       const initMollie = (window as any)?.initMollie
       if (initMollie) initMollie()
     }
-    if (mollieInitialized){
-      
+    if (mollieInitialized) {
+
       // handleCreditCardPayment().then(data => {
       //   console.log(data, "data")
       // })
@@ -105,7 +105,7 @@ const Page = ({ data }: Props) => {
   useEffect(() => {
     const form = document.getElementById('creditCardForm') as HTMLFormElement;
 
-    const handleSubmit = async (event:React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
       console.log('Form submitted!');
       console.log('start to get value');
@@ -131,11 +131,11 @@ const Page = ({ data }: Props) => {
   }, [mollieCreditEntered, mollieInitialized]);
 
   const getInputValue = async (form: HTMLFormElement) => {
-    return new Promise<string> ((resolve, reject) => {
+    return new Promise<string>((resolve, reject) => {
       const checkInputValue = () => {
         console.log('start check input');
         const inputElement = form.querySelector('#secretCreditCardToken') as HTMLInputElement | null;
-        
+
         if (inputElement && inputElement.value !== null && inputElement.value !== undefined) {
           console.log('token get', inputElement);
           resolve(inputElement.value);
@@ -148,7 +148,7 @@ const Page = ({ data }: Props) => {
     })
   };
 
-  const handleCreditCardPayment = async (ccToken:any) => {
+  const handleCreditCardPayment = async (ccToken: any) => {
     try {
       const cardToken = JSON.stringify({
         holderName: creditCardData.name,
@@ -226,6 +226,7 @@ const Page = ({ data }: Props) => {
   useEffect(() => {
     if (status === 'authenticated') setIsLoggedIn(true)
     else router.replace('/signin')
+    // console.log('Booking status', data.status);
   }, [session])
 
   let splittedDatetime = moment(data.datetime).calendar().split(' at ')
@@ -669,53 +670,75 @@ const Page = ({ data }: Props) => {
               <div className={`${styles.modalContentSuccessContentWrapper}`}>
                 <div className={`${styles.modalContentSuccessContent}`}>
                   <div className={`${styles.modalContentSuccessContentHeader}`}>
-                    <p className={styles.modalContentSuccessContentHeaderTitle}>Today, 18 Jan 2023 at 10:00</p>
+                    <p className={styles.modalContentSuccessContentHeaderTitle}>{datetime ?? '-'}</p>
                     <div className={styles.modalContentSuccessContentHeaderBookingRef}>
                       <p className={styles.modalContentSuccessContentHeaderText}>Booking ref:</p>
-                      <p className={styles.modalContentSuccessContentHeaderValue}>#1212451</p>
+                      <p className={styles.modalContentSuccessContentHeaderValue}>#{data.booking_code}</p>
                     </div>
                   </div>
                   <div className={`${styles.divider}`}></div>
                   <div className={`${styles.modalContentSuccessContentDetail}`}>
                     <div className={`${styles.modalContentSuccessContentDetailHeader}`}>
                       <div className={styles.modalContentSuccessContentDetailHeaderPlace}>
-                        <Image src={salonOne} alt="salon" className={styles.modalContentSuccessContentDetailHeaderPlaceSrc} />
-                        <p className={styles.modalContentSuccessContentDetailHeaderPlaceName}>Nihala Beauty Salon</p>
+                        <Image src={data.partner.profile_icon} width={100} height={100} alt="salon" className={styles.modalContentSuccessContentDetailHeaderPlaceSrc} />
+                        <p className={styles.modalContentSuccessContentDetailHeaderPlaceName}>{data.partner.company_name ?? '-'}</p>
                       </div>
                       <div className={styles.modalContentSuccessContentDetailHeaderBadge}>
-                        <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.primary}`}>Confirmed</p>
+                        {data.status === 0 ? (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.waiting}`}>
+                            Waiting Payment
+                          </p>
+                        ) : (data.status === 1 ? (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.waiting}`}>
+                            Need Acc
+                          </p>
+                        ) : (data.status === 4 ? (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.canceled}`}>
+                            Canceled
+                          </p>
+                        ) : (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.success}`}>
+                            Completed
+                          </p>
+                        )
+                        )
+                        )}
                       </div>
                     </div>
                     <div className={`${styles.modalContentSuccessContentDetailGroups}`}>
                       <div className={`${styles.modalContentSuccessContentDetailItem}`}>
                         <p className={styles.modalContentSuccessContentDetailItemTitle}>Specialist</p>
-                        <p className={styles.modalContentSuccessContentDetailItemValue}>Jane</p>
+                        <p className={styles.modalContentSuccessContentDetailItemValue}>{data.staff.name ?? '-'}</p>
                       </div>
                       <div className={`${styles.modalContentSuccessContentDetailItem}`}>
                         <p className={styles.modalContentSuccessContentDetailItemTitle}>Total Duration</p>
-                        <p className={styles.modalContentSuccessContentDetailItemValue}>1h 30m</p>
+                        <p className={styles.modalContentSuccessContentDetailItemValue}>{durationFormatter(duration) ?? 0}</p>
                       </div>
                     </div>
                   </div>
                   <div className={`${styles.divider}`}></div>
                   <div className={`${styles.modalContentSuccessContentServices}`}>
-                    <div className={`${styles.modalContentSuccessContentServicesItem}`}>
-                      <div className={`${styles.modalContentSuccessContentServicesItemName}`}>
-                        <p className={styles.modalContentSuccessContentServicesItemTitle}>Blow Dry</p>
-                        <p className={styles.modalContentSuccessContentServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                      </div>
-                      <div className={`${styles.modalContentSuccessContentServicesItemPrice}`}>
-                        <p className={styles.modalContentSuccessContentServicesItemPriceValue}>£45.00</p>
-                      </div>
-                    </div>
+                    {data.many_booking_service.map((item: any, index: number) => {
+                      return (
+                        <div className={`${styles.modalContentSuccessContentServicesItem}`} key={index}>
+                          <div className={`${styles.modalContentSuccessContentServicesItemName}`}>
+                            <p className={styles.modalContentSuccessContentServicesItemTitle}>{item.one_partner_service.name_service ?? '-'}</p>
+                            <p className={styles.modalContentSuccessContentServicesItemDuration}>{item.range_time ?? '-'} <span className={styles.divider}></span> {durationFormatter(item.one_partner_service.duration) ?? 0}</p>
+                          </div>
+                          <div className={`${styles.modalContentSuccessContentServicesItemPrice}`}>
+                            <p className={styles.modalContentSuccessContentServicesItemPriceValue}>£{item.one_partner_service.price.toFixed(2) ?? '0.00'}</p>
+                          </div>
+                        </div>
+                      )
+                    })}
                   </div>
                   <div className={`${styles.modalContentSuccessContentNotes}`}>
-                    <p className={styles.modalContentSuccessContentNotesDetail}>Hello! I’d like to have a classic bridal makeup.</p>
+                    <p className={styles.modalContentSuccessContentNotesDetail}>{data.comment ?? '-'}</p>
                   </div>
                   <div className={`${styles.divider}`}></div>
                   <div className={`${styles.modalContentSuccessContentTotal}`}>
                     <p className={`${styles.modalContentSuccessContentTotalName}`}>Total</p>
-                    <p className={`${styles.modalContentSuccessContentTotalValue}`}>£45.00</p>
+                    <p className={`${styles.modalContentSuccessContentTotalValue}`}>£{data.total_payment.toFixed(2) ?? '0.00'}</p>
                   </div>
                 </div>
               </div>

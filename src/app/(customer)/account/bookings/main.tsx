@@ -413,7 +413,7 @@ const Page = () => {
                                         </div>
                                       )}
 
-                                      <p className={styles.checkoutContentPlaceName}>{item.partner.fullname ?? '-'}</p>
+                                      <p className={styles.checkoutContentPlaceName}>{item.partner.company_name ?? '-'}</p>
                                       <span className={`${styles.checkoutContentStatus} ${item.status === 3 ? styles.completed : styles.canceled}`}>{item.status === 3 ? 'Completed' : 'Canceled'}</span>
                                     </div>
                                     <div className={styles.checkoutContentStaffDuration}>
@@ -478,9 +478,11 @@ const Page = () => {
                                     )}
                                   </div>
                                   <div className={styles.myBookingsItemContentTotalFooter}>
-                                    <Button type='button' variant='dark' className={styles.myBookingsItemContentTotalFooterBookAgain}>
-                                      Book Again
-                                    </Button>
+                                    <Link href={`/salon/${item.partner.uuid}`} className={styles.myBookingsItemContentTotalFooter}>
+                                      <Button type='button' variant='dark'>
+                                        Book Again
+                                      </Button>
+                                    </Link>
                                     {item.my_review === null && item.status !== 4 && (
                                       <Button
                                         type='button'
