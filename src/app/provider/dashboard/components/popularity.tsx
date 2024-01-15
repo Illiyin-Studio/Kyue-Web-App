@@ -26,8 +26,7 @@ interface PopularityData {
 
 interface PeriodOption {
   label: string
-  startDate: Date
-  endDate: Date
+  value: number | null
 }
 
 interface PaymentOption {
@@ -39,23 +38,31 @@ const ServicesPopularity = ({ session }: Props) => {
   const periodOptions: PeriodOption[] = [
     {
       label: 'This Week',
-      startDate: moment().startOf('week').toDate(),
-      endDate: moment().endOf('week').toDate(),
+      value: 1,
     },
     {
       label: 'Last Week',
-      startDate: moment().subtract(1, 'weeks').startOf('week').toDate(),
-      endDate: moment().subtract(1, 'weeks').endOf('week').toDate(),
+      value: 2,
     },
     {
       label: 'This Month',
-      startDate: moment().startOf('month').toDate(),
-      endDate: moment().endOf('month').toDate(),
+      value: 3,
     },
     {
       label: 'Last Month',
-      startDate: moment().subtract(1, 'months').startOf('month').toDate(),
-      endDate: moment().subtract(1, 'months').endOf('month').toDate(),
+      value: 4,
+    },
+    {
+      label: 'This Year',
+      value: 5,
+    },
+    {
+      label: 'Last Year',
+      value: 6,
+    },
+    {
+      label: 'All Time',
+      value: null,
     }
   ]
 
@@ -104,8 +111,7 @@ const ServicesPopularity = ({ session }: Props) => {
       // Prepare our payload
       const payload = {
         id_partner: session.user.id,
-        start_date: moment(selectedPeriod.startDate).format('YYYY-MM-DD'),
-        end_date: moment(selectedPeriod.endDate).format('YYYY-MM-DD'),
+        type: selectedPeriod.value,
         ...(paymentTypeInAPI[selectedPayment.key] ? { payment_type: paymentTypeInAPI[selectedPayment.key] } : {})
       }
 

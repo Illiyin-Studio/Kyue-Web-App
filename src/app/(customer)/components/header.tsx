@@ -1,40 +1,41 @@
-'use client';
-import React, { useState, useEffect } from 'react';
-import { Button, Container, Row, Col } from 'react-bootstrap';
-import Image from 'next/image';
-import Link from 'next/link';
+'use client'
+import React, { useState, useEffect } from 'react'
+import { Button, Container, Row, Col } from 'react-bootstrap'
+import Image from 'next/image'
+import Link from 'next/link'
 
-import styles from './header.module.scss';
-import logoKyue from '@/assets/images/logo-kyue-small.png';
-import IconDate from '@/assets/images/icons/icon-date.svg';
-import IconSaved from '@/assets/images/icons/icon-saved.svg';
-import IconMessage from '@/assets/images/icons/icon-message.svg';
-import IconAccount from '@/assets/images/icons/icon-account.svg';
-import { useSession } from 'next-auth/react';
+import styles from './header.module.scss'
+import logoKyue from '@/assets/images/logo-kyue-small.png'
+import IconDate from '@/assets/images/icons/icon-date.svg'
+import IconSaved from '@/assets/images/icons/icon-saved.svg'
+import IconMessage from '@/assets/images/icons/icon-message.svg'
+import IconAccount from '@/assets/images/icons/icon-account.svg'
+import { useSession } from 'next-auth/react'
 
 interface HeaderProps {
-  isAdmin?: boolean;
-  isLoggedIn?: boolean;
+  isAdmin?: boolean
+  isLoggedIn?: boolean
 }
 
 const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
-  const { data: session, status: sessionStatus } = useSession();
-  const [scrolled, setScrolled] = useState(false);
+  const { data: session, status: sessionStatus } = useSession()
+
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      const isScrolled = window.scrollY > 100;
-      setScrolled(isScrolled);
-    };
+      const isScrolled = window.scrollY > 100
+      setScrolled(isScrolled)
+    }
 
     // Attach the scroll event listener when the component mounts
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll)
 
     // Clean up the event listener when the component unmounts
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []); // Empty dependency array ensures that the effect runs only once during component mount
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, []) // Empty dependency array ensures that the effect runs only once during component mount
 
 
   return (
@@ -45,10 +46,14 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
             <Link href='/' className={styles.headerImageWrapper}>
               <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
-            <span className={styles.divider}></span>
-            <Button href='/provider' variant='outline-danger' className={`${styles.btnListBusiness} ${styles.buttonWarning}`}>
-              List Your Business
-            </Button>
+            {sessionStatus === 'authenticated' ? '' : (
+              <>
+                <span className={styles.divider}></span>
+                <Button href='/provider' variant='outline-danger' className={`${styles.btnListBusiness} ${styles.buttonWarning}`}>
+                  List Your Business
+                </Button>
+              </>
+            )}
           </Col>
           {(session && session.user.role === 'user' && sessionStatus === 'authenticated') ? (
             <>
@@ -125,7 +130,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
         </Row>
       </Container>
     </header>
-  );
-};
+  )
+}
 
-export default Header;
+export default Header
