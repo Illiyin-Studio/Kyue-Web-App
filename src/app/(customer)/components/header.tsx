@@ -23,7 +23,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const isScrolled = window.scrollY > 100;
+      const isScrolled = window.scrollY > 10;
       setScrolled(isScrolled);
     };
 
