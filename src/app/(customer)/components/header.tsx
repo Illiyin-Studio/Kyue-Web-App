@@ -24,9 +24,9 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const isScrolled = window.scrollY > 100
-      setScrolled(isScrolled)
-    }
+      const isScrolled = window.scrollY > 10;
+      setScrolled(isScrolled);
+    };
 
     // Attach the scroll event listener when the component mounts
     window.addEventListener('scroll', handleScroll)

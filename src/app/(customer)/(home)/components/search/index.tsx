@@ -216,11 +216,13 @@ const SearchForm = ({ geocodingAPIKey }: Props) => {
         setLocation(`${resultCity}${resultCountry ? `, ${resultCountry}` : ''}`)
         setLocationCity(resultCity)
         if (resultCountry) setLocationCountry(resultCountry)
+      }else{
+        setLocation(`${resultCity}${resultCountry ? `, ${resultCountry}` : ''}`)
+        setLocationCity(resultCity)
+        if (resultCountry) setLocationCountry(resultCountry)
       }
     })()
   }, [latLong])
-
-
 
   return (
     <div className={styles.heroFormWrapper}>
