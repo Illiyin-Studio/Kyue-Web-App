@@ -177,7 +177,7 @@ const Page = ({ session }: Props) => {
               ) : (
                 <>
                 <Button href="/provider/signin" variant="link" className={styles.buttonLink}>Login</Button>
-                <Button href="/provider/signup" variant="outline-dark" className={styles.buttonDark}>Create Account</Button>\
+                <Button href="/provider/signup" variant="outline-dark" className={styles.buttonDark}>Create Account</Button>
                 </>
               )}
             </div>
@@ -216,8 +216,8 @@ const Page = ({ session }: Props) => {
           </>
         ) : (
           <>
-          <Button href="/provider/signin" variant="link" className={styles.buttonLink}>Login</Button>
-          <Button href="/provider/signup" variant="outline-dark" className={styles.buttonDark}>Create Account</Button>\
+          <Button href="/provider/signin" variant="outline-dark" className={styles.buttonUnAuth}>Login</Button>
+          <Button href="/provider/signup" variant="outline-dark" className={styles.buttonUnAuth}>Create Account</Button>
           </>
         )}
       </div>

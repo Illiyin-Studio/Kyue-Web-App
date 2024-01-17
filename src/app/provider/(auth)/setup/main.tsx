@@ -147,7 +147,7 @@ const Page = ({ categories, session }: Props) => {
                     <p className={styles.successTextDetail}>Please continue to setup up your profile and services</p>
                   </div>
                 </div>
-                <Button onClick={() => router.replace(`/provider`)} variant="dark" className='' type='button'>Go to Homepage</Button>
+                <Button onClick={() => router.replace(`/provider/booking-activity`)} variant="dark" className='' type='button'>Go to Booking Activity</Button>
               </div>
             )}
           </section>
