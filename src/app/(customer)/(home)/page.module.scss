@@ -3,14 +3,15 @@
   position: relative;
   z-index: 1;
   min-height: toRem(672);
+  padding-top: toRem(98);
 
   .heroBackground {
     position: absolute;
-    top: toRem(-98);
+    top: toRem(0);
     left: 0;
     right: 0;
     bottom: 0;
-    height: calc(100% - toRem(98));
+    height: 100%;
     min-height: 672px;
     width: 100%;
     background-color: $babyblue-20;
@@ -518,7 +519,7 @@
           gap: toRem(8);
 
           &:hover {
-            opacity: .8;
+            opacity: 0.8;
           }
 
           .featureItemIcon {
@@ -554,7 +555,7 @@
 
 //popular section
 .popular {
-  padding: toRem(72) 0;
+  padding: toRem(178) 0 toRem(80);
   overflow-x: hidden;
 
   .popularHeader {
@@ -590,7 +591,7 @@
       border-radius: toRem(12);
 
       @include media-breakpoint-down(xxl) {
-        width: calc(((map-get($container-max-widths, "xl") - 40px) / 4) - 24px) !important;
+        width: calc(((map-get($container-max-widths, 'xl') - 40px) / 4) - 24px) !important;
       }
 
       .popularSlideItemImg {
@@ -600,6 +601,13 @@
       }
 
       .slideItemContent {
+        h4 {
+          /* Add these styles for text truncation */
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          max-width: toRem(220);
+        }
         p {
           font-style: normal;
           font-weight: 400;
@@ -615,7 +623,6 @@
         flex-direction: row;
         align-items: center;
         gap: toRem(8);
-
         .slideItemRating,
         .slideItemLocation {
           display: flex;
@@ -632,7 +639,13 @@
             color: $dark-50;
           }
         }
-
+        .slideItemRating {
+          .IconStar {
+            width: toRem(24);
+            height: toRem(24);
+            color: $orange;
+          }
+        }
         span {
           display: block;
           position: relative;
@@ -703,7 +716,7 @@
       border-radius: toRem(12);
 
       @include media-breakpoint-down(xxl) {
-        width: calc(((map-get($container-max-widths, "xl") - 40px) / 3) - 24px) !important;
+        width: calc(((map-get($container-max-widths, 'xl') - 40px) / 3) - 24px) !important;
       }
 
       .slideItemWrapper {
@@ -721,6 +734,13 @@
       }
 
       .slideItemContent {
+        h4 {
+          /* Add these styles for text truncation */
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          max-width: toRem(253);
+        }
         p {
           font-style: normal;
           font-weight: 400;
@@ -736,14 +756,12 @@
         flex-direction: row;
         align-items: center;
         gap: toRem(8);
-
         .slideItemRating,
         .slideItemLocation {
           display: flex;
           flex-direction: row;
           align-items: center;
           gap: toRem(4);
-
           p {
             font-style: normal;
             font-weight: 400;
@@ -753,7 +771,13 @@
             color: $dark-50;
           }
         }
-
+        .slideItemRating {
+          .IconStar {
+            width: toRem(16);
+            height: toRem(16);
+            color: $orange;
+          }
+        }
         span {
           display: block;
           position: relative;
@@ -773,11 +797,27 @@
       }
     }
   }
+
+  .topRatedNoData {
+    text-align: center;
+  }
 }
 
 //Recent View section
 .recentView {
   padding: 0 0 toRem(64);
+
+  // Text Style for Empty Recent View
+  .recentViewEmpty {
+    font-style: normal;
+    font-weight: 400;
+    font-size: toRem(16);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: $dark-70;
+    grid-column-start: 1;
+    grid-column-end: 4;
+  }
 
   .recentViewHeader {
     display: flex;
@@ -791,6 +831,19 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-column-gap: toRem(32);
+
+    // Text Style for Empty Recent
+    .emptyRecentText {
+      @include flex();
+      grid-column-start: 1;
+      grid-column-end: 4;
+      font-style: normal;
+      font-weight: 400;
+      font-size: toRem(16);
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: $dark-70;
+    }
 
     .recentViewItem {
       width: 100%;
@@ -812,6 +865,13 @@
       }
 
       .ItemContent {
+        h4 {
+          /* Add these styles for text truncation */
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          max-width: toRem(220);
+        }
         p {
           font-style: normal;
           font-weight: 400;
@@ -843,6 +903,13 @@
             line-height: 1.5;
             letter-spacing: -0.02em;
             color: $dark-50;
+          }
+        }
+        .ItemRating {
+          .IconStar {
+            width: toRem(24);
+            height: toRem(24);
+            color: $orange;
           }
         }
 

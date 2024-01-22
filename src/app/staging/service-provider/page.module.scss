@@ -3,7 +3,7 @@
   background-color: $babyblue-10;
   z-index: 100;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
 
   .headerContainer {
     padding-top: toRem(24);
@@ -145,6 +145,7 @@
   height: 100vh;
   z-index: 9999;
   transition: all ease .5s;
+  overflow-x: hidden;
   &.active{
     top: 0;
   }
@@ -170,6 +171,9 @@
     justify-content: center;
     gap: toRem(24);
     height: inherit;
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
   }
 }
 
@@ -178,14 +182,64 @@
   z-index: 1;
   background-color: $babyblue-10;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   .heroContainer{
     position: relative;
     padding-top: toRem(48);
     @include media-breakpoint-down(sm){
       padding-top: toRem(32);      
     }
+    .heroPatternLeft{
+      pointer-events: none;
+      position: absolute;
+      top: toRem(136);
+      left: toRem(-208);
+      aspect-ratio: 425.11 / 420.17;
+      width: toRem(425.11);
+      height: toRem(420.17);
+      z-index: 1;
+      @include media-breakpoint-down(xl){
+        left: toRem(-225);
+        transform: scale(0.8);
+      }
+      @include media-breakpoint-down(md){
+        left: toRem(-170);
+        transform: scale(0.75);
+      }
+      @include media-breakpoint-down(sm){
+        display: none;
+      }
+    }
+    .heroPatternRight{
+      pointer-events: none;
+      position: absolute;
+      bottom: toRem(200);
+      right: toRem(-170);
+      aspect-ratio: 420 / 415.12;
+      width: toRem(420);
+      height: toRem(415.12);
+      z-index: 1;
+      @include media-breakpoint-down(xl){
+        bottom: toRem(150);
+        right: toRem(-220);
+        transform: scale(0.8);
+      }
+      @include media-breakpoint-down(lg){
+        bottom: toRem(100);
+        right: toRem(-164);
+      }
+      @include media-breakpoint-down(md){
+        bottom: toRem(48);
+        right: toRem(-160);
+        transform: scale(0.75);
+      }
+      @include media-breakpoint-down(sm){
+        display: none;
+      }
+    }
     .heroRow{
+      position: relative;
+      z-index: 2;
       .heroCol{
         display: flex;
         flex-direction: column;
@@ -266,6 +320,7 @@
               justify-content: flex-start;
               text-align: left;
               gap: toRem(16);
+              color: $dark-90;
               @include media-breakpoint-down(sm){
                 justify-content: center;
               }
@@ -285,6 +340,32 @@
           }
         }
         .heroIllustration{
+          position: relative;
+          .heroIllustrationIcon{
+            position: absolute;
+            right: toRem(-60);
+            bottom: toRem(675);
+            height: toRem(183);
+            width: toRem(183);
+            aspect-ratio: 1 / 1;
+            color: $dark;
+            pointer-events: none;
+            @include media-breakpoint-down(xl){
+              right: toRem(-84);
+              bottom: toRem(610);
+            }
+            @include media-breakpoint-down(lg){
+              right: toRem(-86);
+              bottom: toRem(480);
+            }
+            @include media-breakpoint-down(md){
+              right: toRem(-82);
+              bottom: toRem(400);
+            }
+            @include media-breakpoint-down(sm){
+              display: none;
+            }
+          }
           .heroIllustrationSrc{
             aspect-ratio: 1000 / 612.5;
             width: toRem(1000);
@@ -313,7 +394,7 @@
   position: relative;
   z-index: 1;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   .featuresContainer{
     position: relative;
     padding-top: toRem(120);
@@ -475,7 +556,7 @@
                 line-height: $line-height-120;
                 letter-spacing: -1.92px;
                 @include media-breakpoint-down(sm) {    
-                  max-width: unset;              
+                  max-width: toRem(350);              
                   font-size: toRem(32);
                   line-height: $line-height-125;
                   letter-spacing: -1.28px;
@@ -487,8 +568,8 @@
                 font-size: $font-size-lg;
                 line-height: $line-height-133;
                 letter-spacing: -0.36px;
-                @include media-breakpoint-down(sm) {    
-                  max-width: unset;              
+                @include media-breakpoint-down(sm) {   
+                  max-width: toRem(365);  
                   font-size: toRem(18);
                   line-height: $line-height-133;
                   letter-spacing: -0.36px;
@@ -525,7 +606,7 @@
   position: relative;
   z-index: 1;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   .servicesContainer{
     position: relative;
     padding-top: toRem(120);
@@ -643,7 +724,7 @@
   position: relative;
   z-index: 1;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   background-color: $aquamarine-10;
   padding-top: toRem(80);
   padding-bottom: toRem(80);
@@ -790,7 +871,7 @@
   position: relative;
   z-index: 1;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   .paymentsContainer{
     position: relative;
     padding-top: toRem(120);
@@ -910,7 +991,7 @@
   position: relative;
   z-index: 1;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   .faqContainer{
     position: relative;
     padding-top: toRem(120);
@@ -1013,7 +1094,7 @@
   position: relative;
   z-index: 2;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   .ctaContainer{
     position: relative;
     .ctaRow{
@@ -1069,6 +1150,10 @@
                 font-size: toRem(32);
                 line-height: $line-height-125;
                 letter-spacing: -1.28px;
+                max-width: toRem(400);
+              }
+              @include media-breakpoint-down(xs-3){
+                max-width: toRem(280);
               }
             }
             .ctaButton{
@@ -1083,8 +1168,18 @@
               @include media-breakpoint-down(sm){
                 height: toRem(45);
                 width: auto;
-                left: 0;
+                left: toRem(4);
                 top: toRem(-32);
+              }
+              @include media-breakpoint-down(xs-3){
+                height: toRem(45);
+                left: toRem(8);
+                top: toRem(-32);
+              }
+              @include media-breakpoint-down(xs-2){
+                height: toRem(40);
+                left: toRem(-12);
+                top: toRem(-30);
               }
             }
             .IconArrowCta{
@@ -1106,6 +1201,11 @@
               @include media-breakpoint-down(sm){
                 height: toRem(140); 
                 bottom: toRem(-92);               
+              }
+              @include media-breakpoint-down(xs-2){
+                height: toRem(120); 
+                right: toRem(-204);
+                bottom: toRem(-84);
               }
             }
           }
@@ -1145,7 +1245,7 @@
   border-top: 1px solid $dark-20;
   background-color: $babyblue-10;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   .footerContainer{
     position: relative;
     .footerRow{
@@ -1194,19 +1294,25 @@
           width: 100%;
           display: flex;
           padding: toRem(24) 0;
-          border-top: toRem(1) solid $dark-20;
+          border-top: toRem(1) solid $dark-50;
           justify-content: space-between;
           align-items: center;  
           @include media-breakpoint-down(xs-3){
             flex-direction: column-reverse;
             gap: toRem(32);
           }
+          p{
+            color: $dark-50;
+          }
           .footerBottomLink {
             display: flex;
             flex-direction: row;
-            gap: toRem(16);  
+            gap: toRem(40);  
             a {
-              color: $dark;
+              color: $dark-50;
+              &:hover{
+                color: $dark;
+              }
             }
           }
   

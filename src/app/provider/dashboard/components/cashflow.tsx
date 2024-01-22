@@ -15,22 +15,21 @@ interface Props {
 
 interface CashflowData {
   total_earning: number,
-  earning_per_day:
+  earnings:
   {
     earning_credit: number,
     earning_apple: number,
     earning_google: number,
     earning_cash: number,
     day: number,
+    label: string
     date: string,
-    formatted_date: string
   }[]
 }
 
 interface PeriodOption {
   label: string
-  startDate: Date
-  endDate: Date
+  value: number | null
 }
 
 interface PaymentOption {
@@ -42,23 +41,31 @@ const CashflowAnalytics = ({ session }: Props) => {
   const periodOptions: PeriodOption[] = [
     {
       label: 'This Week',
-      startDate: moment().startOf('week').toDate(),
-      endDate: moment().endOf('week').toDate(),
+      value: 1,
     },
     {
       label: 'Last Week',
-      startDate: moment().subtract(1, 'weeks').startOf('week').toDate(),
-      endDate: moment().subtract(1, 'weeks').endOf('week').toDate(),
+      value: 2,
     },
     {
       label: 'This Month',
-      startDate: moment().startOf('month').toDate(),
-      endDate: moment().endOf('month').toDate(),
+      value: 3,
     },
     {
       label: 'Last Month',
-      startDate: moment().subtract(1, 'months').startOf('month').toDate(),
-      endDate: moment().subtract(1, 'months').endOf('month').toDate(),
+      value: 4,
+    },
+    {
+      label: 'This Year',
+      value: 5,
+    },
+    {
+      label: 'Last Year',
+      value: 6,
+    },
+    {
+      label: 'All Time',
+      value: null,
     }
   ]
 
@@ -100,8 +107,7 @@ const CashflowAnalytics = ({ session }: Props) => {
       // Prepare our payload
       const payload = {
         id_partner: session.user.id,
-        start_date: moment(selectedPeriod.startDate).format('YYYY-MM-DD'),
-        end_date: moment(selectedPeriod.endDate).format('YYYY-MM-DD')
+        type: selectedPeriod.value
       }
 
       // Let's hit the API
@@ -134,7 +140,7 @@ const CashflowAnalytics = ({ session }: Props) => {
           stepSize: 200,
           maxTicksLimit: 6,
           callback: function (value: any, index: any, values: any) {
-            return '£' + value;
+            return '£' + value
           }
         },
         beginAtZero: true,
@@ -157,32 +163,32 @@ const CashflowAnalytics = ({ session }: Props) => {
   }
 
   const cartData = {
-    labels: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ formatted_date }) => formatted_date) : [],
+    labels: data?.earnings.length ? data?.earnings.map(({ label }) => label) : [],
     datasets: [
       ...(['all', 'apple'].includes(selectedPayment.key) ? [{
         label: 'Apple Pay',
-        data: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ earning_apple }) => earning_apple) : [],
+        data: data?.earnings.length ? data?.earnings.map(({ earning_apple }) => earning_apple) : [],
         borderColor: '#66C1EE',
         pointRadius: 0,
         borderWidth: 1.5,
       }] : []),
       ...(['all', 'google'].includes(selectedPayment.key) ? [{
         label: 'Google Pay',
-        data: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ earning_google }) => earning_google) : [],
+        data: data?.earnings.length ? data?.earnings.map(({ earning_google }) => earning_google) : [],
         borderColor: '#6F7DF5',
         pointRadius: 0,
         borderWidth: 1.5,
       }] : []),
       ...(['all', 'credit'].includes(selectedPayment.key) ? [{
         label: 'Credit Card',
-        data: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ earning_credit }) => earning_credit) : [],
+        data: data?.earnings.length ? data?.earnings.map(({ earning_credit }) => earning_credit) : [],
         borderColor: '#FD964B',
         pointRadius: 0,
         borderWidth: 1.5,
       }] : []),
       ...(['all', 'cash'].includes(selectedPayment.key) ? [{
         label: 'Cash',
-        data: data?.earning_per_day.length ? data?.earning_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ earning_cash }) => earning_cash) : [],
+        data: data?.earnings.length ? data?.earnings.map(({ earning_cash }) => earning_cash) : [],
         borderColor: '#2DC19D',
         pointRadius: 0,
         borderWidth: 1.5,

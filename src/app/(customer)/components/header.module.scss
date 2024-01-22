@@ -1,6 +1,14 @@
 .header {
-  position: relative;
+  position: fixed;
+  width: 100%;
+  top:0;
   z-index: 100;
+  height: toRem(98);
+  transition: all ease .5s;
+
+  &.scrolled {
+    background: $white;
+  }
 
   &.headerAdmin {
     background: $white;

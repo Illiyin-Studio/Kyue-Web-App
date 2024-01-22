@@ -662,11 +662,11 @@
 
     .splitFee {
       align-self: stretch;
-      @include flex(column, stretch, start);
+      @include flex(column, stretch, flex-start);
       row-gap: toRem(12);
 
       .splitFeeItem {
-        @include flex(column, stretch, start);
+        @include flex(column, stretch, flex-start);
 
         .splitFeeItemHeader {
           color: $dark;

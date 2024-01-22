@@ -1,0 +1,1361 @@
+.header {
+  position: relative;
+  background-color: $babyblue-10;
+  z-index: 100;
+  width: 100%;
+  overflow-x: hidden;
+
+  .headerContainer {
+    padding-top: toRem(24);
+    padding-bottom: toRem(24);
+
+    @include media-breakpoint-up(sm) {
+      padding-top: toRem(20);
+      padding-bottom: toRem(20);
+    }
+
+    .headerRow {
+      align-items: center;
+    }
+
+    .headerImageCol {
+      display: grid;
+      grid-template-columns: max-content 1px 1fr;
+      align-items: center;
+      gap: toRem(24);
+      @include media-breakpoint-down(sm) {
+        gap: toRem(8);
+      }
+      .headerImageWrapper {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        &:hover {
+          opacity: .8;
+        }
+      }
+      .divider{
+        display: block;
+        height: toRem(30);
+        width: 1px;
+        background: $dark-40;
+      }
+      .headerLabel{
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        line-height: $line-height-129;
+        letter-spacing: 4.2px;
+        color: $orange;
+        @include media-breakpoint-down(sm) {
+          font-size: toRem(12);
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-133; 
+          letter-spacing: 3.6px;
+        }
+      }
+      .btnListBusiness{
+        background: $white;
+        &:hover{
+          background: $orange;
+        }
+      }
+    }
+
+    .headerButtonCol {
+      .headerButtonWrapper {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: toRem(16);
+        &.headerButtonWrapperLogin{
+          gap: toRem(32);
+        }
+        @include media-breakpoint-down(lg) {
+          display: none;
+        }
+        .buttonLink{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: toRem(8);
+          &.buttonLinkLogin{
+            padding: 0;
+          }
+          .buttonLinkSrc{
+            height: toRem(24);
+            width: toRem(24);
+            color: $dark;
+          }
+        }
+      }
+      .headerButtonMobile{
+        display: none;
+        @include media-breakpoint-down(lg) {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+        }
+        .headerButtonMobileLink{
+          .headerButtonMobileLinkSrc{
+            width: toRem(24);
+            height: toRem(24);
+            color: $dark;
+            transition: all linear .2s;
+            &:hover{
+              color: $babyblue;
+            }
+          }
+        }
+      }
+    }
+
+    .headerMenuCol {
+      .headerMenuWrapper {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: toRem(32);
+
+        .headerMenuItem {
+          display: flex;
+          flex-direction: row;
+          align-items: flex-start;
+          gap: toRem(8);
+          color: $dark;
+
+          &:hover {
+            opacity: .8;
+          }
+
+          span {
+            font-weight: $font-weight-semibold;
+            font-size: $font-size-lg;
+            line-height: $line-height-122;
+          }
+          &.headerMenuItemAdmin{
+            &:hover{
+              opacity: 1;
+              color: $babyblue;
+              .socmedItemSrc{
+                path{
+                  stroke: $babyblue;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+.headerMobileWrapper{
+  position: fixed;
+  left: 0; right: 0; top:-100vh; bottom: 0;
+  background: $white;
+  width: 100%;
+  height: 100vh;
+  z-index: 9999;
+  transition: all ease .5s;
+  overflow-x: hidden;
+  &.active{
+    top: 0;
+  }
+  .headerMobileWrapperClose{
+    position: absolute;
+    top: toRem(28);
+    right: toRem(20);
+    .headerMobileWrapperCloseSrc{
+      width: toRem(24);
+      height: toRem(24);
+      color: $dark;
+      transition: all linear .2s;
+      &:hover{
+        color: $red;
+      }
+    }
+  }
+  .headerMobileContent{
+    padding: toRem(24);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: toRem(24);
+    height: inherit;
+    &.headerMobileContentLogin{
+      padding: toRem(96) toRem(24) toRem(64);
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: toRem(32);
+    }
+    .buttonLink{
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: toRem(8);
+      &.buttonLinkLogin{
+        padding: 0;
+      }
+      .buttonLinkSrc{
+        height: toRem(24);
+        width: toRem(24);
+        color: $dark;
+      }
+    }
+    .buttonUnAuth{
+      width: 100%;
+    }
+    @include media-breakpoint-down(xs-3){
+      flex-direction: column;
+    }
+  }
+}
+
+.hero{
+  position: relative;
+  z-index: 1;
+  background-color: $babyblue-10;
+  width: 100%;
+  overflow-x: hidden;
+  .heroContainer{
+    position: relative;
+    padding-top: toRem(48);
+    @include media-breakpoint-down(sm){
+      padding-top: toRem(32);      
+    }
+    .heroPatternLeft{
+      pointer-events: none;
+      position: absolute;
+      top: toRem(136);
+      left: toRem(-208);
+      aspect-ratio: 425.11 / 420.17;
+      width: toRem(425.11);
+      height: toRem(420.17);
+      z-index: 1;
+      @include media-breakpoint-down(xl){
+        left: toRem(-225);
+        transform: scale(0.8);
+      }
+      @include media-breakpoint-down(md){
+        left: toRem(-170);
+        transform: scale(0.75);
+      }
+      @include media-breakpoint-down(sm){
+        display: none;
+      }
+    }
+    .heroPatternRight{
+      pointer-events: none;
+      position: absolute;
+      bottom: toRem(200);
+      right: toRem(-170);
+      aspect-ratio: 420 / 415.12;
+      width: toRem(420);
+      height: toRem(415.12);
+      z-index: 1;
+      @include media-breakpoint-down(xl){
+        bottom: toRem(150);
+        right: toRem(-220);
+        transform: scale(0.8);
+      }
+      @include media-breakpoint-down(lg){
+        bottom: toRem(100);
+        right: toRem(-164);
+      }
+      @include media-breakpoint-down(md){
+        bottom: toRem(48);
+        right: toRem(-160);
+        transform: scale(0.75);
+      }
+      @include media-breakpoint-down(sm){
+        display: none;
+      }
+    }
+    .heroRow{
+      position: relative;
+      z-index: 2;
+      .heroCol{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: toRem(64);
+        .heroWrapper{
+          display: flex;
+          flex-direction: column;
+          .heroContent{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(8);
+            margin-bottom: toRem(32);
+            @include media-breakpoint-down(sm){
+              margin-bottom: toRem(24);
+            }
+            .heroSubtitle{
+              font-size: $font-size-base;
+              font-weight: $font-weight-semibold;
+              line-height: $line-height-150;
+              letter-spacing: 4.8px;
+              color: $babyblue;
+              @include media-breakpoint-down(sm){
+                font-size: toRem(12);
+                line-height: 1.66;
+                letter-spacing: 3.6px;
+              }
+            }
+            .heroTitle{
+              font-size: toRem(72);
+              font-weight: $font-weight-bold;
+              line-height: toRem(88);
+              letter-spacing: -2.88px;
+              @include media-breakpoint-down(sm){                
+                font-size: toRem(40);
+                line-height: 1.2;
+                letter-spacing: -2px;
+              }
+              span{
+                position: relative;
+                color: $babyblue;
+                &::after{
+                  content: "";
+                  position: absolute;
+                  bottom: toRem(5);
+                  left: 0;
+                  width: calc(100% + toRem(8));
+                  height: toRem(6);
+                  border-radius: toRem(4);
+                  background-color: $babyblue;
+                  transform: rotate(-1.372deg);
+                  @include media-breakpoint-down(sm){  
+                    height: toRem(4);
+                    bottom: toRem(4);
+                  }
+                }
+              }
+            }
+          }
+          .heroGroups{
+            display: flex;
+            flex-direction: row;
+            gap: toRem(32);
+            @include media-breakpoint-down(lg) {
+              display: grid;
+              grid-template-columns: repeat(2,1fr);
+              gap: toRem(24);
+            }
+            @include media-breakpoint-down(sm){
+              grid-template-columns: 1fr;
+            }
+            .heroItem{
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              justify-content: flex-start;
+              text-align: left;
+              gap: toRem(16);
+              color: $dark-90;
+              @include media-breakpoint-down(sm){
+                justify-content: center;
+              }
+              .IconCheck{
+                width: toRem(20);
+                height: toRem(20);
+              }
+            }
+          }
+          .heroButton{
+            margin: toRem(48) auto 0;
+            width: max-content;
+            padding: toRem(20) toRem(48);
+            @include media-breakpoint-down(sm){
+              margin-top: toRem(32);
+            }
+          }
+        }
+        .heroIllustration{
+          position: relative;
+          overflow: hidden;
+          .heroIllustrationIcon{
+            position: absolute;
+            right: toRem(-60);
+            bottom: toRem(675);
+            height: toRem(183);
+            width: toRem(183);
+            aspect-ratio: 1 / 1;
+            color: $dark;
+            pointer-events: none;
+            @include media-breakpoint-down(xl){
+              right: toRem(-84);
+              bottom: toRem(610);
+            }
+            @include media-breakpoint-down(lg){
+              right: toRem(-86);
+              bottom: toRem(480);
+            }
+            @include media-breakpoint-down(md){
+              right: toRem(-82);
+              bottom: toRem(400);
+            }
+            @include media-breakpoint-down(sm){
+              display: none;
+            }
+          }
+          .heroIllustrationSrc{
+            position: relative;
+            bottom: toRem(-12);
+            aspect-ratio: 1000 / 612.5;
+            width: toRem(1000);
+            height: toRem(612.5);
+            border-radius: 7.813px;
+            background: $white;
+            box-shadow: toRem(2) toRem(-16) toRem(128) toRem(-32) rgba(4, 41, 63, 0.10);            
+            @include media-breakpoint-down(xl) {
+              width: 100%;
+              height: auto;
+            }
+          }
+          @include media-breakpoint-down(xl) {
+            max-width: 92vw;
+          }
+          @include media-breakpoint-down(lg) {
+            max-width: calc(100% - toRem(40));
+          }
+        }
+      }
+    }
+  }
+}
+
+.features{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow-x: hidden;
+  .featuresContainer{
+    position: relative;
+    padding-top: toRem(120);
+    padding-bottom: toRem(64);
+    @include media-breakpoint-down(md) {
+      padding-top: toRem(64);
+      padding-bottom: toRem(40);      
+    }
+    .featuresRow{
+      .featuresCol{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: toRem(64);
+        @include media-breakpoint-down(lg) {
+          gap: toRem(40);
+        }
+        @include media-breakpoint-down(sm) {
+          gap: toRem(24);
+        }
+        .featuresMobileHeader{
+          display: none;
+          @include media-breakpoint-down(lg) {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+          }
+          .featuresMobileHeaderLeft{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: toRem(8);
+            color: $babyblue;
+            font-size: toRem(20);
+            font-weight: $font-weight-bold;
+            line-height: $line-height-120;
+            letter-spacing: -0.4px;
+            @include media-breakpoint-down(xs-2) {
+              font-size: toRem(18);
+              line-height: $line-height-122;
+              gap: toRem(4);
+            }
+          }
+          .featuresMobileHeaderIcon{
+            width: toRem(24);
+            height: toRem(24);
+          }
+          .featuresMobileHeaderRight{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: toRem(16);
+            @include media-breakpoint-down(xs-2) {
+              gap: toRem(8);              
+            }
+            .featuresMobileNavButton{
+              padding: toRem(8);
+              border-radius: toRem(8);
+              background-color: $dark;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border: none;
+              &.disabled{
+                pointer-events: none;
+                opacity: 0.2;
+              }
+              .featuresMobileNavButtonIcon{
+                width: toRem(16);
+                height: toRem(16);
+                color: $white;
+              }
+            }
+          }
+        }
+        .featuresNavHeader{
+          width: 100%;
+          display: grid !important;
+          grid-template-columns: repeat(4,1fr);
+          padding: toRem(8);
+          gap: toRem(24);
+          background-color: $white;
+          border-radius: toRem(16);
+          box-shadow: toRem(2) toRem(3) toRem(32) 0 rgba(209, 211, 227, 0.32);
+          @include media-breakpoint-down(lg) {
+            display: none !important;
+          }
+          .featuresNavHeaderItem{
+            flex-grow: 1;
+            .featuresNavHeaderItemLink{
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: toRem(8);
+
+              padding: toRem(16) toRem(24);
+              color: $dark;
+              font-size: toRem(20);
+              font-weight: $font-weight-bold;
+              line-height: 1.2;
+              letter-spacing: -0.4px;
+              .featuresNavHeaderItemLinkIcon{
+                width: toRem(32);
+                height: toRem(32);
+              }
+            }
+            &.active{
+              .featuresNavHeaderItemLink{
+                color: $babyblue;
+                border-radius: toRem(16);
+                border: 1.5px solid $babyblue;
+                background-color: $babyblue-20;
+              }
+            }
+          }
+        }
+        .featuresContent{
+          width: 100%;
+          .featuresPane{
+            display: none !important;
+            opacity: 0 !important;
+            &.active{
+              display: flex !important;
+              opacity: 1 !important;
+              flex-direction: row;
+              gap: toRem(116); 
+              @include media-breakpoint-down(xl) {
+                gap: toRem(40); 
+              }
+              @include media-breakpoint-down(lg) {
+                gap: toRem(32); 
+              }
+              @include media-breakpoint-down(md) {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+              }
+            }
+            .featuresPaneContent{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(24);
+              justify-content: center;
+              align-items: start;
+              text-align: left;
+              @include media-breakpoint-down(md) {
+                text-align: center;
+                align-items: center;
+              }
+              .featuresPaneContentTitle{
+                max-width: toRem(480);
+                font-feature-settings: 'case' on;
+                font-size: toRem(48);
+                font-weight: $font-weight-bold;
+                line-height: $line-height-120;
+                letter-spacing: -1.92px;
+                @include media-breakpoint-down(sm) {    
+                  max-width: toRem(350);              
+                  font-size: toRem(32);
+                  line-height: $line-height-125;
+                  letter-spacing: -1.28px;
+                }
+              }
+              .featuresPaneContentSubitle{
+                max-width: toRem(338);
+                color: $dark-90;                
+                font-size: $font-size-lg;
+                line-height: $line-height-133;
+                letter-spacing: -0.36px;
+                @include media-breakpoint-down(sm) {   
+                  max-width: toRem(365);  
+                  font-size: toRem(18);
+                  line-height: $line-height-133;
+                  letter-spacing: -0.36px;
+                }
+              }
+            }
+            .featuresIllustrationSrc{
+              aspect-ratio: 564 / 532;
+              width: toRem(564);
+              height: toRem(532);
+              border-radius: toRem(32);
+              background-color: $aquamarine-20;
+              object-fit: cover;
+              @include media-breakpoint-down(xl) {
+                width: toRem(500);
+                height: 100%;
+              }
+              @include media-breakpoint-down(lg) {
+                width: toRem(400);
+                height: 100%;
+              }
+              @include media-breakpoint-down(md) {
+                width: 100%;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.services{  
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow-x: hidden;
+  .servicesContainer{
+    position: relative;
+    padding-top: toRem(120);
+    padding-bottom: toRem(120);
+    @include media-breakpoint-down(md) {
+      padding-top: toRem(40);
+      padding-bottom: toRem(64);
+    }
+    .servicesRow{
+      .servicesCol{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: toRem(64);
+        .servicesHeader{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          gap: toRem(24);
+          .servicesHeaderTitle{
+            font-feature-settings: 'case' on;
+            font-size: toRem(48);
+            font-weight: $font-weight-bold;
+            line-height: $line-height-120;
+            letter-spacing: -1.92px;
+            @include media-breakpoint-down(sm) {         
+              font-size: toRem(32);
+              line-height: $line-height-125;
+              letter-spacing: -1.28px;
+            }
+          }
+          .servicesHeaderSubitle{
+            color: $dark-90;                
+            font-size: $font-size-lg;
+            line-height: $line-height-133;
+            letter-spacing: -0.36px;
+            @include media-breakpoint-down(sm) {         
+              font-size: toRem(18);
+              line-height: $line-height-133;
+              letter-spacing: -0.36px;
+            }
+          }
+        }
+        .servicesGroups{
+          display: grid;
+          grid-template-columns: repeat(4,1fr);
+          gap: toRem(32);
+          width: 100%;
+          @include media-breakpoint-down(lg){
+            gap: toRem(24);
+          }
+          @include media-breakpoint-down(md){
+            grid-template-columns: repeat(2,1fr);
+          }
+          @include media-breakpoint-down(sm){
+            gap: toRem(16);
+          }
+          .servicesItem{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(32);
+            padding: toRem(24) toRem(16);
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            box-shadow: toRem(2) toRem(3) toRem(32) 0 rgba(209, 211, 227, 0.32);
+            border-radius: toRem(24);
+            transition: all linear .2s;
+            @include media-breakpoint-down(lg) {
+              gap: toRem(24);
+              padding: toRem(16);
+            }
+            .servicesItemIcon{
+              width: toRem(80);
+              height: toRem(80);
+              aspect-ratio: 80 / 80;              
+            }
+            .servicesName{
+              color: $dark;
+              font-size: toRem(24);
+              font-weight: $font-weight-bold;
+              line-height: $line-height-133;
+              letter-spacing: -0.96px;
+              @include media-breakpoint-down(lg) {
+                font-size: toRem(18);
+              }
+              @include media-breakpoint-down(sm) {   
+                line-height: 1.22;
+                letter-spacing: -0.36px;
+              }
+              @include media-breakpoint-down(xs-2) {   
+                font-size: toRem(16);
+                line-height: 1.5;
+                letter-spacing: -0.36px;
+              }
+            }
+            &:hover{
+              box-shadow: toRem(2) toRem(3) toRem(32) 0 rgba(209, 211, 227, 0.64);
+              .servicesName{
+                color: $babyblue
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.marketplace{  
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: $aquamarine-10;
+  padding-top: toRem(80);
+  padding-bottom: toRem(80);
+  @include media-breakpoint-down(md){
+    padding-top: toRem(64);
+    padding-bottom: toRem(64);    
+  }
+  .marketplaceContainer{
+    position: relative;
+    .marketplaceRow{
+      .marketplaceCol{
+        .marketplaceContent{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(24);
+          @include media-breakpoint-down(lg) {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+          }
+          .marketplaceContentTitle{
+            color: $babyblue;
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-150;
+            letter-spacing: 4.8px;
+            @include media-breakpoint-down(sm) {
+              font-size: toRem(12);
+              font-weight: $font-weight-semibold;
+              line-height: 1.66; 
+              letter-spacing: 3.6px;
+            }
+          }
+          .marketplaceContentSubtitle{
+            max-width: toRem(528);
+            color: $dark;
+            font-feature-settings: 'case' on;
+            font-size: toRem(48);
+            font-weight: $font-weight-bold;
+            line-height: 1.16;
+            letter-spacing: -1.92px;
+            @include media-breakpoint-down(sm) {
+              max-width: toRem(335);
+              font-size: toRem(32);
+              line-height: $line-height-125; 
+              letter-spacing: -1.28px;
+            }
+          }
+          .marketplaceContentDesc{
+            max-width: toRem(338);
+            color: $dark-90;
+            font-size: $font-size-xl;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-120;
+            letter-spacing: -0.4px;      
+            @include media-breakpoint-down(sm) {
+              max-width: unset;
+              font-size: toRem(18);
+              line-height: $line-height-122; 
+              letter-spacing: -0.36px;
+            }      
+          }
+          .marketplaceContentGroups{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+            @include media-breakpoint-down(sm) {
+              align-items: center;
+              justify-content: center;
+            }
+            .marketplaceContentItem{
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              gap: toRem(12);
+              @include media-breakpoint-down(xs-2) {
+                gap: toRem(8);
+              }
+              .IconCheck{
+                width: toRem(16);
+                height: toRem(16);
+                @include media-breakpoint-down(xs-2) {
+                  position: relative;
+                  top: toRem(4);
+                }
+              }
+              p{
+                color: $dark-90;
+                font-size: $font-size-lg;
+                line-height: $line-height-133;
+                letter-spacing: -0.36px;     
+                @include media-breakpoint-down(sm) {
+                  font-size: toRem(16);
+                  line-height: $line-height-150; 
+                  letter-spacing: -0.32px;
+                }    
+                @include media-breakpoint-down(xs-2) {
+                  width: max-content;
+                  font-size: toRem(14);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .marketplaceIllustration{
+    position: absolute;
+    top: 0;left: 0;right: 0;bottom: 0;
+    max-width: toRem(1440);
+    margin: auto;
+    @include media-breakpoint-down(lg) {
+      margin: 0 0 toRem(40);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .marketplaceIllustrationSrc{
+      position: absolute;
+      top: 0;bottom: 0;right: toRem(-20);
+      margin: auto 0;
+      box-shadow: 1.674px 6.698px 66.977px 0px rgba(0, 0, 0, 0.08);
+      border-radius: toRem(6);
+      width: toRem(705);
+      height: toRem(432);
+      object-fit: cover;
+      aspect-ratio: 705 / 432;
+      @include media-breakpoint-down(xl) {
+        right: toRem(-120);
+      }
+      @include media-breakpoint-down(lg) {
+        position: relative;
+        right: unset;
+        width: calc(100% - toRem(40));
+        height: auto;
+      }
+    }
+  }
+}
+
+.payments{  
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow-x: hidden;
+  .paymentsContainer{
+    position: relative;
+    padding-top: toRem(120);
+    padding-bottom: toRem(120);
+    @include media-breakpoint-down(md){
+      padding-top: toRem(64);
+      padding-bottom: toRem(64);
+    }
+    .paymentsRow{
+      .paymentsCol{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(64);
+        .paymentsHeader{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          .paymentsHeaderTitle{
+            color: $dark;
+            font-feature-settings: 'case' on;
+            font-size: toRem(48);
+            font-weight: $font-weight-bold;
+            line-height: 1.16;
+            letter-spacing: -1.92px;
+            @include media-breakpoint-down(sm) {
+              font-size: toRem(32);
+              line-height: $line-height-125;
+              letter-spacing: -1.28px;
+            }
+          }
+        }
+        .paymentsGroup{
+          display: grid;
+          grid-template-columns: repeat(2,1fr);
+          gap: toRem(32);
+          @include media-breakpoint-down(md) {
+            grid-template-columns: 1fr;            
+          }
+          .paymentsCard{
+            display: flex;
+            flex-direction: column;
+            gap: toRem(32);
+            padding: toRem(32);
+            box-shadow: toRem(2) toRem(3) toRem(32) toRem(0) rgba(209, 211, 227, 0.32);
+            .paymentsCardImage{
+              aspect-ratio: 401 / 256;
+              width: auto;
+              height: toRem(256);
+              border-radius: toRem(24);
+              background-color: $aquamarine-20;
+              object-fit: cover;
+              @include media-breakpoint-down(xl) {
+                width: 100%;
+                height: auto;
+              }
+            }
+            .paymentsCardContent{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(4);
+              .paymentsCardTitle{
+                color: $babyblue;
+                font-feature-settings: 'case' on;
+                font-size: toRem(24);
+                font-weight: $font-weight-bold;
+                line-height: $line-height-133;
+                letter-spacing: -0.96px;
+              }
+              .paymentsCardSubtitle{
+                color: $dark-90;
+                font-size: toRem(18);
+                line-height: $line-height-133;
+                letter-spacing: -0.36px;
+              }
+            }
+            .paymentsCardDetail{
+              display: flex;
+              flex-direction: column;
+              gap: toRem(8);
+              .paymentsCardDetailName{
+                color: $dark;
+                font-feature-settings: 'case' on;
+                font-size: toRem(32);
+                font-weight: $font-weight-bold;
+                line-height: 1.25;
+                letter-spacing: -1.28px;
+                span{
+                  color: $dark;
+                  font-feature-settings: 'case' on;
+                  font-size: toRem(24);
+                  font-weight: $font-weight-bold;
+                  line-height: $line-height-133;
+                  letter-spacing: -0.96px;
+
+                }
+              }
+              .paymentsCardDetailDesc{
+                color: $dark-90;
+                font-size: toRem(16);
+                line-height: $line-height-150;
+                letter-spacing: -0.32px;
+                max-width: toRem(290);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.faq{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow-x: hidden;
+  .faqContainer{
+    position: relative;
+    padding-top: toRem(120);
+    padding-bottom: toRem(120);
+    @include media-breakpoint-down(md){
+      padding-top: toRem(64);
+      padding-bottom: toRem(64);
+    }
+    .faqRow{
+      .faqCol{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(64);
+        .faqHeader{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          .faqHeaderTitle{
+            color: $dark;
+            font-feature-settings: 'case' on;
+            font-size: toRem(48);
+            font-weight: $font-weight-bold;
+            line-height: 1.16;
+            letter-spacing: -1.92px;
+            @include media-breakpoint-down(sm) {
+              font-size: toRem(32);
+              line-height: $line-height-125;
+              letter-spacing: -1.28px;
+            }
+          }
+        }
+        .faqAccordion{
+          display: flex;
+          flex-direction: column;
+          gap: toRem(24);
+          align-items: center;
+          justify-content: center;
+          .faqAccordionItem{
+            max-width: toRem(750);
+            padding: toRem(32);
+            border-radius: toRem(16);
+            border: none !important;
+            outline: none !important;
+            box-shadow: toRem(2) toRem(3) toRem(32) toRem(0) rgba(209, 211, 227, 0.32);
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+            .faqAccordionItemHeader{
+              position: relative;
+              outline: none !important;
+              box-shadow: none !important;
+              button{
+                padding: 0 !important;
+                background-color: transparent;
+                outline: none !important;
+                box-shadow: none !important;
+
+                color: $dark;
+                font-feature-settings: 'case' on;
+                font-size: toRem(20);
+                font-weight: $font-weight-bold;
+                line-height: 1.4; 
+                letter-spacing: -0.8px;
+                &::after{
+                  display: none;
+                }
+              }
+              .faqAccordionItemHeaderIcon{
+                position: absolute;
+                right: 0;top: 0;bottom: 0;
+                width: toRem(24);
+                height: toRem(24);
+                pointer-events: none;
+              }
+            }
+            .faqAccordionItemBody{
+              padding: 0;
+              font-size: $font-size-base;
+              line-height: $line-height-150;
+              letter-spacing: -0.32px;
+              color: $dark-90;
+              span, a{
+                color: $babyblue;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.cta{
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow-x: hidden;
+  .ctaContainer{
+    position: relative;
+    .ctaRow{
+      .ctaCol{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        .ctaBox{
+          position: relative;
+          max-width: toRem(1160);
+          width: 100%;
+          border-radius: toRem(24);
+          overflow: hidden;
+          padding: toRem(60) toRem(80);
+          background-color: $babyblue;
+          @include media-breakpoint-down(lg){
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(100);
+            padding: toRem(48) toRem(16);
+            padding-bottom: 0;
+          }
+          @include media-breakpoint-down(sm){
+            gap: toRem(48);
+          }
+          .ctaContent{
+            position: relative;
+            z-index: 10;
+            max-width: toRem(460);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(40);
+            @include media-breakpoint-down(lg){
+              align-items: center;
+              justify-content: center;
+              text-align: center;
+            }
+            @include media-breakpoint-down(sm){
+              gap: toRem(32);
+            }
+            .ctaTitle{
+              color: $white;
+              font-feature-settings: 'case' on;
+              font-size: toRem(48);
+              font-weight: $font-weight-bold;
+              line-height: 1.16;
+              letter-spacing: -1.92px;
+              @include media-breakpoint-down(sm){
+                font-size: toRem(32);
+                line-height: $line-height-125;
+                letter-spacing: -1.28px;
+                max-width: toRem(400);
+              }
+              @include media-breakpoint-down(xs-3){
+                max-width: toRem(280);
+              }
+            }
+            .ctaButton{
+              width: max-content;
+              padding: toRem(20) toRem(48);
+            }
+            .IconHighlight{
+              position: absolute;
+              top: toRem(-28);left: toRem(-38);
+              width: toRem(52);
+              height: toRem(48);
+              @include media-breakpoint-down(sm){
+                height: toRem(45);
+                width: auto;
+                left: toRem(4);
+                top: toRem(-32);
+              }
+              @include media-breakpoint-down(xs-3){
+                height: toRem(45);
+                left: toRem(8);
+                top: toRem(-32);
+              }
+              @include media-breakpoint-down(xs-2){
+                height: toRem(40);
+                left: toRem(-12);
+                top: toRem(-30);
+              }
+            }
+            .IconArrowCta{
+              position: absolute;
+              bottom: toRem(-50);left: toRem(220);
+              width: toRem(182);
+              height: toRem(162);
+              @include media-breakpoint-down(xl){
+                left: toRem(180);
+              }
+              @include media-breakpoint-down(lg){
+                transform: rotate(85deg) scaleY(-1);
+                left: 0;right: toRem(-220);
+                bottom: toRem(-116);
+                margin: 0 auto;
+                height: toRem(162);
+                width: auto;
+              }
+              @include media-breakpoint-down(sm){
+                height: toRem(140); 
+                bottom: toRem(-92);               
+              }
+              @include media-breakpoint-down(xs-2){
+                height: toRem(120); 
+                right: toRem(-204);
+                bottom: toRem(-84);
+              }
+            }
+          }
+          .ctaIllustrationSrc{ 
+            pointer-events: none;  
+            z-index: 1;
+            position: absolute;
+            bottom: 0;right: 0.25px;         
+            aspect-ratio: 626 / 367;
+            width: auto;
+            height: toRem(367);
+            background: $babyblue;
+            @include media-breakpoint-down(xl){
+              right: toRem(-48);
+            }
+            @include media-breakpoint-down(lg){
+              position: relative;
+              right: unset;
+              margin: 0 auto;
+              display: block;
+              width: 100%;
+              height: auto;
+              left: toRem(-16);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.footer{
+  position: relative;
+  z-index: 1;
+  padding-top: toRem(252);
+  margin-top: toRem(-210);
+  border-top: 1px solid $dark-20;
+  background-color: $babyblue-10;
+  width: 100%;
+  overflow-x: hidden;
+  .footerContainer{
+    position: relative;
+    .footerRow{
+      .footerCol{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(64);
+        .footerContent{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: toRem(32);
+          .footerContentMain{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(24);    
+            .footerContentDesc{
+              color: $dark;
+              font-size: toRem(20);
+              font-weight: $font-weight-semibold;
+              line-height: normal;
+              letter-spacing: -0.4px;
+            }        
+          }
+          .footerSocialMedia{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(24);
+            .socmedItem{
+              width: toRem(40);
+              height: toRem(40);
+              &:hover{
+                opacity: .8;
+              }
+            }
+          }
+        }
+        .footerBottom {
+          width: 100%;
+          display: flex;
+          padding: toRem(24) 0;
+          border-top: toRem(1) solid $dark-50;
+          justify-content: space-between;
+          align-items: center;  
+          @include media-breakpoint-down(xs-3){
+            flex-direction: column-reverse;
+            gap: toRem(32);
+          }
+          p{
+            color: $dark-50;
+          }
+          .footerBottomLink {
+            display: flex;
+            flex-direction: row;
+            gap: toRem(40);  
+            a {
+              color: $dark-50;
+              &:hover{
+                color: $dark;
+              }
+            }
+          }
+  
+        }
+      }
+    }
+  }
+}

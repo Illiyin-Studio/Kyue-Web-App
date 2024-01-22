@@ -99,41 +99,42 @@ const Layout = ({ children }: IProps) => {
         }
       }
     },
-    general: {
-      label: 'General',
-      menu: {
-        'finance': {
-          link: '/finance',
-          label: 'Finance',
-          icon: <IconFinance className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconFaq}`} />
-        },
-        'billings': {
-          link: '/billings',
-          label: 'Billings',
-          icon: <IconCalculator className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
-        },
-        'chain': {
-          link: '/chain',
-          label: 'Chain',
-          icon: <IconLinearActivity className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
-        },
-        'faq': {
-          link: '/faq',
-          label: 'FAQ',
-          icon: <IconFaq className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
-        },
-        'terms-of-service': {
-          link: '/terms-of-service',
-          label: 'Terms of Service',
-          icon: <IconShield className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
-        },
-        'privacy-policy': {
-          link: '/privacy-policy',
-          label: 'Privacy Policy',
-          icon: <IconShield className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
-        }
-      }
-    }
+    //* Temporary disabled
+    // general: {
+    //   label: 'General',
+    //   menu: {
+    //     'finance': {
+    //       link: '/finance',
+    //       label: 'Finance',
+    //       icon: <IconFinance className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconFaq}`} />
+    //     },
+    //     'billings': {
+    //       link: '/billings',
+    //       label: 'Billings',
+    //       icon: <IconCalculator className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
+    //     },
+    //     'chain': {
+    //       link: '/chain',
+    //       label: 'Chain',
+    //       icon: <IconLinearActivity className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
+    //     },
+    //     'faq': {
+    //       link: '/faq',
+    //       label: 'FAQ',
+    //       icon: <IconFaq className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
+    //     },
+    //     'terms-of-service': {
+    //       link: '/terms-of-service',
+    //       label: 'Terms of Service',
+    //       icon: <IconShield className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
+    //     },
+    //     'privacy-policy': {
+    //       link: '/privacy-policy',
+    //       label: 'Privacy Policy',
+    //       icon: <IconShield className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
+    //     }
+    //   }
+    // }
   }
 
   const segment = useSelectedLayoutSegment() || Object.keys(menu)[0]

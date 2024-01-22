@@ -20,11 +20,6 @@ import styles from './page.module.scss'
 import salonFive from '@/assets/images/illustration/salon-5.png'
 import IconStar from '@/assets/images/icons/icon-star.svg'
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
-import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png'
-import bookingStaffTwo from '@/assets/images/illustration/booking-staff-2.png'
-import bookingStaffThree from '@/assets/images/illustration/booking-staff-3.png'
-import bookingStaffFour from '@/assets/images/illustration/booking-staff-4.png'
-import iconMorning from '@/assets/images/icons/icon-morning.svg'
 import IconCheck from '@/assets/images/icons/icon-check-circle.svg'
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import IconMorning from '@/assets/images/icons/icon-morning.svg'
@@ -33,7 +28,6 @@ import IconEvening from '@/assets/images/icons/icon-evening.svg'
 import { usePathname, useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { callAPI } from "@/lib/axiosHelper"
-import { log } from "console"
 import moment from "moment"
 
 interface Props {
@@ -121,10 +115,19 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   //for date picker and time pick
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
   const [selectedTime, setSelectedTime] = useState('')
+  const [bookedStaffHour, setBookedStaffHour] = useState([])
 
-  const handleDateChange = (item: Date) => {
+  const handleDateChange = async (item: Date) => {
     setSelectedDate(item)
     setSelectedTime('')
+
+    const payload = {
+      id_staff: selectedStaff,
+      date: moment(item).format('YYYY-MM-DD'),
+    }
+
+    const { status, data: dataStaffHour, ok, error } = await callAPI('/booking/staff-hour-booked', 'POST', payload, true)
+    setBookedStaffHour(dataStaffHour)
   }
 
   const handleTimeChange = (event: React.MouseEvent<HTMLInputElement, MouseEvent>) => {
@@ -223,12 +226,20 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   //for choose staff / professional
   const [selectedStaff, setSelectedStaff] = useState<string>('')
 
-  const handleStaffItemClick = (staff: string) => {
+  const handleStaffItemClick = async (staff: string) => {
     if (selectedStaff === staff) {
       setSelectedStaff('')
     } else {
       setSelectedStaff(staff)
     }
+
+    const payload = {
+      id_staff: staff,
+      date: moment(selectedDate).format('YYYY-MM-DD'),
+    }
+
+    const { status, data: dataStaffHour, ok, error } = await callAPI('/booking/staff-hour-booked', 'POST', payload, true)
+    setBookedStaffHour(dataStaffHour)
   }
 
   //for modal pop up date
@@ -268,9 +279,9 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [review, setReview] = useState<any[]>([])
   const [allService, setAllService] = useState<any[]>([])
 
-  const [selectedMorningTime, setSelectedMorningTime] = useState('');
-  const [selectedEveningTime, setSelectedEveningTime] = useState('');
-  const [selectedNightTime, setSelectedNightTime] = useState('');
+  const [selectedMorningTime, setSelectedMorningTime] = useState('')
+  const [selectedEveningTime, setSelectedEveningTime] = useState('')
+  const [selectedNightTime, setSelectedNightTime] = useState('')
 
   useEffect(() => {
     let getLocationStorage: any = localStorage.getItem('location')
@@ -303,29 +314,33 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
       setAllService(getAllService)
     })()
 
-    data && console.log(data?.partner_availability)
-
-
   }, [data])
 
-  const generateTimeOptions = (startHour:any, endHour:any, interval:any) => {
-    const options = [];
-    for (let hour = startHour; hour <= endHour; hour++) {
-      for (let minute = 0; minute < 60; minute += interval) {
-        const formattedHour = hour.toString().padStart(2, '0');
-        const formattedMinute = minute.toString().padStart(2, '0');
-        const time = `${formattedHour}:${formattedMinute}`;
-        options.push({ label: time, value: time });
+  const generateTimeOptions = (startHour: any, endHour: any, interval: any) => {
+    const options = []
+
+    const startTimeAvailability = partnerAvailability?.find(x => (x.number_of_week === moment(selectedDate).day()))?.start_time.slice(0, 5) ?? null
+    const endTimeAvailability = partnerAvailability?.find(x => (x.number_of_week === moment(selectedDate).day()))?.end_time.slice(0, 5) ?? null
+
+
+    if (startTimeAvailability && endTimeAvailability) {
+      for (let hour = startHour; hour <= endHour; hour++) {
+        for (let minute = 0; minute < 60; minute += interval) {
+          const formattedHour = hour.toString().padStart(2, '0')
+          const formattedMinute = minute.toString().padStart(2, '0')
+          const time = `${formattedHour}:${formattedMinute}`
+          if (moment(time, 'HH:mm').isSameOrAfter(moment(startTimeAvailability, 'HH:mm')) && moment(time, 'HH:mm').isSameOrBefore(moment(endTimeAvailability, 'HH:mm'))) options.push({ label: time, value: time })
+        }
       }
     }
-    return options;
-  };
+    return options
+  }
 
-  const morningOptions = generateTimeOptions(7, 11, 15);
-  const eveningOptions = generateTimeOptions(12, 17, 15);
-  const nightOptions = generateTimeOptions(18, 22, 15);
+  const morningOptions = generateTimeOptions(7, 11, 15)
+  const eveningOptions = generateTimeOptions(12, 17, 15)
+  const nightOptions = generateTimeOptions(18, 22, 15)
 
-  const disabledDate = (current: any) => (partnerAvailability.find(x => (x.number_of_week === moment(current).day())).status === 0)
+  const disabledDate = (current: any) => (partnerAvailability?.find(x => (x.number_of_week === moment(current).day())).status === 0)
 
   const retrievePartner = async () => {
     setError('')
@@ -583,30 +598,32 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                 <Row>
                   <Col>
                     <Tab.Content className={styles.bookingTimesTabContent}>
+                      <p className={selectedStaff === '' ? '' : styles.hidden}>Please select staff first.</p>
+                      <p className={(selectedDate === undefined && selectedStaff !== '') ? '' : styles.hidden}>Please select date first.</p>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="morning">
                         {morningOptions.map((option, index) => (
-                          <div className={styles.bookingTimesItem}  key={index}>
-                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`morning-${option.value}`} name="bookingTimesRadio" value={`morning-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) ? true : false} /><label htmlFor={`morning-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
+                          <div className={`${styles.bookingTimesItem} ${(selectedDate === undefined || selectedStaff === '') ? styles.hidden : ''}`} key={index}>
+                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`morning-${option.value}`} name="bookingTimesRadio" value={`morning-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={((moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) || bookedStaffHour?.find(el => moment(option.value, 'HH:mm').isSameOrAfter(moment(moment(el['datetime']).format('HH:mm'), 'HH:mm')) && moment(option.value, 'HH:mm').isSameOrBefore(moment(moment(el['end_datetime']).format('HH:mm'), 'HH:mm'))) !== undefined) ? true : false} /><label htmlFor={`morning-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
                           </div>
                         ))}
-                        {/* <div className={styles.bookingTimesItem}>
-                          <input type="radio" onChange={() => { }} onClick={handleTimeChange} id="morning-07:00" name="bookingTimesRadio" value="morning-07:00" className={styles.bookingTimesRadioInput} checked={selectedTime == '07:00'} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= '07:00') ? true : false} /><label htmlFor="morning-07:00" className={styles.bookingTimesRadioLabel}>07:00</label>
-                        </div> */}
                       </Tab.Pane>
+                      {(morningOptions.length === 0 && activeTab === 'morning' && selectedDate !== undefined && selectedStaff !== '') && (<p>This provider not available in morning.</p>)}
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="afternoon">
                         {eveningOptions.map((option, index) => (
-                          <div className={styles.bookingTimesItem}  key={index}>
-                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`afternoon-${option.value}`} name="bookingTimesRadio" value={`afternoon-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) ? true : false} /><label htmlFor={`afternoon-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
+                          <div className={`${styles.bookingTimesItem} ${(selectedDate === undefined || selectedStaff === '') ? styles.hidden : ''}`} key={index}>
+                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`afternoon-${option.value}`} name="bookingTimesRadio" value={`afternoon-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={((moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) || bookedStaffHour?.find(el => moment(option.value, 'HH:mm').isSameOrAfter(moment(moment(el['datetime']).format('HH:mm'), 'HH:mm')) && moment(option.value, 'HH:mm').isSameOrBefore(moment(moment(el['end_datetime']).format('HH:mm'), 'HH:mm'))) !== undefined) ? true : false} /><label htmlFor={`afternoon-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
                           </div>
                         ))}
                       </Tab.Pane>
+                      {(eveningOptions.length === 0 && activeTab === 'afternoon' && selectedDate !== undefined && selectedStaff !== '') && (<p>This provider not available in afternoon.</p>)}
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="evening">
                         {nightOptions.map((option, index) => (
-                          <div className={styles.bookingTimesItem}  key={index}>
-                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`evening-${option.value}`} name="bookingTimesRadio" value={`evening-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={(moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) ? true : false} /><label htmlFor={`evening-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
+                          <div className={`${styles.bookingTimesItem} ${(selectedDate === undefined || selectedStaff === '') ? styles.hidden : ''}`} key={index}>
+                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`evening-${option.value}`} name="bookingTimesRadio" value={`evening-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={((moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) || bookedStaffHour?.find(el => moment(option.value, 'HH:mm').isSameOrAfter(moment(moment(el['datetime']).format('HH:mm'), 'HH:mm')) && moment(option.value, 'HH:mm').isSameOrBefore(moment(moment(el['end_datetime']).format('HH:mm'), 'HH:mm'))) !== undefined) ? true : false} /><label htmlFor={`evening-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
                           </div>
                         ))}
                       </Tab.Pane>
+                      {(nightOptions.length === 0 && activeTab === 'evening' && selectedDate !== undefined && selectedStaff !== '') && (<p>This provider not available in evening.</p>)}
                     </Tab.Content>
                   </Col>
                 </Row>

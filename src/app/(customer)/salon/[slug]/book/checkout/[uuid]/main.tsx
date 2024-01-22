@@ -6,9 +6,10 @@ import { Button, Container, Row, Col, Tab, Tabs, Nav, Modal } from 'react-bootst
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import Script from "next/script"
-import { useReactToPrint } from 'react-to-print';
+import { useReactToPrint } from 'react-to-print'
 
 import styles from './page.module.scss'
+import './mollieComponent.css'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
 import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
 import AppStore from '@/assets/images/buttons/app-store-button.svg'
@@ -34,7 +35,7 @@ import moment from "moment"
 import { callAPI } from "@/lib/axiosHelper"
 
 interface Props {
-  data: any
+  data: any,
 }
 
 const Page = ({ data }: Props) => {
@@ -58,27 +59,96 @@ const Page = ({ data }: Props) => {
   const handleModalSuccessClose = () => setModalSuccess(false)
   const handleModalSuccessShow = () => setModalSuccess(true)
 
+  // for payment method
+  const [disablePaymentMethod, setDisablePaymentMethod] = useState(false)
+
   const router = useRouter()
   const pathName = usePathname()
+  const searchParams = useSearchParams()
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
+  const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
   // for mollie payment
   // const mollieClient = createMollieClient({ apiKey: 'test_wmbWQ6rsckz7B9bnSqjTw7hfvdCmTj' });
-  const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
+  const [paymentUrl, setPaymentUrl] = useState<string | null>(null)
   const [creditCardData, setCreditCardData] = useState({
     number: '',
     name: '',
     expiry: '',
     cvc: '',
-  });
+  })
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target
     setCreditCardData({
       ...creditCardData,
       [name]: value,
-    });
+    })
+  }
+
+  const [mollieInitialized, setMollieInitialized] = useState<boolean>(false)
+  const [mollieCreditEntered, setMollieCreditEntered] = useState<boolean>(false)
+  const [mollieMethodEntered, setMollieMethodEntered] = useState<boolean>(false)
+
+  useEffect(() => {
+    if (mollieCreditEntered && mollieInitialized) {
+      const initMollie = (window as any)?.initMollie
+      if (initMollie) initMollie()
+    }
+    if (mollieInitialized) {
+
+      // handleCreditCardPayment().then(data => {
+      //   console.log(data, "data")
+      // })
+    }
+  }, [mollieCreditEntered, mollieInitialized])
+
+  useEffect(() => {
+    const form = document.getElementById('creditCardForm') as HTMLFormElement;
+
+    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      console.log('Form submitted!');
+      console.log('start to get value');
+      // const inputValue = await getInputValue(form);
+      // handleCreditCardPayment(inputValue)
+      const inputValue = await getInputValue(form)
+
+      handleCreditCardPayment(inputValue).then(data => {
+        console.log(data, "data")
+        // console.log(data.data._links.checkout.href, "link")
+        window.location.href = data.data._links.checkout.href;
+      })
+    };
+
+    if (form) {
+      form.addEventListener('submit', handleSubmit as unknown as EventListener);
+
+      return () => {
+        // Remove the event listener when the component is unmounted
+        form.removeEventListener('submit', handleSubmit as unknown as EventListener);
+      };
+    }
+  }, [mollieCreditEntered, mollieInitialized]);
+
+  const getInputValue = async (form: HTMLFormElement) => {
+    return new Promise<string>((resolve, reject) => {
+      const checkInputValue = () => {
+        console.log('start check input');
+        const inputElement = form.querySelector('#secretCreditCardToken') as HTMLInputElement | null;
+
+        if (inputElement && inputElement.value !== null && inputElement.value !== undefined) {
+          console.log('token get', inputElement);
+          resolve(inputElement.value);
+        } else {
+          console.log('try to get token')
+          setTimeout(checkInputValue, 1000);
+        }
+      };
+      checkInputValue();
+    })
   };
-  const handleCreditCardPayment = async () => {
+
+  const handleCreditCardPayment = async (ccToken: any) => {
     try {
       const cardToken = JSON.stringify({
         holderName: creditCardData.name,
@@ -86,51 +156,77 @@ const Page = ({ data }: Props) => {
         expiryMonth: creditCardData.expiry.split('/')[0],
         expiryYear: creditCardData.expiry.split('/')[1],
         cvc: creditCardData.cvc,
-      });
-      // Create a payment using Mollie API with Credit Card method
-      // const payment = await mollieClient.payments.get('tr_8WhJKGmgBy');
-      // const payment = await mollieClient.payments.create({
-      //   amount: {
-      //     currency: 'EUR',
-      //     value: '10.00', // Change this to the desired amount
-      //   },
-      //   description: 'Payment for your order',
-      //   redirectUrl: 'http://example.com/success', // Change this to your success URL
-      //   webhookUrl: 'http://example.com/webhook', // Change this to your webhook URL
-      //   method: PaymentMethod.creditcard,
-      //   cardToken: cardToken,
-      // });
+      })
 
-      // Get the payment URL and redirect the user
-      // setPaymentUrl(payment.getPaymentUrl());
+      const payload = {
+        test: "test",
+        booking_uuid: uuid,
+        booking_code: data?.booking_code,
+        total_payment: data?.total_payment,
+        cc_token: ccToken,
+        redirectUrl: currentUrl
+      }
+      const url = '/api/mollie'
+      const method = 'POST'
+      const response = await fetch(url, {
+        method: method,
+        body: JSON.stringify(payload),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+
+      return response.json()
     } catch (error) {
-      console.error('Error creating credit card payment:', error);
+      console.error('Error creating credit card payment:', error)
     }
-  };
+  }
 
-  const [mollieInitialized, setMollieInitialized] = useState<boolean>(false)   
-  const [mollieCreditEntered, setMollieCreditEntered] = useState<boolean>(false)   
-  const [mollieMethodEntered, setMollieMethodEntered] = useState<boolean>(false)
+  // useEffect(() => {
+  //   if (mollieMethodEntered && mollieInitialized) {
+  //     const initMollie = (window as any)?.paymentMollie
+  //     if (initMollie) initMollie()
+  //   }
+  // }, [mollieMethodEntered, mollieInitialized])
+
+  // useEffect(() => {
+  //   const initiatePayment = async () => {
+  //     try {
+  //         const paymentResult = await createMolliePayment();;
+
+
+  //       if (paymentResult) {
+
+  //         console.log('Payment response:', paymentResult);
+  //         // Handle the response as needed
+  //       } else {
+  //         console.error('Error initiating payment:');
+  //       }
+  //     } catch (error) {
+  //       console.error('Error initiating payment:', error);
+  //     }
+  //   };
+
+  //   initiatePayment();
+  // }, []);
 
   useEffect(() => {
-    if(mollieCreditEntered&&mollieInitialized){
-      const initMollie = (window as any)?.initMollie
-      if(initMollie) initMollie()
+    setCurrentUrl(window.location.href);
+    const paymentStatus = searchParams.get('paymentStatus')
+    if (paymentStatus === 'paid') {
+      handleModalSuccessShow();
+      setDisablePaymentMethod(true)
+      const baseUrl = window.location.pathname;
+      router.replace(baseUrl);
     }
-  }, [mollieCreditEntered,mollieInitialized])
-
-  useEffect(() => {
-    if(mollieMethodEntered&&mollieInitialized){
-      const initMollie = (window as any)?.paymentMollie
-      if(initMollie) initMollie()
-    }
-  }, [mollieMethodEntered,mollieInitialized])
-
+    console.log(paymentStatus);
+  }, []);
 
   const { data: session, status } = useSession()
   useEffect(() => {
     if (status === 'authenticated') setIsLoggedIn(true)
     else router.replace('/signin')
+    // console.log('Booking status', data.status);
   }, [session])
 
   let splittedDatetime = moment(data.datetime).calendar().split(' at ')
@@ -185,15 +281,15 @@ const Page = ({ data }: Props) => {
       }
     }
   }
-  `;
+  `
 
   // Handle print
-  const componentRef = useRef<HTMLDivElement>(null);
+  const componentRef = useRef<HTMLDivElement>(null)
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
     documentTitle: `receipt-${data.booking_code}.pdf`,
     pageStyle
-  });
+  })
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={isLoggedIn} hideFooter={true}>
@@ -271,7 +367,7 @@ const Page = ({ data }: Props) => {
                         </div>
                       </div>
                     </div>
-                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodShow() }}>
+                    <Link href="#" className={`${styles.bookingCheckoutPayment} ${styles.paymentMethod} ${disablePaymentMethod && styles.methodDisabled}`} onClick={(e) => { e.preventDefault(); (!disablePaymentMethod && handleModalPaymentMethodShow()) }}>
                       <div className={styles.paymentMethodHeader}>
                         <p className={styles.paymentMethodHeaderTitle}>Payment Method</p>
                         <IconArrowRight className={`svgr-icon ${styles.IconArrowRight}`} />
@@ -298,14 +394,16 @@ const Page = ({ data }: Props) => {
               {/* -- End Of : Section Policies  -- */}
               {/* -- Start Of : Section TOS  -- */}
               <div className={styles.tos}>
-                <div className={styles.tosCheckbox}>
-                  <input type="checkbox" name="tos" id="tos" />
-                  <label htmlFor="tos">I agree to the <Link href="#" className={styles.tosLink}>Terms of Service</Link> and <Link href="#" className={styles.tosLink}>Cancelation Policy</Link>
-                    <div className={styles.checkboxLabelIcon}>
-                      <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
-                    </div>
-                  </label>
-                </div>
+                {!disablePaymentMethod && (
+                  <div className={styles.tosCheckbox}>
+                    <input type="checkbox" name="tos" id="tos" />
+                    <label htmlFor="tos">I agree to the <Link href="#" className={styles.tosLink}>Terms of Service</Link> and <Link href="#" className={styles.tosLink}>Cancelation Policy</Link>
+                      <div className={styles.checkboxLabelIcon}>
+                        <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
+                      </div>
+                    </label>
+                  </div>
+                )}
               </div>
               {/* -- End Of : Section TOS  -- */}
             </Col>
@@ -329,7 +427,7 @@ const Page = ({ data }: Props) => {
         <main className={styles.receiptWrap} >
           <div className={styles.receiptHeader}>
             <div className={styles.receiptHeaderIcon}>
-              <Image src={kyueLogo} alt="kyueLogo"/>
+              <Image src={kyueLogo} alt="kyueLogo" />
             </div>
             <h1>Thanks For Your Booking!</h1>
           </div>
@@ -363,7 +461,7 @@ const Page = ({ data }: Props) => {
             <div className={`${styles.divider}`}></div>
             <div className={`${styles.receiptBodyServices}`}>
               {data.many_booking_service.map((item: any, index: number) => {
-                return(
+                return (
                   <div className={`${styles.receiptBodyServicesItem}`} key={index}>
                     <div className={`${styles.receiptBodyServicesItemName}`}>
                       <p className={styles.receiptBodyServicesItemTitle}>{item.one_partner_service.name_service ?? '-'}</p>
@@ -397,20 +495,12 @@ const Page = ({ data }: Props) => {
           </div>
           <div className={`${styles.receiptFooter}`}>
             <p>© 2023 Kyue. All Rights Reserved</p>
-            <div className={`${styles.receiptFooterDownload}`}>
-              <Link href="/" className={styles.DownloadAppItem}>
-                <AppStore className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.AppStore}`} />     
-              </Link>
-              <Link href="/" className={styles.DownloadAppItem}>
-                <GooglePlay className={`svgr-icon ${styles.DownloadAppItemSrc} ${styles.GooglePlay}`} />
-              </Link>
-            </div>
           </div>
         </main>
       </div>
       {/* End Of : Receipt PDF  */}
       {/* Start Of : Modal Payment Method  */}
-      <Modal onEnter={()=>setMollieMethodEntered(true)} onExit={()=>setMollieMethodEntered(false)} show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true}
+      <Modal onEnter={() => setMollieMethodEntered(true)} onExit={() => setMollieMethodEntered(false)} show={ModalPaymentMethod} onHide={handleModalPaymentMethodClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalPaymentMethod}`}
         contentClassName={`${styles.ModalPaymentMethodContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalPaymentMethodWrapper}`}>
@@ -447,7 +537,7 @@ const Page = ({ data }: Props) => {
                 <p className={styles.modalContentPaymentMethodItemTitle}>Select Payment</p>
                 <div className={styles.modalSelectPaymentGroups}>
                   <div className={styles.modalSelectPaymentItem}>
-                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow(); }}>
+                    <Link href="#" className={`${styles.modalSelectPaymentItemLabel}  ${styles.modalSelectPaymentItemLabelLink}`} onClick={(e) => { e.preventDefault(); handleModalPaymentMethodClose(); handleModalCreditCardShow() }}>
                       <div className={styles.modalSelectPaymentItemIcon}>
                         <IconCreditCard className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconCreditCard}`} />
                       </div>
@@ -494,7 +584,7 @@ const Page = ({ data }: Props) => {
 
 
       {/* Start Of : Modal Credit Card  */}
-      <Modal onEnter={()=>setMollieCreditEntered(true)} onExit={()=>setMollieCreditEntered(false)} show={ModalCreditCard} onHide={handleModalCreditCardClose} animation={true} centered={true}
+      <Modal onEnter={() => setMollieCreditEntered(true)} onExit={() => setMollieCreditEntered(false)} show={ModalCreditCard} onHide={handleModalCreditCardClose} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.ModalCreditCard}`}
         contentClassName={`${styles.ModalCreditCardContainer}`}>
         <div className={`${styles.modalWrapper} ${styles.ModalCreditCardWrapper}`}>
@@ -506,7 +596,7 @@ const Page = ({ data }: Props) => {
           </div>
           <div className={styles.modalContent}>
             <div className={`${styles.modalContentCreditCard}`}>
-              <Link href="#" onClick={(e) => { e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow(); }} className={`${styles.modalContentCreditCardHeader}`}>
+              <Link href="#" onClick={(e) => { e.preventDefault(); handleModalCreditCardClose(); handleModalPaymentMethodShow() }} className={`${styles.modalContentCreditCardHeader}`}>
                 <div className={styles.bookingHeaderBack}>
                   <IconArrowLeft className={`svgr-icon ${styles.IconArrowLeft}`} />
                 </div>
@@ -519,7 +609,7 @@ const Page = ({ data }: Props) => {
                     <label className={styles.modalContentCreditCardItemLabel} htmlFor="CreditCardHolder">Name on Card</label>
                     <div className={styles.modalContentCreditCardItemGroup}>
                       <div id="CreditCardHolder"></div>
-                      <p id="CreditCardHolderError" className="field-error"></p>
+                      <p id="CreditCardHolderError" className="field-error" role="alert"></p>
                     </div>
                   </div>
                   <div className={`${styles.modalContentCreditCardItem}`}>
@@ -529,7 +619,7 @@ const Page = ({ data }: Props) => {
                         <IconMasterCard className={`svgr-icon ${styles.IconMasterCard}`} />
                       </div>
                     </label>
-                    <div  className={styles.modalContentCreditCardItemGroup}>
+                    <div className={styles.modalContentCreditCardItemGroup}>
                       <div id="CreditCardNumber"></div>
                       <p id="CreditCardNumberError" className="field-error"></p>
                     </div>
@@ -551,7 +641,7 @@ const Page = ({ data }: Props) => {
                     </div>
                   </div>
                   <div id="form-error" className="field-error" role="alert"></div>
-                  <div className={`${styles.modalContentCreditCardItem}`}>                    
+                  <div className={`${styles.modalContentCreditCardItem}`}>
                     <Button type="submit" variant="dark" id="creditCardFormSubmit" className={`${styles.bookingConfrimButton}`}>Confirm</Button>
                   </div>
                 </div>
@@ -580,58 +670,80 @@ const Page = ({ data }: Props) => {
               <div className={`${styles.modalContentSuccessContentWrapper}`}>
                 <div className={`${styles.modalContentSuccessContent}`}>
                   <div className={`${styles.modalContentSuccessContentHeader}`}>
-                    <p className={styles.modalContentSuccessContentHeaderTitle}>Today, 18 Jan 2023 at 10:00</p>
+                    <p className={styles.modalContentSuccessContentHeaderTitle}>{datetime ?? '-'}</p>
                     <div className={styles.modalContentSuccessContentHeaderBookingRef}>
                       <p className={styles.modalContentSuccessContentHeaderText}>Booking ref:</p>
-                      <p className={styles.modalContentSuccessContentHeaderValue}>#1212451</p>
+                      <p className={styles.modalContentSuccessContentHeaderValue}>#{data.booking_code}</p>
                     </div>
                   </div>
                   <div className={`${styles.divider}`}></div>
                   <div className={`${styles.modalContentSuccessContentDetail}`}>
                     <div className={`${styles.modalContentSuccessContentDetailHeader}`}>
                       <div className={styles.modalContentSuccessContentDetailHeaderPlace}>
-                        <Image src={salonOne} alt="salon" className={styles.modalContentSuccessContentDetailHeaderPlaceSrc} />
-                        <p className={styles.modalContentSuccessContentDetailHeaderPlaceName}>Nihala Beauty Salon</p>
+                        <Image src={data.partner.profile_icon} width={100} height={100} alt="salon" className={styles.modalContentSuccessContentDetailHeaderPlaceSrc} />
+                        <p className={styles.modalContentSuccessContentDetailHeaderPlaceName}>{data.partner.company_name ?? '-'}</p>
                       </div>
                       <div className={styles.modalContentSuccessContentDetailHeaderBadge}>
-                        <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.primary}`}>Confirmed</p>
+                        {data.status === 0 ? (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.waiting}`}>
+                            Waiting Payment
+                          </p>
+                        ) : (data.status === 1 ? (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.waiting}`}>
+                            Need Acc
+                          </p>
+                        ) : (data.status === 4 ? (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.canceled}`}>
+                            Canceled
+                          </p>
+                        ) : (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.success}`}>
+                            Completed
+                          </p>
+                        )
+                        )
+                        )}
                       </div>
                     </div>
                     <div className={`${styles.modalContentSuccessContentDetailGroups}`}>
                       <div className={`${styles.modalContentSuccessContentDetailItem}`}>
                         <p className={styles.modalContentSuccessContentDetailItemTitle}>Specialist</p>
-                        <p className={styles.modalContentSuccessContentDetailItemValue}>Jane</p>
+                        <p className={styles.modalContentSuccessContentDetailItemValue}>{data.staff.name ?? '-'}</p>
                       </div>
                       <div className={`${styles.modalContentSuccessContentDetailItem}`}>
                         <p className={styles.modalContentSuccessContentDetailItemTitle}>Total Duration</p>
-                        <p className={styles.modalContentSuccessContentDetailItemValue}>1h 30m</p>
+                        <p className={styles.modalContentSuccessContentDetailItemValue}>{durationFormatter(duration) ?? 0}</p>
                       </div>
                     </div>
                   </div>
                   <div className={`${styles.divider}`}></div>
                   <div className={`${styles.modalContentSuccessContentServices}`}>
-                    <div className={`${styles.modalContentSuccessContentServicesItem}`}>
-                      <div className={`${styles.modalContentSuccessContentServicesItemName}`}>
-                        <p className={styles.modalContentSuccessContentServicesItemTitle}>Blow Dry</p>
-                        <p className={styles.modalContentSuccessContentServicesItemDuration}>11.00 - 12.00 <span className={styles.divider}></span> 1h</p>
-                      </div>
-                      <div className={`${styles.modalContentSuccessContentServicesItemPrice}`}>
-                        <p className={styles.modalContentSuccessContentServicesItemPriceValue}>£45.00</p>
-                      </div>
-                    </div>
+                    {data.many_booking_service.map((item: any, index: number) => {
+                      return (
+                        <div className={`${styles.modalContentSuccessContentServicesItem}`} key={index}>
+                          <div className={`${styles.modalContentSuccessContentServicesItemName}`}>
+                            <p className={styles.modalContentSuccessContentServicesItemTitle}>{item.one_partner_service.name_service ?? '-'}</p>
+                            <p className={styles.modalContentSuccessContentServicesItemDuration}>{item.range_time ?? '-'} <span className={styles.divider}></span> {durationFormatter(item.one_partner_service.duration) ?? 0}</p>
+                          </div>
+                          <div className={`${styles.modalContentSuccessContentServicesItemPrice}`}>
+                            <p className={styles.modalContentSuccessContentServicesItemPriceValue}>£{item.one_partner_service.price.toFixed(2) ?? '0.00'}</p>
+                          </div>
+                        </div>
+                      )
+                    })}
                   </div>
                   <div className={`${styles.modalContentSuccessContentNotes}`}>
-                    <p className={styles.modalContentSuccessContentNotesDetail}>Hello! I’d like to have a classic bridal makeup.</p>
+                    <p className={styles.modalContentSuccessContentNotesDetail}>{data.comment ?? '-'}</p>
                   </div>
                   <div className={`${styles.divider}`}></div>
                   <div className={`${styles.modalContentSuccessContentTotal}`}>
                     <p className={`${styles.modalContentSuccessContentTotalName}`}>Total</p>
-                    <p className={`${styles.modalContentSuccessContentTotalValue}`}>£45.00</p>
+                    <p className={`${styles.modalContentSuccessContentTotalValue}`}>£{data.total_payment.toFixed(2) ?? '0.00'}</p>
                   </div>
                 </div>
               </div>
               <div className={`${styles.modalContentSuccessFooter}`}>
-                <Button href={"/staging/account/bookings"} variant="dark" className={`${styles.modalContentSuccessButton} ${styles.modalContentSuccessButtonViewBookings}`}>View my Bookings</Button>
+                <Button href={"/account/bookings"} variant="dark" className={`${styles.modalContentSuccessButton} ${styles.modalContentSuccessButtonViewBookings}`}>View my Bookings</Button>
                 <Link href="#" className={`${styles.modalContentSuccessDownloadInvoice}`} onClick={() => handlePrint()} >
                   <IconDownloadSimple className={`svgr-icon ${styles.modalContentSuccessDownloadInvoiceIcon} ${styles.IconDownloadSimple}`} />
                   Get PDF Invoice
@@ -644,7 +756,7 @@ const Page = ({ data }: Props) => {
       {/* End Of : Modal Success Checkout  */}
       <Script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" />
       <Script type="text/javascript" src="https://js.mollie.com/v1/mollie.js" />
-      <Script type="text/javascript" src="/js/molliePayment.js" onReady={()=>setMollieInitialized(true)} />
+      <Script type="text/javascript" src="/js/molliePayment.js" onReady={() => setMollieInitialized(true)} />
 
     </InnerLayout>
   )

@@ -1,7 +1,7 @@
 //main section
 .main {
   position: relative;
-  padding: toRem(32) 0 toRem(8);
+  padding: calc(toRem(32) + toRem(98)) 0 toRem(8);
   overflow-x: hidden;
   .mainContainer {
     position: relative;

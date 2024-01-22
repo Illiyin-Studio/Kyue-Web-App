@@ -232,7 +232,6 @@
   }
 }
 
-
 //Modal Style
 .modalBootstrap {
   .modalHeader {
@@ -499,11 +498,11 @@
                       opacity: 0;
                       visibility: hidden;
                     }
-
                   }
                 }
 
-                .selectCategorySelectDropdownInput:checked+.selectCategorySelectDropdownLabel {
+                .selectCategorySelectDropdownInput:checked
+                  + .selectCategorySelectDropdownLabel {
                   .selectCategorySelectDropdownLabelSpan {
                     color: $babyblue;
                   }
@@ -550,7 +549,7 @@
                 }
               }
 
-              .categoryColorInput:checked+.categoryColorLabel {
+              .categoryColorInput:checked + .categoryColorLabel {
                 .categoryColorLabelCheck {
                   opacity: 1;
                 }
@@ -781,11 +780,11 @@
                       opacity: 0;
                       visibility: hidden;
                     }
-
                   }
                 }
 
-                .selectCategorySelectDropdownInput:checked+.selectCategorySelectDropdownLabel {
+                .selectCategorySelectDropdownInput:checked
+                  + .selectCategorySelectDropdownLabel {
                   .selectCategorySelectDropdownLabelSpan {
                     color: $babyblue;
                   }
@@ -832,7 +831,7 @@
                 }
               }
 
-              .categoryColorInput:checked+.categoryColorLabel {
+              .categoryColorInput:checked + .categoryColorLabel {
                 .categoryColorLabelCheck {
                   opacity: 1;
                 }
@@ -1066,7 +1065,8 @@
                   }
                 }
 
-                .selectEmployeeSelectDropdownInput:checked+.selectEmployeeSelectDropdownLabel {
+                .selectEmployeeSelectDropdownInput:checked
+                  + .selectEmployeeSelectDropdownLabel {
                   .selectEmployeeSelectDropdownLabelSpan {
                     color: $babyblue;
                   }
@@ -1301,7 +1301,8 @@
                   }
                 }
 
-                .selectEmployeeSelectDropdownInput:checked+.selectEmployeeSelectDropdownLabel {
+                .selectEmployeeSelectDropdownInput:checked
+                  + .selectEmployeeSelectDropdownLabel {
                   .selectEmployeeSelectDropdownLabelSpan {
                     color: $babyblue;
                   }
@@ -1347,5 +1348,10 @@
         }
       }
     }
+  }
+
+  .footerButtonGroup {
+    @include flex(column, stretch);
+    row-gap: toRem(12);
   }
 }

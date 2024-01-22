@@ -28,7 +28,7 @@ export default async function RootLayout({
 
   return (
     <html lang='en' className={outfit.className}>
-      <body className={outfit.className}>
+      <body className={`${outfit.className}`}>
         <Provider session={session}>
           {children}
         </Provider>

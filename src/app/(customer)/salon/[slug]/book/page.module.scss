@@ -1,7 +1,7 @@
 //main section
 .main {
   position: relative;
-  padding: 0;
+  padding: toRem(98) 0 0;
   overflow-x: hidden;
   .mainContainer {
     position: relative;
@@ -651,6 +651,9 @@
               color: $white;
               cursor: not-allowed;
             }
+          }
+          .hidden {
+            display: none;
           }
         }        
       }

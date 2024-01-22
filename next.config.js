@@ -9,7 +9,7 @@ const nextConfig = {
     appDir: true,
   },
   images: {
-    domains: ['localhost', 'api.kyue.app'],
+    domains: ['localhost', 'api.kyue.app', 'staging-api.kyue.app'],
   },
   webpack: (config) => {
     config.module.rules.push({
@@ -17,6 +17,9 @@ const nextConfig = {
       use: ['@svgr/webpack'],
     })
     return config
+  },
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production"
   },
 }
 

@@ -47,7 +47,7 @@ const Page = () => {
     }
 
     const session = await getSession()
-    router.push((session?.user?.newUser || session?.user?.fillHearAbout) ? '/provider/setup' : '/provider')
+    router.push((session?.user?.newUser || session?.user?.fillHearAbout) ? '/provider/setup' : '/provider/booking-activity')
   }
 
   return (

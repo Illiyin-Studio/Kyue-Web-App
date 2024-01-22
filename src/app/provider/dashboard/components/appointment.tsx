@@ -15,19 +15,18 @@ interface Props {
 
 interface AppointmentData {
   total_appointment: number,
-  appointment_per_day:
+  appointments:
   {
     appointment: number,
     day: number,
     date: string,
-    formatted_date: string
+    label: string
   }[]
 }
 
 interface PeriodOption {
   label: string
-  startDate: Date
-  endDate: Date
+  value: number | null
 }
 
 interface PaymentOption {
@@ -39,23 +38,31 @@ const AppointmentAnalytics = ({ session }: Props) => {
   const periodOptions: PeriodOption[] = [
     {
       label: 'This Week',
-      startDate: moment().startOf('week').toDate(),
-      endDate: moment().endOf('week').toDate(),
+      value: 1,
     },
     {
       label: 'Last Week',
-      startDate: moment().subtract(1, 'weeks').startOf('week').toDate(),
-      endDate: moment().subtract(1, 'weeks').endOf('week').toDate(),
+      value: 2,
     },
     {
       label: 'This Month',
-      startDate: moment().startOf('month').toDate(),
-      endDate: moment().endOf('month').toDate(),
+      value: 3,
     },
     {
       label: 'Last Month',
-      startDate: moment().subtract(1, 'months').startOf('month').toDate(),
-      endDate: moment().subtract(1, 'months').endOf('month').toDate(),
+      value: 4,
+    },
+    {
+      label: 'This Year',
+      value: 5,
+    },
+    {
+      label: 'Last Year',
+      value: 6,
+    },
+    {
+      label: 'All Time',
+      value: null,
     }
   ]
 
@@ -104,8 +111,7 @@ const AppointmentAnalytics = ({ session }: Props) => {
       // Prepare our payload
       const payload = {
         id_partner: session.user.id,
-        start_date: moment(selectedPeriod.startDate).format('YYYY-MM-DD'),
-        end_date: moment(selectedPeriod.endDate).format('YYYY-MM-DD'),
+        type: selectedPeriod.value,
         ...(paymentTypeInAPI[selectedPayment.key] ? { payment_type: paymentTypeInAPI[selectedPayment.key] } : {})
       }
 
@@ -144,15 +150,15 @@ const AppointmentAnalytics = ({ session }: Props) => {
     barThickness: 24,
   }
 
-  const highestValueOfData = data?.appointment_per_day.length ? Math.max(...data.appointment_per_day.map(({ appointment }) => appointment)) : null
+  const highestValueOfData = data?.appointments.length ? Math.max(...data.appointments.map(({ appointment }) => appointment)) : null
 
   const cartData = {
-    labels: data?.appointment_per_day.length ? data?.appointment_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ formatted_date }) => formatted_date) : [],
+    labels: data?.appointments.length ? data?.appointments.map(({ label }) => label) : [],
     datasets: [
       {
         label: 'Total Appointments',
-        data: data?.appointment_per_day.length ? data?.appointment_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ appointment }) => appointment) : [],
-        backgroundColor: data?.appointment_per_day.filter(({ date }) => moment(date).isSameOrAfter(selectedPeriod.startDate) && moment(date).isSameOrBefore(selectedPeriod.endDate)).map(({ appointment }) => appointment === highestValueOfData ? '#66C1EE' : '#A6E1FF'),
+        data: data?.appointments.length ? data?.appointments.map(({ appointment }) => appointment) : [],
+        backgroundColor: data?.appointments.map(({ appointment }) => appointment === highestValueOfData ? '#66C1EE' : '#A6E1FF'),
       }
     ],
   }

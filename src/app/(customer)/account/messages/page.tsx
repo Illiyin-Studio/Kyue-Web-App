@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import { useSearchParams } from "next/navigation"
-import InnerLayout from '@/app/staging/(customer)/components/layout'
+import InnerLayout from '@/app/(customer)/components/layout'
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'

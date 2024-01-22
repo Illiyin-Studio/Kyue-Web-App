@@ -85,6 +85,16 @@ const EditServiceModal = ({ show, onHide, staffs, selectedEditService, loading, 
     setSelectedStaffs(selectedEditService.staff)
   }, [selectedEditService])
 
+  const onDelete = async () => {
+    if (window.confirm('Deleting this service will immediately remove it from your website. Are you sure?')) {
+      const ok = await triggerOnSubmit({ id_partner_service: selectedEditService.id_partner_service, soft_delete: 1 })
+
+      if (ok) {
+        reset()
+        setSelectedStaffs([])
+      }
+    }
+  }
 
   return (
     <>
@@ -203,9 +213,11 @@ const EditServiceModal = ({ show, onHide, staffs, selectedEditService, loading, 
                     <p className={styles.descriptionInputCount}>{(watchDescription || '').length}/250</p>
                   </div>
                 </div>
-
               </div>
-              <Button disabled={loading} type="submit" variant="dark" className={`${styles.editServiceFormSubmit}`}>{loading ? 'Please wait...' : 'Save'}</Button>
+              <div className={`${styles.footerButtonGroup}`}>
+                <Button disabled={loading} type="submit" variant="dark" className={`${styles.editServiceFormSubmit}`}>{loading ? 'Please wait...' : 'Save'}</Button>
+                <Button onClick={onDelete} disabled={loading} type="button" variant="outline-danger" className={`${styles.editServiceFormSubmit}`}>{loading ? 'Please wait...' : 'Delete'}</Button>
+              </div>
             </div>
           </div>
         </form>

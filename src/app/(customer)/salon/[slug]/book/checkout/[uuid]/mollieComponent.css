@@ -1,0 +1,30 @@
+.mollie-component {
+    background: #ffff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid #E0E3EB;
+    transition: 0.15s border-color cubic-bezier(0.4, 0, 0.2, 1);
+    color: #162238;
+    width: 100%;
+  }
+  
+  .mollie-component.has-focus {
+    border-color: #B0B8C7;
+  }
+  
+  .mollie-component.is-invalid {
+    border-color: #F47575;
+    background: rgba(206, 0, 0, 0.2);
+  }
+  
+  .mollie-component.is-valid {
+    border-color: #D5F3EB;
+  }
+  
+  .field-error {
+    font-size: 10px;
+    margin-top: 4px;
+    color: #F47575;
+    font-weight: normal;
+    padding-left: 24px;
+  }

@@ -1,11 +1,9 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from "react"
-import InnerLayout from '@/app/staging/(customer)/components/layout'
 import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react-bootstrap'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
-import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
 import styles from './page.module.scss'

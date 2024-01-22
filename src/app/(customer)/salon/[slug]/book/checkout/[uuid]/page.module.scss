@@ -1,7 +1,7 @@
 //main section
 .main {
   position: relative;
-  padding: 0;
+  padding: toRem(98) 0 0;
   overflow-x: hidden;
   .mainContainer {
     position: relative;
@@ -85,6 +85,21 @@
         padding: toRem(24);
         border-radius: toRem(12);
         background-color: $white;
+
+        &.methodDisabled{
+          cursor: default;
+
+          &:hover{
+            .paymentMethodHeaderTitle{
+              color: $dark;
+            }
+            .IconArrowRight{
+              path{
+                stroke: $dark;
+              }
+            }
+          }
+        }
       }
     }
   }
@@ -741,7 +756,6 @@
               font-weight: $font-weight-semibold;
               line-height: $line-height-129;
               color: $dark;
-    
               display: flex;
               align-items: center;
               justify-content: space-between;
@@ -902,8 +916,19 @@
                   font-size: $font-size-xs;
                   font-weight: $font-weight-semibold;
                   line-height: $line-height-133;
-                  &.primary{
-                    background-color: $babyblue;
+                 
+                  &.completed {
+                    background-color: $aquamarine;
+                    color: $white;
+                  }
+    
+                  &.waiting {
+                    background-color: $warning;
+                    color: $white;
+                  }
+    
+                  &.canceled {
+                    background-color: $red;
                     color: $white;
                   }
                 }
