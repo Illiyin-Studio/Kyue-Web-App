@@ -78,17 +78,24 @@ const Page = ({ session }: Props) => {
   const [data, setData] = useState<BookingItem[]>([])
 
   //for datepicker
-  const initialSelectedDate: Range = {
-    startDate: moment().subtract(3, 'days').toDate(),
-    endDate: moment().add(3, 'days').toDate(),
-    key: 'selection'
+  const initialSelectedDate: Date = new Date()
+  const initialSelectedDateRange: Range = {
+    startDate: moment(initialSelectedDate).startOf('isoWeek').toDate(),
+    endDate: moment(initialSelectedDate).endOf('isoWeek').toDate()
   }
-  const [selectedDate, setSelectedDate] = useState<Range>(initialSelectedDate);
-  const [temporarySelectedDate, setTemporarySelectedDate] = useState<Range>(initialSelectedDate);
-  const [mappedSelectedDate, setMappedSelectedDate] = useState<Date[]>(getMappedSelectedDate(initialSelectedDate))
+  const [selectedDate, setSelectedDate] = useState<Date>(initialSelectedDate);
+  const [selectedDateRange, setSelectedDateRange] = useState<Range>(initialSelectedDateRange);
+  const [temporarySelectedDate, setTemporarySelectedDate] = useState<Date>(initialSelectedDate);
+  const [mappedSelectedDate, setMappedSelectedDate] = useState<Date[]>(getMappedSelectedDate(initialSelectedDateRange))
 
   useEffect(() => {
-    setMappedSelectedDate(getMappedSelectedDate(selectedDate))
+    const selectedDateRange: Range = {
+      startDate: moment(selectedDate).startOf('isoWeek').toDate(),
+      endDate: moment(selectedDate).endOf('isoWeek').toDate()
+    }
+
+    setSelectedDateRange(selectedDateRange)
+    setMappedSelectedDate(getMappedSelectedDate(selectedDateRange))
     setTemporarySelectedDate(selectedDate)
 
     setFilterServices([])
@@ -109,7 +116,7 @@ const Page = ({ session }: Props) => {
   const handleModalDatePickerClose = () => {
     setModalDatePicker(false)
 
-    if (!(moment(temporarySelectedDate.startDate).isSame(selectedDate.startDate) && moment(temporarySelectedDate.endDate).isSame(selectedDate.endDate))) {
+    if (!(moment(temporarySelectedDate).isSame(selectedDate))) {
       setTemporarySelectedDate(selectedDate)
     }
   }
@@ -259,8 +266,8 @@ const Page = ({ session }: Props) => {
       // Prepare our payload
       const payload = {
         id_partner: session.user.id,
-        start_date: moment(selectedDate.startDate).format('YYYY-MM-DD'),
-        end_date: moment(selectedDate.endDate).format('YYYY-MM-DD')
+        start_date: moment(selectedDateRange.startDate).format('YYYY-MM-DD'),
+        end_date: moment(selectedDateRange.endDate).format('YYYY-MM-DD')
       }
 
       // Enable our loading indicator
@@ -283,7 +290,7 @@ const Page = ({ session }: Props) => {
         setData([])
       }
     })()
-  }, [selectedDate])
+  }, [selectedDateRange])
 
   // Filtered data from employee and service filter 
   const filteredData = data
@@ -301,15 +308,15 @@ const Page = ({ session }: Props) => {
               <Link href="#" className={`${styles.bookingHeaderMonthYear}`} onClick={(e) => { e.preventDefault(); handleModalDatePickerShow(); }}>
                 {(() => {
                   const startDate = {
-                    day: (selectedDate.startDate || new Date()).toLocaleString('default', { day: 'numeric' }),
-                    month: (selectedDate.startDate || new Date()).toLocaleString('default', { month: 'short' }),
-                    year: (selectedDate.startDate || new Date()).getFullYear()
+                    day: (selectedDateRange.startDate || new Date()).toLocaleString('default', { day: 'numeric' }),
+                    month: (selectedDateRange.startDate || new Date()).toLocaleString('default', { month: 'short' }),
+                    year: (selectedDateRange.startDate || new Date()).getFullYear()
                   }
 
                   const endDate = {
-                    day: (selectedDate.endDate || new Date()).toLocaleString('default', { day: 'numeric' }),
-                    month: (selectedDate.endDate || new Date()).toLocaleString('default', { month: 'short' }),
-                    year: (selectedDate.endDate || new Date()).getFullYear()
+                    day: (selectedDateRange.endDate || new Date()).toLocaleString('default', { day: 'numeric' }),
+                    month: (selectedDateRange.endDate || new Date()).toLocaleString('default', { month: 'short' }),
+                    year: (selectedDateRange.endDate || new Date()).getFullYear()
                   }
 
                   return (
@@ -715,16 +722,22 @@ const Page = ({ session }: Props) => {
             </button>
           </div>
           <div className={styles.modalContent}>
-            <div className={`${styles.modalContentDatePicker} ${"modalContentDate"}`}>
-              <DateRange
+            <div className={`${styles.modalContentDatePicker} ${"modalContentDate customWeekPicker"}`}>
+              <Calendar
                 editableDateInputs={true}
-                onChange={item => setTemporarySelectedDate({
-                  startDate: item.selection?.startDate,
-                  endDate: item.selection?.endDate,
-                  key: 'selection'
-                })}
-                moveRangeOnFirstSelection={false}
-                ranges={[temporarySelectedDate]}
+                date={temporarySelectedDate}
+                onChange={date => {
+                  setTemporarySelectedDate(date)
+                }}
+                weekStartsOn={1}
+                dayContentRenderer={(date) => moment(date).isSame(temporarySelectedDate, 'isoWeek') ? (
+                  <>
+                    <span className="rdrInRange" style={{ color: 'rgb(61, 145, 255)', display: 'block' }} />
+                    <span style={{ color: 'rgba(255, 255, 255, 0.85)', position: 'relative', zIndex: 1 }}>{moment(date).format('D')}</span>
+                  </>
+                ) : (
+                  <span style={{ position: 'relative', zIndex: 1 }}>{moment(date).format('D')}</span>
+                )}
               />
               <Button href="#" variant="dark" onClick={() => {
                 setSelectedDate(temporarySelectedDate)

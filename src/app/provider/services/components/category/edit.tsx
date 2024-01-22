@@ -81,6 +81,15 @@ const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loadin
     })
   }
 
+  const handleDeleteCategory = async () => {
+    if (window.confirm('Deleting this category will immediately remove it from your website. Are you sure?')) {
+      const ok = await triggerOnSubmit({
+        id_partner_category: selectedCategory,
+        soft_delete: 1
+      })
+    }
+  }
+
   useEffect(() => {
     setSelectedCategory(options.length ? options[0].id_partner_category : null)
     setSelectedCategoryColor(categoryColors[0])
@@ -182,7 +191,10 @@ const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loadin
                   </div>
                 </div>
               </div>
-              <Button onClick={handleEditCategory} disabled={loading} type="button" variant="dark" className={`${styles.editCategoryFormSubmit}`}>{loading ? 'Please wait...' : 'Apply'}</Button>
+              <div className={`${styles.footerButtonGroup}`}>
+                <Button onClick={handleEditCategory} disabled={loading} type="button" variant="dark" className={`${styles.editCategoryFormSubmit}`}>{loading ? 'Please wait...' : 'Apply'}</Button>
+                <Button onClick={handleDeleteCategory} disabled={loading} type="button" variant="outline-danger" className={`${styles.editCategoryFormSubmit}`}>{loading ? 'Please wait...' : 'Delete'}</Button>
+              </div>
             </div>
           </div>
         </div>

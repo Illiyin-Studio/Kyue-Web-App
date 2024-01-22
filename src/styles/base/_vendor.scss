@@ -104,7 +104,9 @@
           img {
             width: 100%;
             height: 100%;
-            max-height: calc(100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181));
+            max-height: calc(
+              100vh - (toRem(27.5) * 2) - toRem(80) - toRem(181)
+            );
             object-fit: cover;
             border-radius: toRem(12);
           }
@@ -420,6 +422,24 @@
       display: none !important;
     }
   }
+
+  &.customWeekPicker {
+    .rdrSelected {
+      display: none !important;
+    }
+
+    .rdrDayStartOfMonth:not(.rdrDayStartOfWeek) .rdrInRange {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      left: 0;
+    }
+
+    .rdrDayEndOfMonth:not(.rdrDayEndOfWeek) .rdrInRange {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      right: 0;
+    }
+  }
 }
 
 .react-datepicker-wrapper {
@@ -457,7 +477,7 @@
       -webkit-appearance: none;
       -moz-appearance: none;
       text-indent: 1px;
-      text-overflow: '';
+      text-overflow: "";
       opacity: 0;
 
       &::-ms-expand {
