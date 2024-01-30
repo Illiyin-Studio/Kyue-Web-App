@@ -182,6 +182,12 @@ const Page = ({ data }: Props) => {
     }
   }
 
+  const handlePaymentStatus = async () => {
+    const { status, data: dataResult, ok, error } = await callAPI(`/booking/webhook-mollie/accept?uuid=${uuid}`, 'GET', true)
+
+    console.log(status, dataResult, ok, error, uuid);
+  }
+
   // useEffect(() => {
   //   if (mollieMethodEntered && mollieInitialized) {
   //     const initMollie = (window as any)?.paymentMollie
@@ -214,6 +220,7 @@ const Page = ({ data }: Props) => {
     setCurrentUrl(window.location.href);
     const paymentStatus = searchParams.get('paymentStatus')
     if (paymentStatus === 'paid') {
+      handlePaymentStatus();
       handleModalSuccessShow();
       setDisablePaymentMethod(true)
       const baseUrl = window.location.pathname;
