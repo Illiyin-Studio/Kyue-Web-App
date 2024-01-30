@@ -5,6 +5,7 @@ import { NextResponse } from "next/server"
 const mollieClient = createMollieClient({
   apiKey: "test_wmbWQ6rsckz7B9bnSqjTw7hfvdCmTj",
 })
+const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
 
 export async function GET(request: Request) {
   // const { searchParams } = new URL(request.url)
@@ -33,7 +34,7 @@ export async function POST(request: Request) {
       },
       description: `Booking - ${body.booking_uuid}`,
       redirectUrl: `${body.redirectUrl}?paymentStatus=paid`,
-      webhookUrl: `https://api.kyue.app/payment-history/${body.booking_code}`,
+      webhookUrl: BASE_URL + `/booking/webhook-mollie/accept?uuid=${body.booking_uuid}`,
       cardToken: `${body.cc_token}`
     })
 
