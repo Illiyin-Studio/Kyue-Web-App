@@ -3,7 +3,7 @@ import { NextApiRequest, NextApiResponse } from "next"
 import { NextResponse } from "next/server"
 
 const mollieClient = createMollieClient({
-  apiKey: "test_wmbWQ6rsckz7B9bnSqjTw7hfvdCmTj",
+  apiKey: "test_fBRjk5xNSj754uDFDCArw4KQcSmMfu",
 })
 const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
 
