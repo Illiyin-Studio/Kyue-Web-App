@@ -37,3 +37,4 @@ packndeploy_nextjs:
     - rm -f $ZIP_FILE
   only:
     - staging
+    - production
