@@ -1,0 +1,149 @@
+//main section
+.main {
+  position: relative;
+  padding: toRem(40) 0 0;
+  overflow-x: hidden;
+
+  .mainContainer {
+    position: relative;
+
+    .mainRow {
+      position: relative;
+
+      .mainContentCol {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(32);
+      }
+    }
+  }
+
+  .SignInLogo {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding-bottom: toRem(40);
+
+    img {
+      margin-right: toRem(21);
+    }
+  }
+}
+
+// Sign in section
+.SignIn {
+  position: relative;
+
+  .SignInContainer {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    .SignInForm {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: $white;
+      border-radius: toRem(12);
+      gap: toRem(32);
+      padding: toRem(32);
+    }
+
+    .formWrapper {
+      @include flex(column, stretch);
+      gap: toRem(24);
+      max-width: toRem(444);
+      padding: toRem(32);
+      border-radius: toRem(12);
+      width: 100%;
+      background-color: $white;
+
+      .formBody {
+        @include flex(column, stretch);
+        gap: toRem(16);
+
+        .formError {
+          text-align: center;
+          color: $danger;
+        }
+
+        .formGroup {
+          @include flex(column, stretch);
+          gap: toRem(12);
+
+          label {
+            color: $dark;
+            font-weight: $font-weight-semibold;
+          }
+
+          input {
+            padding: toRem(14) toRem(16);
+            border-radius: toRem(12);
+            border: toRem(1) solid $dark-20;
+            background: $white;
+
+            &.error {
+              border-color: $danger;
+            }
+          }
+
+          input::placeholder {
+            color: $dark-50;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-base;
+            letter-spacing: toRem(-0.28);
+          }
+        }
+
+        .formForgotPass {
+          text-align: right;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-base;
+          color: $dark;
+        }
+      }
+
+      .formFooter {
+        @include flex(column, stretch);
+        gap: toRem(8);
+
+        .formFooterCta {
+          padding: toRem(14) toRem(32);
+          text-align: center;
+
+          a {
+            color: $black;
+            font-weight: $font-weight-semibold;
+          }
+        }
+      }
+
+      h4 {
+        text-align: center;
+      }
+    }
+  }
+}
+
+.passwordField {
+  width: 100%;
+  position: relative;
+
+  input {
+    width: 100%;
+    padding-right: calc(16px + 20px + 16px) !important;
+  }
+
+  .passwordToggleIcon {
+    color: $dark;
+    position: absolute;
+    top: 50%;
+    right: toRem(16);
+    width: toRem(20);
+    height: toRem(20);
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+}
