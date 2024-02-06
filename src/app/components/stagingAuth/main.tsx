@@ -43,8 +43,6 @@ const StagingAuth = (props: Props) => {
     const oneDay = 24 * 60 * 60
     setCookie('staging-access', 'true', { maxAge: oneDay })
 
-    setLoading(false)
-
     router.refresh()
   }
 
