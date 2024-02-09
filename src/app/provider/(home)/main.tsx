@@ -570,7 +570,7 @@ const Page = ({ session }: Props) => {
               </div>
             </div>
             <div className={styles.footerBottom}>
-              <p>© 2023 Kyue. All Rights Reserved</p>
+              <p>© 2024 Kyue. All Rights Reserved</p>
               <div className={styles.footerBottomLink}>
                 <Link href={"#"}>Privacy Policy</Link>
                 <Link href={"#"}>Terms of Service</Link>

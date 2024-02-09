@@ -288,7 +288,7 @@ const ReceiptComponent = ({ data, refComponent }: ReceiptProps) => {
           </div>
         </div>
         <div className={`${styles.receiptFooter}`}>
-          <p>© 2023 Kyue. All Rights Reserved</p>
+          <p>© 2024 Kyue. All Rights Reserved</p>
         </div>
       </main>
     </div>
