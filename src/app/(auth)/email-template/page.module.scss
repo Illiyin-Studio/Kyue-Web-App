@@ -1,0 +1,77 @@
+//main section
+.main {
+  position: relative;
+  padding: toRem(64) 0;
+  overflow-x: hidden;
+
+  .SignInLogo {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    img {
+      margin-right: toRem(21);
+    }
+  }
+  .emailCard{
+    width: 100%;
+    max-width: toRem(665);
+    background: $white;
+    margin: 0 auto;
+
+    .cardHead{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: toRem(40) 0 toRem(32);
+      background: $dark-90;
+    }
+    .cardBody{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: toRem(64) toRem(32) toRem(80);
+      gap: toRem(40);
+      text-align: center;
+
+      .cardContent{
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: toRem(24);
+      }
+
+      .cardContentHead{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: toRem(8);
+      }
+
+      .cardTitle{
+        color: $black;
+      }
+      .cardText{
+        font-size: $font-size-sm;
+        font-weight: $font-weight-base;
+        color: $dark-40;
+
+        a{
+          font-weight: $font-weight-bold;
+          color: $primary;
+        }
+      }
+      .cardButton{
+        width: 100%;
+        max-width: toRem(400);
+        margin: 0 auto;
+      }
+      .cardSocials{
+        display: flex;
+        align-items: center;
+        gap: toRem(30);
+        color: $dark-20;
+      }
+    }
+  }
+}
