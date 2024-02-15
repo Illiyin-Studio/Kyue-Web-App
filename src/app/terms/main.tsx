@@ -21,7 +21,7 @@ const Page = ({ geocodingAPIKey }: Props) => {
   return (
     <>
       <div
-        name="termly-embed"
+        // name="termly-embed"
         data-id="49b6d016-805b-4d61-9f9f-5fc5ad037b61"
         data-type="iframe"
       ></div>
