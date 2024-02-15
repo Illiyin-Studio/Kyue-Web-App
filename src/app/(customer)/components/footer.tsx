@@ -1,18 +1,19 @@
-'use client';
-import React from 'react';
-import { Button, Container, Row, Col } from 'react-bootstrap';
-import Image from 'next/image';
-import Link from 'next/link';
+'use client'
+import React from 'react'
+import { Button, Container, Row, Col } from 'react-bootstrap'
+import Image from 'next/image'
+import Link from 'next/link'
 
-import styles from './footer.module.scss';
+import styles from './footer.module.scss'
 
-import logoKyue from '@/assets/images/logo-kyue-title.png';
-import GooglePlay from '@/assets/images/buttons/google-play-button.svg';
-import AppStore from '@/assets/images/buttons/app-store-button.svg';
-import SocmedFB from '@/assets/images/icons/icon-fb.svg';
-import SocmedIG from '@/assets/images/icons/icon-ig.svg';
-import SocmedLinkedin from '@/assets/images/icons/icon-linkedin.svg';
-import SocmedTwitter from '@/assets/images/icons/icon-twitter.svg';
+import logoKyue from '@/assets/images/logo-kyue-title.png'
+import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
+import AppStore from '@/assets/images/buttons/app-store-button.svg'
+import SocmedFB from '@/assets/images/icons/icon-fb.svg'
+import SocmedIG from '@/assets/images/icons/icon-ig.svg'
+import SocmedLinkedin from '@/assets/images/icons/icon-linkedin.svg'
+import SocmedTwitter from '@/assets/images/icons/icon-twitter.svg'
+import Script from 'next/script'
 
 const Footer = () => {
   return (
@@ -22,7 +23,7 @@ const Footer = () => {
           <Col xs={12} className={styles.footerMainCol}>
             <div className={styles.footerContent}>
               <Link href='/' className={styles.footerImageWrapper}>
-                <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' className={styles.footerImageLogo}/>
+                <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' className={styles.footerImageLogo} />
               </Link>
               <div className={styles.footerSocialMedia}>
                 <Link href='#' className={styles.socmedItem}>
@@ -50,9 +51,10 @@ const Footer = () => {
             </div>
           </div>
         </Row>
+        <Script src="https://app.termly.io/resource-blocker/30e6cd07-099b-4910-b7d5-ee8e0cc7571d?autoBlock=on"></Script>
       </Container>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer
