@@ -618,10 +618,22 @@
             flex-direction: column;
             gap: toRem(16);
             .modalSelectPaymentItem{
+              &.disabled{
+                background-color: $dark-20;
+                border-color: $dark-20;
+                color: $white;
+                cursor: not-allowed;
+              }
               input[type="radio"]{
                 display: none;
               }
               .modalSelectPaymentItemLabel{
+                &.disabled{
+                  background-color: $dark-20;
+                  border-color: $dark-20;
+                  color: $white;
+                  cursor: not-allowed;
+                }
                 cursor: pointer;
                 display: flex;
                 flex-direction: row;
@@ -645,6 +657,10 @@
                     width: auto;
                     height: auto;
                   }
+                }
+                .modalSelectPaymentItemDetail{
+                  display: flex;
+                  justify-content: space-between;
                 }
                 .modalSelectPaymentItemDetailTitle{
                   font-size: $font-size-base;
