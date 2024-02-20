@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import styles from './footer.module.scss'
+import '@/assets/outfit/stylesheet.css';  // Import the external stylesheet
 
 import logoKyue from '@/assets/images/logo-kyue-title.png'
 import GooglePlay from '@/assets/images/buttons/google-play-button.svg'
