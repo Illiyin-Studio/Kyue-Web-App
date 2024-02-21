@@ -361,7 +361,7 @@
   .paymentMethodContent{
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
     gap: toRem(8);
     .paymentMethodContentIcons{
       display: flex;
