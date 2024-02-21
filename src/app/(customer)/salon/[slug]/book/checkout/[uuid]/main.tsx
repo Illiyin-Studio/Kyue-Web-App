@@ -65,6 +65,7 @@ const Page = ({ data }: Props) => {
   // Handler
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(null)
   const [agreementCheckbox, setAgreementCheckbox] = useState(false)
+  const [loading, setLoading] = useState<boolean>(false)
 
   const router = useRouter()
   const pathName = usePathname()
@@ -135,6 +136,27 @@ const Page = ({ data }: Props) => {
   }, [mollieCreditEntered, mollieInitialized])
 
   const changeAgreeCheckbox = (el: any) => setAgreementCheckbox(el.target.checked)
+  const changePayment = (el: any) => setSelectedPaymentMethod(el.target.value)
+  const processConfirmation = async (el: any) => {
+    setLoading(true)
+    el.preventDefault()
+
+    if (data.status < 1) {
+      const paymentPayload = {
+        id_booking: data.id_booking,
+        payment_type: selectedPaymentMethod,
+      }
+      const { status: paymentStatus, data: paymentData, ok, error } = await callAPI(`/booking/request-payment`, 'POST', paymentPayload, true)
+      if (ok) {
+        setLoading(false)
+        handleModalSuccessShow()
+      }
+
+    } else {
+      setLoading(false)
+      handleModalSuccessShow()
+    }
+  }
 
   const getInputValue = async (form: HTMLFormElement) => {
     return new Promise<string>((resolve, reject) => {
@@ -232,8 +254,6 @@ const Page = ({ data }: Props) => {
       const baseUrl = window.location.pathname
       router.replace(baseUrl)
     }
-
-    console.log(data)
 
     if (data.status >= 1) {
       setSelectedPaymentMethod(data.payment_type)
@@ -404,7 +424,7 @@ const Page = ({ data }: Props) => {
                           {selectedPaymentMethod == 1 ? <p className={styles.paymentMethodContentDetailTitle}>Credit Card</p>
                             : (selectedPaymentMethod == 2 ? <p className={styles.paymentMethodContentDetailTitle}>Apple Pay</p>
                               : (selectedPaymentMethod == 3 ? <p className={styles.paymentMethodContentDetailTitle}>Google Pay</p>
-                                : (selectedPaymentMethod == 3 ? <p className={styles.paymentMethodContentDetailTitle}>Paid at Venue</p>
+                                : (selectedPaymentMethod == 4 ? <p className={styles.paymentMethodContentDetailTitle}>Paid at Venue</p>
                                   : (<p className={styles.paymentMethodContentDetailTitle}>Please select payment method...</p>))))}
                           {selectedPaymentMethod != 4 && selectedPaymentMethod !== null && (
                             <p className={styles.paymentMethodContentDetailValue}>johndoe@icloud.com</p>
@@ -444,7 +464,7 @@ const Page = ({ data }: Props) => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                <Button variant="dark" className={`${styles.bookingConfrimButton} ${styles.disabled}`} onClick={(e) => { e.preventDefault(); handleModalSuccessShow() }}>Process to confirmation</Button>
+                <Button type="button" variant="dark" className={`${styles.bookingConfrimButton} ${(data.status < 1 && (!agreementCheckbox || !selectedPaymentMethod)) && styles.disabled}`} onClick={processConfirmation}>{loading ? 'Loading...' : (data.status < 1 ? 'Process to confirmation' : 'Show My Booking')}</Button>
               </Col>
             </Row>
           </Container>
@@ -574,8 +594,8 @@ const Page = ({ data }: Props) => {
                       </div>
                       <div className={styles.modalSelectPaymentItemDetail}>
                         <p className={styles.modalSelectPaymentItemDetailTitle}>Credit Card</p>
-                        <p className={styles.modalSelectPaymentItemDetailTitle}>(available soon)</p>
                       </div>
+                      <p className={styles.modalSelectPaymentItemDetailTitle}>(available soon)</p>
                       {/* <IconCaretRight className={`svgr-icon ${styles.modalSelectPaymentItemIconLink} ${styles.IconCaretRight}`} /> */}
                     </Link>
                   </div>
@@ -587,14 +607,14 @@ const Page = ({ data }: Props) => {
                       </div>
                       <div className={styles.modalSelectPaymentItemDetail}>
                         <p className={styles.modalSelectPaymentItemDetailTitle}>Apple Pay</p>
-                        <p className={styles.modalSelectPaymentItemDetailTitle}>(available soon)</p>
                       </div>
+                      <p className={styles.modalSelectPaymentItemDetailTitle}>(available soon)</p>
                       {/* <div className={styles.modalSelectPaymentItemRadio}>
                       </div> */}
                     </label>
                   </div>
                   <div className={styles.modalSelectPaymentItem}>
-                    <input type="radio" id="payVenue" name="selectPayment" value="payVenue" />
+                    <input type="radio" id="payVenue" name="selectPayment" value="4" onChange={changePayment} checked={selectedPaymentMethod == 4} />
                     <label className={styles.modalSelectPaymentItemLabel} htmlFor="payVenue">
                       <div className={styles.modalSelectPaymentItemIcon}>
                         <IconMoney className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconMoney}`} />
@@ -607,7 +627,7 @@ const Page = ({ data }: Props) => {
                     </label>
                   </div>
                 </div>
-                <Button type="submit" variant="dark" id="paymenMethodFormSubmit" className={`${styles.bookingConfrimButton}`}>Confirm</Button>
+                <Button type="button" variant="dark" id="paymenMethodFormSubmit" className={`${styles.bookingConfrimButton}`} onClick={handleModalPaymentMethodClose}>Confirm</Button>
               </div>
             </form>
           </div>
