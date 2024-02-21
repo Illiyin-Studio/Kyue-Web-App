@@ -1,0 +1,99 @@
+@font-face {
+    font-family: Arial;
+    src: local('Outfit ExtraLight'), local('Outfit-ExtraLight'),
+        url('./Outfit-ExtraLight.woff2') format('woff2'),
+        url('./Outfit-ExtraLight.woff') format('woff'),
+        url('./Outfit-ExtraLight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Arial;
+    src: local('Outfit Bold'), local('Outfit-Bold'),
+        url('./Outfit-Bold.woff2') format('woff2'),
+        url('./Outfit-Bold.woff') format('woff'),
+        url('./Outfit-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Arial;
+    src: local('Outfit ExtraBold'), local('Outfit-ExtraBold'),
+        url('./Outfit-ExtraBold.woff2') format('woff2'),
+        url('./Outfit-ExtraBold.woff') format('woff'),
+        url('./Outfit-ExtraBold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Arial;
+    src: local('Outfit Light'), local('Outfit-Light'),
+        url('./Outfit-Light.woff2') format('woff2'),
+        url('./Outfit-Light.woff') format('woff'),
+        url('./Outfit-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Arial;
+    src: local('Outfit Black'), local('Outfit-Black'),
+        url('./Outfit-Black.woff2') format('woff2'),
+        url('./Outfit-Black.woff') format('woff'),
+        url('./Outfit-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Arial;
+    src: local('Outfit Regular'), local('Outfit-Regular'),
+        url('./Outfit-Regular.woff2') format('woff2'),
+        url('./Outfit-Regular.woff') format('woff'),
+        url('./Outfit-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Arial;
+    src: local('Outfit SemiBold'), local('Outfit-SemiBold'),
+        url('./Outfit-SemiBold.woff2') format('woff2'),
+        url('./Outfit-SemiBold.woff') format('woff'),
+        url('./Outfit-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Arial;
+    src: local('Outfit Medium'), local('Outfit-Medium'),
+        url('./Outfit-Medium.woff2') format('woff2'),
+        url('./Outfit-Medium.woff') format('woff'),
+        url('./Outfit-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Arial;
+    src: local('Outfit Thin'), local('Outfit-Thin'),
+        url('./Outfit-Thin.woff2') format('woff2'),
+        url('./Outfit-Thin.woff') format('woff'),
+        url('./Outfit-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
