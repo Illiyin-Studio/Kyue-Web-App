@@ -416,7 +416,7 @@ const Page = ({ data }: Props) => {
                         {selectedPaymentMethod !== null && (
                           <div className={styles.paymentMethodContentIcons}>
                             {selectedPaymentMethod == 2 ? <IconApplePay className={`svgr-icon ${styles.paymentMethodContentIconsSrc} ${styles.IconApplePay}`} />
-                              : (<IconMoney className={`svgr-icon ${styles.paymentMethodContentIconsSrc} ${styles.IconApplePay}`} />)
+                              : (<IconMoney className={`svgr-icon ${styles.paymentMethodContentIconsSrc}`} />)
                             }
                           </div>
                         )}
