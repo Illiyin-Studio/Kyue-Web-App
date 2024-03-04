@@ -25,8 +25,12 @@ const Page = ({ data: { title, content } }: Props) => {
 
   return (
     <>
-      <h2>{title}</h2>
-      <p>{content}</p>
+      <InnerLayout isAdmin={false} isLoggedIn={isLoggedIn}>
+        <div className={`container ${styles.container}`}>
+          <h2 className={styles.title}>{title}</h2>
+          <p>{content}</p>
+        </div>
+      </InnerLayout>
     </>
   )
 }
