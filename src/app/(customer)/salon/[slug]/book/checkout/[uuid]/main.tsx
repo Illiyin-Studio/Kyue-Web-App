@@ -745,6 +745,10 @@ const Page = ({ data }: Props) => {
                           <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.waiting}`}>
                             Need Acc
                           </p>
+                        ) : (data.status === 2 ? (
+                          <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.primary}`}>
+                            Confirmed
+                          </p>
                         ) : (data.status === 4 ? (
                           <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.canceled}`}>
                             Canceled
@@ -753,9 +757,7 @@ const Page = ({ data }: Props) => {
                           <p className={`${styles.modalContentSuccessContentDetailHeaderBadgeValue} ${styles.success}`}>
                             Completed
                           </p>
-                        )
-                        )
-                        )}
+                        ))))}
                       </div>
                     </div>
                     <div className={`${styles.modalContentSuccessContentDetailGroups}`}>
