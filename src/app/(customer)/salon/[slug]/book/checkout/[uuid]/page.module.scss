@@ -361,7 +361,7 @@
   .paymentMethodContent{
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
     gap: toRem(8);
     .paymentMethodContentIcons{
       display: flex;
@@ -618,10 +618,22 @@
             flex-direction: column;
             gap: toRem(16);
             .modalSelectPaymentItem{
+              &.disabled{
+                background-color: $dark-20;
+                border-color: $dark-20;
+                color: $white;
+                cursor: not-allowed;
+              }
               input[type="radio"]{
                 display: none;
               }
               .modalSelectPaymentItemLabel{
+                &.disabled{
+                  background-color: $dark-20;
+                  border-color: $dark-20;
+                  color: $white;
+                  cursor: not-allowed;
+                }
                 cursor: pointer;
                 display: flex;
                 flex-direction: row;
@@ -645,6 +657,10 @@
                     width: auto;
                     height: auto;
                   }
+                }
+                .modalSelectPaymentItemDetail{
+                  display: flex;
+                  justify-content: space-between;
                 }
                 .modalSelectPaymentItemDetailTitle{
                   font-size: $font-size-base;
@@ -917,16 +933,18 @@
                   font-weight: $font-weight-semibold;
                   line-height: $line-height-133;
                  
+                  &.primary {
+                    background-color: $babyblue;
+                    color: $white;
+                  }
                   &.completed {
                     background-color: $aquamarine;
                     color: $white;
                   }
-    
                   &.waiting {
                     background-color: $warning;
                     color: $white;
                   }
-    
                   &.canceled {
                     background-color: $red;
                     color: $white;

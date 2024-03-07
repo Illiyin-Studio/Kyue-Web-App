@@ -7,9 +7,9 @@ import Link from 'next/link'
 import { useSearchParams } from "next/navigation"
 
 //DatePicker
-import { Calendar, DateRange, DateRangeProps, Range } from 'react-date-range';
-import 'react-date-range/dist/styles.css'; // main style file
-import 'react-date-range/dist/theme/default.css'; // theme css file
+import { Calendar, DateRange, DateRangeProps, Range } from 'react-date-range'
+import 'react-date-range/dist/styles.css' // main style file
+import 'react-date-range/dist/theme/default.css' // theme css file
 
 import styles from './page.module.scss'
 import IconDateBlank from '@/assets/images/icons/IconDateBlank.svg'
@@ -56,10 +56,10 @@ const BOOKING_STATUS_STYLE = ['unknown', 'pending', 'accepted ', 'completed', 'c
 const Page = ({ session }: Props) => {
   // Mapping selected date
   const getMappedSelectedDate: (selectedDate: Range) => Date[] = (selectedDate) => {
-    const dates: Date[] = [];
+    const dates: Date[] = []
 
-    const currDate = moment(selectedDate.startDate || new Date()).startOf('day');
-    const lastDate = moment(selectedDate.endDate || new Date()).startOf('day');
+    const currDate = moment(selectedDate.startDate || new Date()).startOf('day')
+    const lastDate = moment(selectedDate.endDate || new Date()).startOf('day')
 
     dates.push(currDate.clone().toDate())
 
@@ -83,9 +83,9 @@ const Page = ({ session }: Props) => {
     startDate: moment(initialSelectedDate).startOf('isoWeek').toDate(),
     endDate: moment(initialSelectedDate).endOf('isoWeek').toDate()
   }
-  const [selectedDate, setSelectedDate] = useState<Date>(initialSelectedDate);
-  const [selectedDateRange, setSelectedDateRange] = useState<Range>(initialSelectedDateRange);
-  const [temporarySelectedDate, setTemporarySelectedDate] = useState<Date>(initialSelectedDate);
+  const [selectedDate, setSelectedDate] = useState<Date>(initialSelectedDate)
+  const [selectedDateRange, setSelectedDateRange] = useState<Range>(initialSelectedDateRange)
+  const [temporarySelectedDate, setTemporarySelectedDate] = useState<Date>(initialSelectedDate)
   const [mappedSelectedDate, setMappedSelectedDate] = useState<Date[]>(getMappedSelectedDate(initialSelectedDateRange))
 
   useEffect(() => {
@@ -104,15 +104,15 @@ const Page = ({ session }: Props) => {
 
   //function to calculate duration of service
   function calculateDuration(start: string, end: string): number {
-    const [startHour, startMinute] = start.split('.').map(Number);
-    const [endHour, endMinute] = end.split('.').map(Number);
-    const startMinutes = startHour * 60 + startMinute;
-    const endMinutes = endHour * 60 + endMinute;
-    return endMinutes - startMinutes;
+    const [startHour, startMinute] = start.split('.').map(Number)
+    const [endHour, endMinute] = end.split('.').map(Number)
+    const startMinutes = startHour * 60 + startMinute
+    const endMinutes = endHour * 60 + endMinute
+    return endMinutes - startMinutes
   }
 
   //for modal pop up Date Picker
-  const [ModalDatePicker, setModalDatePicker] = useState(false);
+  const [ModalDatePicker, setModalDatePicker] = useState(false)
   const handleModalDatePickerClose = () => {
     setModalDatePicker(false)
 
@@ -120,10 +120,10 @@ const Page = ({ session }: Props) => {
       setTemporarySelectedDate(selectedDate)
     }
   }
-  const handleModalDatePickerShow = () => setModalDatePicker(true);
+  const handleModalDatePickerShow = () => setModalDatePicker(true)
 
   //for modal pop up Filter
-  const [ModalFilter, setModalFilter] = useState(false);
+  const [ModalFilter, setModalFilter] = useState(false)
   const handleModalFilterClose = () => {
     setModalFilter(false)
 
@@ -135,51 +135,51 @@ const Page = ({ session }: Props) => {
       setTemporaryFilterEmployee(filterEmployee)
     }
   }
-  const handleModalFilterShow = () => setModalFilter(true);
+  const handleModalFilterShow = () => setModalFilter(true)
 
   //for modal pop up Filter Services
-  const [ModalFilterServices, setModalFilterServices] = useState(false);
-  const handleModalFilterServicesClose = () => setModalFilterServices(false);
-  const handleModalFilterServicesShow = () => setModalFilterServices(true);
+  const [ModalFilterServices, setModalFilterServices] = useState(false)
+  const handleModalFilterServicesClose = () => setModalFilterServices(false)
+  const handleModalFilterServicesShow = () => setModalFilterServices(true)
 
   //for modal pop up Filter Employee
-  const [ModalFilterEmployee, setModalFilterEmployee] = useState(false);
-  const handleModalFilterEmployeeClose = () => setModalFilterEmployee(false);
-  const handleModalFilterEmployeeShow = () => setModalFilterEmployee(true);
+  const [ModalFilterEmployee, setModalFilterEmployee] = useState(false)
+  const handleModalFilterEmployeeClose = () => setModalFilterEmployee(false)
+  const handleModalFilterEmployeeShow = () => setModalFilterEmployee(true)
 
   //for modal pop up booking detail
-  const [ModalBookingDetail, setModalBookingDetail] = useState(false);
-  const [modalBookingDetailData, setModalBookingDetailData] = useState<any>();
-  const handleModalBookingDetailClose = () => setModalBookingDetail(false);
+  const [ModalBookingDetail, setModalBookingDetail] = useState(false)
+  const [modalBookingDetailData, setModalBookingDetailData] = useState<any>()
+  const handleModalBookingDetailClose = () => setModalBookingDetail(false)
   const handleModalBookingDetailShow = (data: any) => {
     setModalBookingDetailData(data)
     setModalBookingDetail(true)
   }
 
   //Toggle View List And Date Table 
-  const [showDateTable, setShowDateTable] = useState(true);
+  const [showDateTable, setShowDateTable] = useState(true)
   const toggleView = () => {
-    setShowDateTable(!showDateTable);
-  };
+    setShowDateTable(!showDateTable)
+  }
 
   //scroll to hour now
-  const [bookingNowTimeValue, setBookingNowTimeValue] = useState('');
-  const hourRef = useRef(null);
-  const now = new Date();
-  const currentHour = now.getHours();
-  const currentMinute = now.getMinutes();
+  const [bookingNowTimeValue, setBookingNowTimeValue] = useState('')
+  const hourRef = useRef(null)
+  const now = new Date()
+  const currentHour = now.getHours()
+  const currentMinute = now.getMinutes()
 
   //for update line hour now every minute
   useEffect(() => {
     const intervalId = setInterval(() => {
-      const now = new Date();
-      const currentHour = now.getHours();
-      const currentMinute = now.getMinutes();
-      setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`);
-    }, 60000); // update every minute
+      const now = new Date()
+      const currentHour = now.getHours()
+      const currentMinute = now.getMinutes()
+      setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`)
+    }, 60000) // update every minute
 
-    return () => clearInterval(intervalId);
-  }, []);
+    return () => clearInterval(intervalId)
+  }, [])
 
 
   // for checkbox inside modal
@@ -200,28 +200,28 @@ const Page = ({ session }: Props) => {
 
   //use effect to scroll hour now
   useEffect(() => {
-    const currentHourMinus1 = currentHour - 1;
-    const currentHourElement = document.getElementById(`hour${currentHourMinus1}`);
+    const currentHourMinus1 = currentHour - 1
+    const currentHourElement = document.getElementById(`hour${currentHourMinus1}`)
     if (currentHourElement) {
-      const wrapper = document.getElementById(`bookingDateTableView`);
+      const wrapper = document.getElementById(`bookingDateTableView`)
       if (wrapper) {
-        const targetScrollTop = currentHourElement.offsetTop - wrapper.offsetTop;
-        const duration = 500; // milliseconds
-        let start: number | null = null;
+        const targetScrollTop = currentHourElement.offsetTop - wrapper.offsetTop
+        const duration = 500 // milliseconds
+        let start: number | null = null
         const step = (timestamp: number) => {
-          if (!start) start = timestamp;
-          const progress = timestamp - start;
-          const percent = Math.min(progress / duration, 1);
-          wrapper.scrollTop = wrapper.scrollTop + (targetScrollTop - wrapper.scrollTop) * percent;
+          if (!start) start = timestamp
+          const progress = timestamp - start
+          const percent = Math.min(progress / duration, 1)
+          wrapper.scrollTop = wrapper.scrollTop + (targetScrollTop - wrapper.scrollTop) * percent
           if (progress < duration) {
-            window.requestAnimationFrame(step);
+            window.requestAnimationFrame(step)
           }
-        };
-        window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step)
       }
     }
-    setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`);
-  }, [mappedSelectedDate, showDateTable, filterEmployee, filterServices]);
+    setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`)
+  }, [mappedSelectedDate, showDateTable, filterEmployee, filterServices])
 
 
   // Handle update booking status
@@ -305,7 +305,7 @@ const Page = ({ session }: Props) => {
         <div className={`${styles.bookingWrapper}`}>
           <div className={`${styles.bookingHeader}`}>
             <div className={`${styles.bookingHeaderLeft}`}>
-              <Link href="#" className={`${styles.bookingHeaderMonthYear}`} onClick={(e) => { e.preventDefault(); handleModalDatePickerShow(); }}>
+              <Link href="#" className={`${styles.bookingHeaderMonthYear}`} onClick={(e) => { e.preventDefault(); handleModalDatePickerShow() }}>
                 {(() => {
                   const startDate = {
                     day: (selectedDateRange.startDate || new Date()).toLocaleString('default', { day: 'numeric' }),
@@ -375,7 +375,7 @@ const Page = ({ session }: Props) => {
                   )}
                   <span className={styles.bookingHeaderFilterItemLabel}>{showDateTable ? 'View as list' : 'View as data table'}</span>
                 </Button>
-                <Button disabled={loading || !data.length || !(filtersData?.partner_service && filtersData?.staff)} type="button" variant="" className={`${styles.bookingHeaderFilterItem}`} onClick={(e) => { e.preventDefault(); handleModalFilterShow(); }}>
+                <Button disabled={loading || !data.length || !(filtersData?.partner_service && filtersData?.staff)} type="button" variant="" className={`${styles.bookingHeaderFilterItem}`} onClick={(e) => { e.preventDefault(); handleModalFilterShow() }}>
                   <IconFilter className={`svgr-icon ${styles.bookingHeaderFilterItemIcon} ${styles.IconFilter}`} />
                   <span className={styles.bookingHeaderFilterItemLabel}>Filter</span>
                 </Button>
@@ -407,9 +407,9 @@ const Page = ({ session }: Props) => {
                       {/* Is loading for table view */}
                       <div className={`${styles.bookingBodyDateTableContentWrapper}`} id="bookingDateTableView">
                         {[...Array(24)].map((_, index) => {
-                          const hour = index.toString().padStart(2, '0') + ':00';
-                          const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`;
-                          const isCurrentHour = index === new Date().getHours();
+                          const hour = index.toString().padStart(2, '0') + ':00'
+                          const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`
+                          const isCurrentHour = index === new Date().getHours()
 
                           return (
                             <div className={className} key={hour} id={`hour${index}`} ref={index === new Date().getHours() ? hourRef : null}>
@@ -425,7 +425,7 @@ const Page = ({ session }: Props) => {
                                 </div>
                               )}
                             </div>
-                          );
+                          )
                         })}
                       </div>
                       <div className={`${styles.bookingBodyDateTableContentEmpty}`}>
@@ -441,9 +441,9 @@ const Page = ({ session }: Props) => {
                       {/* Is error for table view */}
                       <div className={`${styles.bookingBodyDateTableContentWrapper}`} id="bookingDateTableView">
                         {[...Array(24)].map((_, index) => {
-                          const hour = index.toString().padStart(2, '0') + ':00';
-                          const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`;
-                          const isCurrentHour = index === new Date().getHours();
+                          const hour = index.toString().padStart(2, '0') + ':00'
+                          const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`
+                          const isCurrentHour = index === new Date().getHours()
 
                           return (
                             <div className={className} key={hour} id={`hour${index}`} ref={index === new Date().getHours() ? hourRef : null}>
@@ -459,7 +459,7 @@ const Page = ({ session }: Props) => {
                                 </div>
                               )}
                             </div>
-                          );
+                          )
                         })}
                       </div>
                       <div className={`${styles.bookingBodyDateTableContentEmpty}`}>
@@ -476,9 +476,9 @@ const Page = ({ session }: Props) => {
                         {/* Is data loaded for table view */}
                         <div className={`${styles.bookingBodyDateTableContentWrapper}`} id="bookingDateTableView">
                           {[...Array(24)].map((_, index) => {
-                            const hour = index.toString().padStart(2, '0') + ':00';
-                            const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`;
-                            const isCurrentHour = index === new Date().getHours();
+                            const hour = index.toString().padStart(2, '0') + ':00'
+                            const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`
+                            const isCurrentHour = index === new Date().getHours()
                             const colorStyles = [
                               styles.green,
                               styles.orange,
@@ -531,7 +531,7 @@ const Page = ({ session }: Props) => {
                                   </div>
                                 )}
                               </div>
-                            );
+                            )
                           })}
                         </div>
                       </>
@@ -540,9 +540,9 @@ const Page = ({ session }: Props) => {
                         {/* Is filtered data empty */}
                         <div className={`${styles.bookingBodyDateTableContentWrapper}`} id="bookingDateTableView">
                           {[...Array(24)].map((_, index) => {
-                            const hour = index.toString().padStart(2, '0') + ':00';
-                            const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`;
-                            const isCurrentHour = index === new Date().getHours();
+                            const hour = index.toString().padStart(2, '0') + ':00'
+                            const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`
+                            const isCurrentHour = index === new Date().getHours()
 
                             return (
                               <div className={className} key={hour} id={`hour${index}`} ref={index === new Date().getHours() ? hourRef : null}>
@@ -558,7 +558,7 @@ const Page = ({ session }: Props) => {
                                   </div>
                                 )}
                               </div>
-                            );
+                            )
                           })}
                         </div>
                         <div className={`${styles.bookingBodyDateTableContentEmpty}`}>
@@ -574,9 +574,9 @@ const Page = ({ session }: Props) => {
                         {/* Is empty for table view */}
                         <div className={`${styles.bookingBodyDateTableContentWrapper}`} id="bookingDateTableView">
                           {[...Array(24)].map((_, index) => {
-                            const hour = index.toString().padStart(2, '0') + ':00';
-                            const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`;
-                            const isCurrentHour = index === new Date().getHours();
+                            const hour = index.toString().padStart(2, '0') + ':00'
+                            const className = `${styles.bookingBodyDateTableContentGroups} ${styles[`bookingBodyDateTableContentGroups${index.toString().padStart(2, '0')}`]}`
+                            const isCurrentHour = index === new Date().getHours()
 
                             return (
                               <div className={className} key={hour} id={`hour${index}`} ref={index === new Date().getHours() ? hourRef : null}>
@@ -592,7 +592,7 @@ const Page = ({ session }: Props) => {
                                   </div>
                                 )}
                               </div>
-                            );
+                            )
                           })}
                         </div>
                         <div className={`${styles.bookingBodyDateTableContentEmpty}`}>
@@ -851,7 +851,7 @@ const Page = ({ session }: Props) => {
           <div className={`${styles.modalWrapper} ${styles.modalFilterServicesWrapper}`}>
             <div className={styles.modalHeader}>
               <div className={styles.modalHeaderTitle}>
-                <ArrowLeft className={`svgr-icon ${styles.modalHeaderTitleBack} ${styles.ArrowLeft}`} onClick={() => { handleModalFilterServicesClose(); handleModalFilterShow(); }} />
+                <ArrowLeft className={`svgr-icon ${styles.modalHeaderTitleBack} ${styles.ArrowLeft}`} onClick={() => { handleModalFilterServicesClose(); handleModalFilterShow() }} />
                 <h4>Service</h4>
               </div>
               <button className={styles.modalClose} onClick={() => { handleModalFilterServicesClose() }}>
@@ -909,7 +909,7 @@ const Page = ({ session }: Props) => {
           <div className={`${styles.modalWrapper} ${styles.modalFilterEmployeeWrapper}`}>
             <div className={styles.modalHeader}>
               <div className={styles.modalHeaderTitle}>
-                <ArrowLeft className={`svgr-icon ${styles.modalHeaderTitleBack} ${styles.ArrowLeft}`} onClick={() => { handleModalFilterEmployeeClose(); handleModalFilterShow(); }} />
+                <ArrowLeft className={`svgr-icon ${styles.modalHeaderTitleBack} ${styles.ArrowLeft}`} onClick={() => { handleModalFilterEmployeeClose(); handleModalFilterShow() }} />
                 <h4>Employee</h4>
               </div>
               <button className={styles.modalClose} onClick={() => { handleModalFilterEmployeeClose() }}>
@@ -1001,6 +1001,17 @@ const Page = ({ session }: Props) => {
                       <p className={styles.bookingDetailClientItemContent}>{modalBookingDetailData?.many_booking_service.reduce(function (acc: number, service: any) { return acc + parseFloat(service?.one_partner_service?.duration || '0') }, 0)} minutes</p>
                     </div>
                   )}
+                </div>
+                <div className={styles.bookingDetailClient}>
+                  <div className={styles.bookingDetailClientItem}>
+                    <p className={styles.bookingDetailClientItemHead}>Payment Method</p>
+                    <p className={styles.bookingDetailClientItemContent}>
+                      {modalBookingDetailData?.payment_type == 1 ? 'Credit Card'
+                        : (modalBookingDetailData?.payment_type == 2 ? 'Apple Pay'
+                          : (modalBookingDetailData?.payment_type == 3 ? 'Google Pay'
+                            : 'Paid at Venue'))}
+                    </p>
+                  </div>
                 </div>
                 <div className={styles.divider}></div>
                 <div className={styles.bookingServicesGroups}>

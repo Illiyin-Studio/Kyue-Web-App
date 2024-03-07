@@ -1,10 +1,37 @@
 'use client'
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import TermlyScriptWrapper from '../components/termly'
+import InnerLayout from '@/app/(customer)/components/layout'
+import { useRouter } from 'next/navigation'
+import { useSession } from 'next-auth/react'
+import { callAPI } from '@/lib/axiosHelper'
+import styles from './page.module.scss'
+import '@/assets/outfit/stylesheet.css'  // Import the external stylesheet
 
-const Page = () => {
+interface Props {
+  data: {
+    title: string
+    content: string
+  }
+}
+
+const Page = ({ data: { title, content } }: Props) => {
+  const router = useRouter()
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
+  const { data: session, status } = useSession()
+  useEffect(() => {
+    if (status === 'authenticated') setIsLoggedIn(true)
+  }, [session])
+
   return (
-    <TermlyScriptWrapper dataId={"49b6d016-805b-4d61-9f9f-5fc5ad037b61"} />
+    <>
+      <InnerLayout isAdmin={false} isLoggedIn={isLoggedIn}>
+        <div className={`container ${styles.container}`}>
+          <h2 className={styles.title}>{title}</h2>
+          <p>{content}</p>
+        </div>
+      </InnerLayout>
+    </>
   )
 }
 

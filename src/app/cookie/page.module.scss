@@ -1,18 +1,10 @@
-.container {
-  position: relative;
-  z-index: 1;
-  min-height: toRem(672);
-  padding-top: toRem(20);
-  padding-left: toRem(20);
-  padding-right: toRem(20);
-
-  h1 {
-    text-align: center;
-  }
-
-  .box {
-    margin-top: toRem(32);
-    border: 1px;
-    border-style: solid;
-  }
+.container{
+  margin-top: toRem(96);
+  min-height: toRem(400);
+  height: 100%;
+  padding: toRem(24);
+}
+.title{
+  margin-top: toRem(16);
+  margin-bottom: toRem(16);
 }
