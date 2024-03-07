@@ -47,8 +47,8 @@ const Footer = () => {
           <div className={styles.footerBottom}>
             <p>© 2024 Kyue. All Rights Reserved</p>
             <div className={styles.footerBottomLink}>
-              <Link href='/terms-of-service'>Terms of Service</Link>
-              <Link href='/privacy-policy'>Privacy Policy</Link>
+              <Link href='/terms'>Terms of Service</Link>
+              <Link href='/privacy'>Privacy Policy</Link>
             </div>
           </div>
         </Row>
