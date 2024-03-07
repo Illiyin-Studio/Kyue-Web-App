@@ -59,7 +59,7 @@ const Step2 = ({ data, onDataChange, loading: fetchLoading, error: fetchError }:
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <div className={styles.formWrapper}>
         <div className={styles.formHeader}>
-          <p className={styles.formHeaderTitle}>Set up your personal info</p>
+          <p className={styles.formHeaderTitle}>Set up your personal information</p>
         </div>
         <div className={styles.formBody}>
           <div className={styles.formGroup}>

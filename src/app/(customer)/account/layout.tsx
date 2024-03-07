@@ -164,7 +164,7 @@ const Layout = ({ children }: IProps) => {
                     })}
                   </div>
                   <div className={styles.sidebarGroup}>
-                    <p className={styles.sidebarGroupTitle}>General</p>
+                    {/* <p className={styles.sidebarGroupTitle}>General</p>
                     <Link href='/faq' className={styles.sidebarItem}>
                       <IconFaq className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconFaq}`} />
                       <p className={styles.sidebarItemName}>FAQ</p>
@@ -179,7 +179,7 @@ const Layout = ({ children }: IProps) => {
                       <IconShield className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
                       <p className={styles.sidebarItemName}>Privacy Policy</p>
                       <IconCaretRight className={`svgr-icon ${styles.sidebarItemSrc} ${styles.CaretRight}`} />
-                    </Link>
+                    </Link> */}
                     <div onClick={() => { signOut({ redirect: true, callbackUrl: '/signin' }) }} className={styles.sidebarItem}>
                       <IconClose className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
                       <p className={styles.sidebarItemName}>Logout</p>

@@ -398,7 +398,7 @@ const Page = ({ data }: Props) => {
                           <p className={styles.checkoutTotalItemValue}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
                         </div>
                         <div className={styles.checkoutTotalItem}>
-                          <p className={styles.checkoutTotalItemTitle}>Booking Fee</p>
+                          <p className={styles.checkoutTotalItemTitle}>TAX</p>
                           <p className={styles.checkoutTotalItemValue}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
                         </div>
                         <div className={`${styles.checkoutTotalItem} ${styles.checkoutTotalItemFinal}`}>
@@ -534,7 +534,7 @@ const Page = ({ data }: Props) => {
                 <p className={`${styles.receiptBodyTotalDetail}`}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
               </div>
               <div className={`${styles.receiptBodyTotalInner}`}>
-                <p className={`${styles.receiptBodyTotalDetail}`}>Booking Fee</p>
+                <p className={`${styles.receiptBodyTotalDetail}`}>TAX</p>
                 <p className={`${styles.receiptBodyTotalDetail}`}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
               </div>
               <div className={`${styles.receiptBodyTotalInner}`}>

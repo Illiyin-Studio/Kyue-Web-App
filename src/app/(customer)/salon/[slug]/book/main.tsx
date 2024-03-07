@@ -598,7 +598,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                 <Row>
                   <Col>
                     <Tab.Content className={styles.bookingTimesTabContent}>
-                      <p className={selectedStaff === '' ? '' : styles.hidden}>Please select staff first.</p>
+                      <p className={selectedStaff === '' ? '' : styles.hidden}>Please select a professional first.</p>
                       <p className={(selectedDate === undefined && selectedStaff !== '') ? '' : styles.hidden}>Please select date first.</p>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="morning">
                         {morningOptions.map((option, index) => (
