@@ -171,8 +171,8 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <div className={styles.formWrapper}>
         <div className={styles.formHeader}>
-          <p className={styles.formHeaderTitle}>Set up your company info</p>
-          <p className={styles.formHeaderInfo}>You’re almost there! Create your new account for <span className={styles.formHeaderUserEmail}>{email}</span> | by completing these details.</p>
+          <p className={styles.formHeaderTitle}>Set up your company information</p>
+          <p className={styles.formHeaderInfo}>Create your new account for <span className={styles.formHeaderUserEmail}>{email}</span> by completing these details.</p>
         </div>
         <div className={styles.formBody}>
           <div className={styles.formGroup}>
@@ -194,17 +194,6 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
               type="text"
               className={errors.address && styles.error}
               placeholder='Your Company Address'
-              autoComplete="off"
-            />
-          </div>
-          <div className={styles.formGroup}>
-            <label>Postcode</label>
-            <input
-              {...register('postcode')}
-              required
-              type="text"
-              className={errors.postcode && styles.error}
-              placeholder='Postcode'
               autoComplete="off"
             />
           </div>
@@ -266,6 +255,17 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
                 </>
               ))}
             </div>
+          </div>
+          <div className={styles.formGroup}>
+            <label>Postcode</label>
+            <input
+              {...register('postcode')}
+              required
+              type="text"
+              className={errors.postcode && styles.error}
+              placeholder='Postcode'
+              autoComplete="off"
+            />
           </div>
           <div className={styles.formGroup}>
             <label htmlFor="country">Country</label>

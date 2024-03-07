@@ -533,7 +533,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                           )}
                         </div>
                       )}
-                      {review.length == 0 && <p>There are no review yet.</p>}
+                      {review.length == 0 && <p>There are no reviews yet.</p>}
                     </div>
                   </div>
                 </div>

@@ -339,8 +339,8 @@ const Page = ({ session }: Props) => {
                 <Tab.Pane className={`${styles.featuresPane} ${activeTab === "receive_payments" ? styles.active : ""}`} eventKey="receive_payments">
                   <Image className={styles.featuresIllustrationSrc} src={IllustrationServiceProviderFeaturesFour} priority={false} placeholder='empty' alt='' width={564} height={532} />
                   <div className={styles.featuresPaneContent}>
-                    <h2 className={styles.featuresPaneContentTitle}>Easily withdraw your balance income</h2>
-                    <p className={styles.featuresPaneContentSubitle}>See upcoming bookings, cashflow summaries + more...</p>
+                    <h2 className={styles.featuresPaneContentTitle}>Accept payments for your bookings</h2>
+                    <p className={styles.featuresPaneContentSubitle}>Securely process customer payments for a seamless checkout experience</p>
                   </div>          
                 </Tab.Pane>
               </Tab.Content>
@@ -364,7 +364,7 @@ const Page = ({ session }: Props) => {
               </a>
               <a href="#" className={styles.servicesItem}>
                 <IconNails className={`svgr-icon ${styles.servicesItemIcon} ${styles.IconNails}`} />
-                <p className={styles.servicesName}>Nails Salon</p>
+                <p className={styles.servicesName}>Nail Salon</p>
               </a>
               <a href="#" className={styles.servicesItem}>
                 <IconWaxing className={`svgr-icon ${styles.servicesItemIcon} ${styles.IconWaxing}`} />
@@ -383,28 +383,12 @@ const Page = ({ session }: Props) => {
                 <p className={styles.servicesName}>Eyebrows & Lashes</p>
               </a>
               <a href="#" className={styles.servicesItem}>
-                <IconMassage className={`svgr-icon ${styles.servicesItemIcon} ${styles.IconMassage}`} />
-                <p className={styles.servicesName}>Massage</p>
-              </a>
-              <a href="#" className={styles.servicesItem}>
                 <IconPersonalTrainer className={`svgr-icon ${styles.servicesItemIcon} ${styles.IconPersonalTrainer}`} />
                 <p className={styles.servicesName}>Personal Trainer</p>
               </a>
               <a href="#" className={styles.servicesItem}>
-                <IconAesthetics className={`svgr-icon ${styles.servicesItemIcon} ${styles.IconAesthetics}`} />
-                <p className={styles.servicesName}>Aesthetics</p>
-              </a>
-              <a href="#" className={styles.servicesItem}>
                 <IconSpa className={`svgr-icon ${styles.servicesItemIcon} ${styles.IconSpa}`} />
                 <p className={styles.servicesName}>Spa</p>
-              </a>
-              <a href="#" className={styles.servicesItem}>
-                <IconTherapy className={`svgr-icon ${styles.servicesItemIcon} ${styles.IconTherapy}`} />
-                <p className={styles.servicesName}>Therapy</p>
-              </a>
-              <a href="#" className={styles.servicesItem}>
-                <IconTanning className={`svgr-icon ${styles.servicesItemIcon} ${styles.IconTanning}`} />
-                <p className={styles.servicesName}>Tanning Studio</p>
               </a>
             </div>
           </Col>
@@ -460,7 +444,7 @@ const Page = ({ session }: Props) => {
                 </div>
                 <div className={styles.paymentsCardDetail}>
                   <p className={styles.paymentsCardDetailName}>1.5% + 50p</p>
-                  <p className={styles.paymentsCardDetailDesc}>One fee per transaction, online and in-store</p>
+                  <p className={styles.paymentsCardDetailDesc}>One fee per transaction</p>
                 </div>
               </div>
               <div className={styles.paymentsCard}>

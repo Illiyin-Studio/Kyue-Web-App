@@ -933,16 +933,18 @@
                   font-weight: $font-weight-semibold;
                   line-height: $line-height-133;
                  
+                  &.primary {
+                    background-color: $babyblue;
+                    color: $white;
+                  }
                   &.completed {
                     background-color: $aquamarine;
                     color: $white;
                   }
-    
                   &.waiting {
                     background-color: $warning;
                     color: $white;
                   }
-    
                   &.canceled {
                     background-color: $red;
                     color: $white;

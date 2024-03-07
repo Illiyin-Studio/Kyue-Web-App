@@ -81,7 +81,7 @@ const Page = ({ email, token, geocodingAPIKey }: Props) => {
                 <div onClick={handlePreviousStep} className={styles.formPaginationIcon} style={{ cursor: currentStep === 1 ? 'not-allowed' : 'pointer' }}>
                   <IconArrowLeft />
                 </div>
-                <p className={styles.formPaginationText}>Profile Setup {currentStep} of 4</p>
+                <p className={styles.formPaginationText}>Profile Setup ({currentStep} of 4)</p>
               </div>
 
               {currentStep === 1 && <div className={styles.formPaginationLineOne} />}
