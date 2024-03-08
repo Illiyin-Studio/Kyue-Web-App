@@ -438,7 +438,7 @@ const Page = ({ data }: Props) => {
               {/* -- End Of : Section Booking  -- */}
               {/* -- Start Of : Section Policies  -- */}
               <div className={styles.policies}>
-                <p className={styles.policiesTitle}>Cancellation policies</p>
+                <p className={styles.policiesTitle}>Cancellation policy</p>
                 <p className={styles.policiesContent}>Cancel for free up to <span className={styles.dark}>12 hours ahead</span>, otherwise, you will lose your deposit. For <span className={styles.dark}>not showing up</span> you’ll lose the full deposit too.</p>
               </div>
               {/* -- End Of : Section Policies  -- */}
