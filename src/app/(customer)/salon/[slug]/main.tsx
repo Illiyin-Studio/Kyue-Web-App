@@ -223,8 +223,19 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     data?.staff && setStaff(data.staff);
     data?.partner_images && setPartnerImages(data.partner_images);
     data?.partner_category && setPartnerCategory(data.partner_category);
-    data?.partner_availability && setPartnerAvailability(data.partner_availability);
+    // data?.partner_availability && setPartnerAvailability(data.partner_availability);
 
+    if(data?.partner_availability){
+      const mondayIndex = data.partner_availability.findIndex((dayObj: any) => dayObj.day === "Monday");
+  
+      // Split the array into two parts and rearrange
+      const rearrangedDaysOfWeek = [
+        ...data?.partner_availability.slice(mondayIndex),
+        ...data?.partner_availability.slice(0, mondayIndex)
+      ];
+      setPartnerAvailability(rearrangedDaysOfWeek);
+    }
+    
     location &&
       session &&
       (async () => {
@@ -327,7 +338,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                         <div className={styles.bookingDetailRating}>
                           <IconStar20 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar20}`} />
                           <p className={styles.bookingDetailRatingValue}>{starRating.toFixed(1) ?? 0.0}</p>
-                          <Link href='#' className={styles.bookingDetailRatingReview}>
+                          <Link href='#reviewSection' className={styles.bookingDetailRatingReview}>
                             ({review.length ?? 0} Reviews)
                           </Link>
                         </div>
@@ -394,7 +405,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                             )}
                           </div>
                           <div className={styles.staffDetail}>
-                            <p className={styles.staffName}>{item.name}</p>
+                            <p className={styles.staffName}>{item.name.split(" ")[0]}</p>
                             <div className={styles.staffRating}>
                               <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
                               <p className={styles.staffRatingValue}>{item.star_rating.toFixed(2)}</p>
@@ -439,7 +450,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                       </Tabs>
                     </div>
                   </div>
-                  <div className={styles.bookingReview}>
+                  <div className={styles.bookingReview} id={'reviewSection'}>
                     <p className={styles.bookingReviewTitle}>Reviews</p>
                     <div className={styles.bookingReviewGroup}>
                       {review.length != 0 &&
