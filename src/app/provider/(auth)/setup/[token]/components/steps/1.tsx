@@ -4,10 +4,11 @@ import React, { useEffect, useRef, useState } from 'react'
 import styles from '../../page.module.scss'
 import { Button } from 'react-bootstrap'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import ReactFlagsSelect from "react-flags-select";
+import ReactFlagsSelect from "react-flags-select"
 import { callAPI } from '@/lib/axiosHelper'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import { LabelKey } from 'react-phone-number-input'
+import { Loader, LoaderOptions } from "@googlemaps/js-api-loader"
 
 import IconMapPin from '@/assets/images/icons/icon-map-pin.svg'
 import IconNavArrow from '@/assets/images/icons/icon-navigation-arrow.svg'
@@ -16,6 +17,7 @@ import IconCheck from '@/assets/images/icons/icon-check.svg'
 import _countriesAndCities from '@/db/countries+cities.json'
 import { CountriesAndCities } from '../../../../../../../../types/types'
 import { reverseGeocoding } from '@/lib/geocoding'
+import Script from 'next/script'
 const countriesAndCities = _countriesAndCities as CountriesAndCities[]
 const modifiedCities: { id: string, city: string, country: string }[] = []
 countriesAndCities.map(({ id: countryID, name: country, cities }) => {
@@ -23,6 +25,9 @@ countriesAndCities.map(({ id: countryID, name: country, cities }) => {
     modifiedCities.push({ id: `${countryID}-${cityID}`, city, country })
   })
 })
+
+// Define Google Places API key
+const apiKey = 'AIzaSyCqlnPLQo8_imU9G8nPfl_FsQr5KGf6KEU'
 
 interface Props {
   geocodingAPIKey: string
@@ -50,6 +55,9 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
   const [cityID, setCityID] = useState<string | null>(null)
   const [citiesOptions, setCitiesOptions] = useState<{ id: string, city: string, country: string }[]>([])
 
+  const [latitude, setLatitude] = useState<string>('')
+  const [longitude, setLongitude] = useState<string>('')
+
   // Our form states
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
@@ -60,8 +68,78 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
 
   // Our form submit handler
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
-    onDataChange({ ...data, country: countryLabels[countryCode as LabelKey] || '' })
+    onDataChange({ ...data, country: countryLabels[countryCode as LabelKey] || '', latitude: latitude, longitude: longitude })
   }
+
+  // Initialize Google Maps Loader
+  const loader = new Loader({
+    apiKey,
+    version: 'weekly',
+    libraries: ['places']
+  })
+
+  // Load Google Maps Places library
+  loader.load().then(() => {
+    // Check if google.maps is available
+    if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
+      console.error('Google Maps API not loaded')
+      return
+    }
+
+    // Create autocomplete input field
+    const input = document.getElementById('autocomplete') as HTMLInputElement
+
+    // Initialize Google Places Autocomplete
+    const autocomplete = new google.maps.places.Autocomplete(input)
+
+    // Restrict autocomplete results to specific types (optional)
+    autocomplete.setTypes(['geocode'])
+
+    // Listen for place selection event
+    autocomplete.addListener('place_changed', () => {
+      const place = autocomplete.getPlace()
+      // Retrieve latitude and longitude
+      const lat = place.geometry?.location?.lat()
+      const lng = place.geometry?.location?.lng()
+
+      // Handle the selected place data here
+      setLatitude(String(lat))
+      setLongitude(String(lng))
+
+      // Grab the city name from address components
+      let city_geo = ''
+      let postcode = ''
+      let country = ''
+      place.address_components?.forEach(component => {
+        if (component.types.includes('locality') || component.types.includes('administrative_area_level_2')) {
+          city_geo = component.long_name
+        }
+        if (component.types.includes('postal_code')) {
+          postcode = component.long_name
+        }
+        if (component.types.includes('country')) {
+          country = component.short_name
+          setCountryCode(country)
+        }
+      })
+
+      const city_option = modifiedCities.find(({ city }) => city.toLowerCase().trim() === city_geo.toLowerCase().trim())
+      if (city_option?.id) {
+        setCitiesOptions(city_option as any)
+        setCityID(city_option.id)
+        setValue('city', city_geo)
+      }
+
+      const city_input = document.getElementById('city') as HTMLInputElement
+      const postcode_input = document.getElementById('postcode') as HTMLInputElement
+
+      city_input.value = city_geo
+      postcode_input.value = postcode
+      setValue('postcode', postcode)
+    })
+  }).catch(error => {
+    console.error('Error loading Google Maps API', error)
+  })
 
   useEffect(() => {
     if (watchCity) {
@@ -166,7 +244,6 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
     }
   }
 
-
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <div className={styles.formWrapper}>
@@ -192,19 +269,9 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
               {...register('address')}
               required
               type="text"
+              id='autocomplete'
               className={errors.address && styles.error}
               placeholder='Your Company Address'
-              autoComplete="off"
-            />
-          </div>
-          <div className={styles.formGroup}>
-            <label>Postcode</label>
-            <input
-              {...register('postcode')}
-              required
-              type="text"
-              className={errors.postcode && styles.error}
-              placeholder='Postcode'
               autoComplete="off"
             />
           </div>
@@ -215,6 +282,7 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
               onFocus={() => setShowCityDropdown(true)}
               required
               type="text"
+              id='city'
               className={errors.city && styles.error}
               placeholder='Enter your city or area'
               autoComplete="off"
@@ -266,6 +334,18 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
                 </>
               ))}
             </div>
+          </div>
+          <div className={styles.formGroup}>
+            <label>Postcode</label>
+            <input
+              {...register('postcode')}
+              required
+              type="text"
+              id='postcode'
+              className={errors.postcode && styles.error}
+              placeholder='Postcode'
+              autoComplete="off"
+            />
           </div>
           <div className={styles.formGroup}>
             <label htmlFor="country">Country</label>

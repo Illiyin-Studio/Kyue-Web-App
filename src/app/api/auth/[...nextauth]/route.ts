@@ -101,6 +101,8 @@ export const authOptions: NextAuthOptions = {
         fullname: { label: 'Full Name', type: 'text' },
         phone: { label: 'Phone', type: 'text' },
         password: { label: 'Password', type: 'text' },
+        latitude: { label: 'Latitude', type: 'text' },
+        longitude: { label: 'Longitude', type: 'text' },
       },
       async authorize(credentials, req) {
         try {
@@ -117,6 +119,8 @@ export const authOptions: NextAuthOptions = {
               fullname: credentials?.fullname,
               phone: credentials?.phone,
               password: credentials?.password,
+              latitude: credentials?.latitude,
+              longitude: credentials?.longitude,
             }),
           })
 

@@ -27,6 +27,8 @@ interface FormData {
   fullname?: string
   phone?: string
   password?: string
+  latitude?: string
+  longitude?: string
 }
 
 const Page = ({ email, token, geocodingAPIKey }: Props) => {
