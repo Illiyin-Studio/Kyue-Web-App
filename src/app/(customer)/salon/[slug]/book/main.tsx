@@ -137,14 +137,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
   //convert date
   const formatDate = (date: Date): string => {
-    const options: Intl.DateTimeFormatOptions = {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    }
-    const formattedDate = date.toLocaleDateString(undefined, options)
-    const [month, day, year] = formattedDate.split(' ')
-    return `${day} ${month} ${year}`
+    const dateMoment = moment(date);
+    return dateMoment.format('dddd, D MMM YYYY');
   }
 
   const formatDateForParams = (date: any) => {
@@ -463,7 +457,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                             )}
                           </div>
                           <div className={styles.staffDetail}>
-                            <p className={styles.staffName}>{item.name}</p>
+                            <p className={styles.staffName}>{item.name.split(" ")[0]}</p>
                             <div className={styles.staffRating}>
                               <IconStar className={`svgr-icon ${styles.IconStar}`} />
                               <p className={styles.staffRatingValue}>{item.star_rating.toFixed(2)}</p>
@@ -598,7 +592,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                 <Row>
                   <Col>
                     <Tab.Content className={styles.bookingTimesTabContent}>
-                      <p className={selectedStaff === '' ? '' : styles.hidden}>Please select staff first.</p>
+                      <p className={selectedStaff === '' ? '' : styles.hidden}>Please select a professional first.</p>
                       <p className={(selectedDate === undefined && selectedStaff !== '') ? '' : styles.hidden}>Please select date first.</p>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="morning">
                         {morningOptions.map((option, index) => (

@@ -398,7 +398,7 @@ const Page = ({ data }: Props) => {
                           <p className={styles.checkoutTotalItemValue}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
                         </div>
                         <div className={styles.checkoutTotalItem}>
-                          <p className={styles.checkoutTotalItemTitle}>Booking Fee</p>
+                          <p className={styles.checkoutTotalItemTitle}>TAX</p>
                           <p className={styles.checkoutTotalItemValue}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
                         </div>
                         <div className={`${styles.checkoutTotalItem} ${styles.checkoutTotalItemFinal}`}>
@@ -438,7 +438,7 @@ const Page = ({ data }: Props) => {
               {/* -- End Of : Section Booking  -- */}
               {/* -- Start Of : Section Policies  -- */}
               <div className={styles.policies}>
-                <p className={styles.policiesTitle}>Cancellation policies</p>
+                <p className={styles.policiesTitle}>Cancellation policy</p>
                 <p className={styles.policiesContent}>Cancel for free up to <span className={styles.dark}>12 hours ahead</span>, otherwise, you will lose your deposit. For <span className={styles.dark}>not showing up</span> you’ll lose the full deposit too.</p>
               </div>
               {/* -- End Of : Section Policies  -- */}
@@ -534,7 +534,7 @@ const Page = ({ data }: Props) => {
                 <p className={`${styles.receiptBodyTotalDetail}`}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
               </div>
               <div className={`${styles.receiptBodyTotalInner}`}>
-                <p className={`${styles.receiptBodyTotalDetail}`}>Booking Fee</p>
+                <p className={`${styles.receiptBodyTotalDetail}`}>TAX</p>
                 <p className={`${styles.receiptBodyTotalDetail}`}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
               </div>
               <div className={`${styles.receiptBodyTotalInner}`}>

@@ -248,8 +248,8 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <div className={styles.formWrapper}>
         <div className={styles.formHeader}>
-          <p className={styles.formHeaderTitle}>Set up your company info</p>
-          <p className={styles.formHeaderInfo}>You’re almost there! Create your new account for <span className={styles.formHeaderUserEmail}>{email}</span> | by completing these details.</p>
+          <p className={styles.formHeaderTitle}>Set up your company information</p>
+          <p className={styles.formHeaderInfo}>Create your new account for <span className={styles.formHeaderUserEmail}>{email}</span> by completing these details.</p>
         </div>
         <div className={styles.formBody}>
           <div className={styles.formGroup}>

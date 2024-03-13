@@ -95,7 +95,7 @@ const Page = ({ categories, session }: Props) => {
                   <div onClick={handlePreviousStep} className={styles.formPaginationIcon} style={{ cursor: currentStep === 3 ? 'not-allowed' : 'pointer' }}>
                     <IconArrowLeft />
                   </div>
-                  <p className={styles.formPaginationText}>Profile Setup {currentStep} of 4</p>
+                  <p className={styles.formPaginationText}>Profile Setup ({currentStep} of 4)</p>
                 </div>
 
                 {currentStep === 3 && <div className={styles.formPaginationLineThird} />}

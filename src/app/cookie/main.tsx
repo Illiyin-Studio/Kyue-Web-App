@@ -27,8 +27,8 @@ const Page = ({ data: { title, content } }: Props) => {
     <>
       <InnerLayout isAdmin={false} isLoggedIn={isLoggedIn}>
         <div className={`container ${styles.container}`}>
-          <h2 className={styles.title}>{title}</h2>
-          <p>{content}</p>
+          <h2 className={styles.title}>{title}</h2>          
+          <div dangerouslySetInnerHTML={{ __html: content }} />
         </div>
       </InnerLayout>
     </>

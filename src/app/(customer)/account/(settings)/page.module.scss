@@ -182,8 +182,11 @@
             top: 70%;
             transform: translateY(-50%);
           }
-
+          
         }
+      }
+      .formError{
+        color: $red;
       }
     }
   }
