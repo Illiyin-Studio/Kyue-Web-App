@@ -54,6 +54,7 @@
     "react-swipeable": "^7.0.1",
     "react-to-pdf": "^1.0.1",
     "react-to-print": "^2.14.15",
+    "react-toastify": "^10.0.4",
     "sass": "^1.63.4",
     "slick-carousel": "^1.8.1",
     "swr": "^2.1.5",

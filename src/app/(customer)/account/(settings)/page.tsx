@@ -1,13 +1,17 @@
 'use client'
 
 import React, { useEffect, useState } from "react"
-import { Button, Modal } from 'react-bootstrap'
+import { Button, Modal, Form } from 'react-bootstrap'
+import { SubmitHandler, useForm } from 'react-hook-form'
 
 //DatePicker
 import { DateRange, DateRangeProps } from 'react-date-range';
 import 'react-date-range/dist/styles.css'; // main style file
 import 'react-date-range/dist/theme/default.css'; // theme css file
 import moment from "moment";
+// Toast
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 import styles from './page.module.scss'
 import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
@@ -15,6 +19,11 @@ import IconPencil from '@/assets/images/icons/icon-pencil.svg'
 import { useSession } from "next-auth/react";
 import { callAPI } from "@/lib/axiosHelper";
 
+type passwords = {
+  current_password: string,
+  new_password: string,
+  confirm_new_password: string,
+}
 
 const Page = () => {
 
@@ -161,6 +170,41 @@ const Page = () => {
       window.location.reload();
     }
   }
+
+  const { register, handleSubmit, formState: { errors } } = useForm<passwords>()
+  const [loadingFormPassword, setLoadingFormPassword] = useState<boolean>(false)
+  const [errorPassword, setErrorPassword] = useState<string>('')
+  const onSubmitPassword: SubmitHandler<passwords> = async (data) => {
+    setErrorPassword('')
+    setLoadingFormPassword(true)
+
+    const payload = {
+      id_customer: id_customer,
+      current_password: data.current_password,
+      new_password: data.new_password
+    }
+    
+    if(data.new_password == data.confirm_new_password){
+      const { ok, error } = await callAPI('/customer/change-password', 'POST', payload, true);
+
+      if(ok){
+        setModalPassword(false);
+        toast.success("Change Password Success!");
+        setTimeout(function(){
+          window.location.reload();
+        }, 2000);
+      }
+      if (error) {
+        toast.error(error || "Change Password Failed!");
+        setLoadingFormPassword(false)
+        return setErrorPassword(error || 'Unknown error');
+      }
+    } else {
+      setLoadingFormPassword(false)
+      setErrorPassword('Password not match');
+    }
+    setLoadingFormPassword(false)
+}
 
   if (custLoading) {
     return <div className="text-center">Loading ...</div>
@@ -420,22 +464,39 @@ const Page = () => {
                 <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
               </button>
             </div>
-            <div className={styles.modalContent}>
+            <Form onSubmit={handleSubmit(onSubmitPassword)} className={styles.modalContent}>
               <div className={`${styles.modalContentCancel}`}>
                 <div className={styles.formGroup}>
-                  <label htmlFor="formUserEmail">Change Password</label>
-                  <input type="password" name="userEmail" id="formUserEmail" placeholder='Your password' />
+                  <label htmlFor="formCurrentPassword">Old Password</label>
+                  <input type="password" {...register('current_password')} id="formCurrentPassword" placeholder='Your old password' autoComplete="off" required />
                 </div>
                 <div className={styles.formGroup}>
-                  <label htmlFor="formUserEmail">Confirm New Password</label>
-                  <input type="password" name="userEmail" id="formUserEmail" placeholder='Your password' />
+                  <label htmlFor="formNewPassword">New Password</label>
+                  <input type="password" {...register('new_password')} id="formNewPassword" placeholder='Your new password' autoComplete="off" required />
+                </div>
+                <div className={styles.formGroup}>
+                  <label htmlFor="formConfirmNewPassword">Confirm New Password</label>
+                  <input type="password" {...register('confirm_new_password')} id="formConfirmNewPassword" placeholder='Confirm Your new password' autoComplete="off" required />
                 </div>
               </div>
-              <Button href="#" variant="dark" className={`${styles.modalContentCancelButton}`} onClick={() => { handleModalPasswordClose() }}>Save Changes</Button>
-            </div>
+              {errorPassword && (<div className={styles.formError}>{errorPassword}</div>)}
+              <Button disabled={loadingFormPassword} variant="dark" className={`${styles.modalContentCancelButton}`} type={'submit'}>{!loadingFormPassword ? 'Update Password' : 'Please wait...'}</Button>
+            </Form>
           </div>
         </Modal>
         {/* End Of : Modal Birth  */}
+        <ToastContainer
+          position="bottom-right"
+          autoClose={2000}
+          hideProgressBar={true}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+        />
       </>
     )
   }
