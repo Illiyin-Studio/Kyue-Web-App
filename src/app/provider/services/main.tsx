@@ -43,6 +43,7 @@ const Page = ({ session, categories, staffs }: Props) => {
 
       const { ok, data, error } = await callAPI('/partner-staff/show-by-partner-category', 'POST', { id_partner_category: addServiceCategoryID }, true)
 
+      console.log(data);
       if (ok) {
         setAddServiceStaffs((data?.length ? data : []) as StaffListItemOfCategory[])
       } else {
