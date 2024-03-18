@@ -52,7 +52,6 @@ const Footer = () => {
             </div>
           </div>
         </Row>
-        <Script src="https://app.termly.io/resource-blocker/30e6cd07-099b-4910-b7d5-ee8e0cc7571d?autoBlock=on"></Script>
       </Container>
     </footer>
   )

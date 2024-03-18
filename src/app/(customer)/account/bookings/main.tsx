@@ -214,7 +214,6 @@ const Page = () => {
   }
 
   const durationFormatter = (input: number) => {
-    input *= 2
     const hours = Math.floor(input / 60)
     const minutes = input % 60
 

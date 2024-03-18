@@ -826,7 +826,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
       availability_start_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].start || null) : null),
       availability_end_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].end || null) : null),
       availability_status: Object.keys(availabilites).map((key) => availabilites[key].on ? 1 : 0),
-      specialization: selectedSpecializations.map(({ id_category }) => id_category)
+      specialization: selectedSpecializations.map(({ id_partner_category }) => id_partner_category)
     }
 
     setLoading(true)

@@ -137,8 +137,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
   //convert date
   const formatDate = (date: Date): string => {
-    const dateMoment = moment(date);
-    return dateMoment.format('dddd, D MMM YYYY');
+    const dateMoment = moment(date)
+    return dateMoment.format('dddd, D MMM YYYY')
   }
 
   const formatDateForParams = (date: any) => {
@@ -152,27 +152,39 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [isActiveSelected, setisActiveSelected] = useState(false)
   const [selectedPrice, setSelectedPrice] = useState<number[]>([])
   const [totalPrice, setTotalPrice] = useState<number>(0)
+  const [selectedDuration, setSelectedDuration] = useState<number[]>([])
+  const [totalDuration, setTotalDuration] = useState<number>(0)
 
-  const handleSelectButtonClick = (itemName: string, price: number) => {
+
+  const handleSelectButtonClick = (itemName: string, price: number, duration: number) => {
     const updatedItems = [...selectedItems]
     const updatedPrice = [...selectedPrice]
+    const updatedDuration = [...selectedDuration]
     const itemIndex = updatedItems.indexOf(itemName)
 
     if (itemIndex !== -1) {
       updatedItems.splice(itemIndex, 1)
       updatedPrice.splice(itemIndex, 1)
+      updatedDuration.splice(itemIndex, 1)
     } else {
       updatedItems.push(itemName)
       updatedPrice.push(price)
+      updatedDuration.push(duration)
     }
 
     setSelectedItems(updatedItems)
     setSelectedPrice(updatedPrice)
+    setSelectedDuration(updatedDuration)
 
     localStorage.setItem('selectedService', JSON.stringify(updatedItems))
+    localStorage.setItem('selectedPrice', JSON.stringify(updatedPrice))
+    localStorage.setItem('selectedDuration', JSON.stringify(updatedDuration))
 
     const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0)
     setTotalPrice(sumPrice)
+
+    const sumDuration = updatedDuration.reduce((pv, cv) => Number(pv + cv), 0)
+    setTotalDuration(sumDuration)
 
     if (updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
       setisActiveSelected(false)
@@ -184,20 +196,26 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const handleRemoveButtonClick = (itemName: string) => {
     const updatedItems = [...selectedItems]
     const updatedPrice = [...selectedPrice]
+    const updatedDuration = [...selectedDuration]
     const itemIndex = updatedItems.indexOf(itemName)
 
-    if (itemIndex !== -1) {
-      updatedItems.splice(itemIndex, 1)
-      updatedPrice.splice(itemIndex, 1)
-    }
+    updatedItems.splice(itemIndex, 1)
+    updatedPrice.splice(itemIndex, 1)
+    updatedDuration.splice(itemIndex, 1)
 
     setSelectedItems(updatedItems)
     setSelectedPrice(updatedPrice)
+    setSelectedDuration(updatedDuration)
 
     localStorage.setItem('selectedService', JSON.stringify(updatedItems))
+    localStorage.setItem('selectedPrice', JSON.stringify(updatedPrice))
+    localStorage.setItem('selectedDuration', JSON.stringify(updatedDuration))
 
     const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0)
     setTotalPrice(sumPrice)
+
+    const sumDuration = updatedDuration.reduce((pv, cv) => Number(pv + cv), 0)
+    setTotalDuration(sumDuration)
 
     if (updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
       setisActiveSelected(false)
@@ -210,12 +228,6 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     setSelectedItems([])
     setisActiveSelected(false)
   }
-
-  useEffect(() => {
-    if (selectedItems.includes('blow-dry')) {
-      setisActiveSelected(true)
-    }
-  }, [])
 
   //for choose staff / professional
   const [selectedStaff, setSelectedStaff] = useState<string>('')
@@ -285,6 +297,20 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     let getSelectedService: any = localStorage.getItem('selectedService')
     let serviceStorage = JSON.parse(getSelectedService)
     serviceStorage && setSelectedItems(serviceStorage)
+
+    let getSelectedPrice: any = localStorage.getItem('selectedPrice')
+    let priceStorage = JSON.parse(getSelectedPrice)
+    priceStorage && setSelectedPrice(priceStorage)
+
+    let getSelectedDuration: any = localStorage.getItem('selectedDuration')
+    let durationStorage = JSON.parse(getSelectedDuration)
+    durationStorage && setSelectedDuration(durationStorage)
+
+    if (durationStorage) {
+      let sumDuration
+      sumDuration = durationStorage.reduce((pv: any, cv: any) => Number(pv + cv), 0)
+      setTotalDuration(sumDuration)
+    }
   }, [])
 
   useEffect(() => {
@@ -313,8 +339,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const generateTimeOptions = (startHour: any, endHour: any, interval: any) => {
     const options = []
 
-    const startTimeAvailability = partnerAvailability?.find(x => (x.number_of_week === moment(selectedDate).day()))?.start_time.slice(0, 5) ?? null
-    const endTimeAvailability = partnerAvailability?.find(x => (x.number_of_week === moment(selectedDate).day()))?.end_time.slice(0, 5) ?? null
+    const startTimeAvailability = partnerAvailability?.find(x => (x.number_of_week === moment(selectedDate).day()))?.start_time?.slice(0, 5) ?? null
+    const endTimeAvailability = partnerAvailability?.find(x => (x.number_of_week === moment(selectedDate).day()))?.end_time?.slice(0, 5) ?? null
 
 
     if (startTimeAvailability && endTimeAvailability) {
@@ -361,7 +387,6 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   }
 
   const durationFormatter = (input: number) => {
-    input *= 2
     const hours = Math.floor(input / 60)
     const minutes = input % 60
 
@@ -473,17 +498,18 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                   <div className={styles.bookingServicesGroups}>
                     {allService.length > 0 && selectedItems.map((item: any, index: number) => {
                       const dataService = allService.find(el => el.id_partner_service === item)
+
                       return (
                         <div className={`${styles.bookingServicesItem}`} key={index}>
                           <div className={styles.bookingServicesLeft}>
-                            <p className={styles.bookingServicesName}>{dataService.name_service}</p>
-                            <p className={styles.bookingServicesDuration}>Duration : {durationFormatter(dataService.duration)}</p>
+                            <p className={styles.bookingServicesName}>{dataService?.name_service}</p>
+                            <p className={styles.bookingServicesDuration}>Duration : {durationFormatter(dataService?.duration)}</p>
                           </div>
                           <div className={styles.bookingServicesRight}>
                             <div className={styles.bookingServicesPriceWrapper}>
-                              <p className={styles.bookingServicesPrice}>£{dataService.price.toFixed(2)}</p>
+                              <p className={styles.bookingServicesPrice}>£{dataService?.price.toFixed(2)}</p>
                             </div>
-                            <button className={styles.bookingServicesItemDelete} onClick={() => { handleRemoveButtonClick(dataService.id_partner_service) }}>
+                            <button className={styles.bookingServicesItemDelete} onClick={() => { handleRemoveButtonClick(dataService?.id_partner_service) }}>
                               <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
                                 <path d="M15.625 4.375L4.375 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                 <path d="M15.625 15.625L4.375 4.375" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -511,7 +537,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                       </svg>
                       <p className={`${styles.bookingDateInputValue} ${selectedDate || selectedTime ? styles.filled : ''}`}>
                         {selectedDate ? formatDate(selectedDate) : 'Date'}
-                        {selectedTime ? ` ${selectedTime}` : ' and Time'}
+                        {selectedTime ? ` at ${selectedTime}` : ' and Time'}
                       </p>
                     </div>
                     <div className={styles.bookingDateInputIcon}>
@@ -593,31 +619,32 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                   <Col>
                     <Tab.Content className={styles.bookingTimesTabContent}>
                       <p className={selectedStaff === '' ? '' : styles.hidden}>Please select a professional first.</p>
-                      <p className={(selectedDate === undefined && selectedStaff !== '') ? '' : styles.hidden}>Please select date first.</p>
+                      <p className={selectedItems.length === 0 && selectedStaff !== '' ? '' : styles.hidden}>Please select a service first.</p>
+                      <p className={(selectedDate === undefined && selectedStaff !== '' && selectedItems.length !== 0) ? '' : styles.hidden}>Please select date first.</p>
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="morning">
                         {morningOptions.map((option, index) => (
-                          <div className={`${styles.bookingTimesItem} ${(selectedDate === undefined || selectedStaff === '') ? styles.hidden : ''}`} key={index}>
-                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`morning-${option.value}`} name="bookingTimesRadio" value={`morning-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={((moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) || bookedStaffHour?.find(el => moment(option.value, 'HH:mm').isSameOrAfter(moment(moment(el['datetime']).format('HH:mm'), 'HH:mm')) && moment(option.value, 'HH:mm').isSameOrBefore(moment(moment(el['end_datetime']).format('HH:mm'), 'HH:mm'))) !== undefined) ? true : false} /><label htmlFor={`morning-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
+                          <div className={`${styles.bookingTimesItem} ${(selectedDate === undefined || selectedStaff === '' || selectedItems.length === 0) ? styles.hidden : ''}`} key={index}>
+                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`morning-${option.value}`} name="bookingTimesRadio" value={`morning-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={((moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) || bookedStaffHour?.find(el => moment(option.value, 'HH:mm').isSameOrAfter(moment(moment(el['datetime']).subtract(totalDuration, 'minutes').format('HH:mm'), 'HH:mm')) && moment(option.value, 'HH:mm').isSameOrBefore(moment(moment(el['end_datetime']).format('HH:mm'), 'HH:mm'))) !== undefined) ? true : false} /><label htmlFor={`morning-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
                           </div>
                         ))}
                       </Tab.Pane>
-                      {(morningOptions.length === 0 && activeTab === 'morning' && selectedDate !== undefined && selectedStaff !== '') && (<p>This provider not available in morning.</p>)}
+                      {(morningOptions.length === 0 && activeTab === 'morning' && selectedDate !== undefined && selectedStaff !== '' && selectedItems.length !== 0) && (<p>This provider not available in morning.</p>)}
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="afternoon">
                         {eveningOptions.map((option, index) => (
-                          <div className={`${styles.bookingTimesItem} ${(selectedDate === undefined || selectedStaff === '') ? styles.hidden : ''}`} key={index}>
-                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`afternoon-${option.value}`} name="bookingTimesRadio" value={`afternoon-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={((moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) || bookedStaffHour?.find(el => moment(option.value, 'HH:mm').isSameOrAfter(moment(moment(el['datetime']).format('HH:mm'), 'HH:mm')) && moment(option.value, 'HH:mm').isSameOrBefore(moment(moment(el['end_datetime']).format('HH:mm'), 'HH:mm'))) !== undefined) ? true : false} /><label htmlFor={`afternoon-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
+                          <div className={`${styles.bookingTimesItem} ${(selectedDate === undefined || selectedStaff === '' || selectedItems.length === 0) ? styles.hidden : ''}`} key={index}>
+                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`afternoon-${option.value}`} name="bookingTimesRadio" value={`afternoon-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={((moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) || bookedStaffHour?.find(el => moment(option.value, 'HH:mm').isSameOrAfter(moment(moment(el['datetime']).subtract(totalDuration, 'minutes').format('HH:mm'), 'HH:mm')) && moment(option.value, 'HH:mm').isSameOrBefore(moment(moment(el['end_datetime']).format('HH:mm'), 'HH:mm'))) !== undefined) ? true : false} /><label htmlFor={`afternoon-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
                           </div>
                         ))}
                       </Tab.Pane>
-                      {(eveningOptions.length === 0 && activeTab === 'afternoon' && selectedDate !== undefined && selectedStaff !== '') && (<p>This provider not available in afternoon.</p>)}
+                      {(eveningOptions.length === 0 && activeTab === 'afternoon' && selectedDate !== undefined && selectedStaff !== '' && selectedItems.length !== 0) && (<p>This provider not available in afternoon.</p>)}
                       <Tab.Pane className={styles.bookingTimesTabPane} eventKey="evening">
                         {nightOptions.map((option, index) => (
-                          <div className={`${styles.bookingTimesItem} ${(selectedDate === undefined || selectedStaff === '') ? styles.hidden : ''}`} key={index}>
-                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`evening-${option.value}`} name="bookingTimesRadio" value={`evening-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={((moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) || bookedStaffHour?.find(el => moment(option.value, 'HH:mm').isSameOrAfter(moment(moment(el['datetime']).format('HH:mm'), 'HH:mm')) && moment(option.value, 'HH:mm').isSameOrBefore(moment(moment(el['end_datetime']).format('HH:mm'), 'HH:mm'))) !== undefined) ? true : false} /><label htmlFor={`evening-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
+                          <div className={`${styles.bookingTimesItem} ${(selectedDate === undefined || selectedStaff === '' || selectedItems.length === 0) ? styles.hidden : ''}`} key={index}>
+                            <input type="radio" onChange={() => { }} onClick={handleTimeChange} id={`evening-${option.value}`} name="bookingTimesRadio" value={`evening-${option.value}`} className={styles.bookingTimesRadioInput} checked={selectedTime == option.value} disabled={((moment().format('YYYY-MM-DD') == moment(selectedDate).format('YYYY-MM-DD') && moment().format('HH:mm') >= option.value) || bookedStaffHour?.find(el => moment(option.value, 'HH:mm').isSameOrAfter(moment(moment(el['datetime']).subtract(totalDuration, 'minutes').format('HH:mm'), 'HH:mm')) && moment(option.value, 'HH:mm').isSameOrBefore(moment(moment(el['end_datetime']).format('HH:mm'), 'HH:mm'))) !== undefined) ? true : false} /><label htmlFor={`evening-${option.value}`} className={styles.bookingTimesRadioLabel}>{option.label}</label>
                           </div>
                         ))}
                       </Tab.Pane>
-                      {(nightOptions.length === 0 && activeTab === 'evening' && selectedDate !== undefined && selectedStaff !== '') && (<p>This provider not available in evening.</p>)}
+                      {(nightOptions.length === 0 && activeTab === 'evening' && selectedDate !== undefined && selectedStaff !== '' && selectedItems.length !== 0) && (<p>This provider not available in evening.</p>)}
                     </Tab.Content>
                   </Col>
                 </Row>
@@ -654,7 +681,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                     <div className={styles.bookingServicesPriceWrapper}>
                       <p className={styles.bookingServicesPrice}>£{item.price.toFixed(2)}</p>
                     </div>
-                    <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes(item.id_partner_service) ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick(item.id_partner_service, item.price) }}
+                    <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes(item.id_partner_service) ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick(item.id_partner_service, item.price, parseInt(item.duration)) }}
                     > {selectedItems.includes(item.id_partner_service) ? 'Selected' : 'Select'} </Button>
                   </div>
                 </div>

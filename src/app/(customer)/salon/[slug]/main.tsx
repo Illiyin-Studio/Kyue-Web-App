@@ -1,137 +1,137 @@
-'use client';
+'use client'
 
-import React, { useState, useEffect, useRef, Fragment } from 'react';
-import InnerLayout from '@/app/(customer)/components/layout';
-import { Button, Container, Row, Col, Tab, Tabs, Modal } from 'react-bootstrap';
-import Image, { StaticImageData } from 'next/image';
-import Link from 'next/link';
+import React, { useState, useEffect, useRef, Fragment } from 'react'
+import InnerLayout from '@/app/(customer)/components/layout'
+import { Button, Container, Row, Col, Tab, Tabs, Modal } from 'react-bootstrap'
+import Image, { StaticImageData } from 'next/image'
+import Link from 'next/link'
 
-import Slider, { Settings } from 'react-slick';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
+import Slider, { Settings } from 'react-slick'
+import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick-theme.css'
 
-import styles from './page.module.scss';
-import featuredImageOne from '@/assets/images/illustration/booking-featured-image-1.png';
-import featuredImageTwo from '@/assets/images/illustration/booking-featured-image-2.png';
-import featuredImageThree from '@/assets/images/illustration/booking-featured-image-3.png';
-import IconStarSM from '@/assets/images/icons/icon-star-sm.svg';
-import IconStar16 from '@/assets/images/icons/icon-star-16.svg';
-import IconXMark from '@/assets/images/icons/icon-x-mark.svg';
-import IconStar20 from '@/assets/images/icons/icon-star-20.svg';
-import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg';
-import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png';
-import { usePathname, useRouter } from 'next/navigation';
-import { callAPI } from '@/lib/axiosHelper';
-import moment from 'moment';
-import { useSession } from 'next-auth/react';
+import styles from './page.module.scss'
+import featuredImageOne from '@/assets/images/illustration/booking-featured-image-1.png'
+import featuredImageTwo from '@/assets/images/illustration/booking-featured-image-2.png'
+import featuredImageThree from '@/assets/images/illustration/booking-featured-image-3.png'
+import IconStarSM from '@/assets/images/icons/icon-star-sm.svg'
+import IconStar16 from '@/assets/images/icons/icon-star-16.svg'
+import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
+import IconStar20 from '@/assets/images/icons/icon-star-20.svg'
+import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg'
+import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png'
+import { usePathname, useRouter } from 'next/navigation'
+import { callAPI } from '@/lib/axiosHelper'
+import moment from 'moment'
+import { useSession } from 'next-auth/react'
 
 interface Props {
   data: {
-    uuid: string;
-    id_partner: string;
-  };
+    uuid: string
+    id_partner: string
+  }
 }
 
 const Page = ({ data: { uuid, id_partner } }: Props) => {
-  const router = useRouter();
-  const pathName = usePathname();
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [location, setLocation] = useState<any>(null);
-  const [isSuccess, setIsSuccess] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string>('');
+  const router = useRouter()
+  const pathName = usePathname()
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false)
+  const [location, setLocation] = useState<any>(null)
+  const [isSuccess, setIsSuccess] = useState<boolean>(false)
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string>('')
 
-  const { data: session, status } = useSession();
+  const { data: session, status } = useSession()
   useEffect(() => {
-    if (status === 'authenticated') setIsLoggedIn(true);
+    if (status === 'authenticated') setIsLoggedIn(true)
     // else router.replace('/signin')
-  }, [session]);
+  }, [session])
 
-  const [data, setData] = useState<any>(null);
-  const [partnerImages, setPartnerImages] = useState<any[]>([]);
-  const [companyName, setCompanyName] = useState<string>('');
-  const [starRating, setStarRating] = useState<number>(0);
-  const [address, setAddress] = useState<string>('');
-  const [distance, setDistance] = useState<number>(0);
-  const [staff, setStaff] = useState<any[]>([]);
-  const [partnerCategory, setPartnerCategory] = useState<any[]>([]);
-  const [partnerAvailability, setPartnerAvailability] = useState<any[]>([]);
-  const [review, setReview] = useState<any[]>([]);
-  const [latitude, setLatitude] = useState<string>('');
-  const [longitude, setLongitude] = useState<string>('');
+  const [data, setData] = useState<any>(null)
+  const [partnerImages, setPartnerImages] = useState<any[]>([])
+  const [companyName, setCompanyName] = useState<string>('')
+  const [starRating, setStarRating] = useState<number>(0)
+  const [address, setAddress] = useState<string>('')
+  const [distance, setDistance] = useState<number>(0)
+  const [staff, setStaff] = useState<any[]>([])
+  const [partnerCategory, setPartnerCategory] = useState<any[]>([])
+  const [partnerAvailability, setPartnerAvailability] = useState<any[]>([])
+  const [review, setReview] = useState<any[]>([])
+  const [latitude, setLatitude] = useState<string>('')
+  const [longitude, setLongitude] = useState<string>('')
 
-  const dummyItems: { url: string | StaticImageData }[] = [{ url: featuredImageOne }, { url: featuredImageTwo }, { url: featuredImageThree }, { url: featuredImageOne }];
+  const dummyItems: { url: string | StaticImageData }[] = [{ url: featuredImageOne }, { url: featuredImageTwo }, { url: featuredImageThree }, { url: featuredImageOne }]
 
   //for readmore state
-  const [readMore, setReadMore] = useState(false);
+  const [readMore, setReadMore] = useState(false)
   const toggleReadMore = () => {
-    setReadMore(!readMore);
-  };
+    setReadMore(!readMore)
+  }
   //for modal pop up
-  const [ModalSlider, setModalSlider] = useState(false);
-  const handleModalSliderClose = () => setModalSlider(false);
-  const handleModalSliderShow = () => setModalSlider(true);
+  const [ModalSlider, setModalSlider] = useState(false)
+  const handleModalSliderClose = () => setModalSlider(false)
+  const handleModalSliderShow = () => setModalSlider(true)
 
   //for modal and image state
-  const [modalOpen, setModalOpen] = useState(false);
-  const [clickedImageIndex, setClickedImageIndex] = useState(0);
+  const [modalOpen, setModalOpen] = useState(false)
+  const [clickedImageIndex, setClickedImageIndex] = useState(0)
 
   //for slider
-  const sliderRef: any = useRef(null);
-  const [sliderInitialized, setSliderInitialized] = useState(false);
-  const navSliderRef: any = useRef(null);
+  const sliderRef: any = useRef(null)
+  const [sliderInitialized, setSliderInitialized] = useState(false)
+  const navSliderRef: any = useRef(null)
 
   //set value for current slide in the featured image pop up
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [activeSlide, setActiveSlide] = useState(0)
   const handleSlideChange = (currentSlide: any, nextSlide: any) => {
-    setActiveSlide(nextSlide);
-  };
+    setActiveSlide(nextSlide)
+  }
 
   //for open and close modal
   const openModal = (index: number) => {
-    setClickedImageIndex(index);
-    handleModalSliderShow();
+    setClickedImageIndex(index)
+    handleModalSliderShow()
 
     setTimeout(() => {
-      setModalOpen(true);
-    }, 100);
-  };
+      setModalOpen(true)
+    }, 100)
+  }
   const closeModal = () => {
-    setClickedImageIndex(0);
-    setModalOpen(false);
-    setSliderInitialized(false);
-    sliderRef.current?.slickGoTo(0);
-    sliderRef.current?.slickPlay();
-  };
+    setClickedImageIndex(0)
+    setModalOpen(false)
+    setSliderInitialized(false)
+    sliderRef.current?.slickGoTo(0)
+    sliderRef.current?.slickPlay()
+  }
 
   //for close the modal when click outside wrapper
   useEffect(() => {
     const handleOutsideClick = (event: any) => {
       if (!event.target.closest(`.${styles.modalSliderWrapper}`)) {
-        closeModal();
+        closeModal()
       }
-    };
+    }
 
     if (modalOpen) {
-      document.addEventListener('click', handleOutsideClick);
+      document.addEventListener('click', handleOutsideClick)
     }
 
     return () => {
-      document.removeEventListener('click', handleOutsideClick);
-    };
-  }, [modalOpen]);
+      document.removeEventListener('click', handleOutsideClick)
+    }
+  }, [modalOpen])
 
   // function for open the slide based on clicked images
   useEffect(() => {
     if (modalOpen && !sliderInitialized) {
       // Update the modalSliderSettings and navSliderSettings with the new settings
-      setSliderInitialized(true);
+      setSliderInitialized(true)
       setTimeout(() => {
-        sliderRef.current?.slickGoTo(clickedImageIndex);
-        sliderRef.current?.slickPlay();
-      }, 0);
+        sliderRef.current?.slickGoTo(clickedImageIndex)
+        sliderRef.current?.slickPlay()
+      }, 0)
     }
-  }, [modalOpen, sliderInitialized]);
+  }, [modalOpen, sliderInitialized])
 
   //settings for main slider
   const modalSliderSettings: Settings = {
@@ -142,7 +142,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     fade: true,
     autoplay: false,
     asNavFor: navSliderRef.current,
-  };
+  }
 
   //settings for nav slider
   const navSliderSettings: Settings = {
@@ -156,86 +156,100 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     autoplay: false,
     nextArrow: <button className='slick-next' />,
     prevArrow: <button className='slick-prev' />,
-  };
+  }
 
   //Selected State and function
-  const [selectedItems, setSelectedItems] = useState<string[]>([]);
-  const [selectedPrice, setSelectedPrice] = useState<number[]>([]);
-  const [totalPrice, setTotalPrice] = useState<number>(0);
-  const [isActiveSelected, setisActiveSelected] = useState<Boolean>(false);
-  const [isClosed, setIsClosed] = useState<Boolean>(false);
-  const [closedSpan, setClosedSpan] = useState<String>('');
-  const [isMoreReview, setisMoreReview] = useState<Boolean>(false);
-  const [isBookmarked, setisBookmarked] = useState<Boolean>(false);
+  const [selectedItems, setSelectedItems] = useState<string[]>([])
+  const [selectedPrice, setSelectedPrice] = useState<number[]>([])
+  const [totalPrice, setTotalPrice] = useState<number>(0)
+  const [selectedDuration, setSelectedDuration] = useState<number[]>([])
+  const [totalDuration, setTotalDuration] = useState<number>(0)
+  const [isActiveSelected, setisActiveSelected] = useState<Boolean>(false)
+  const [isClosed, setIsClosed] = useState<Boolean>(false)
+  const [closedSpan, setClosedSpan] = useState<String>('')
+  const [isMoreReview, setisMoreReview] = useState<Boolean>(false)
+  const [isBookmarked, setisBookmarked] = useState<Boolean>(false)
 
-  const handleSelectButtonClick = (itemName: string, price: number) => {
-    const updatedItems = [...selectedItems];
-    const updatedPrice = [...selectedPrice];
-    const itemIndex = updatedItems.indexOf(itemName);
+  const handleSelectButtonClick = (itemName: string, price: number, duration: number) => {
+    const updatedItems = [...selectedItems]
+    const updatedPrice = [...selectedPrice]
+    const updatedDuration = [...selectedDuration]
+    const itemIndex = updatedItems.indexOf(itemName)
 
     if (itemIndex !== -1) {
-      updatedItems.splice(itemIndex, 1);
-      updatedPrice.splice(itemIndex, 1);
+      updatedItems.splice(itemIndex, 1)
+      updatedPrice.splice(itemIndex, 1)
+      updatedDuration.splice(itemIndex, 1)
     } else {
-      updatedItems.push(itemName);
-      updatedPrice.push(price);
+      updatedItems.push(itemName)
+      updatedPrice.push(price)
+      updatedDuration.push(duration)
     }
 
-    setSelectedItems(updatedItems);
-    setSelectedPrice(updatedPrice);
+    setSelectedItems(updatedItems)
+    setSelectedPrice(updatedPrice)
+    setSelectedDuration(updatedDuration)
 
-    localStorage.setItem('selectedService', JSON.stringify(updatedItems));
+    localStorage.setItem('selectedService', JSON.stringify(updatedItems))
+    localStorage.setItem('selectedPrice', JSON.stringify(updatedPrice))
+    localStorage.setItem('selectedDuration', JSON.stringify(updatedDuration))
 
-    const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0);
-    setTotalPrice(sumPrice);
+    const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0)
+    setTotalPrice(sumPrice)
 
-    const findDayAvailability = partnerAvailability.find((item) => {
-      return item.short_day == moment().format('dddd').substring(0, 3);
-    });
+    const sumDuration = updatedDuration.reduce((pv, cv) => Number(pv + cv), 0)
+    setTotalDuration(sumDuration)
 
-    findDayAvailability.status === 0 || staff.length === 0 ? setIsClosed(true) : setIsClosed(false);
-    findDayAvailability.status === 0 ? setClosedSpan('This partner is closed for today.') : setClosedSpan('This partner have no staff available now.');
+    staff.length === 0 ? setIsClosed(true) : setIsClosed(false)
+    staff.length === 0 ? setClosedSpan('This partner have no staff available now.') : setClosedSpan('')
 
-    if (findDayAvailability.status === 0 || staff.length === 0 || updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
-      setisActiveSelected(false);
+    if (staff.length === 0 || updatedItems.length === 0 || (updatedItems.length === selectedItems.length && itemIndex !== -1)) {
+      setisActiveSelected(false)
     } else {
-      setisActiveSelected(true);
+      setisActiveSelected(true)
     }
-  };
+  }
+
+  const bookingSubmit = () => {
+    if (isActiveSelected) {
+      setLoading(true)
+      router.push(pathName + '/book')
+    }
+  }
 
   useEffect(() => {
-    let getLocationStorage: any = localStorage.getItem('location');
-    let locationStorage = JSON.parse(getLocationStorage);
-    locationStorage && setLocation(locationStorage);
-  }, []);
+    let getLocationStorage: any = localStorage.getItem('location')
+    let locationStorage = JSON.parse(getLocationStorage)
+    locationStorage && setLocation(locationStorage)
+  }, [])
 
   useEffect(() => {
-    location && retrievePartner();
-  }, [location]);
+    location && retrievePartner()
+  }, [location])
 
   useEffect(() => {
-    data?.company_name && setCompanyName(data.company_name);
-    data?.latitude && setLatitude(data.latitude);
-    data?.longitude && setLongitude(data.longitude);
-    data?.star_rating && setStarRating(data.star_rating);
-    data?.review && setReview(data.review);
-    data?.distance && setDistance(Math.round((data.distance + Number.EPSILON) * 100) / 100);
-    data?.staff && setStaff(data.staff);
-    data?.partner_images && setPartnerImages(data.partner_images);
-    data?.partner_category && setPartnerCategory(data.partner_category);
+    data?.company_name && setCompanyName(data.company_name)
+    data?.latitude && setLatitude(data.latitude)
+    data?.longitude && setLongitude(data.longitude)
+    data?.star_rating && setStarRating(data.star_rating)
+    data?.review && setReview(data.review)
+    data?.distance && setDistance(Math.round((data.distance + Number.EPSILON) * 100) / 100)
+    data?.staff && setStaff(data.staff)
+    data?.partner_images && setPartnerImages(data.partner_images)
+    data?.partner_category && setPartnerCategory(data.partner_category)
     // data?.partner_availability && setPartnerAvailability(data.partner_availability);
 
-    if(data?.partner_availability){
-      const mondayIndex = data.partner_availability.findIndex((dayObj: any) => dayObj.day === "Monday");
-  
+    if (data?.partner_availability) {
+      const mondayIndex = data.partner_availability.findIndex((dayObj: any) => dayObj.day === "Monday")
+
       // Split the array into two parts and rearrange
       const rearrangedDaysOfWeek = [
         ...data?.partner_availability.slice(mondayIndex),
         ...data?.partner_availability.slice(0, mondayIndex)
-      ];
-      setPartnerAvailability(rearrangedDaysOfWeek);
+      ]
+      setPartnerAvailability(rearrangedDaysOfWeek)
     }
-    
+
     location &&
       session &&
       (async () => {
@@ -243,71 +257,70 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
           lat: location?.latitude,
           lng: location?.longitude,
           id_customer: session?.user.id,
-        };
-        const { ok: bookmarkOk, data: bookmarkData } = await callAPI('/search/show-saved-service', 'POST', bookmark_payload, true);
+        }
+        const { ok: bookmarkOk, data: bookmarkData } = await callAPI('/search/show-saved-service', 'POST', bookmark_payload, true)
 
         bookmarkOk &&
           (() => {
             bookmarkData.map((item: any, index: number) => {
-              if (item.id_partner == data?.id_partner) setisBookmarked(true);
-            });
-          })();
-      })();
-  }, [data]);
+              if (item.id_partner == data?.id_partner) setisBookmarked(true)
+            })
+          })()
+      })()
+  }, [data])
 
   const onChangeBookmark = async (el: any) => {
     if (isBookmarked) {
-      setisBookmarked(false);
+      setisBookmarked(false)
       const payload = {
         id_customer: session?.user.id,
         id_partner: data?.id_partner,
-      };
+      }
 
-      const { ok, status, data: result } = await callAPI('/search/remove-service', 'POST', payload, true);
+      const { ok, status, data: result } = await callAPI('/search/remove-service', 'POST', payload, true)
     } else {
-      setisBookmarked(true);
+      setisBookmarked(true)
       const payload = {
         id_customer: session?.user.id,
         id_partner: data?.id_partner,
-      };
+      }
 
-      const { ok, status, data: result } = await callAPI('/search/save-service', 'POST', payload, true);
+      const { ok, status, data: result } = await callAPI('/search/save-service', 'POST', payload, true)
     }
-  };
+  }
 
   const retrievePartner = async () => {
-    setError('');
+    setError('')
 
     const payload = {
       lat: location?.latitude,
       lng: location?.longitude,
       uuid,
-    };
+    }
 
-    setLoading(true);
+    setLoading(true)
 
-    const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload, true);
+    const { status, data, ok, error } = await callAPI('/search/detail-service', 'POST', payload, true)
 
-    setLoading(false);
+    setLoading(false)
 
     if (ok) {
-      setIsSuccess(true);
-      setData(data);
+      setIsSuccess(true)
+      setData(data)
     } else {
-      setError(error || 'Unknown error');
+      setError(error || 'Unknown error')
     }
-  };
+  }
 
   const durationFormatter = (input: number) => {
-    input *= 2;
-    const hours = Math.floor(input / 60);
-    const minutes = input % 60;
+    const hours = Math.floor(input / 60)
+    const minutes = input % 60
 
-    let durationText;
-    input >= 60 ? (durationText = `${hours}hr`) : (durationText = '');
-    if (minutes > 0) durationText += ` ${minutes}min`;
-    return durationText;
-  };
+    let durationText
+    input >= 60 ? (durationText = `${hours}hr`) : (durationText = '')
+    if (minutes > 0) durationText += ` ${minutes}min`
+    return durationText
+  }
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={isLoggedIn} hideFooter={false}>
@@ -320,10 +333,10 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
               <div className={styles.featuredImage}>
                 {partnerImages && partnerImages.length > 0
                   ? partnerImages.slice(0, 3).map(({ icon }, index) => (
-                      <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href='#' onClick={() => openModal(index)}>
-                        <Image className={styles.featuredImageSrc} src={icon} width={index === 0 ? 952 : 296} height={index === 0 ? 520 : 244} alt='' />
-                      </Link>
-                    ))
+                    <Link key={index} className={index === 0 ? styles.featuredImageMain : styles.featuredImageSub} href='#' onClick={() => openModal(index)}>
+                      <Image className={styles.featuredImageSrc} src={icon} width={index === 0 ? 952 : 296} height={index === 0 ? 520 : 244} alt='' />
+                    </Link>
+                  ))
                   : [1, 2, 3].map((_, index) => <div key={index} className={`${index === 0 ? styles.featuredImageMain : styles.featuredImageSub} ${styles.featuredImageDummy}`}></div>)}
                 <span className={styles.featuredImageCount}>{partnerImages.length > 0 ? `${activeSlide + 1}/${partnerImages.length}` : '0/0'}</span>
               </div>
@@ -435,8 +448,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                     href='#'
                                     className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes(item_service.id_partner_service) ? styles.active : ''}`}
                                     onClick={(e) => {
-                                      e.preventDefault();
-                                      handleSelectButtonClick(item_service.id_partner_service, item_service.price);
+                                      e.preventDefault()
+                                      handleSelectButtonClick(item_service.id_partner_service, item_service.price, item_service.duration)
                                     }}>
                                     {' '}
                                     {selectedItems.includes(item_service.id_partner_service) ? 'Selected' : 'Select'}{' '}
@@ -576,8 +589,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                           </div>
                         </div>
                         {isClosed && selectedItems.length > 0 && <p>{closedSpan}</p>}
-                        <Button onClick={() => isActiveSelected && router.push(pathName + '/book')} variant='primary' className={`${styles.bookingHoursSubmit} ${isActiveSelected ? styles.active : styles.disabled}`}>
-                          Book Now
+                        <Button onClick={bookingSubmit} variant='primary' className={`${styles.bookingHoursSubmit} ${isActiveSelected ? styles.active : styles.disabled}`}>
+                          {loading ? "Loading..." : "Book Now"}
                         </Button>
                       </div>
                     </div>
@@ -598,7 +611,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
             <button
               className={styles.modalClose}
               onClick={() => {
-                handleModalSliderClose();
+                handleModalSliderClose()
               }}>
               <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
             </button>
@@ -632,8 +645,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
         </div>
       </Modal>
       {/* End Of : Modal Slider  */}
-    </InnerLayout>
-  );
-};
+    </InnerLayout >
+  )
+}
 
-export default Page;
+export default Page
