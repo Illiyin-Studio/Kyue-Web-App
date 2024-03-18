@@ -277,7 +277,6 @@ const Page = ({ data }: Props) => {
   const uuid = data.uuid
 
   const durationFormatter = (input: number) => {
-    input *= 2
     const hours = Math.floor(input / 60)
     const minutes = input % 60
 
