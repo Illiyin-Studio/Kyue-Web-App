@@ -149,7 +149,7 @@
 
           input {
             width: 100%;
-            padding: toRem(14) toRem(16);
+            // padding: toRem(14) toRem(16);
             border-radius: toRem(12);
             border: toRem(1) solid $dark-20;
             background: $white;
@@ -160,6 +160,33 @@
             &::-webkit-inner-spin-button {
               -webkit-appearance: none;
               margin: 0;
+            }
+          }
+
+          .formControl {
+            width: 100%;
+            padding: toRem(14) toRem(16);
+            border-radius: $border-radius-lg;
+            border: solid 1px $dark-20;
+            @include flex(row, center, space-between);
+            input {
+              width: 100%;
+              border: none;
+              outline: none;
+              &::placeholder {
+                font-size: $font-size-sm;
+                color: $dark-50;
+                font-weight: 500;
+              }
+            }
+            img {
+              cursor: pointer;
+            }
+
+            &.passwordError{
+              input{
+                border-color: $red;
+              }
             }
           }
 
@@ -182,7 +209,6 @@
             top: 70%;
             transform: translateY(-50%);
           }
-          
         }
       }
       .formError{

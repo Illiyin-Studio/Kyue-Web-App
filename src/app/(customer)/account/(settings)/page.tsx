@@ -16,6 +16,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import styles from './page.module.scss'
 import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
 import IconPencil from '@/assets/images/icons/icon-pencil.svg'
+import IconEye from '@/assets/images/icons/icon-eye.svg'
 import { useSession } from "next-auth/react";
 import { callAPI } from "@/lib/axiosHelper";
 
@@ -59,6 +60,17 @@ const Page = () => {
   const [ModalPassword, setModalPassword] = useState(false);
   const handleModalPasswordClose = () => setModalPassword(false);
   const handleModalPasswordShow = () => setModalPassword(true);
+  const [showCurrent, setShowCurrent] = useState<boolean>(false)
+  const [showNew, setshowNew] = useState<boolean>(false)
+  const [showNow, setshowNow] = useState<boolean>(false)
+  const [newPass, setNewPass] = useState<string>('')
+  const [confirmPass, setConfirmPass] = useState<string>('')
+  let onChangeNewPass = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setNewPass(event.target.value)
+}
+let onChangeConfirmPass = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setConfirmPass(event.target.value)
+}
 
   //for datepicker birth
   const [selectedDate, setSelectedDate] = useState([
@@ -195,7 +207,6 @@ const Page = () => {
         }, 2000);
       }
       if (error) {
-        toast.error(error || "Change Password Failed!");
         setLoadingFormPassword(false)
         return setErrorPassword(error || 'Unknown error');
       }
@@ -468,19 +479,32 @@ const Page = () => {
               <div className={`${styles.modalContentCancel}`}>
                 <div className={styles.formGroup}>
                   <label htmlFor="formCurrentPassword">Old Password</label>
-                  <input type="password" {...register('current_password')} id="formCurrentPassword" placeholder='Your old password' autoComplete="off" required />
+                  {/* <input type="password" {...register('current_password')} id="formCurrentPassword" placeholder='Your old password' autoComplete="off" required /> */}
+                  <div className={`${styles.formControl}`}>
+                    <input type={showCurrent ? 'text' : 'password'} {...register('current_password')} placeholder='Your Current Password' autoComplete="off" required/>
+                    <IconEye width={20} height={20} onClick={() => { setShowCurrent(prev => !prev) }} />
+                  </div>
                 </div>
                 <div className={styles.formGroup}>
                   <label htmlFor="formNewPassword">New Password</label>
-                  <input type="password" {...register('new_password')} id="formNewPassword" placeholder='Your new password' autoComplete="off" required />
+                  {/* <input type="password" {...register('new_password')} id="formNewPassword" placeholder='Your new password' autoComplete="off" required onChange={onChangeNewPass} /> */}
+                  <div className={`${styles.formControl}`}>
+                    <input type={showNew ? 'text' : 'password'} {...register('new_password')} placeholder='Your New Password' onChange={onChangeNewPass}/>
+                    <IconEye width={20} height={20} onClick={() => { setshowNew(prev => !prev) }}/>
+                  </div>
                 </div>
                 <div className={styles.formGroup}>
                   <label htmlFor="formConfirmNewPassword">Confirm New Password</label>
-                  <input type="password" {...register('confirm_new_password')} id="formConfirmNewPassword" placeholder='Confirm Your new password' autoComplete="off" required />
+                  {/* <input type="password" {...register('confirm_new_password')} id="formConfirmNewPassword" placeholder='Confirm Your new password' autoComplete="off" required onChange={onChangeConfirmPass} /> */}
+                  <div className={`${styles.formControl} ${newPass !== confirmPass && styles.passwordError}`}>
+                    <input type={showNow ? 'text' : 'password'} {...register('confirm_new_password')} placeholder='Confirm Your New Password' onChange={onChangeConfirmPass}/>
+                    <IconEye width={20} height={20} onClick={() => { setshowNow(prev => !prev) }}/>
+                  </div>
                 </div>
               </div>
+              {newPass !== confirmPass && <p className={styles.formError}>the password didn't match</p>}
               {errorPassword && (<div className={styles.formError}>{errorPassword}</div>)}
-              <Button disabled={loadingFormPassword} variant="dark" className={`${styles.modalContentCancelButton}`} type={'submit'}>{!loadingFormPassword ? 'Update Password' : 'Please wait...'}</Button>
+              <Button disabled={loadingFormPassword || newPass !== confirmPass} variant="dark" className={`${styles.modalContentCancelButton}`} type={'submit'}>{!loadingFormPassword ? 'Update Password' : 'Please wait...'}</Button>
             </Form>
           </div>
         </Modal>
