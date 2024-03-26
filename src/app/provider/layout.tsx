@@ -18,7 +18,7 @@ import IconScissors from '@/assets/images/icons/IconScissors.svg';
 import IconUsers from '@/assets/images/icons/IconUsers.svg';
 import IconUsersThree from '@/assets/images/icons/IconUsersThree.svg';
 import IconGear from '@/assets/images/icons/IconGear.svg';
-import { useSelectedLayoutSegment } from 'next/navigation';
+import { useSelectedLayoutSegment, usePathname } from 'next/navigation';
 import { callAPI } from '@/lib/axiosHelper';
 import { useSession } from 'next-auth/react';
 import moment from 'moment';
@@ -39,6 +39,7 @@ export function useUserContext() {
 
 const Layout = ({ children }: IProps) => {
   const { data: session, status } = useSession();
+  const routerPathname = usePathname()
 
   const menu: {
     [key: string]: {
@@ -122,7 +123,7 @@ const Layout = ({ children }: IProps) => {
   const segment = useSelectedLayoutSegment() || Object.keys(menu)[0];
   const segmentHeader = useSelectedLayoutSegment() || Object.keys(header)[0];
 
-  const noLayout = ['(auth)','(home)'].includes(segment);
+  const noLayout = ['(auth)','(home)','terms','privacy','cookie'].includes(segment);
 
   // Page subtitle for booking-activity page
   const [pageSubtitle, setPageSubtitle] = useState<string>('');
