@@ -10,6 +10,8 @@ import moment from 'moment'
 import { Calendar } from 'react-date-range'
 import 'react-date-range/dist/styles.css' // main style file
 import 'react-date-range/dist/theme/default.css' // theme css file
+import PhoneInputIcon, { getCountryCallingCode } from "react-phone-number-input"
+import "react-phone-number-input/style.css"
 
 import { callAPI } from '@/lib/axiosHelper'
 import kyueLogo from '@/assets/images/logo-kyue-small.png'
@@ -29,6 +31,8 @@ const Page = () => {
 
   // Our custom form data
   const [birth, setBirth] = useState<Date>()
+  const [phoneNumber, setPhoneNumber] = useState<string>()
+  const [activeCode, setActiveCode] = useState<any>(1)
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
   const [ModalDate, setModalDate] = useState(false)
   const handleModalDateClose = () => setModalDate(false)
@@ -53,6 +57,15 @@ const Page = () => {
     return `${day} ${month} ${year}`
   }
 
+  const handleNumber = (value: any) => {
+    const valuePhone = value.target.value
+    valuePhone && setPhoneNumber(`+${activeCode}${valuePhone}`)
+  }
+  const handleCountryNumber = (value: any) => {}
+  const handleCountrySelect = (country: any) => {
+    setActiveCode(getCountryCallingCode(country))
+  }
+
   // Our form submit handler
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
     // Birth date field validation
@@ -64,6 +77,7 @@ const Page = () => {
     // Prepare our payload
     const payload = {
       ...data,
+      phone: phoneNumber,
       birth: birth && moment(birth).format('YYYY-MM-DD')
     }
 
@@ -120,15 +134,27 @@ const Page = () => {
                   </div>
                   <div className={styles.formGroup}>
                     <label>Phone Number</label>
-                    <input
-                      {...register('phone')}
-                      required
-                      type="number"
-                      className={errors.phone && styles.error}
-                      placeholder='Phone Number'
-                      autoComplete="off"
-                    />
-
+                    <div className={styles.formPhone}>
+                      <PhoneInputIcon
+                        value={phoneNumber}
+                        onChange={handleCountryNumber}
+                        defaultCountry="US"
+                        onCountryChange={handleCountrySelect}
+                        placeholder="Phone Number"
+                      />
+                      <p className={styles.countryActive}>+ {activeCode}</p>
+                      <div className={styles.formControl}>
+                        <input
+                          {...register("phone")}
+                          onChange={handleNumber}
+                          required
+                          type="number"
+                          className={errors.phone && styles.error}
+                          placeholder="Phone Number"
+                          autoComplete="off"
+                        />
+                      </div>
+                    </div>
                   </div>
                   <div className={styles.formGroup}>
                     <label>Password</label>

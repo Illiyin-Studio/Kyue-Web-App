@@ -454,15 +454,17 @@
 // Phone input
 .PhoneInput {
   position: relative;
+  width: 24px;
 
   .PhoneInputCountry {
     position: absolute;
     width: toRem(64);
     max-height: 100%;
     z-index: 1;
-    top: toRem(8);
+    top: toRem(0);
     bottom: toRem(8);
-    left: toRem(16);
+    left: toRem(-8);
+    height: toRem(20);
 
     select {
       position: relative;
@@ -477,7 +479,7 @@
       -webkit-appearance: none;
       -moz-appearance: none;
       text-indent: 1px;
-      text-overflow: "";
+      text-overflow: '';
       opacity: 0;
 
       &::-ms-expand {
@@ -487,12 +489,18 @@
 
     .PhoneInputCountryIcon {
       display: block !important;
-      position: absolute;
+      position: absolute; 
       right: 0;
       top: 0;
-      transform: translate(-32px, 5px);
+      transform: translate(-32px, 0px);
       width: 22px;
       height: 100%;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .PhoneInputCountrySelectArrow{
+      display: none;
     }
   }
 
@@ -506,7 +514,11 @@
     transform: translate(70px, 16px);
     position: absolute;
     z-index: 10;
-    border-right: 1px solid #c8cdd8;
+    border-right: 1px solid #C8CDD8;
+  }
+
+  .PhoneInputInput {
+    width: 100%;
   }
 }
 
