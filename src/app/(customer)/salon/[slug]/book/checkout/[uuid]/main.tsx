@@ -463,7 +463,7 @@ const Page = ({ data }: Props) => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                <Button type="button" variant="dark" className={`${styles.bookingConfrimButton} ${(data.status < 1 && (!agreementCheckbox || !selectedPaymentMethod)) && styles.disabled}`} onClick={processConfirmation}>{loading ? 'Loading...' : (data.status < 1 ? 'Process to confirmation' : 'Show My Booking')}</Button>
+                <Button type="button" variant="dark" disabled={data.status < 1 && (!agreementCheckbox || !selectedPaymentMethod)} className={`${styles.bookingConfrimButton} ${(data.status < 1 && (!agreementCheckbox || !selectedPaymentMethod)) && styles.disabled}`} onClick={processConfirmation}>{loading ? 'Loading...' : (data.status < 1 ? 'Process to confirmation' : 'Show My Booking')}</Button>
               </Col>
             </Row>
           </Container>
