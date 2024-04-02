@@ -10,6 +10,8 @@ import { callAPI } from '@/lib/axiosHelper'
 import { CountryCode } from 'libphonenumber-js/types'
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import PhoneInput from 'react-phone-number-input'
+import PhoneInputIcon, { getCountryCallingCode } from "react-phone-number-input"
+import "react-phone-number-input/style.css"
 import FormCheckInput from 'react-bootstrap/esm/FormCheckInput'
 
 interface Props {
@@ -26,6 +28,7 @@ interface Props {
 type Inputs = {
   fullname: string
   password: string
+  phone: string
 }
 
 const Step2 = ({ data, onDataChange, loading: fetchLoading, error: fetchError }: Props) => {
@@ -34,17 +37,27 @@ const Step2 = ({ data, onDataChange, loading: fetchLoading, error: fetchError }:
   const [error, setError] = useState<string>('')
 
   const [phoneCountry, setPhoneCountry] = useState<string>()
-  const [phone, setPhone] = useState<string>()
+  const [phoneNumber, setPhoneNumber] = useState<string>()
+  const [activeCode, setActiveCode] = useState<any>(1)
   const defaultPhoneCountry = 'GB';
+
+  const handleNumber = (value: any) => {
+    const valuePhone = value.target.value
+    valuePhone && setPhoneNumber(`+${activeCode}${valuePhone}`)
+  }
+  const handleCountryNumber = (value: any) => {}
+  const handleCountrySelect = (country: any) => {
+    setActiveCode(getCountryCallingCode(country))
+  }
 
   // Our react hook form
   const { register, handleSubmit, watch, formState: { errors } } = useForm<Inputs>({ values: data })
 
   // Our form submit handler
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
-    if (!phone) return setError('Phone number is required')
+    if (!phoneNumber) return setError('Phone number is required')
 
-    onDataChange({ ...data, phone })
+    onDataChange({ ...data, phone: phoneNumber })
   }
 
   useEffect(() => {
@@ -75,13 +88,34 @@ const Step2 = ({ data, onDataChange, loading: fetchLoading, error: fetchError }:
           </div>
           <div className={styles.formGroup}>
             <label>Phone Number</label>
-            <div className={`PhoneInput ${styles.formControlWrapper}`}>
+            <div className={styles.formPhone}>
+              <PhoneInputIcon
+                value={phoneNumber}
+                onChange={handleCountryNumber}
+                defaultCountry="US"
+                onCountryChange={handleCountrySelect}
+                placeholder="Phone Number"
+              />
+              <p className={styles.countryActive}>+ {activeCode}</p>
+              <div className={styles.formControl}>
+                <input
+                  {...register("phone")}
+                  onChange={handleNumber}
+                  required
+                  type="number"
+                  className={errors.phone && styles.error}
+                  placeholder="Phone Number"
+                  autoComplete="off"
+                />
+              </div>
+            </div>
+            {/* <div className={`PhoneInput ${styles.formControlWrapper}`}>
               <div className={`${styles.formControlWrapper}`}>
                 <div className={`PhoneInputDivider`}>
                 </div>
                 <PhoneInput className={'phoneInput'} international={true} country={(phoneCountry || defaultPhoneCountry) as CountryCode} value={phone} onChange={setPhone} required placeholder="Phone Number" />
               </div>
-            </div>
+            </div> */}
           </div>
           <div className={styles.formGroup}>
             <label>Password</label>
