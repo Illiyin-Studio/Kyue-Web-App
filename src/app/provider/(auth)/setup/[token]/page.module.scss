@@ -176,7 +176,50 @@
           @include flex(column, stretch);
           gap: toRem(12);
 
-
+          .formPhone {
+            width: 100%;
+            padding: toRem(14) toRem(16);
+            border-radius: toRem(12);
+            border: toRem(1) solid $dark-20;
+            background: $white;
+            flex: 1 1 auto;
+            display: flex;
+            align-items: stretch;
+            gap: toRem(8);
+    
+            & :first-child {
+              // width: 24px;
+              // height: 24px;
+            }
+            input {
+              display: none;
+            }
+            .countryActive {
+              font-size: $font-size-sm;
+              color: $dark;
+              font-weight: 500;
+              padding-right: toRem(8);
+              border-right: solid 2px #e0e3eb;
+            }
+            .formControl {
+              input {
+                padding: 0;
+                border-radius: 0;
+                display: flex;
+                width: 100%;
+                background: $white;
+                flex: 1 1 auto;
+                appearance: none;
+                border: none;
+                outline: none;
+                &::-webkit-outer-spin-button,
+                &::-webkit-inner-spin-button {
+                  -webkit-appearance: none;
+                  margin: 0;
+                }
+              }
+            }
+          }
 
           .heroFormDropdownLocation {
             position: absolute;
