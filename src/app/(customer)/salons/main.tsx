@@ -33,6 +33,14 @@ const Page = () => {
   const [location, setLocation] = useState<any>(null)
 
   useEffect(() => {
+    if ('geolocation' in navigator) {
+      // Retrieve latitude & longitude coordinates from `navigator.geolocation` Web API
+      navigator.geolocation.getCurrentPosition(({ coords }) => {
+        const { latitude, longitude } = coords;
+        setLocation({ latitude, longitude });
+        localStorage.setItem('location', JSON.stringify({ latitude, longitude }));
+      });
+    }
     let getLocationStorage: any = localStorage.getItem('location')
     let locationStorage = JSON.parse(getLocationStorage)
     console.log('Location Storage', locationStorage);
@@ -63,8 +71,6 @@ const Page = () => {
     }
     fetchSalonData()
   })
-
-  console.log('Salon Data', salonData);
 
 
   return (
