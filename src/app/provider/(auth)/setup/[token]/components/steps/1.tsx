@@ -90,10 +90,10 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
     const input = document.getElementById('autocomplete') as HTMLInputElement
 
     // Initialize Google Places Autocomplete
-    const autocomplete = new google.maps.places.Autocomplete(input)
-
-    // Restrict autocomplete results to specific types (optional)
-    autocomplete.setTypes(['geocode'])
+    const autocomplete = new google.maps.places.Autocomplete(input,{
+      types: ['geocode'],
+      componentRestrictions: { country: 'uk' }
+    })
 
     // Listen for place selection event
     autocomplete.addListener('place_changed', () => {
@@ -161,9 +161,9 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
         setShowCityDropdown(false)
 
         if (cityDropdownRef) {
-          const city = citiesOptions.find(({ id }) => id == cityID)
+          // const city = citiesOptions.find(({ id }) => id == cityID)
 
-          setValue('city', city ? city.city : '')
+          // setValue('city', city ? city.city : '')
         }
       }
     }

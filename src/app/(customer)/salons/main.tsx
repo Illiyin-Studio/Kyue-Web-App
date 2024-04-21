@@ -48,7 +48,6 @@ const Page = () => {
     locationStorage && setLocation(locationStorage)
   }, [])
 
-
   const payload = {
     id_category: parseInt(search),
     lat: location?.latitude,
