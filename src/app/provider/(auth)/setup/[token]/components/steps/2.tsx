@@ -38,7 +38,7 @@ const Step2 = ({ data, onDataChange, loading: fetchLoading, error: fetchError }:
 
   const [phoneCountry, setPhoneCountry] = useState<string>()
   const [phoneNumber, setPhoneNumber] = useState<string>()
-  const [activeCode, setActiveCode] = useState<any>(1)
+  const [activeCode, setActiveCode] = useState<any>(44)
   const defaultPhoneCountry = 'GB';
 
   const handleNumber = (value: any) => {
@@ -47,7 +47,9 @@ const Step2 = ({ data, onDataChange, loading: fetchLoading, error: fetchError }:
   }
   const handleCountryNumber = (value: any) => {}
   const handleCountrySelect = (country: any) => {
-    setActiveCode(getCountryCallingCode(country))
+    if (country != undefined) {
+      setActiveCode(getCountryCallingCode(country))
+    }
   }
 
   // Our react hook form
@@ -92,7 +94,7 @@ const Step2 = ({ data, onDataChange, loading: fetchLoading, error: fetchError }:
               <PhoneInputIcon
                 value={phoneNumber}
                 onChange={handleCountryNumber}
-                defaultCountry="US"
+                defaultCountry="GB"
                 onCountryChange={handleCountrySelect}
                 placeholder="Phone Number"
               />
