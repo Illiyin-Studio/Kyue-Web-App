@@ -355,6 +355,7 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
               selected={countryCode}
               onSelect={(countryCode) => setCountryCode(countryCode)}
               searchable={true}
+              countries={["GB"]}
               searchPlaceholder="Search countries"
             />
           </div>
