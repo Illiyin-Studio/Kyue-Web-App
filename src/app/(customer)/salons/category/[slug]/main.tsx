@@ -1,16 +1,15 @@
 'use client';
 
-import React, { useEffect, useState, useRef, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import InnerLayout from '../../../components/layout';
-import { Button, Container, Row, Col, Form, InputGroup } from 'react-bootstrap';
+import { Container, Row, Col } from 'react-bootstrap';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 
 import styles from './page.module.scss';
 import IconStar from '@/assets/images/icons/icon-star.svg';
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg';
-import salonFive from '@/assets/images/illustration/salon-5.png';
+import salonPlaceholder from '@/assets/images/placeholder.png';
 import { callAPI } from '@/lib/axiosHelper';
 
 interface Props {
@@ -30,7 +29,6 @@ const Page = ({ data: { id_category, uuid } }: Props) => {
   useEffect(() => {
     let getLocationStorage: any = localStorage.getItem('location');
     let locationStorage = JSON.parse(getLocationStorage);
-    console.log('Location Storage', locationStorage);
     if (JSON.stringify(locationStorage) === JSON.stringify(location)) {
       return; // No need to update location
     }
@@ -52,14 +50,13 @@ const Page = ({ data: { id_category, uuid } }: Props) => {
     if (!location || !id_category || !uuid || dataFetched) {
       return; // No need to fetch data
     }
-    console.log('before api call');
     const fetchSalonData = async () => {
       console.log(payload);
       setSalonLoading(true);
       try {
         const { data, ok, error } = await callAPI('/homepage/salon-list-v2', 'POST', payload);
         if (ok) {
-          console.log('API response data:', data);
+          // console.log('API response data:', data);
           setSalonOk(true);
           // Check if the data is an array and has elements
           if (Array.isArray(data) && data.length > 0) {
@@ -75,7 +72,6 @@ const Page = ({ data: { id_category, uuid } }: Props) => {
       }
       setSalonLoading(false);
       setDataFetched(true); // Update the state to indicate data has been fetched
-      console.log('after api call');
     };
     fetchSalonData();
     // console.log('call api');
@@ -99,8 +95,7 @@ const Page = ({ data: { id_category, uuid } }: Props) => {
                   <div className={`${styles.salonsMain} ${styles.listView}`}>
                     {salonData.salon.map((partner: any, index: number) => (
                       <div key={index} className={styles.salonsItem}>
-                        <Image className={styles.salonsItemThumbnails} src={partner.profile_icon ?? salonFive} priority={true} alt='' width={150} height={150} />
-
+                        <Image className={styles.salonsItemThumbnails} src={partner.profile_icon ?? salonPlaceholder} priority={true} alt='Salon Image' width={150} height={150} />
                         <div className={styles.salonsItemWrapper}>
                           <div className={styles.salonsItemContent}>
                             <h4>
