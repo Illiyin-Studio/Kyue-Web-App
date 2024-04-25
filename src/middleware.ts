@@ -11,9 +11,6 @@ export async function middleware(req: NextRequest) {
   const isUser = token?.role === 'user'
   const isProvider = token?.role === 'provider'
 
-  console.log({ token, origin });
-
-
   // Customer
   if (req.nextUrl.pathname.startsWith('/account') && !isUser) return NextResponse.redirect(origin + '/signin')
 
