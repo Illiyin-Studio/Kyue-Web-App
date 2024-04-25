@@ -150,7 +150,7 @@
                 color: $dark;
 
                 &::before {
-                  content: "";
+                  content: '';
                   position: absolute;
                   top: toRem(-7);
                   left: 0;
@@ -1337,5 +1337,13 @@
         }
       }
     }
+  }
+
+  // modal after signup
+  .modalSignUp {
+    padding: toRem(32);
+    @include flex(column, center);
+    gap: toRem(8);
+    text-align: center;
   }
 }
