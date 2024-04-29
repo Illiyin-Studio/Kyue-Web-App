@@ -637,9 +637,6 @@ const Page = ({ session }: Props) => {
                           <h4 className={`${styles.bookingBodyDateTableContentEmptyContentTitle}`}>You don’t have any upcoming bookings</h4>
                           <p className={`${styles.bookingBodyDateTableContentEmptyContentSubtitle}`}>Have fun making some! Any booking you make will show up here</p>
                         </div>
-                        <Button href='#' variant='dark' className={`${styles.bookingBodyDateTableContentEmptyButton}`}>
-                          Invite Clients
-                        </Button>
                       </div>
                     </>
                   )}
@@ -741,9 +738,6 @@ const Page = ({ session }: Props) => {
                       <h4 className={`${styles.bookingBodyListViewEmptyContentTitle}`}>You don’t have any upcoming bookings</h4>
                       <p className={`${styles.bookingBodyListViewEmptyContentSubtitle}`}>Have fun making some! Any booking you make will show up here</p>
                     </div>
-                    <Button href='#' variant='dark' className={`${styles.bookingBodyListViewEmptyButton}`}>
-                      Invite Clients
-                    </Button>
                   </div>
                 </>
               )}
