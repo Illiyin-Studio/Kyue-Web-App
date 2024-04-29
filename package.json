@@ -57,6 +57,7 @@
     "react-to-print": "^2.14.15",
     "react-toastify": "^10.0.4",
     "sass": "^1.63.4",
+    "sharp": "^0.33.3",
     "slick-carousel": "^1.8.1",
     "swr": "^2.1.5",
     "typescript": "5.1.3",
