@@ -2,7 +2,7 @@
 import axios, { AxiosHeaders } from "axios"
 import https from "https"
 import { getServerSession } from "next-auth"
-import { authOptions } from "@/app/api/auth/[...nextauth]/route"
+import { authOptions } from "@/lib/authOptions"
 
 /** Create an HTTPS agent to disable verify the first certificate */
 const httpsAgent = new https.Agent({
