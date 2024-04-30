@@ -58,11 +58,11 @@ const Layout = ({ children }: IProps) => {
       label: 'Dashboard Analytics',
       icon: <IconActivity className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconActivity}`} />,
     },
-    wallet: {
-      link: '/provider/wallet',
-      label: 'Wallet',
-      icon: <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />,
-    },
+    // wallet: {
+    //   link: '/provider/wallet',
+    //   label: 'Wallet',
+    //   icon: <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />,
+    // },
     services: {
       link: '/provider/services',
       label: 'Services',
