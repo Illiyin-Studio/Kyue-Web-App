@@ -265,6 +265,7 @@ const Page = ({ session }: Props) => {
     setValue('company_name', data.company_name || '')
     setValue('address', data.address || '')
     setValue('postcode', data.postcode || '')
+    setValue('about', data.about || '')
     setCountryCode(countryLabelToCodeMap[data.country] || '')
     setProfileImage(data.profile_icon || null)
     setPartnerImages(data.partner_images?.length ? data.partner_images.map(({ icon }) => icon) : [])
