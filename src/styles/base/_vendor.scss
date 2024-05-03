@@ -573,6 +573,7 @@
   padding-bottom: toRem(4);
   border-radius: toRem(8);
   font-family: $font-family-base;
+  z-index: 1001;
 
   .pac-item{
     padding: toRem(4);
