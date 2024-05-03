@@ -82,7 +82,7 @@ const Page = () => {
               <div className={`${styles.salons} ${styles.listView}`}>
                 <div className={`${styles.salonsMain} ${styles.listView}`}>
                   {salonData && salonData.map((partner: any, index: number) => (
-                    <div key={index} className={styles.salonsItem}>
+                    <Link href={`/salon/${partner.uuid}`} key={index} className={styles.salonsItem}>
                       {/* {partner.profile_icon
                           ? < Image className={styles.salonsItemThumbnails} src={partner.profile_icon} priority={true} alt='' width={150} height={150} />
                           : < Image className={styles.salonsItemThumbnails} src={salonFive} priority={true} alt='' width={150} height={150} />
@@ -91,7 +91,7 @@ const Page = () => {
 
                       <div className={styles.salonsItemWrapper}>
                         <div className={styles.salonsItemContent}>
-                          <h4><Link href={`/salon/${partner.uuid}`}>{partner.company_name}</Link></h4>
+                          <h4>{partner.company_name}</h4>
                           <p>{partner.address}, {partner.country}</p>
                         </div>
                         <div className={styles.salonsItemRatingLocation}>
@@ -105,15 +105,15 @@ const Page = () => {
                             <p>{partner.distance ? partner.distance.toFixed(2) : '0'} miles</p>
                           </div>
                         </div>
-                        <Link href={`/salon/${partner.uuid}`} className={styles.salonsItemLinks}>
+                        <p className={styles.salonsItemLinks}>
                           View Details
                           <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path className={styles.salonsItemPathIcon} d="M3.125 10H16.875" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                             <path className={styles.salonsItemPathIcon} d="M11.25 4.375L16.875 10L11.25 15.625" stroke="#162238" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
-                        </Link>
+                        </p>
                       </div>
-                    </div>
+                    </Link>
                   ))
                   }
                 </div>
