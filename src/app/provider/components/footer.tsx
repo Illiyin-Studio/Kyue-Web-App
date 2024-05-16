@@ -49,6 +49,7 @@ const Footer = () => {
             <div className={styles.footerBottomLink}>
               <Link href='/provider/terms'>Terms of Service</Link>
               <Link href='/provider/privacy'>Privacy Policy</Link>
+              <Link href='/provider/terms-use'>Terms Use</Link>
             </div>
           </div>
         </Row>

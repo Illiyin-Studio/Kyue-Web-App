@@ -123,7 +123,7 @@ const Layout = ({ children }: IProps) => {
   const segment = useSelectedLayoutSegment() || Object.keys(menu)[0];
   const segmentHeader = useSelectedLayoutSegment() || Object.keys(header)[0];
 
-  const noLayout = ['(auth)','(home)','terms','privacy','cookie'].includes(segment);
+  const noLayout = ['(auth)','(home)','terms','terms-use','privacy','cookie'].includes(segment);
 
   // Page subtitle for booking-activity page
   const [pageSubtitle, setPageSubtitle] = useState<string>('');
