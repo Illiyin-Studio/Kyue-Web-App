@@ -19,6 +19,6 @@ export async function middleware(req: NextRequest) {
     if (isUser) return NextResponse.redirect(origin + '/')
   } else {
     // Provider
-    if (req.nextUrl.pathname.startsWith('/provider') && !['/provider/signin', '/provider/signup', '/provider/verify', '/provider/setup', '/provider/forgot-password', '/provider/reset-password'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isProvider) return NextResponse.redirect(origin + '/provider/signin')
+    if (req.nextUrl.pathname.startsWith('/provider') && !['/provider/signin', '/provider/signup', '/provider/verify', '/provider/setup', '/provider/forgot-password', '/provider/reset-password','/provider/terms','/provider/privacy','/provider/terms-use'].filter((excluded) => req.nextUrl.pathname.startsWith(excluded)).length && !isProvider) return NextResponse.redirect(origin + '/provider/signin')
   }
 }
