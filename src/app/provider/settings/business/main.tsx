@@ -8,6 +8,7 @@ import DropdownButton from 'react-bootstrap/DropdownButton';
 import ReactFlagsSelect from "react-flags-select";
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import { LabelKey, Country, getCountries} from 'react-phone-number-input'
+import { Loader, LoaderOptions } from "@googlemaps/js-api-loader"
 import Image from 'next/image'
 import IconImage from '@/assets/images/icons/icon-image.svg'
 import { Session } from 'next-auth'
@@ -20,12 +21,28 @@ import { useUserContext } from '../../layout'
 import IconPlus from '@/assets/images/icons/icon-plus.svg'
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import { ProviderSettings } from './type'
+import _countriesAndCities from '@/db/countries+cities.json'
+import { CountriesAndCities } from '../../../../../types/types'
+import { reverseGeocoding } from '@/lib/geocoding'
+import Script from 'next/script'
+const countriesAndCities = _countriesAndCities as CountriesAndCities[]
+const modifiedCities: { id: string, city: string, country: string }[] = []
+countriesAndCities.map(({ id: countryID, name: country, cities }) => {
+  cities.map(({ id: cityID, name: city }) => {
+    modifiedCities.push({ id: `${countryID}-${cityID}`, city, country })
+  })
+})
+
+// Define Google Places API key
+const apiKey = 'AIzaSyCqlnPLQo8_imU9G8nPfl_FsQr5KGf6KEU'
 
 type FormInputs = {
   company_name: string,
   address: string,
   postcode: string,
   country: string,
+  city: string,
+  about: string
 }
 
 interface Props {
@@ -38,6 +55,14 @@ interface CountryLabelMap {
 const Page = ({ session }: Props) => {
   const { update } = useSession()
 
+  const [countryCode, setCountryCode] = useState<string>('GB')
+  const [showCityDropdown, setShowCityDropdown] = useState<boolean>(false)
+  const [cityID, setCityID] = useState<string | null>(null)
+  const [citiesOptions, setCitiesOptions] = useState<{ id: string, city: string, country: string }[]>([])
+
+  const [latitude, setLatitude] = useState<string>('')
+  const [longitude, setLongitude] = useState<string>('')
+
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
   const [data, setData] = useState<ProviderSettings | null>(null)
@@ -45,8 +70,6 @@ const Page = ({ session }: Props) => {
   const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
   const [errorSubmission, setErrorSubmission] = useState<string>('')
   const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<FormInputs>()
-
-  const [countryCode, setCountryCode] = useState<string>('GB')
 
   const [profileImage, setProfileImage] = useState<string | null>(null)
   const profileImageFileChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -153,6 +176,76 @@ const Page = ({ session }: Props) => {
     setLoadingSubmission(false)
   }
   
+  // Initialize Google Maps Loader
+  const loader = new Loader({
+    apiKey,
+    version: 'weekly',
+    libraries: ['places']
+  })
+
+  // Load Google Maps Places library
+  loader.load().then(() => {
+    // Check if google.maps is available
+    if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
+      console.error('Google Maps API not loaded')
+      return
+    }
+
+    // Create autocomplete input field
+    const input = document.getElementById('autocomplete') as HTMLInputElement
+
+    // Initialize Google Places Autocomplete
+    const autocomplete = new google.maps.places.Autocomplete(input,{
+      types: ['geocode'],
+      componentRestrictions: { country: 'uk' }
+    })
+
+    // Listen for place selection event
+    autocomplete.addListener('place_changed', () => {
+      const place = autocomplete.getPlace()
+      // Retrieve latitude and longitude
+      const lat = place.geometry?.location?.lat()
+      const lng = place.geometry?.location?.lng()
+
+      // Handle the selected place data here
+      setLatitude(String(lat))
+      setLongitude(String(lng))
+
+      // Grab the city name from address components
+      let city_geo = ''
+      let postcode = ''
+      let country = ''
+      place.address_components?.forEach(component => {
+        if (component.types.includes('locality') || component.types.includes('administrative_area_level_2')) {
+          city_geo = component.long_name
+        }
+        if (component.types.includes('postal_code')) {
+          postcode = component.long_name
+        }
+        if (component.types.includes('country')) {
+          country = component.short_name
+          setCountryCode(country)
+        }
+      })
+
+      const city_option = modifiedCities.find(({ city }) => city.toLowerCase().trim() === city_geo.toLowerCase().trim())
+      if (city_option?.id) {
+        setCitiesOptions(city_option as any)
+        setCityID(city_option.id)
+        setValue('city', city_geo)
+      }
+
+      
+      const postcode_input = document.getElementById('postcode') as HTMLInputElement
+
+      
+      postcode_input.value = postcode
+      setValue('postcode', postcode)
+    })
+  }).catch(error => {
+    console.error('Error loading Google Maps API', error)
+  })
+
   const createCountryLabelMap = () => {
     const countries = getCountries();
     const labelMap: CountryLabelMap = {};
@@ -172,6 +265,7 @@ const Page = ({ session }: Props) => {
     setValue('company_name', data.company_name || '')
     setValue('address', data.address || '')
     setValue('postcode', data.postcode || '')
+    setValue('about', data.about || '')
     setCountryCode(countryLabelToCodeMap[data.country] || '')
     setProfileImage(data.profile_icon || null)
     setPartnerImages(data.partner_images?.length ? data.partner_images.map(({ icon }) => icon) : [])
@@ -198,14 +292,18 @@ const Page = ({ session }: Props) => {
           <>
             <p className={styles.businessSettingsHeaderValue}>Business Settings</p>
             <div className={styles.businessSettingsHeader}>
+              <label className={styles.businessSettingsHeaderImageLabel}>Company Logo</label>
               {!!profileImage && (
                 <div className={styles.businessSettingsHeaderImage}>
                   <Image src={profileImage} priority={true} placeholder='empty' alt={data?.company_name || ''} width={300} height={300} />
                 </div>
               )}
               <div className={styles.businessSettingsHeaderWrap}>
-                <IconImage className={`svgr-icon ${styles.businessSettingsIcon}`} width={16} height={16} />
-                <label className={styles.customFileInputLabel}>{!!profileImage ? 'Change Image' : 'Upload Image'}</label>
+                <div className={styles.businessSettingsLabelWrap}>
+                  <IconImage className={`svgr-icon ${styles.businessSettingsIcon}`} width={16} height={16} />
+                  <label className={styles.customFileInputLabel}>{!!profileImage ? 'Change Logo' : 'Upload Logo'}</label>
+                </div>
+                <span className={styles.businessSettingsLabelInfo}>We recommend to use 100x100 Image</span>
               </div>
               <input onChange={profileImageFileChangeHandler} className={styles.customFileInput} type="file" accept="image/*" />
             </div>
@@ -229,6 +327,7 @@ const Page = ({ session }: Props) => {
                       <input
                         {...register('address')}
                         required
+                        id='autocomplete'
                         type="text"
                         className={`${errors.address && styles.error}`}
                         placeholder="Your Company Address"
@@ -241,6 +340,7 @@ const Page = ({ session }: Props) => {
                         {...register('postcode')}
                         required
                         type="text"
+                        id='postcode'
                         className={`${errors.postcode && styles.error}`}
                         placeholder="Your Company Postcode"
                         autoComplete="off"
@@ -270,6 +370,16 @@ const Page = ({ session }: Props) => {
                           <Dropdown.Item key={`payment-service-${index}`} onClick={() => setSelectedBusinessCountry(value)}>{value}</Dropdown.Item>
                         ))}
                       </DropdownButton> */}
+                    </div>
+                    <div className={`${styles.formGroup} ${styles.expand}`}>
+                      <label>Company Description</label>
+                      <textarea
+                        {...register('about')}
+                        required
+                        className={`${errors.about && styles.error}`}
+                        placeholder="Your Company Description"
+                        autoComplete="off"
+                      />
                     </div>
                   </div>
                 </div>

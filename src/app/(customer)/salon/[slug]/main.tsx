@@ -50,6 +50,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [data, setData] = useState<any>(null)
   const [partnerImages, setPartnerImages] = useState<any[]>([])
   const [companyName, setCompanyName] = useState<string>('')
+  const [companyAbout, setCompanyAbout] = useState<string>('')
   const [starRating, setStarRating] = useState<number>(0)
   const [address, setAddress] = useState<string>('')
   const [distance, setDistance] = useState<number>(0)
@@ -229,6 +230,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
   useEffect(() => {
     data?.company_name && setCompanyName(data.company_name)
+    data?.about && setCompanyAbout(data.about)
     data?.latitude && setLatitude(data.latitude)
     data?.longitude && setLongitude(data.longitude)
     data?.star_rating && setStarRating(data.star_rating)
@@ -400,7 +402,11 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                     </div>
                     <div className={styles.bookingDetailAbout}>
                       <p className={styles.bookingDetailAboutTitle}>About</p>
-                      <p className={styles.bookingDetailAboutDetail}>A beauty salon is a business that deals with cosmetic, facial, and hair care for both men and women.</p>
+                      {companyAbout ? 
+                        <p className={styles.bookingDetailAboutDetail}>{companyAbout}</p>
+                        : 
+                        <p className={styles.bookingDetailAboutDetail}>There is no description about this Salon.</p>
+                      }
                     </div>
                   </div>
                   <div className={styles.bookingStaff}>

@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { Outfit } from 'next/font/google'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/app/api/auth/[...nextauth]/route'
+import { authOptions } from "@/lib/authOptions"
 import Provider from '@/app/context/clientProvider'
 import ResizeDetector from '@/app/components/resizeDetector'
 import '@/styles/globals.scss'

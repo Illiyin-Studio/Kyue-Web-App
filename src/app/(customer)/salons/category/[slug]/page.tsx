@@ -17,9 +17,9 @@ async function validateSalonCategory(slug: string) {
   // Let's hit the API
   const { status, data, ok, error } = await callAPIFromServer('/categories/show', 'POST', payload);
 
-  console.log(error);
-  console.log(status);
-  console.log(data);
+  // console.log(error);
+  // console.log(status);
+  // console.log(data);
 
   // You just need the 'ok' indicator to detect is it success or not
   return ok && data ? data : null;

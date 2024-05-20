@@ -150,7 +150,7 @@
                 color: $dark;
 
                 &::before {
-                  content: "";
+                  content: '';
                   position: absolute;
                   top: toRem(-7);
                   left: 0;
@@ -514,12 +514,6 @@
               line-height: $line-height-150;
               color: $dark-40;
             }
-          }
-
-          .bookingBodyListViewEmptyButton {
-            margin: 0 auto;
-            padding: toRem(14) toRem(32);
-            width: max-content;
           }
         }
 
@@ -1337,5 +1331,13 @@
         }
       }
     }
+  }
+
+  // modal after signup
+  .modalSignUp {
+    padding: toRem(32);
+    @include flex(column, center);
+    gap: toRem(8);
+    text-align: center;
   }
 }

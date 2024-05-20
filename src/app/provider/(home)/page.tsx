@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Main from "./main";
 import { notFound } from "next/navigation";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route"
+import { authOptions } from "@/lib/authOptions"
 
 export const metadata: Metadata = {
   title: 'Kyue - The Complete Booking Solution',
@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 const Page = async () => {
   const authorization = await getServerSession(authOptions)
-  
-  if (!authorization?.user){
-    return <Main/>
-  }else{
+
+  if (!authorization?.user) {
+    return <Main />
+  } else {
     return <Main session={authorization} />
   }
 }
