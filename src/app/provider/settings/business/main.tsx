@@ -42,7 +42,8 @@ type FormInputs = {
   postcode: string,
   country: string,
   city: string,
-  about: string
+  about: string,
+  slug: string,
 }
 
 interface Props {
@@ -137,6 +138,7 @@ const Page = ({ session }: Props) => {
 
     if (ok && result) {
       setData(result as ProviderSettings)
+      console.log('result', result)
     } else {
       setError(error || 'Unknown error')
     }
@@ -266,14 +268,32 @@ const Page = ({ session }: Props) => {
     setValue('address', data.address || '')
     setValue('postcode', data.postcode || '')
     setValue('about', data.about || '')
+    setValue('slug', data.slug || '')
     setCountryCode(countryLabelToCodeMap[data.country] || '')
     setProfileImage(data.profile_icon || null)
     setPartnerImages(data.partner_images?.length ? data.partner_images.map(({ icon }) => icon) : [])
+    console.log('data.about', data.about, data.slug);
   }, [data])
 
   useEffect(() => {
     fetchSettingsData()
   }, [])
+
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const name = e.target.value;
+    setValue('company_name', name || '')
+    setValue('slug', generateSlug(name) || '')
+  };
+  const handleSlugChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target.value;
+    const filteredSlug = input.replace(/[^a-z0-9-&]/g, ''); // Remove invalid characters
+
+    setValue('slug', generateSlug(filteredSlug) || '');
+  };
+
+  const generateSlug = (name: string) => {
+    return name.toLowerCase().replace(/ /g, '-').replace(/[^\w-&]+/g, '');
+  };
 
   return (
     <div className={styles.businessSettingsWrap}>
@@ -320,9 +340,25 @@ const Page = ({ session }: Props) => {
                         className={`${errors.company_name && styles.error}`}
                         placeholder="Your Company Name"
                         autoComplete="off"
+                        onChange={handleNameChange}
                       />
                     </div>
                     <div className={styles.formGroup}>
+                      <label>Company Slug</label>
+                      <div>
+                        <input
+                          {...register('slug')}
+                          required
+                          type="text"
+                          className={`${errors.slug && styles.error} w-100`}
+                          placeholder="Your Company Links"
+                          autoComplete="off"
+                          onChange={handleSlugChange}
+                        />
+                        <p className={'fs-xs'}>Use only lowercase letters, numbers, and hyphens.</p>
+                      </div>
+                    </div>
+                    <div className={`${styles.formGroup} ${styles.expand}`}>
                       <label>Address</label>
                       <input
                         {...register('address')}
