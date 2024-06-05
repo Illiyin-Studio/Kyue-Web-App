@@ -77,21 +77,21 @@ const Layout = ({ children }: IProps) => {
           label: 'Availability',
           icon: <IconDate className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
         },
-        services: {
-          link: '/provider/settings/services',
-          label: 'Services',
-          icon: <IconScissors className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
-        },
-        staff: {
-          link: '/provider/settings/staff',
-          label: 'Staff',
-          icon: <IconUsers className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
-        },
-        clients: {
-          link: '/provider/settings/clients',
-          label: 'Clients',
-          icon: <IconUsersThree className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
-        },
+        // services: {
+        //   link: '/provider/settings/services',
+        //   label: 'Services',
+        //   icon: <IconScissors className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
+        // },
+        // staff: {
+        //   link: '/provider/settings/staff',
+        //   label: 'Staff',
+        //   icon: <IconUsers className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
+        // },
+        // clients: {
+        //   link: '/provider/settings/clients',
+        //   label: 'Clients',
+        //   icon: <IconUsersThree className={`svgr-icon ${styles.sidebarItemSrc} ${styles.IconShield}`} />
+        // },
         terms: {
           link: '/provider/settings/terms',
           label: 'Terms of Payment',

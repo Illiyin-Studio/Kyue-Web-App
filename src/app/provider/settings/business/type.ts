@@ -3,6 +3,8 @@ export interface ProviderSettings {
   email: string,
   company_name: string,
   address: string,
+  about: string,
+  slug: string,
   postcode: string,
   city: string,
   country: string,

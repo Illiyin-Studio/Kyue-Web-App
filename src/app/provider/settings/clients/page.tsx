@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Main from "./main";
 import { notFound } from "next/navigation";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route"
+import { authOptions } from "@/lib/authOptions"
 
 export const metadata: Metadata = {
   title: 'Clients - Business Settings | Kyue - The Complete Booking Solution',

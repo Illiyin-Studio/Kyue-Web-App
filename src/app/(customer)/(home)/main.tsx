@@ -18,10 +18,10 @@ import IconStar from '@/assets/images/icons/icon-star.svg';
 import IconStar16 from '@/assets/images/icons/icon-star-16.svg';
 import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg';
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg';
-import salonOne from '@/assets/images/illustration/salon-1.png';
-import venueOne from '@/assets/images/illustration/venue-1.png';
-import venueTwo from '@/assets/images/illustration/venue-2.png';
-import venueThird from '@/assets/images/illustration/venue-3.png';
+import salonOne from '@/assets/images/placeholder.png';
+// import venueOne from '@/assets/images/illustration/venue-1.png';
+// import venueTwo from '@/assets/images/illustration/venue-2.png';
+// import venueThird from '@/assets/images/illustration/venue-3.png';
 import { Metadata } from 'next';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
@@ -86,6 +86,16 @@ const Page = ({ geocodingAPIKey }: Props) => {
         setLocation({ latitude, longitude });
         localStorage.setItem('location', JSON.stringify({ latitude, longitude }));
       });
+    }
+    if (process.env.NODE_ENV === 'production') {
+      var botPattern = "(googlebot\/|bot|Googlebot-Mobile|Googlebot-Image|Google favicon|Mediapartners-Google|bingbot|slurp|java|wget|curl|Commons-HttpClient|Python-urllib|libwww|httpunit|nutch|phpcrawl|msnbot|jyxobot|FAST-WebCrawler|FAST Enterprise Crawler|biglotron|teoma|convera|seekbot|gigablast|exabot|ngbot|ia_archiver|GingerCrawler|webmon |httrack|webcrawler|grub.org|UsineNouvelleCrawler|antibot|netresearchserver|speedy|fluffy|bibnum.bnf|findlink|msrbot|panscient|yacybot|AISearchBot|IOI|ips-agent|tagoobot|MJ12bot|dotbot|woriobot|yanga|buzzbot|mlbot|yandexbot|purebot|Linguee Bot|Voyager|CyberPatrol|voilabot|baiduspider|citeseerxbot|spbot|twengabot|postrank|turnitinbot|scribdbot|page2rss|sitebot|linkdex|Adidxbot|blekkobot|ezooms|dotbot|Mail.RU_Bot|discobot|heritrix|findthatfile|europarchive.org|NerdByNature.Bot|sistrix crawler|ahrefsbot|Aboundex|domaincrawler|wbsearchbot|summify|ccbot|edisterbot|seznambot|ec2linkfinder|gslfbot|aihitbot|intelium_bot|facebookexternalhit|yeti|RetrevoPageAnalyzer|lb-spider|sogou|lssbot|careerbot|wotbox|wocbot|ichiro|DuckDuckBot|lssrocketcrawler|drupact|webcompanycrawler|acoonbot|openindexspider|gnam gnam spider|web-archive-net.com.bot|backlinkcrawler|coccoc|integromedb|content crawler spider|toplistbot|seokicks-robot|it2media-domain-crawler|ip-web-crawler.com|siteexplorer.info|elisabot|proximic|changedetection|blexbot|arabot|WeSEE:Search|niki-bot|CrystalSemanticsBot|rogerbot|360Spider|psbot|InterfaxScanBot|Lipperhey SEO Service|CC Metadata Scaper|g00g1e.net|GrapeshotCrawler|urlappendbot|brainobot|fr-crawler|binlar|SimpleCrawler|Livelapbot|Twitterbot|cXensebot|smtbot|bnf.fr_bot|A6-Indexer|ADmantX|Facebot|Twitterbot|OrangeBot|memorybot|AdvBot|MegaIndex|SemanticScholarBot|ltx71|nerdybot|xovibot|BUbiNG|Qwantify|archive.org_bot|Applebot|TweetmemeBot|crawler4j|findxbot|SemrushBot|yoozBot|lipperhey|y!j-asr|Domain Re-Animator Bot|AddThis)";
+      var re = new RegExp(botPattern, 'i');
+      var userAgent = navigator.userAgent; 
+      if (!re.test(userAgent)) {
+        const timer = setTimeout(() => {
+          router.push('/provider');
+        }, 3000);
+      }
     }
 
     saveRecentlyViewed();

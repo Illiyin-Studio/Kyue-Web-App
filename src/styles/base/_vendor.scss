@@ -565,3 +565,30 @@
     }
   }
 }
+
+// Google auto input
+.pac-container{
+  box-shadow: none;
+  border: toRem(1) solid $dark-20;
+  padding-bottom: toRem(4);
+  border-radius: toRem(8);
+  font-family: $font-family-base;
+  z-index: 1001;
+
+  .pac-item{
+    padding: toRem(4);
+    border-color: $dark-10;
+  }
+  .pac-item:first-child{
+    border-top: none;
+  }
+  .pac-item:last-child{
+    border-bottom: toRem(1) solid $dark-10;
+  }
+
+  &.pac-logo::after{
+    padding: toRem(8);
+    height: toRem(34);
+    margin-right: toRem(12);
+  }
+}

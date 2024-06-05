@@ -10,9 +10,8 @@ export const metadata: Metadata = {
 
 async function validateSalon(slug: string) {
   // Prepare our payload
-  const payload = {
-    uuid: slug
-  }
+  const isUUID = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/.test(slug);
+  const payload = !isUUID ? {slug: slug} : {uuid: slug};
 
   // Let's hit the API
   const { status, data, ok, error } = await callAPIFromServer('/partner/check', 'POST', payload)

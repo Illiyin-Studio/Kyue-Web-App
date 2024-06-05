@@ -58,11 +58,11 @@ const Layout = ({ children }: IProps) => {
       label: 'Dashboard Analytics',
       icon: <IconActivity className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconActivity}`} />,
     },
-    wallet: {
-      link: '/provider/wallet',
-      label: 'Wallet',
-      icon: <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />,
-    },
+    // wallet: {
+    //   link: '/provider/wallet',
+    //   label: 'Wallet',
+    //   icon: <IconWalletOutline className={`svgr-icon ${styles.sidebarMenuItemSrc} ${styles.IconWalletOutline}`} />,
+    // },
     services: {
       link: '/provider/services',
       label: 'Services',
@@ -123,7 +123,7 @@ const Layout = ({ children }: IProps) => {
   const segment = useSelectedLayoutSegment() || Object.keys(menu)[0];
   const segmentHeader = useSelectedLayoutSegment() || Object.keys(header)[0];
 
-  const noLayout = ['(auth)','(home)','terms','privacy','cookie'].includes(segment);
+  const noLayout = ['(auth)','(home)','terms','terms-use','privacy','cookie'].includes(segment);
 
   // Page subtitle for booking-activity page
   const [pageSubtitle, setPageSubtitle] = useState<string>('');

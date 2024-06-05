@@ -32,7 +32,7 @@ const Page = () => {
   // Our custom form data
   const [birth, setBirth] = useState<Date>()
   const [phoneNumber, setPhoneNumber] = useState<string>()
-  const [activeCode, setActiveCode] = useState<any>(1)
+  const [activeCode, setActiveCode] = useState<any>(44)
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
   const [ModalDate, setModalDate] = useState(false)
   const handleModalDateClose = () => setModalDate(false)
@@ -63,7 +63,9 @@ const Page = () => {
   }
   const handleCountryNumber = (value: any) => {}
   const handleCountrySelect = (country: any) => {
-    setActiveCode(getCountryCallingCode(country))
+    if (country != undefined) {
+      setActiveCode(getCountryCallingCode(country))
+    }
   }
 
   // Our form submit handler
@@ -138,7 +140,7 @@ const Page = () => {
                       <PhoneInputIcon
                         value={phoneNumber}
                         onChange={handleCountryNumber}
-                        defaultCountry="US"
+                        defaultCountry="GB"
                         onCountryChange={handleCountrySelect}
                         placeholder="Phone Number"
                       />

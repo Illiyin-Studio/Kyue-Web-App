@@ -89,8 +89,13 @@
 
     .businessSettingsHeader {
         position: relative;
-        @include flex(column, center);
+        @include flex(column, flex-start);
         gap: toRem(16);
+
+        .businessSettingsHeaderImageLabel{
+            font-weight: $font-weight-semibold;
+            color: $dark;
+        }
 
         .businessSettingsHeaderImage {
             width: toRem(100);
@@ -117,11 +122,20 @@
         }
 
         .businessSettingsHeaderWrap {
-            @include flex(row, center);
-            gap: toRem(8);
-            color: $babyblue;
-            font-weight: $font-weight-semibold;
-            font-size: $font-size-sm;
+            @include flex(column, flex-start);
+
+            .businessSettingsLabelWrap{
+                @include flex(row, center);
+                gap: toRem(8);
+                color: $babyblue;
+                font-weight: $font-weight-semibold;
+                font-size: $font-size-sm;
+            }
+            .businessSettingsLabelInfo{
+                font-size: $font-size-xs;
+                font-weight: $font-weight-base;
+                color: $dark-60;
+            }
 
             // input[type="file"] {
             //     // display: none;
@@ -195,7 +209,7 @@
                             font-weight: $font-weight-semibold;
                         }
 
-                        input {
+                        input, textarea {
                             padding: toRem(14) toRem(16);
                             border-radius: toRem(12);
                             border: toRem(1) solid $dark-20;
@@ -206,11 +220,14 @@
                             }
                         }
 
-                        input::placeholder {
+                        input::placeholder, texarea::placeholder {
                             color: $dark-50;
                             font-size: $font-size-sm;
                             font-weight: $font-weight-base;
                             letter-spacing: toRem(-0.28);
+                        }
+                        &.expand{
+                            grid-column: 1 / span 2;
                         }
                     }
 
