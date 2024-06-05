@@ -492,7 +492,7 @@ const Page = ({ session }: Props) => {
                 )}
                 </Accordion.Header>
                 <Accordion.Body className={styles.faqAccordionItemBody}>
-                We are a cloud-based system; you can access your account and platform from anywhere. There is no need to download an app. Simply go to <a href="https://partners.kyue.app" className={styles.faqAccordionDetailLink}>partners.kyue.app</a> and enter your login credentials.
+                We are a cloud-based system; you can access your account and platform from anywhere. There is no need to download an app. Simply go to <a href="https://kyue.app/provider" className={styles.faqAccordionDetailLink}>kyue.app/provider</a> and enter your login credentials.
                 </Accordion.Body>
               </Accordion.Item>
               <Accordion.Item className={styles.faqAccordionItem} eventKey="2" onClick={() => handleToggle('2')}>
