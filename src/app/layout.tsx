@@ -8,11 +8,13 @@ import ResizeDetector from '@/app/components/resizeDetector'
 import { cookies } from 'next/headers'
 import '@/styles/globals.scss'
 import StagingAuth from './components/stagingAuth/main'
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Kyue - The Complete Booking Solution',
   description: 'Your complete booking solution to find and book appointments for beauty, wellness & fitness services.',
-  viewport: 'user-scalable=no'
+  viewport: 'user-scalable=no',
+  robots: "index, follow",
 }
 
 const outfit = Outfit({
@@ -33,6 +35,16 @@ export default async function RootLayout({
 
   return (
     <html lang='en' className={outfit.className}>
+      <head>
+        
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-0E2GPX631E"></Script>
+        <Script id='google-analytics'>
+          {`window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-0E2GPX631E');`}
+        </Script>
+      </head>
       <body className={`${outfit.className}`}>
         <Provider session={session}>
           {isStaging ? (!hasStagingAccess ? (

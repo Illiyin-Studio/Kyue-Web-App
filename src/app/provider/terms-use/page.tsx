@@ -4,7 +4,7 @@ import { callAPIFromServer } from "@/lib/serverAxiosHelper"
 import { notFound } from "next/navigation"
 
 export const metadata: Metadata = {
-  title: 'Kyue - The Complete Booking Solution',
+  title: 'Terms Of Use | Kyue - The Complete Booking Solution',
   description: 'Your complete booking solution to find and book appointments for beauty, wellness & fitness services.',
 }
 
