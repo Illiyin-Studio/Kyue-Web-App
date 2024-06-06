@@ -5,7 +5,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions"
 
 export const metadata: Metadata = {
-  title: 'Kyue - The Complete Booking Solution',
+  title: 'Provider | Kyue - The Complete Booking Solution',
   description: 'Your complete booking solution to find and book appointments for beauty, wellness & fitness services.',
 }
 
