@@ -151,7 +151,7 @@ const Page = ({ email, token }: Props) => {
               <div className={styles.formWrapper}>
                 <div className={styles.formHeader}>
                   <h4>Enter OTP Code</h4>
-                  <p className={styles.formHeaderText}>We Already have sent you verification code to {maskedMail(email)}, please check it!</p>
+                  <p className={styles.formHeaderText}>We&#8216;ve sent you verification code to {maskedMail(email)}, please check it!</p>
                 </div>
                 <div className={styles.formBody}>
                   <div className={styles.formOtp}>

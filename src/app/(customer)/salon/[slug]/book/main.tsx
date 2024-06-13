@@ -18,6 +18,7 @@ import 'react-date-range/dist/theme/default.css' // theme css file
 
 import styles from './page.module.scss'
 import salonFive from '@/assets/images/illustration/salon-5.png'
+import salonPlaceholder from '@/assets/images/placeholder.png';
 import IconStar from '@/assets/images/icons/icon-star.svg'
 import IconMapPin from '@/assets/images/icons/icon-map-pin-v2.svg'
 import IconCheck from '@/assets/images/icons/icon-check-circle.svg'
@@ -442,7 +443,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                   <h2>Booking</h2>
                 </div>
                 <div className={styles.bookingPlace}>
-                  {profileIcon != '' ? (<Image className={styles.bookingPlaceThumbnails} src={salonFive} priority={true} alt='' width={150} height={150} />) : (
+                  {profileIcon != '' ? (<Image className={styles.bookingPlaceThumbnails} src={profileIcon} priority={true} alt='' width={150} height={150} />) : (
                     <div className={styles.bookingPlaceThumbnailsSpan}>
                       <span>{companyName.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
                     </div>

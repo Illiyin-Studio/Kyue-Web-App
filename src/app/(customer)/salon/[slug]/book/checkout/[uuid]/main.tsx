@@ -63,7 +63,7 @@ const Page = ({ data }: Props) => {
   const [disablePaymentMethod, setDisablePaymentMethod] = useState(false)
 
   // Handler
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(null)
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(4)
   const [agreementCheckbox, setAgreementCheckbox] = useState(false)
   const [loading, setLoading] = useState<boolean>(false)
 
@@ -216,6 +216,46 @@ const Page = ({ data }: Props) => {
     console.log(status, dataResult, ok, error, uuid)
   }
 
+  const [userProfile, setUserProfile] = useState({
+    firstname: "",
+    lastname: "",
+    email: "",
+    phone: "",
+  })
+
+  const fetchUserProfile = async () => {
+    const { status, data, ok, error } = await callAPI('/customer/show', 'POST', { "uuid": session?.user.uuid }, true);
+    if (ok) {
+      const { firstName, lastName } = splitFullName(data.fullname);
+      setUserProfile(() => ({
+        firstname: firstName,
+        lastname: lastName,
+        email: data.email,
+        phone: data.phone,
+      }))
+
+    }
+  }
+
+  const splitFullName = (fullName:string) => {
+    const nameParts = fullName.trim().split(' ');
+  
+    let firstName = '';
+    let lastName = '';
+  
+    if (nameParts.length === 1) {
+      firstName = nameParts[0];
+    } else if (nameParts.length === 2) {
+      firstName = nameParts[0];
+      lastName = nameParts[1];
+    } else if (nameParts.length >= 3) {
+      firstName = nameParts[0];
+      lastName = nameParts[nameParts.length - 1];
+    }
+  
+    return { firstName, lastName };
+  };
+
   // useEffect(() => {
   //   if (mollieMethodEntered && mollieInitialized) {
   //     const initMollie = (window as any)?.paymentMollie
@@ -266,7 +306,7 @@ const Page = ({ data }: Props) => {
   useEffect(() => {
     if (status === 'authenticated') setIsLoggedIn(true)
     else router.replace('/signin')
-    // console.log('Booking status', data.status);
+    fetchUserProfile();
   }, [session])
 
   let splittedDatetime = moment(data.datetime).calendar().split(' at ')
@@ -397,7 +437,7 @@ const Page = ({ data }: Props) => {
                           <p className={styles.checkoutTotalItemValue}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
                         </div>
                         <div className={styles.checkoutTotalItem}>
-                          <p className={styles.checkoutTotalItemTitle}>TAX</p>
+                          <p className={styles.checkoutTotalItemTitle}>Tax</p>
                           <p className={styles.checkoutTotalItemValue}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
                         </div>
                         <div className={`${styles.checkoutTotalItem} ${styles.checkoutTotalItemFinal}`}>
@@ -423,7 +463,7 @@ const Page = ({ data }: Props) => {
                           {selectedPaymentMethod == 1 ? <p className={styles.paymentMethodContentDetailTitle}>Credit Card</p>
                             : (selectedPaymentMethod == 2 ? <p className={styles.paymentMethodContentDetailTitle}>Apple Pay</p>
                               : (selectedPaymentMethod == 3 ? <p className={styles.paymentMethodContentDetailTitle}>Google Pay</p>
-                                : (selectedPaymentMethod == 4 ? <p className={styles.paymentMethodContentDetailTitle}>Paid at Venue</p>
+                                : (selectedPaymentMethod == 4 ? <p className={styles.paymentMethodContentDetailTitle}>Pay in Cash</p>
                                   : (<p className={styles.paymentMethodContentDetailTitle}>Please select payment method...</p>))))}
                           {selectedPaymentMethod != 4 && selectedPaymentMethod !== null && (
                             <p className={styles.paymentMethodContentDetailValue}>johndoe@icloud.com</p>
@@ -438,7 +478,7 @@ const Page = ({ data }: Props) => {
               {/* -- Start Of : Section Policies  -- */}
               <div className={styles.policies}>
                 <p className={styles.policiesTitle}>Cancellation policy</p>
-                <p className={styles.policiesContent}>Cancel for free up to <span className={styles.dark}>12 hours ahead</span>, otherwise, you will lose your deposit. For <span className={styles.dark}>not showing up</span> you’ll lose the full deposit too.</p>
+                <p className={styles.policiesContent}>Cancel for free up to <span className={styles.dark}>{data.partner.cancellation_policy} hours ahead</span>, otherwise, you will lose your deposit. For <span className={styles.dark}>not showing up</span> you’ll lose the full deposit too. {data.partner.other_policy}</p>
               </div>
               {/* -- End Of : Section Policies  -- */}
               {/* -- Start Of : Section TOS  -- */}
@@ -446,7 +486,7 @@ const Page = ({ data }: Props) => {
                 {!disablePaymentMethod && (
                   <div className={styles.tosCheckbox}>
                     <input type="checkbox" name="tos" id="tos" onChange={changeAgreeCheckbox} />
-                    <label htmlFor="tos">I agree to the <Link href="#" className={styles.tosLink}>Terms of Service</Link> and <Link href="#" className={styles.tosLink}>Cancelation Policy</Link>
+                    <label htmlFor="tos">I agree to the <Link href="/terms-use" className={styles.tosLink} target={'_blank'}>Terms of Use</Link>, <Link href="/terms" className={styles.tosLink} target={'_blank'}>Terms of Service</Link> and <Link href="/privacy" className={styles.tosLink} target={'_blank'}>Privacy Policy</Link>
                       <div className={styles.checkboxLabelIcon}>
                         <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
                       </div>
@@ -463,7 +503,7 @@ const Page = ({ data }: Props) => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                <Button type="button" variant="dark" disabled={data.status < 1 && (!agreementCheckbox || !selectedPaymentMethod)} className={`${styles.bookingConfrimButton} ${(data.status < 1 && (!agreementCheckbox || !selectedPaymentMethod)) && styles.disabled}`} onClick={processConfirmation}>{loading ? 'Loading...' : (data.status < 1 ? 'Process to confirmation' : 'Show My Booking')}</Button>
+                <Button type="button" variant="success" disabled={data.status < 1 && (!agreementCheckbox || !selectedPaymentMethod)} className={`${styles.bookingConfrimButton} ${(data.status < 1 && (!agreementCheckbox || !selectedPaymentMethod)) && styles.disabled}`} onClick={processConfirmation}>{loading ? 'Loading...' : (data.status < 1 ? 'Confirm Booking' : 'Show My Booking')}</Button>
               </Col>
             </Row>
           </Container>
@@ -533,7 +573,7 @@ const Page = ({ data }: Props) => {
                 <p className={`${styles.receiptBodyTotalDetail}`}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
               </div>
               <div className={`${styles.receiptBodyTotalInner}`}>
-                <p className={`${styles.receiptBodyTotalDetail}`}>TAX</p>
+                <p className={`${styles.receiptBodyTotalDetail}`}>Tax</p>
                 <p className={`${styles.receiptBodyTotalDetail}`}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
               </div>
               <div className={`${styles.receiptBodyTotalInner}`}>
@@ -566,20 +606,20 @@ const Page = ({ data }: Props) => {
                 <div className={styles.modalBookingInformationGroups}>
                   <div className={styles.modalBookingInformationItem}>
                     <label className={styles.modalBookingInformationItemLabel} htmlFor="FirstName">First Name</label>
-                    <input className={styles.modalBookingInformationItemInput} type="text" id="FirstName" name="FirstName" placeholder="First Name" autoComplete="off" />
+                    <input className={styles.modalBookingInformationItemInput} type="text" defaultValue={userProfile.firstname} id="FirstName" name="FirstName" placeholder="First Name" autoComplete="off" />
                   </div>
                   <div className={styles.modalBookingInformationItem}>
                     <label className={styles.modalBookingInformationItemLabel} htmlFor="LastName">Last Name</label>
-                    <input className={styles.modalBookingInformationItemInput} type="text" id="LastName" name="LastName" placeholder="Last Name" autoComplete="off" />
+                    <input className={styles.modalBookingInformationItemInput} type="text" defaultValue={userProfile.lastname} id="LastName" name="LastName" placeholder="Last Name" autoComplete="off" />
                   </div>
                 </div>
                 <div className={styles.modalBookingInformationItem}>
                   <label className={styles.modalBookingInformationItemLabel} htmlFor="PhoneNumber">Phone Number</label>
-                  <input className={styles.modalBookingInformationItemInput} type="text" id="PhoneNumber" name="PhoneNumber" placeholder="Phone Number" autoComplete="off" />
+                  <input className={styles.modalBookingInformationItemInput} type="text" defaultValue={userProfile.phone} id="PhoneNumber" name="PhoneNumber" placeholder="Phone Number" autoComplete="off" />
                 </div>
                 <div className={styles.modalBookingInformationItem}>
                   <label className={styles.modalBookingInformationItemLabel} htmlFor="EmailAddress">Email Address</label>
-                  <input className={styles.modalBookingInformationItemInput} type="text" id="EmailAddress" name="EmailAddress" placeholder="Email Address" autoComplete="off" />
+                  <input className={styles.modalBookingInformationItemInput} type="text" defaultValue={userProfile.email} id="EmailAddress" name="EmailAddress" placeholder="Email Address" autoComplete="off" />
                 </div>
               </div>
               <div className={`${styles.modalContentPaymentMethodItem} ${styles.modalSelectPayment}`}>
@@ -619,7 +659,7 @@ const Page = ({ data }: Props) => {
                         <IconMoney className={`svgr-icon ${styles.modalSelectPaymentItemIconSrc} ${styles.IconMoney}`} />
                       </div>
                       <div className={styles.modalSelectPaymentItemDetail}>
-                        <p className={styles.modalSelectPaymentItemDetailTitle}>Paid at Venue</p>
+                        <p className={styles.modalSelectPaymentItemDetailTitle}>Pay in Cash</p>
                       </div>
                       <div className={styles.modalSelectPaymentItemRadio}>
                       </div>
@@ -715,7 +755,7 @@ const Page = ({ data }: Props) => {
               <div className={`${styles.modalContentSuccessHeader}`}>
                 <IconCheckoutSuccess className={`svgr-icon ${styles.IconCheckoutSuccess}`} />
                 <div className={styles.modalContentSuccessHeaderContent}>
-                  <h4 className={styles.modalContentSuccessHeaderTitle}>Success!</h4>
+                  <h4 className={styles.modalContentSuccessHeaderTitle}>Your appointment has been booked!</h4>
                   <p className={styles.modalContentSuccessHeaderSubtitle}>You have finished booking</p>
                 </div>
               </div>

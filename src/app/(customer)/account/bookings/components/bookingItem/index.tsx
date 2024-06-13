@@ -161,7 +161,7 @@ const BookingItem = ({ item, handleModalRescheduledShow, handleModalCancelShow }
                 ) : (
                   <IconMoney className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconMoney}`} />
                 )}
-                <p>{item.payment_type === 1 ? "Paid with Credit Card" : (item.payment_type === 2 ? "Paid with Apple Pay" : (item.payment_type === 3 ? "Paid with Google Pay" : (item.payment_type === 4 ? "Paid at Venue" : "Please select payment")))}</p>
+                <p>{item.payment_type === 1 ? "Paid with Credit Card" : (item.payment_type === 2 ? "Paid with Apple Pay" : (item.payment_type === 3 ? "Paid with Google Pay" : (item.payment_type === 4 ? "Pay in Cash" : "Please select payment")))}</p>
               </Link>
               <Link href="#" className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`} onClick={() => handleDownload()}>
                 <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
