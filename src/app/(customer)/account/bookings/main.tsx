@@ -390,14 +390,14 @@ const Page = () => {
                                     <p className={styles.myBookingsItemHeaderBookingRefValue}>#{item.booking_code}</p>
                                   </div>
                                 </div>
-                                <div className={styles.myBookingsItemHeaderRight}>
+                                {/* <div className={styles.myBookingsItemHeaderRight}>
                                   <Link href='#' className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReport}`} onClick={handleModalDevelopedShow}>
                                     <IconWarning className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconWarning}`} />
                                   </Link>
                                   <Link href='#' className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkDelete}`}>
                                     <IconTrash className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconTrash}`} />
                                   </Link>
-                                </div>
+                                </div> */}
                               </div>
                               <div className={styles.myBookingsItemDivider}></div>
                               <div className={styles.myBookingsItemContent}>
@@ -465,7 +465,7 @@ const Page = () => {
                                                 : item.payment_type === 3
                                                   ? 'Paid with Google Pay'
                                                   : item.payment_type === 4
-                                                    ? 'Paid at Venue'
+                                                    ? 'Pay in Cash'
                                                     : 'Please select payment'}
                                           </p>
                                         </Link>
@@ -477,7 +477,7 @@ const Page = () => {
                                     )}
                                   </div>
                                   <div className={styles.myBookingsItemContentTotalFooter}>
-                                    <Link href={`/salon/${item.partner.uuid}`} className={styles.myBookingsItemContentTotalFooter}>
+                                    <Link href={`/salon/${item.partner.uuid}/book`} className={styles.myBookingsItemContentTotalFooter}>
                                       <Button type='button' variant='dark'>
                                         Book Again
                                       </Button>

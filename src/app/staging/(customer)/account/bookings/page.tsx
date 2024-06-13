@@ -359,7 +359,7 @@ const Page = () => {
                               </div>
                               <Link href='#' className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
                                 <IconMoney className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconMoney}`} />
-                                <p>Paid at Venue</p>
+                                <p>Pay in Cash</p>
                               </Link>
                               <Link href='#' className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
                                 <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />

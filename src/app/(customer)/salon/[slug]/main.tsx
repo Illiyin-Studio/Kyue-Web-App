@@ -587,8 +587,8 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                       <div className={styles.bookingPriceSubmit}>
                         <div className={`${styles.bookingTotalPrice} ${isActiveSelected && styles.active}`}>
                           <div className={styles.bookingTotalPriceContent}>
-                            <p className={styles.bookingTotalPriceContentTitle}>Total Prices</p>
-                            <p className={styles.bookingTotalPriceContentDetail}>{selectedItems.length} services</p>
+                            <p className={styles.bookingTotalPriceContentTitle}>Total Price</p>
+                            <p className={styles.bookingTotalPriceContentDetail}>{selectedItems.length} {selectedItems.length > 1 ? 'services':'service'}</p>
                           </div>
                           <div className={styles.bookingTotalPriceValue}>
                             <p className={styles.bookingTotalPriceValueText}>£{totalPrice.toFixed(2)}</p>

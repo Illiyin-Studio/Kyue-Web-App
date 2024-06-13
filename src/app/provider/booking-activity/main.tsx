@@ -1178,7 +1178,7 @@ const Page = ({ session }: Props) => {
                   <div className={styles.bookingDetailClientItem}>
                     <p className={styles.bookingDetailClientItemHead}>Payment Method</p>
                     <p className={styles.bookingDetailClientItemContent}>
-                      {modalBookingDetailData?.payment_type == 1 ? 'Credit Card' : modalBookingDetailData?.payment_type == 2 ? 'Apple Pay' : modalBookingDetailData?.payment_type == 3 ? 'Google Pay' : 'Paid at Venue'}
+                      {modalBookingDetailData?.payment_type == 1 ? 'Credit Card' : modalBookingDetailData?.payment_type == 2 ? 'Apple Pay' : modalBookingDetailData?.payment_type == 3 ? 'Google Pay' : 'Pay in Cash'}
                     </p>
                   </div>
                 </div>

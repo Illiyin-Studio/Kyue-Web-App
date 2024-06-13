@@ -80,7 +80,7 @@ const Page = () => {
                 <div className={`${styles.salonsMain} ${styles.listView}`}>
                   {salonData &&
                     salonData.map((partner: any, index: number) => (
-                      <Link href={`/salon/${partner.uuid}`} key={index} className={styles.salonsItem}>
+                      <Link href={`/salon/${partner.slug != null ? partner.slug : partner.uuid}`} key={index} className={styles.salonsItem}>
                         {/* {partner.profile_icon
                           ? < Image className={styles.salonsItemThumbnails} src={partner.profile_icon} priority={true} alt='' width={150} height={150} />
                           : < Image className={styles.salonsItemThumbnails} src={salonPlaceholder} priority={true} alt='' width={150} height={150} />
