@@ -1,6 +1,6 @@
 'use client'
 import React, { useState, useEffect } from 'react'
-import TermlyScriptWrapper from '../../components/termly'
+import TermlyScriptWrapper from '../components/termly'
 import InnerLayout from '@/app/provider/components/layout'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
