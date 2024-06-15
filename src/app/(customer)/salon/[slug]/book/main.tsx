@@ -291,6 +291,17 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [selectedNightTime, setSelectedNightTime] = useState('')
 
   useEffect(() => {
+    if ('geolocation' in navigator) {
+      // Retrieve latitude & longitude coordinates from `navigator.geolocation` Web API
+      navigator.geolocation.getCurrentPosition(({ coords }) => {
+        const { latitude, longitude } = coords;
+        setLocation({ latitude, longitude });
+        localStorage.setItem('location', JSON.stringify({ latitude, longitude }));
+      });
+    }
+  }, [])
+
+  useEffect(() => {
     let getLocationStorage: any = localStorage.getItem('location')
     let locationStorage = JSON.parse(getLocationStorage)
     locationStorage && setLocation(locationStorage)
