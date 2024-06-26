@@ -150,6 +150,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
   //for selected services and function
   const [selectedItems, setSelectedItems] = useState<string[]>([])
+  const [selectedCategory, setSelectedCategory] = useState<number[]>([])
   const [isActiveSelected, setisActiveSelected] = useState(false)
   const [selectedPrice, setSelectedPrice] = useState<number[]>([])
   const [totalPrice, setTotalPrice] = useState<number>(0)
@@ -157,29 +158,34 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [totalDuration, setTotalDuration] = useState<number>(0)
 
 
-  const handleSelectButtonClick = (itemName: string, price: number, duration: number) => {
+  const handleSelectButtonClick = (itemName: string, price: number, duration: number, partnerCategory: number) => {
     const updatedItems = [...selectedItems]
     const updatedPrice = [...selectedPrice]
     const updatedDuration = [...selectedDuration]
+    const updatedCategory = [...selectedCategory]
     const itemIndex = updatedItems.indexOf(itemName)
 
     if (itemIndex !== -1) {
       updatedItems.splice(itemIndex, 1)
       updatedPrice.splice(itemIndex, 1)
       updatedDuration.splice(itemIndex, 1)
+      updatedCategory.splice(itemIndex, 1)
     } else {
       updatedItems.push(itemName)
       updatedPrice.push(price)
       updatedDuration.push(duration)
+      updatedCategory.push(partnerCategory)
     }
 
     setSelectedItems(updatedItems)
     setSelectedPrice(updatedPrice)
     setSelectedDuration(updatedDuration)
+    setSelectedCategory(updatedCategory)
 
     localStorage.setItem('selectedService', JSON.stringify(updatedItems))
     localStorage.setItem('selectedPrice', JSON.stringify(updatedPrice))
     localStorage.setItem('selectedDuration', JSON.stringify(updatedDuration))
+    localStorage.setItem('selectedCategory', JSON.stringify(updatedCategory))
 
     const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0)
     setTotalPrice(sumPrice)
@@ -198,19 +204,23 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     const updatedItems = [...selectedItems]
     const updatedPrice = [...selectedPrice]
     const updatedDuration = [...selectedDuration]
+    const updatedCategory = [...selectedCategory]
     const itemIndex = updatedItems.indexOf(itemName)
 
     updatedItems.splice(itemIndex, 1)
     updatedPrice.splice(itemIndex, 1)
     updatedDuration.splice(itemIndex, 1)
+    updatedCategory.splice(itemIndex, 1)
 
     setSelectedItems(updatedItems)
     setSelectedPrice(updatedPrice)
     setSelectedDuration(updatedDuration)
+    setSelectedCategory(updatedCategory)
 
     localStorage.setItem('selectedService', JSON.stringify(updatedItems))
     localStorage.setItem('selectedPrice', JSON.stringify(updatedPrice))
     localStorage.setItem('selectedDuration', JSON.stringify(updatedDuration))
+    localStorage.setItem('selectedCategory', JSON.stringify(updatedCategory))
 
     const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0)
     setTotalPrice(sumPrice)
@@ -233,20 +243,26 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   //for choose staff / professional
   const [selectedStaff, setSelectedStaff] = useState<string>('')
 
-  const handleStaffItemClick = async (staff: string) => {
-    if (selectedStaff === staff) {
-      setSelectedStaff('')
+  const handleStaffItemClick = async (staff: string, isAvailable: boolean) => {
+    if (isAvailable) {
+      if (selectedStaff === staff) {
+        setSelectedStaff('')
+      } else {
+        setSelectedStaff(staff)
+      }
+  
+      const payload = {
+        id_staff: staff,
+        date: moment(selectedDate).format('YYYY-MM-DD'),
+      }
+  
+      const { status, data: dataStaffHour, ok, error } = await callAPI('/booking/staff-hour-booked', 'POST', payload, true)
+      const { status: statusAvailability, data: dataStaffAvailability, ok: okAvailability, error: errorAvailability } = await callAPI('/partner-staff/details', 'POST', {id_staff: staff}, true)
+      setPartnerAvailability(dataStaffAvailability.staff_availability)
+      setBookedStaffHour(dataStaffHour)
     } else {
-      setSelectedStaff(staff)
+      return false;
     }
-
-    const payload = {
-      id_staff: staff,
-      date: moment(selectedDate).format('YYYY-MM-DD'),
-    }
-
-    const { status, data: dataStaffHour, ok, error } = await callAPI('/booking/staff-hour-booked', 'POST', payload, true)
-    setBookedStaffHour(dataStaffHour)
   }
 
   //for modal pop up date
@@ -281,8 +297,10 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [address, setAddress] = useState<string>('')
   const [distance, setDistance] = useState<number>(0)
   const [staff, setStaff] = useState<any[]>([])
+  const [availableStaff, setAvailableStaff] = useState<any[]>([])
   const [partnerCategory, setPartnerCategory] = useState<any[]>([])
   const [partnerAvailability, setPartnerAvailability] = useState<any[]>([])
+  const [staffAvailability, setStaffAvailability] = useState<any[]>([])
   const [review, setReview] = useState<any[]>([])
   const [allService, setAllService] = useState<any[]>([])
 
@@ -318,6 +336,10 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     let durationStorage = JSON.parse(getSelectedDuration)
     durationStorage && setSelectedDuration(durationStorage)
 
+    let getSelectedCategory: any = localStorage.getItem('selectedCategory')
+    let categoryStorage = JSON.parse(getSelectedCategory)
+    categoryStorage && setSelectedCategory(categoryStorage)
+
     if (durationStorage) {
       let sumDuration
       sumDuration = durationStorage.reduce((pv: any, cv: any) => Number(pv + cv), 0)
@@ -325,6 +347,25 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     }
   }, [])
 
+  const retrieveStaffList = async () => {
+    const { status, data: dataStaffList, ok, error } = await callAPI('/partner-staff/show-by-partner-category', 'POST', {id_partner_category: selectedCategory}, false)
+    
+    const staffList = dataStaffList != null ? (
+      dataStaffList.map((staff:any) => {
+        return staff.staff_detail.id_staff;
+      })
+    ) : null;
+    setAvailableStaff(staffList)
+    const isAvailable = staffList?.includes(selectedStaff);
+    if (!isAvailable) {
+      setSelectedStaff('')
+    }
+  }
+
+  useEffect(() => {
+    retrieveStaffList()
+  }, [selectedCategory])
+  
   useEffect(() => {
     location && retrievePartner()
   }, [location])
@@ -351,7 +392,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
       data.partner_category.map((item: any) => getAllService = [...getAllService, ...item.partner_services])
       setAllService(getAllService)
     })()
-
+    retrieveStaffList()
   }, [data])
 
   const generateTimeOptions = (startHour: any, endHour: any, interval: any) => {
@@ -373,7 +414,6 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const morningOptions = generateTimeOptions(7, 11, 15)
   const eveningOptions = generateTimeOptions(12, 17, 15)
   const nightOptions = generateTimeOptions(18, 22, 15)
-
   const disabledDate = (current: any) => (partnerAvailability?.find(x => (x.number_of_week === moment(current).day())).status === 0)
 
   const retrievePartner = async () => {
@@ -483,8 +523,10 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                   <p className={styles.bookingStaffTitle}>Choose a Professtional</p>
                   <div id="bookingStaffWrapper" className={styles.bookingStaffWrapper}>
                     <div className={styles.bookingStaffGroup}>
-                      {staff.map((item: any, index: number) => (
-                        <div className={`${styles.bookingStaffItem} ${selectedStaff === item.id_staff ? styles.active : ''}`} onClick={() => handleStaffItemClick(item.id_staff)} data-selected={selectedStaff === item.id_staff ? 'active' : ''} key={index} >
+                      {staff.map((item: any, index: number) => {
+                        const isAvailable = availableStaff?.includes(item.id_staff);
+                        return (
+                        <div className={`${styles.bookingStaffItem} ${selectedStaff === item.id_staff ? styles.active : ''} ${isAvailable ? '': styles.unavailable}`} onClick={() => handleStaffItemClick(item.id_staff, isAvailable)} data-selected={selectedStaff === item.id_staff ? 'active' : ''} key={index} >
                           {selectedStaff === item.id_staff && (
                             <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
                           )}
@@ -503,7 +545,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                             </div>
                           </div>
                         </div>
-                      ))}
+                      )})}
                     </div>
                   </div>
                 </div>
@@ -695,7 +737,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                     <div className={styles.bookingServicesPriceWrapper}>
                       <p className={styles.bookingServicesPrice}>£{item.price.toFixed(2)}</p>
                     </div>
-                    <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes(item.id_partner_service) ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick(item.id_partner_service, item.price, parseInt(item.duration)) }}
+                    <Button href="#" className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes(item.id_partner_service) ? styles.active : ''}`} onClick={(e) => { e.preventDefault(); handleSelectButtonClick(item.id_partner_service, item.price, parseInt(item.duration),item.id_partner_category) }}
                     > {selectedItems.includes(item.id_partner_service) ? 'Selected' : 'Select'} </Button>
                   </div>
                 </div>
