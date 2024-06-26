@@ -164,6 +164,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [selectedPrice, setSelectedPrice] = useState<number[]>([])
   const [totalPrice, setTotalPrice] = useState<number>(0)
   const [selectedDuration, setSelectedDuration] = useState<number[]>([])
+  const [selectedCategory, setSelectedCategory] = useState<number[]>([])
   const [totalDuration, setTotalDuration] = useState<number>(0)
   const [isActiveSelected, setisActiveSelected] = useState<Boolean>(false)
   const [isClosed, setIsClosed] = useState<Boolean>(false)
@@ -171,29 +172,34 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [isMoreReview, setisMoreReview] = useState<Boolean>(false)
   const [isBookmarked, setisBookmarked] = useState<Boolean>(false)
 
-  const handleSelectButtonClick = (itemName: string, price: number, duration: number) => {
+  const handleSelectButtonClick = (itemName: string, price: number, duration: number, partnerCategory: number) => {
     const updatedItems = [...selectedItems]
     const updatedPrice = [...selectedPrice]
     const updatedDuration = [...selectedDuration]
+    const updatedCategory = [...selectedCategory]
     const itemIndex = updatedItems.indexOf(itemName)
 
     if (itemIndex !== -1) {
       updatedItems.splice(itemIndex, 1)
       updatedPrice.splice(itemIndex, 1)
       updatedDuration.splice(itemIndex, 1)
+      updatedCategory.splice(itemIndex, 1)
     } else {
       updatedItems.push(itemName)
       updatedPrice.push(price)
       updatedDuration.push(duration)
+      updatedCategory.push(partnerCategory)
     }
 
     setSelectedItems(updatedItems)
     setSelectedPrice(updatedPrice)
     setSelectedDuration(updatedDuration)
+    setSelectedCategory(updatedCategory)
 
     localStorage.setItem('selectedService', JSON.stringify(updatedItems))
     localStorage.setItem('selectedPrice', JSON.stringify(updatedPrice))
     localStorage.setItem('selectedDuration', JSON.stringify(updatedDuration))
+    localStorage.setItem('selectedCategory', JSON.stringify(updatedCategory))
 
     const sumPrice = updatedPrice.reduce((pv, cv) => pv + cv, 0)
     setTotalPrice(sumPrice)
@@ -465,7 +471,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                     className={`${styles.bookingServicesSelectBtn} ${selectedItems.includes(item_service.id_partner_service) ? styles.active : ''}`}
                                     onClick={(e) => {
                                       e.preventDefault()
-                                      handleSelectButtonClick(item_service.id_partner_service, item_service.price, item_service.duration)
+                                      handleSelectButtonClick(item_service.id_partner_service, item_service.price, item_service.duration, item_service.id_partner_category)
                                     }}>
                                     {' '}
                                     {selectedItems.includes(item_service.id_partner_service) ? 'Selected' : 'Select'}{' '}

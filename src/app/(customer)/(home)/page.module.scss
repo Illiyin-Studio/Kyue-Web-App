@@ -714,9 +714,9 @@
       gap: toRem(12);
       background: $white;
       border-radius: toRem(12);
+      width: calc(((map-get($container-max-widths, 'xl') - 40px) / 3) - 24px) !important;
 
       @include media-breakpoint-down(xxl) {
-        width: calc(((map-get($container-max-widths, 'xl') - 40px) / 3) - 24px) !important;
       }
 
       .slideItemWrapper {
