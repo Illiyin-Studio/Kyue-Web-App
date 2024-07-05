@@ -76,6 +76,10 @@
             opacity: .8;
           }
 
+          .buttonLinkSrc{
+            width: toRem(24);
+            height: toRem(24);
+          }
           span {
             font-weight: $font-weight-semibold;
             font-size: $font-size-lg;
