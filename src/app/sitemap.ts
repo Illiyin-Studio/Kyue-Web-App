@@ -23,7 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     },
     {
-      url: `${process.env.NEXTAUTH_URL!}/terms`,
+      url: `${process.env.NEXTAUTH_URL!}/terms-service`,
+      lastModified: new Date(),
+    },
+    {
+      url: `${process.env.NEXTAUTH_URL!}terms-use`,
       lastModified: new Date(),
     },
     {
@@ -40,14 +44,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${process.env.NEXTAUTH_URL!}/provider/signup`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${process.env.NEXTAUTH_URL!}/provider/terms`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${process.env.NEXTAUTH_URL!}/provider/terms-use`,
       lastModified: new Date(),
     },
     {
