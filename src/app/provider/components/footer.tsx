@@ -23,7 +23,7 @@ const Footer = () => {
         <Row className={styles.footerRow}>
           <Col xs={12} className={styles.footerMainCol}>
             <div className={styles.footerContent}>
-              <Link href='/' className={styles.footerImageWrapper}>
+              <Link href='/provider' className={styles.footerImageWrapper}>
                 <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' className={styles.footerImageLogo} />
               </Link>
               <div className={styles.footerSocialMedia}>

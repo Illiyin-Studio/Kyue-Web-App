@@ -43,7 +43,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
       <Container className={styles.headerContainer}>
         <Row className={styles.headerRow}>
           <Col xs={6} className={styles.headerImageCol}>
-            <Link href='/' className={styles.headerImageWrapper}>
+            <Link href='/provider' className={styles.headerImageWrapper}>
               <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
             {sessionStatus === 'authenticated' ? '' : (
