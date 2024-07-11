@@ -10,6 +10,10 @@ import IconDate from '@/assets/images/icons/icon-date.svg'
 import IconSaved from '@/assets/images/icons/icon-saved.svg'
 import IconMessage from '@/assets/images/icons/icon-message.svg'
 import IconAccount from '@/assets/images/icons/icon-account.svg'
+import IconWalletOutline from '@/assets/images/icons/IconWalletOutline.svg'
+import IconDateBlank from '@/assets/images/icons/IconDateBlank.svg'
+import IconActivity from '@/assets/images/icons/IconActivity.svg'
+import IconScissors from '@/assets/images/icons/IconScissors.svg'
 import { useSession } from 'next-auth/react'
 
 interface HeaderProps {
@@ -27,7 +31,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
       const isScrolled = window.scrollY > 10;
       setScrolled(isScrolled);
     };
-
+    console.log('session', session)
     // Attach the scroll event listener when the component mounts
     window.addEventListener('scroll', handleScroll)
 
@@ -43,7 +47,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
       <Container className={styles.headerContainer}>
         <Row className={styles.headerRow}>
           <Col xs={6} className={styles.headerImageCol}>
-            <Link href='/' className={styles.headerImageWrapper}>
+            <Link href='/provider' className={styles.headerImageWrapper}>
               <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
             {sessionStatus === 'authenticated' ? '' : (
@@ -55,7 +59,7 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
               </>
             )}
           </Col>
-          {(session && session.user.role === 'user' && sessionStatus === 'authenticated') ? (
+          {(session && session.user.role === 'provider' && sessionStatus === 'authenticated') ? (
             <>
               {/* ADMIN */}
               {isAdmin ? (
@@ -82,21 +86,21 @@ const Header = ({ isAdmin, isLoggedIn }: HeaderProps) => {
               ) : (
                 <Col xs={6} className={styles.headerMenuCol}>
                   <div className={styles.headerMenuWrapper}>
-                    <Link href='/account/bookings' className={styles.headerMenuItem}>
-                      <IconDate className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconDate}`} />
-                      <span>My Bookings</span>
+                    <Link href='/provider/dashboard' className={styles.headerMenuItem}>
+                      <IconActivity className={`svgr-icon ${styles.buttonLinkSrc} ${styles.IconActivity}`} />
+                      <span>Dashboard</span>
                     </Link>
-                    <Link href='//account/saved' className={styles.headerMenuItem}>
-                      <IconSaved className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconSaved}`} />
-                      <span>Saved</span>
+                    <Link href='/provider/booking-activity' className={styles.headerMenuItem}>
+                      <IconDateBlank className={`svgr-icon ${styles.buttonLinkSrc} ${styles.IconDateBlank}`} />
+                      <span>Booking Activity</span>
                     </Link>
-                    {/* <Link href="/account/messages" className={styles.headerMenuItem}>
-                      <IconMessage className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconMessage}`} />
-                      <span>Messages</span>
-                    </Link> */}
-                    <Link href='/account' className={styles.headerMenuItem}>
-                      <IconAccount className={`svgr-icon ${styles.socmedItemSrc} ${styles.IconAccount}`} />
-                      <span>Account</span>
+                    <Link href='/provider/wallet' className={styles.headerMenuItem}>
+                      <IconWalletOutline className={`svgr-icon ${styles.buttonLinkSrc} ${styles.IconWalletOutline}`} />
+                      <span>Wallet</span>
+                    </Link>
+                    <Link href='/provider/services' className={styles.headerMenuItem}>
+                      <IconScissors className={`svgr-icon ${styles.buttonLinkSrc} ${styles.IconScissors}`} />
+                      <span>Services</span>
                     </Link>
                   </div>
                 </Col>

@@ -23,7 +23,7 @@ const Footer = () => {
         <Row className={styles.footerRow}>
           <Col xs={12} className={styles.footerMainCol}>
             <div className={styles.footerContent}>
-              <Link href='/' className={styles.footerImageWrapper}>
+              <Link href='/provider' className={styles.footerImageWrapper}>
                 <Image src={logoKyue} priority={false} placeholder='empty' alt='Kyue Logo' className={styles.footerImageLogo} />
               </Link>
               <div className={styles.footerSocialMedia}>
@@ -47,9 +47,9 @@ const Footer = () => {
           <div className={styles.footerBottom}>
             <p>© 2024 Kyue. All Rights Reserved</p>
             <div className={styles.footerBottomLink}>
-              <Link href='/provider/terms'>Terms of Service</Link>
-              <Link href='/provider/privacy'>Privacy Policy</Link>
-              <Link href='/provider/terms-use'>Terms of Use</Link>
+              <Link href='/terms-service'>Terms of Service</Link>
+              <Link href='/terms-use'>Terms of Use</Link>
+              <Link href='/privacy'>Privacy Policy</Link>
             </div>
           </div>
         </Row>

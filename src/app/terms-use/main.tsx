@@ -1,7 +1,8 @@
 'use client'
 import React, { useState, useEffect } from 'react'
 import TermlyScriptWrapper from '../components/termly'
-import InnerLayout from '@/app/provider/components/layout'
+import InnerLayout from '@/app/(customer)/components/layout'
+import InnerLayoutProvider from '@/app/provider/components/layout'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
@@ -25,12 +26,21 @@ const Page = ({ data: { title, content } }: Props) => {
 
   return (
     <>
-      <InnerLayout isAdmin={false} isLoggedIn={isLoggedIn}>
-        <div className={`container ${styles.container}`}>
-          <h2 className={styles.title}>{title}</h2>
-          <div dangerouslySetInnerHTML={{ __html: content }} />
-        </div>
-      </InnerLayout>
+      {session?.user.role === 'provider' ? (
+        <InnerLayoutProvider isAdmin={false} isLoggedIn={isLoggedIn}>
+          <div className={`container ${styles.container}`}>
+            <h2 className={styles.title}>{title}</h2>
+            <div dangerouslySetInnerHTML={{ __html: content }} />
+          </div>
+        </InnerLayoutProvider>
+      ) : (
+        <InnerLayout isAdmin={false} isLoggedIn={isLoggedIn}>
+          <div className={`container ${styles.container}`}>
+            <h2 className={styles.title}>{title}</h2>
+            <div dangerouslySetInnerHTML={{ __html: content }} />
+          </div>
+        </InnerLayout>
+      )}
     </>
   )
 }
