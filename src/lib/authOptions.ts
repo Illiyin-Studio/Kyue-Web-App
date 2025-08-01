@@ -1,7 +1,7 @@
 import { NextAuthOptions } from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN
+const BASE_URL = process.env.NEXT_PUBLIC_API_DOMAIN 
 
 // For more information on each option (and a full list of options) go to
 // https://next-auth.js.org/configuration/options
