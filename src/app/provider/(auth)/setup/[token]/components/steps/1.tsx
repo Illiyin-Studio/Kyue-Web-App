@@ -200,49 +200,49 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
     )
   }, [])
 
-  const handleClickCurrentLocation = async () => {
-    if (!latLong) return
+  // const handleClickCurrentLocation = async () => {
+  //   if (!latLong) return
 
-    try {
-      const response: any = await reverseGeocoding({
-        lat: latLong.latitude,
-        lng: latLong.longitude,
-        key: geocodingAPIKey
-      })
+  //   try {
+  //     const response: any = await reverseGeocoding({
+  //       lat: latLong.latitude,
+  //       lng: latLong.longitude,
+  //       key: geocodingAPIKey
+  //     })
 
-      let resultCity = ''
+  //     let resultCity = ''
 
-      if (response?.results?.length) {
-        response?.results.map((result: any) => {
-          const { city } = result?.address_components.reduce(
-            (acc: any, component: any) => {
-              if (component.types.includes('locality'))
-                acc.city = component.long_name
-              return acc
-            }, {}
-          )
+  //     if (response?.results?.length) {
+  //       response?.results.map((result: any) => {
+  //         const { city } = result?.address_components.reduce(
+  //           (acc: any, component: any) => {
+  //             if (component.types.includes('locality'))
+  //               acc.city = component.long_name
+  //             return acc
+  //           }, {}
+  //         )
 
-          if (city) resultCity = city
-        })
-      }
+  //         if (city) resultCity = city
+  //       })
+  //     }
 
-      if (resultCity) {
-        const city = modifiedCities.find(({ city }) => city.toLowerCase().trim() === resultCity.toLowerCase().trim())
+  //     if (resultCity) {
+  //       const city = modifiedCities.find(({ city }) => city.toLowerCase().trim() === resultCity.toLowerCase().trim())
 
-        if (city?.id) {
-          setCityID(city.id)
-          setValue('city', resultCity)
-          return
-        }
-      }
+  //       if (city?.id) {
+  //         setCityID(city.id)
+  //         setValue('city', resultCity)
+  //         return
+  //       }
+  //     }
 
-      setError('Sorry, we can\'t find your location.')
-    } catch (error: any) {
-      setError('Geocoder failed error. ' + error?.message || '')
-    } finally {
-      setShowCityDropdown(false)
-    }
-  }
+  //     setError('Sorry, we can\'t find your location.')
+  //   } catch (error: any) {
+  //     setError('Geocoder failed error. ' + error?.message || '')
+  //   } finally {
+  //     setShowCityDropdown(false)
+  //   }
+  // }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
@@ -289,12 +289,12 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
             />
             <IconMapPin className={`svgr-icon ${styles.formInputIcon}`} />
             <div ref={cityDropdownRef} className={`${styles.heroFormDropdownLocation} ${showCityDropdown && (!!latLong || !!citiesOptions.length) ? styles.active : styles.hidden}`}>
-              {!!latLong && (
+              {/* {!!latLong && (
                 <div onClick={handleClickCurrentLocation} className={styles.inputTextDropdownAutoCompleteHeader} style={{ cursor: 'pointer' }}>
                   <IconNavArrow />
                   <p className={styles.autoCompleteTitle}>Current Location</p>
                 </div>
-              )}
+              )} */}
               {!!citiesOptions.length ? (
                 <>
                   <div className={styles.dropdownDivider} />
