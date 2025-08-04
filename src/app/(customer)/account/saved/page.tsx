@@ -17,27 +17,27 @@ import { callAPI } from "@/lib/axiosHelper"
 
 const Page = () => {
 
-  //for modal name pop up 
+  //for modal name pop up
   const [ModalName, setModalName] = useState(false);
   const handleModalNameClose = () => setModalName(false);
   const handleModalNameShow = () => setModalName(true);
 
-  //for modal email pop up 
+  //for modal email pop up
   const [ModalEmail, setModalEmail] = useState(false);
   const handleModalEmailClose = () => setModalEmail(false);
   const handleModalEmailShow = () => setModalEmail(true);
 
-  //for modal phone pop up 
+  //for modal phone pop up
   const [ModalPhone, setModalPhone] = useState(false);
   const handleModalPhoneClose = () => setModalPhone(false);
   const handleModalPhoneShow = () => setModalPhone(true);
 
-  //for modal birth pop up 
+  //for modal birth pop up
   const [ModalBirth, setModalBirth] = useState(false);
   const handleModalBirthClose = () => setModalBirth(false);
   const handleModalBirthShow = () => setModalBirth(true);
 
-  //for modal password pop up 
+  //for modal password pop up
   const [ModalPassword, setModalPassword] = useState(false);
   const handleModalPasswordClose = () => setModalPassword(false);
   const handleModalPasswordShow = () => setModalPassword(true);
@@ -102,7 +102,14 @@ const Page = () => {
             ) : !!data.length && data.map((data: any, index: any) => (
               <>
                 <Link href={`/salon/${data.uuid}`} className={styles.popularSlideItem}>
+                {data.profile_icon ? (
                   <Image className={styles.popularSlideItemImg} src={data.profile_icon} priority={true} alt='' width={256} height={210} />
+                ): (
+                  <div className={styles.imagePlaceholder}>
+                    Image Not Available
+                  </div>
+                )}
+
                   <div className={styles.slideItemContent}>
                     <h4>{data.company_name}</h4>
                     <p>{data.address}</p>
