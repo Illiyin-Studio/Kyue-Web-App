@@ -92,7 +92,7 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
     // Initialize Google Places Autocomplete
     const autocomplete = new google.maps.places.Autocomplete(input,{
       types: ['geocode'],
-      componentRestrictions: { country: 'uk' }
+      componentRestrictions: { country: countryCode.toLowerCase() }
     })
 
     // Listen for place selection event
@@ -125,7 +125,7 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
 
       const city_option = modifiedCities.find(({ city }) => city.toLowerCase().trim() === city_geo.toLowerCase().trim())
       if (city_option?.id) {
-        setCitiesOptions(city_option as any)
+        setCitiesOptions([city_option])
         setCityID(city_option.id)
         setValue('city', city_geo)
       }
@@ -355,7 +355,6 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
               selected={countryCode}
               onSelect={(countryCode) => setCountryCode(countryCode)}
               searchable={true}
-              countries={["GB"]}
               searchPlaceholder="Search countries"
             />
           </div>
