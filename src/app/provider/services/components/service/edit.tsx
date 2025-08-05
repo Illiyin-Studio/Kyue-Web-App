@@ -144,8 +144,9 @@ const EditServiceModal = ({ show, onHide, staffs, selectedEditService, loading, 
                   <select
                     {...register('duration')}
                     required
+                    defaultValue={selectedEditService.duration || ''}
                     className={`${styles.editServiceFormInput} ${styles.editServiceFormInputSelect} ${errors.duration && styles.error}`}>
-                    <option value="" disabled selected>Select</option>
+                    <option value="" disabled>Select</option>
                     <option value={15}>15 minutes</option>
                     <option value={30}>30 minutes</option>
                     <option value={60}>60 minutes</option>
