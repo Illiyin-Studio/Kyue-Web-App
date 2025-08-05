@@ -8,7 +8,7 @@ import DropdownButton from 'react-bootstrap/DropdownButton';
 import ReactFlagsSelect from "react-flags-select";
 import countryLabels from 'react-phone-number-input/locale/en.json'
 import { LabelKey, Country, getCountries} from 'react-phone-number-input'
-import { Loader, LoaderOptions } from "@googlemaps/js-api-loader"
+// import { Loader, LoaderOptions } from "@googlemaps/js-api-loader"
 import Image from 'next/image'
 import IconImage from '@/assets/images/icons/icon-image.svg'
 import { Session } from 'next-auth'
@@ -23,8 +23,8 @@ import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import { ProviderSettings } from './type'
 import _countriesAndCities from '@/db/countries+cities.json'
 import { CountriesAndCities } from '../../../../../types/types'
-import { reverseGeocoding } from '@/lib/geocoding'
-import Script from 'next/script'
+// import { reverseGeocoding } from '@/lib/geocoding'
+// import Script from 'next/script'
 const countriesAndCities = _countriesAndCities as CountriesAndCities[]
 const modifiedCities: { id: string, city: string, country: string }[] = []
 countriesAndCities.map(({ id: countryID, name: country, cities }) => {
@@ -34,7 +34,7 @@ countriesAndCities.map(({ id: countryID, name: country, cities }) => {
 })
 
 // Define Google Places API key
-const apiKey = 'AIzaSyCqlnPLQo8_imU9G8nPfl_FsQr5KGf6KEU'
+// const apiKey = 'AIzaSyCqlnPLQo8_imU9G8nPfl_FsQr5KGf6KEU'
 
 type FormInputs = {
   company_name: string,
@@ -162,91 +162,100 @@ const Page = ({ session }: Props) => {
       images: partnerImages
     }
 
-    // Let's hit the API
-    const [{ ok: ok1 }, { ok: ok2 }] = await Promise.all([
+    try {
+      // Let's hit the API
+    const [response1, response2] = await Promise.all([
       callAPI('/partner-settings/store-business', 'POST', payload1, true),
       callAPI('/partner-settings/store-images', 'POST', payload2, true)
     ])
 
-    if (ok1 && ok2) {
+    if (response1.ok && response2.ok) {
       //* Used to re-fetch user data (trigger fetch function in provider layout)
       update({})
     } else {
-      setErrorSubmission(error || 'Unknown error')
+      console.error('Error from store-business:', response1.error, response1);
+      console.error('Error from store-images:', response2.error, response2);
+      setErrorSubmission(
+        response1.error || response2.error || 'Gagal menyimpan data. Silakan coba lagi.'
+      )
+    }
+    } catch (error) {
+      console.error('Unexpected error:', error)
+      setErrorSubmission('Terjadi kesalahan tak terduga. Silakan coba lagi.')
     }
 
     setLoadingSubmission(false)
   }
-  
+
   // Initialize Google Maps Loader
-  const loader = new Loader({
-    apiKey,
-    version: 'weekly',
-    libraries: ['places']
-  })
+  // const loader = new Loader({
+  //   apiKey,
+  //   version: 'weekly',
+  //   libraries: ['places']
+  // })
 
   // Load Google Maps Places library
-  loader.load().then(() => {
-    // Check if google.maps is available
-    if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
-      console.error('Google Maps API not loaded')
-      return
-    }
+  // loader.load().then(() => {
+  //   // Check if google.maps is available
+  //   if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
+  //     console.error('Google Maps API not loaded')
+  //     return
+  //   }
 
-    // Create autocomplete input field
-    const input = document.getElementById('autocomplete') as HTMLInputElement
+  //   // Create autocomplete input field
+  //   const input = document.getElementById('autocomplete') as HTMLInputElement
 
-    // Initialize Google Places Autocomplete
-    const autocomplete = new google.maps.places.Autocomplete(input,{
-      types: ['geocode'],
-      componentRestrictions: { country: 'uk' }
-    })
+  //   // Initialize Google Places Autocomplete
+  //   const autocomplete = new google.maps.places.Autocomplete(input,{
+  //     types: ['geocode'],
+  //     componentRestrictions: { country: 'uk' }
+  //   })
 
-    // Listen for place selection event
-    autocomplete.addListener('place_changed', () => {
-      const place = autocomplete.getPlace()
-      // Retrieve latitude and longitude
-      const lat = place.geometry?.location?.lat()
-      const lng = place.geometry?.location?.lng()
+  //   // Listen for place selection event
+  //   autocomplete.addListener('place_changed', () => {
+  //     const place = autocomplete.getPlace()
+  //     // Retrieve latitude and longitude
+  //     const lat = place.geometry?.location?.lat()
+  //     const lng = place.geometry?.location?.lng()
 
-      // Handle the selected place data here
-      setLatitude(String(lat))
-      setLongitude(String(lng))
+  //     // Handle the selected place data here
+  //     setLatitude(String(lat))
+  //     setLongitude(String(lng))
 
-      // Grab the city name from address components
-      let city_geo = ''
-      let postcode = ''
-      let country = ''
-      place.address_components?.forEach(component => {
-        if (component.types.includes('locality') || component.types.includes('administrative_area_level_2')) {
-          city_geo = component.long_name
-        }
-        if (component.types.includes('postal_code')) {
-          postcode = component.long_name
-        }
-        if (component.types.includes('country')) {
-          country = component.short_name
-          setCountryCode(country)
-        }
-      })
+  //     // Grab the city name from address components
+  //     let city_geo = ''
+  //     let postcode = ''
+  //     let country = ''
+  //     place.address_components?.forEach(component => {
+  //       if (component.types.includes('locality') || component.types.includes('administrative_area_level_2')) {
+  //         city_geo = component.long_name
+  //       }
+  //       if (component.types.includes('postal_code')) {
+  //         postcode = component.long_name
+  //       }
+  //       if (component.types.includes('country')) {
+  //         country = component.short_name
+  //         setCountryCode(country)
+  //       }
+  //     })
 
-      const city_option = modifiedCities.find(({ city }) => city.toLowerCase().trim() === city_geo.toLowerCase().trim())
-      if (city_option?.id) {
-        setCitiesOptions(city_option as any)
-        setCityID(city_option.id)
-        setValue('city', city_geo)
-      }
+  //     const city_option = modifiedCities.find(({ city }) => city.toLowerCase().trim() === city_geo.toLowerCase().trim())
+  //     if (city_option?.id) {
+  //       setCitiesOptions(city_option as any)
+  //       setCityID(city_option.id)
+  //       setValue('city', city_geo)
+  //     }
 
-      
-      const postcode_input = document.getElementById('postcode') as HTMLInputElement
 
-      
-      postcode_input.value = postcode
-      setValue('postcode', postcode)
-    })
-  }).catch(error => {
-    console.error('Error loading Google Maps API', error)
-  })
+  //     const postcode_input = document.getElementById('postcode') as HTMLInputElement
+
+
+  //     postcode_input.value = postcode
+  //     setValue('postcode', postcode)
+  //   })
+  // }).catch(error => {
+  //   console.error('Error loading Google Maps API', error)
+  // })
 
   const createCountryLabelMap = () => {
     const countries = getCountries();
@@ -258,7 +267,7 @@ const Page = ({ session }: Props) => {
     });
     return labelMap;
   };
-  
+
   const countryLabelToCodeMap = createCountryLabelMap();
 
   useEffect(() => {
@@ -381,7 +390,7 @@ const Page = ({ session }: Props) => {
                         placeholder="Your Company Postcode"
                         autoComplete="off"
                       />
-                      
+
                     </div>
                     <div className={styles.formGroup}>
                       <label>Country</label>
