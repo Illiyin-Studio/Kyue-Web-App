@@ -338,50 +338,50 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
   }, [locationCity])
 
 
-  const handleClickCurrentLocation = async () => {
-    if (!latLong) return
+  // const handleClickCurrentLocation = async () => {
+  //   if (!latLong) return
 
-    setLoadingCurrentLocation(true)
+  //   setLoadingCurrentLocation(true)
 
-    try {
-      const response: any = await reverseGeocoding({
-        lat: latLong.latitude,
-        lng: latLong.longitude,
-        key: geocodingAPIKey
-      })
+  //   try {
+  //     const response: any = await reverseGeocoding({
+  //       lat: latLong.latitude,
+  //       lng: latLong.longitude,
+  //       key: geocodingAPIKey
+  //     })
 
-      let resultCity = ''
-      let resultCountry = ''
+  //     let resultCity = ''
+  //     let resultCountry = ''
 
-      if (response?.results?.length) {
-        response?.results.map((result: any) => {
-          const { city, country } = result?.address_components.reduce(
-            (acc: any, component: any) => {
-              if (component.types.includes('locality'))
-                acc.city = component.long_name
-              else if (component.types.includes('country'))
-                acc.country = component.long_name
-              return acc
-            }, {}
-          )
+  //     if (response?.results?.length) {
+  //       response?.results.map((result: any) => {
+  //         const { city, country } = result?.address_components.reduce(
+  //           (acc: any, component: any) => {
+  //             if (component.types.includes('locality'))
+  //               acc.city = component.long_name
+  //             else if (component.types.includes('country'))
+  //               acc.country = component.long_name
+  //             return acc
+  //           }, {}
+  //         )
 
-          if (city) resultCity = city
-          if (country) resultCountry = country
-        })
-      }
+  //         if (city) resultCity = city
+  //         if (country) resultCountry = country
+  //       })
+  //     }
 
-      if (resultCity) {
-        setLocation(`${resultCity}${resultCountry ? `, ${resultCountry}` : ''}`)
-        setLocationCity(resultCity)
-        if (resultCountry) setLocationCountry(resultCountry)
-        handleFormLocationBlur()
-      }
-    } catch (error: any) {
-      setError('Geocoder failed error. ' + error?.message || '')
-    } finally {
-      setLoadingCurrentLocation(false)
-    }
-  }
+  //     if (resultCity) {
+  //       setLocation(`${resultCity}${resultCountry ? `, ${resultCountry}` : ''}`)
+  //       setLocationCity(resultCity)
+  //       if (resultCountry) setLocationCountry(resultCountry)
+  //       handleFormLocationBlur()
+  //     }
+  //   } catch (error: any) {
+  //     setError('Geocoder failed error. ' + error?.message || '')
+  //   } finally {
+  //     setLoadingCurrentLocation(false)
+  //   }
+  // }
 
 
   //Handle Toggle Filter Dropdown / pop up class
@@ -546,7 +546,7 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
                       )}
                     </div>
                     <div ref={dropdownLocationRef} className={`${styles.searchFormDropdownLocation} ${(isLocationVisible && (!!locationResult.length || !!locationRecentSearch.length || !!latLong)) ? styles.active : styles.hidden}`}>
-                      {!!latLong && (
+                      {/* {!!latLong && (
                         <div onClick={handleClickCurrentLocation} className={styles.inputTextDropdownAutoCompleteHeader}>
                           {loadingCurrentLocation ? (
                             <div className={`${styles.searchLocationIcon} ${styles.searchFormLoader}`}>
@@ -561,7 +561,7 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
                           )}
                           <p className={styles.autoCompleteTitleBlue}>Current Location</p>
                         </div>
-                      )}
+                      )} */}
                       {!!locationResult.length && (
                         <div className={styles.inputTextDropdownAutoComplete}>
                           <p className={styles.autoCompleteTitle}>Location</p>
