@@ -9,8 +9,18 @@ const nextConfig = {
     appDir: true,
   },
   images: {
-    domains: ['localhost', 'api.kyue.app', 'staging-api.kyue.app'],
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: '127.0.0.1',
+        port: '8000',
+        pathname: '/storage/**',
+      },
+    ],
   },
+  // images: {
+  //   domains: ['localhost', 'api.kyue.app', 'staging-api.kyue.app'],
+  // },
   webpack: (config) => {
     config.module.rules.push({
       test: /\.svg$/i,
