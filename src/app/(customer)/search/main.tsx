@@ -740,12 +740,12 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
                           <div className={styles.searchItemRatingLocation}>
                             <div className={styles.searchItemRating}>
                               <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
-                              <p>{star_rating || 'Unrated'}</p>
+                              <p>{star_rating || '0.0 (0 Reviews)'}</p>
                             </div>
                             <span></span>
                             <div className={styles.searchItemLocation}>
                               <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                              <p>{distance ? parseFloat((distance || 0).toFixed(2)) + ' miles' : 'Unknown'}</p>
+                              <p>{distance ? parseFloat(distance.toFixed(2)) + ' miles' : '0 miles'}</p>
                             </div>
                           </div>
                           <div className={styles.searchItemLinks}>
