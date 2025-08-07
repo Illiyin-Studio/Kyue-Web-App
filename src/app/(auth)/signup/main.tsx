@@ -194,7 +194,7 @@ const Page = () => {
                         </p>
                       </div>
                       <div className={styles.bookingDateInputIcon}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none" className={ModalDate ? styles.arrowUp : styles.arrowDown}>
                           <path d="M16.25 7.5L10 13.75L3.75 7.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
@@ -229,7 +229,7 @@ const Page = () => {
             <div className={`${styles.modalContentDate} ${"modalContentDate"}`}>
               {/* <DateRange ranges={selectedDate} onChange={handleSelect} /> */}
               {/* <input type="date" value={birth} placeholder="Select Birth Date" onFocus={(e) => { e.preventDefault(); handleModalDateShow() }} /> */}
-              
+
               <Calendar onChange={(date: Date) => setBirth(date)} date={birth} />
             </div>
             <div className={styles.modalContentSubmit}>

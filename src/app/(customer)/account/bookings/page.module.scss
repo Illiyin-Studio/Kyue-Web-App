@@ -1289,7 +1289,7 @@
               cursor: not-allowed;
             }
           }
-        }        
+        }
       }
     }
   }
@@ -1297,7 +1297,7 @@
 .receipt{
   display: block;
   min-height: 100vh;
-  
+
 
   .receiptWrap{
     display: flex;
@@ -1411,7 +1411,7 @@
           .receiptBodyDetailHeaderBadgeValue{
             padding: toRem(4) toRem(8);
             border-radius: toRem(64);
-            
+
             font-size: $font-size-xs;
             font-weight: $font-weight-semibold;
             line-height: $line-height-133;
@@ -1507,7 +1507,7 @@
       @include flex(column, stretch);
       width: 100%;
       gap: toRem(12);
-      
+
       .receiptBodyTotalInner{
         display: flex;
         align-items: center;
@@ -1553,5 +1553,16 @@
     overflow: hidden;
     left: 0;
     z-index: -1;
+  }
+}
+
+.bookingDateInputIcon {
+  .arrowUp {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+  }
+  .arrowDown {
+    transform: rotate(0deg);
+    transition: transform 0.3s ease; 
   }
 }

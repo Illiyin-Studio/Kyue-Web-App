@@ -660,8 +660,8 @@ const Page = () => {
               <div className={styles.modalContentReviewRating}>
                 {[1, 2, 3, 4, 5].map((starNumber, indexStar) => (
                   <div
-                    className={`${styles.modalContentReviewRatingItem} 
-                                ${hoverStar !== null && starNumber <= (hoverStar as number) && styles.activeHovered} 
+                    className={`${styles.modalContentReviewRatingItem}
+                                ${hoverStar !== null && starNumber <= (hoverStar as number) && styles.activeHovered}
                                 ${activeStar !== null && starNumber <= (activeStar as number) && styles.activeChecked}`}
                     key={starNumber}>
                     <input type='checkbox' id={`ReviewStar${starNumber}`} name='ReviewRatingStar' value={`ReviewStar${starNumber}`} className={styles.modalContentReviewRatingItemCheck} />
@@ -807,7 +807,7 @@ const Page = () => {
                         </p>
                       </div>
                       <div className={styles.bookingDateInputIcon}>
-                        <svg xmlns='http://www.w3.org/2000/svg' width={20} height={20} viewBox='0 0 20 20' fill='none'>
+                        <svg xmlns='http://www.w3.org/2000/svg' width={20} height={20} viewBox='0 0 20 20' fill='none' className={ModalDate ? styles.arrowUp : styles.arrowDown}>
                           <path d='M16.25 7.5L10 13.75L3.75 7.5' stroke='#959EAE' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round' />
                         </svg>
                       </div>

@@ -64,7 +64,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     setCount(value.length)
   }
 
-  //for modal pop up 
+  //for modal pop up
   const [modalOpen, setModalOpen] = useState({
     modalDate: false,
     modalServices: false,
@@ -250,12 +250,12 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
       } else {
         setSelectedStaff(staff)
       }
-  
+
       const payload = {
         id_staff: staff,
         date: moment(selectedDate).format('YYYY-MM-DD'),
       }
-  
+
       const { status, data: dataStaffHour, ok, error } = await callAPI('/booking/staff-hour-booked', 'POST', payload, true)
       const { status: statusAvailability, data: dataStaffAvailability, ok: okAvailability, error: errorAvailability } = await callAPI('/partner-staff/details', 'POST', {id_staff: staff}, true)
       setPartnerAvailability(dataStaffAvailability.staff_availability)
@@ -349,7 +349,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
   const retrieveStaffList = async () => {
     const { status, data: dataStaffList, ok, error } = await callAPI('/partner-staff/show-by-partner-category', 'POST', {id_partner_category: selectedCategory}, false)
-    
+
     const staffList = dataStaffList != null ? (
       dataStaffList.map((staff:any) => {
         return staff.staff_detail.id_staff;
@@ -365,7 +365,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   useEffect(() => {
     retrieveStaffList()
   }, [selectedCategory])
-  
+
   useEffect(() => {
     location && retrievePartner()
   }, [location])
@@ -597,7 +597,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                       </p>
                     </div>
                     <div className={styles.bookingDateInputIcon}>
-                      <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none">
+                      <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20" fill="none" className={ModalDate ? styles.arrowUp : styles.arrowDown}>
                         <path d="M16.25 7.5L10 13.75L3.75 7.5" stroke="#959EAE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>

@@ -32,7 +32,7 @@
 }
 
 
-// Sign up section 
+// Sign up section
 
 .signUp {
   position: relative;
@@ -87,7 +87,7 @@
           display: flex;
           align-items: stretch;
           gap: toRem(8);
-  
+
           & :first-child {
             // width: 24px;
             // height: 24px;
@@ -188,12 +188,12 @@
         .passwordField {
           width: 100%;
           position: relative;
-        
+
           input {
             width: 100%;
             padding-right: calc(16px + 20px + 16px) !important;
           }
-        
+
           .passwordToggleIcon {
             color: $dark;
             position: absolute;
@@ -417,8 +417,8 @@
     gap: toRem(24);
     overflow-y: auto;
     overflow-x: hidden;
-    
-  
+
+
     scrollbar-color: $babyblue $white;
     scrollbar-width: thin;
     scroll-behavior: smooth;
@@ -523,8 +523,19 @@
               cursor: not-allowed;
             }
           }
-        }        
+        }
       }
     }
+  }
+}
+
+.bookingDateInputIcon {
+  .arrowUp {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+  }
+  .arrowDown {
+    transform: rotate(0deg);
+    transition: transform 0.3s ease; 
   }
 }
