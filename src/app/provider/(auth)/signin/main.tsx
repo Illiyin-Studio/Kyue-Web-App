@@ -53,7 +53,9 @@ const Page = () => {
   return (
     <section className={styles.main}>
       <div className={styles.SignInLogo}>
-        <Image className="" src={kyueLogo} priority={false} placeholder='empty' alt='' width={129} height={56} />
+        <a href='/'>
+          <Image className="" src={kyueLogo} priority={false} placeholder='empty' alt='' width={129} height={56} />
+        </a>
       </div>
       <div className={styles.SignIn}>
         <Container className={styles.SignInContainer}>

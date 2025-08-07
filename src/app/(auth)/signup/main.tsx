@@ -104,7 +104,9 @@ const Page = () => {
     <>
       <section className={styles.main}>
         <div className={styles.SignInLogo}>
+          <a href='/'>
           <Image className="" src={kyueLogo} priority={false} placeholder='empty' alt='' width={129} height={56} />
+          </a>
         </div>
         <Container className={styles.signUp}>
           <section className={styles.signUpContainer}>
@@ -229,7 +231,7 @@ const Page = () => {
             <div className={`${styles.modalContentDate} ${"modalContentDate"}`}>
               {/* <DateRange ranges={selectedDate} onChange={handleSelect} /> */}
               {/* <input type="date" value={birth} placeholder="Select Birth Date" onFocus={(e) => { e.preventDefault(); handleModalDateShow() }} /> */}
-              
+
               <Calendar onChange={(date: Date) => setBirth(date)} date={birth} />
             </div>
             <div className={styles.modalContentSubmit}>
