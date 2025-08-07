@@ -53,7 +53,7 @@ const Footer = () => {
         </Row>
         <Row className={styles.footerRow}>
           <div className={styles.footerBottom}>
-            <p>© 2024 Kyue. All Rights Reserved</p>
+            <p>© 2025 Kyue. All Rights Reserved</p>
             <div className={styles.footerBottomLink}>
               <Link href='/terms-service'>Terms of Service</Link>
               <Link href='/terms-use'>Terms of Use</Link>
