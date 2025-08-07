@@ -103,7 +103,7 @@ const Page = () => {
                       <p className={styles.successTextDetail}>Your account is now setup and ready for you to make your first booking.</p>
                     </div>
                   </div>
-                  <Button disabled={loading} variant="dark" className='' type='button' href={'/signin'}>{!loading ? 'Go to Homepage' : 'Please wait...'}</Button>
+                  <Button disabled={loading} variant="dark" className='' type='button' href={'/'}>{!loading ? 'Go to Homepage' : 'Please wait...'}</Button>
                 </div>
               )}
             </form>
