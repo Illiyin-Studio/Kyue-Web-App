@@ -237,6 +237,35 @@ const Page = ({ session }: Props) => {
     setBookingNowTimeValue(`${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`);
   }, [mappedSelectedDate, showDateTable, filterEmployee, filterServices]);
 
+  // Handle refresh bookings
+  const refreshBookings = async () => {
+  // Reset the error message
+  setError('');
+
+  // Prepare our payload (assuming same as initial fetch)
+  const payload = {
+    id_partner: session.user.id,
+    start_date: moment(selectedDateRange.startDate).format('YYYY-MM-DD'),
+    end_date: moment(selectedDateRange.endDate).format('YYYY-MM-DD'),
+  };
+
+  // Enable loading indicator if needed
+  setLoading(true);
+
+  // Fetch updated data
+  const { status, data: result, ok, error } = await callAPI('/partner-homepage/booking', 'POST', payload, true);
+
+  // Disable loading
+  setLoading(false);
+
+    if (ok && result?.length >= 0) {
+      setData(result as BookingItem[]); // Update global data
+    } else {
+      setError(error || 'Unknown error');
+      setData([]);
+    }
+  };
+
   // Handle update booking status
   const [loadingUpdateBookingStatus, setLoadingUpdateBookingStatus] = useState<boolean>(false);
   const handleUpdateBookingStatus = async (id_booking: number, status: 'confirm' | 'completed' | 'cancel') => {
@@ -257,6 +286,7 @@ const Page = ({ session }: Props) => {
     // You just need the 'ok' indicator to detect is it success or not
     if (ok) {
       setModalBookingDetailData((prevState: any) => ({ ...prevState, status: status === 'confirm' ? 2 : status === 'completed' ? 3 : 4 }));
+      await refreshBookings();
     } else {
       // Set our error state
       setError(error || 'Unknown error');
