@@ -64,7 +64,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
     setCount(value.length)
   }
 
-  //for modal pop up 
+  //for modal pop up
   const [modalOpen, setModalOpen] = useState({
     modalDate: false,
     modalServices: false,
@@ -244,18 +244,14 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [selectedStaff, setSelectedStaff] = useState<string>('')
 
   const handleStaffItemClick = async (staff: string, isAvailable: boolean) => {
-    if (isAvailable) {
-      if (selectedStaff === staff) {
-        setSelectedStaff('')
-      } else {
-        setSelectedStaff(staff)
-      }
-  
+    if (isAvailable && staff) {
+      setSelectedStaff(staff === selectedStaff ? '' : staff);
+
       const payload = {
         id_staff: staff,
         date: moment(selectedDate).format('YYYY-MM-DD'),
       }
-  
+
       const { status, data: dataStaffHour, ok, error } = await callAPI('/booking/staff-hour-booked', 'POST', payload, true)
       const { status: statusAvailability, data: dataStaffAvailability, ok: okAvailability, error: errorAvailability } = await callAPI('/partner-staff/details', 'POST', {id_staff: staff}, true)
       setPartnerAvailability(dataStaffAvailability.staff_availability)
@@ -349,7 +345,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
 
   const retrieveStaffList = async () => {
     const { status, data: dataStaffList, ok, error } = await callAPI('/partner-staff/show-by-partner-category', 'POST', {id_partner_category: selectedCategory}, false)
-    
+
     const staffList = dataStaffList != null ? (
       dataStaffList.map((staff:any) => {
         return staff.staff_detail.id_staff;
@@ -365,7 +361,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   useEffect(() => {
     retrieveStaffList()
   }, [selectedCategory])
-  
+
   useEffect(() => {
     location && retrievePartner()
   }, [location])
@@ -620,7 +616,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
           <Container className={styles.bookingConfrimContainer}>
             <Row className={styles.bookingConfrimRow}>
               <Col xs={12} className={styles.bookingConfrimContentCol}>
-                <Button variant="dark" disabled={loading} className={`${styles.bookingConfrimButton} ${!(selectedDate && selectedTime && selectedStaff) ? styles.disabled : ''}`} onClick={(e) => { e.preventDefault(); handleModalConfrimShow() }}>{loading ? "Loading..." : "Process to confirmation"}</Button>
+                <Button variant="dark" disabled={loading || !(selectedDate && selectedTime && selectedStaff && selectedItems.length > 0)} className={`${styles.bookingConfrimButton} ${!(selectedDate && selectedTime && selectedStaff) ? styles.disabled : ''}`} onClick={(e) => { e.preventDefault(); handleModalConfrimShow() }}>{loading ? "Loading..." : "Process to confirmation"}</Button>
               </Col>
             </Row>
           </Container>
