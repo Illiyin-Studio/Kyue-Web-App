@@ -172,7 +172,7 @@ const Layout = ({ children }: IProps) => {
                   const { link, label, icon } = innerMenu[key]
 
                   return key === 'logout' ? (
-                    <a type="button" key={`sidebar-group-${group}-menu-${key}`} onClick={() => signOut({ redirect: true, callbackUrl: '/provider/signin' })} className={`${styles.sidebarItem} ${isActive && styles.active}`}>
+                    <a type="button" key={`sidebar-group-${group}-menu-${key}`} onClick={() => signOut({ redirect: true, callbackUrl: '/provider' })} className={`${styles.sidebarItem} ${isActive && styles.active}`}>
                       {!!icon && icon}
                       <p className={styles.sidebarItemName}>{label}</p>
                       <IconCaretRight className={`svgr-icon ${styles.sidebarItemSrc} ${styles.CaretRight}`} />
