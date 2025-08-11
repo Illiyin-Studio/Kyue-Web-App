@@ -12,7 +12,6 @@ import 'react-date-range/dist/styles.css' // main style file
 import 'react-date-range/dist/theme/default.css' // theme css file
 
 import styles from './page.module.scss'
-import salonOne from '@/assets/images/illustration/salon-1.png'
 import IconXMark from '@/assets/images/icons/x-mark-20x20.svg'
 import IconXMark24x24 from '@/assets/images/icons/x-mark-24x24.svg'
 import IconApplePay from '@/assets/images/icons/icon-apple-pay-20x20.svg'
@@ -660,8 +659,8 @@ const Page = () => {
               <div className={styles.modalContentReviewRating}>
                 {[1, 2, 3, 4, 5].map((starNumber, indexStar) => (
                   <div
-                    className={`${styles.modalContentReviewRatingItem} 
-                                ${hoverStar !== null && starNumber <= (hoverStar as number) && styles.activeHovered} 
+                    className={`${styles.modalContentReviewRatingItem}
+                                ${hoverStar !== null && starNumber <= (hoverStar as number) && styles.activeHovered}
                                 ${activeStar !== null && starNumber <= (activeStar as number) && styles.activeChecked}`}
                     key={starNumber}>
                     <input type='checkbox' id={`ReviewStar${starNumber}`} name='ReviewRatingStar' value={`ReviewStar${starNumber}`} className={styles.modalContentReviewRatingItemCheck} />
@@ -744,7 +743,19 @@ const Page = () => {
               <div className={`${styles.modalContentRescheduledWrapper}`}>
                 <div className={styles.rescheduleContent}>
                   <div className={styles.rescheduleContentPlace}>
-                    <Image src={salonOne} alt='salon' width={100} height={100} className={styles.rescheduleContentPlaceSrc} />
+                    {itemReschedule?.partner?.profile_icon !== null ? (
+                      <Image
+                        src={itemReschedule.partner.profile_icon}
+                        alt='salon'
+                        width={100}
+                        height={100}
+                        className={styles.rescheduleContentPlaceSrc}
+                      />
+                    ) : (
+                      <div className={styles.rescheduleContentPlaceImageHandler}>
+                        <span>{itemReschedule?.partner?.company_name.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                      </div>
+                    )}
                     <p className={styles.rescheduleContentPlaceName}>{itemReschedule?.partner?.fullname}</p>
                   </div>
                   <div className={styles.rescheduleContentStaffDuration}>
