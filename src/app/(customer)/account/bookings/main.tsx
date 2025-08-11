@@ -743,7 +743,7 @@ const Page = () => {
               <div className={`${styles.modalContentRescheduledWrapper}`}>
                 <div className={styles.rescheduleContent}>
                   <div className={styles.rescheduleContentPlace}>
-                    {itemReschedule?.partner?.profile_icon !== null ? (
+                    {itemReschedule?.partner && itemReschedule.partner.profile_icon !== null ? (
                       <Image
                         src={itemReschedule.partner.profile_icon}
                         alt='salon'
