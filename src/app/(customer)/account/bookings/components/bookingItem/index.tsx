@@ -17,10 +17,11 @@ import kyueLogo from '@/assets/images/logo-kyue-small.png'
 interface Props {
   item: any,
   handleModalRescheduledShow: (item: any) => void,
-  handleModalCancelShow: (item: any) => void
+  handleModalCancelShow: (item: any) => void,
+  handleModalProfileImageShow: (partnerData: any) => void
 }
 
-const BookingItem = ({ item, handleModalRescheduledShow, handleModalCancelShow }: Props) => {
+const BookingItem = ({ item, handleModalRescheduledShow, handleModalCancelShow, handleModalProfileImageShow }: Props) => {
   const durationFormatter = (input: number) => {
     const hours = Math.floor(input / 60)
     const minutes = input % 60
@@ -107,9 +108,21 @@ const BookingItem = ({ item, handleModalRescheduledShow, handleModalCancelShow }
             <div className={styles.checkoutContent}>
               <div className={styles.checkoutContentPlace}>
                 {item.partner.profile_icon !== null ? (
-                  <Image src={item.partner.profile_icon} width={100} height={100} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                  <Image
+                    src={item.partner.profile_icon}
+                    width={100}
+                    height={100}
+                    alt="salon"
+                    className={styles.checkoutContentPlaceSrc}
+                    onClick={() => handleModalProfileImageShow(item.partner)}
+                    style={{ cursor: 'pointer' }}
+                  />
                 ) : (
-                  <div className={styles.checkoutContentPlaceImageHandler}>
+                  <div
+                    className={styles.checkoutContentPlaceImageHandler}
+                    onClick={() => handleModalProfileImageShow(item.partner)}
+                    style={{ cursor: 'pointer' }}
+                  >
                     <span>{item.partner.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
                   </div>
                 )}
@@ -171,7 +184,7 @@ const BookingItem = ({ item, handleModalRescheduledShow, handleModalCancelShow }
           </div>
         </div>
       </div>
-      <ReceiptComponent data={item} refComponent={receiptRef} />
+      <ReceiptComponent data={item} refComponent={receiptRef} handleModalProfileImageShow={handleModalProfileImageShow} />
     </>
   )
 }
@@ -179,10 +192,11 @@ const BookingItem = ({ item, handleModalRescheduledShow, handleModalCancelShow }
 
 interface ReceiptProps {
   data: any,
-  refComponent: React.RefObject<HTMLDivElement>
+  refComponent: React.RefObject<HTMLDivElement>,
+  handleModalProfileImageShow: (partnerData: any) => void
 }
 
-const ReceiptComponent = ({ data, refComponent }: ReceiptProps) => {
+const ReceiptComponent = ({ data, refComponent, handleModalProfileImageShow }: ReceiptProps) => {
   let datetimeCalendar: any = moment(data.datetime).calendar()
   const duration = moment.duration(moment(data.end_datetime).diff(data.datetime)).asMinutes()
   let mergedCalendar
@@ -229,9 +243,21 @@ const ReceiptComponent = ({ data, refComponent }: ReceiptProps) => {
             <div className={`${styles.receiptBodyDetailHeader}`}>
               <div className={styles.receiptBodyDetailHeaderPlace}>
                 {data.partner.profile_icon !== null ? (
-                  <Image src={data.partner.profile_icon} width={100} height={100} alt="salon" className={styles.checkoutContentPlaceSrc} />
+                  <Image
+                    src={data.partner.profile_icon}
+                    width={100}
+                    height={100}
+                    alt="salon"
+                    className={styles.checkoutContentPlaceSrc}
+                    onClick={() => handleModalProfileImageShow(data.partner)}
+                    style={{ cursor: 'pointer' }}
+                  />
                 ) : (
-                  <div className={styles.checkoutContentPlaceImageHandler}>
+                  <div
+                    className={styles.checkoutContentPlaceImageHandler}
+                    onClick={() => handleModalProfileImageShow(data.partner)}
+                    style={{ cursor: 'pointer' }}
+                  >
                     <span>{data.partner.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
                   </div>
                 )}
@@ -286,7 +312,7 @@ const ReceiptComponent = ({ data, refComponent }: ReceiptProps) => {
           </div>
         </div>
         <div className={`${styles.receiptFooter}`}>
-          <p>© 2024 Kyue. All Rights Reserved</p>
+          <p>© 2025 Kyue. All Rights Reserved</p>
         </div>
       </main>
     </div>

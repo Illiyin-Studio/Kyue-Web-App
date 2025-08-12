@@ -123,6 +123,16 @@ const Page = () => {
   }
 
   const [ModalDate, setModalDate] = useState(false)
+  const [ModalProfileImage, setModalProfileImage] = useState(false)
+  const [selectedProfileData, setSelectedProfileData] = useState<any>(null)
+  const handleModalProfileImageClose = () => {
+    setModalProfileImage(false)
+    setSelectedProfileData(null)
+  }
+  const handleModalProfileImageShow = (partnerData: any) => {
+    setSelectedProfileData(partnerData)
+    setModalProfileImage(true)
+  }
   const handleModalDateClose = () => setModalDate(false)
   const handleModalDateShow = () => setModalDate(true)
 
@@ -338,6 +348,9 @@ const Page = () => {
                               handleModalRescheduledShow={(item) => {
                                 handleModalRescheduledShow(item)
                               }}
+                              handleModalProfileImageShow={(partnerData) => {
+                                handleModalProfileImageShow(partnerData)
+                              }}
                               key={index}
                             />
                           )
@@ -349,7 +362,7 @@ const Page = () => {
                     <div className={styles.EmptyWrapper}>
                       <IllustrationEmptyDate className={`svgr-icon ${styles.EmptyWrapperSrc} ${styles.IllustrationEmptyDate}`} />
                       <div className={styles.emptyWrapperContent}>
-                        <h4 className={styles.emptyWrapperContentTitle}>You don’t have any upcoming bookings</h4>
+                        <h4 className={styles.emptyWrapperContentTitle}>You don't have any upcoming bookings</h4>
                         <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
                       </div>
                       <Button href='/search' variant='dark' className={styles.emptyWrapperButton}>
@@ -404,9 +417,21 @@ const Page = () => {
                                   <div className={styles.checkoutContent}>
                                     <div className={styles.checkoutContentPlace}>
                                       {item.partner.profile_icon !== null ? (
-                                        <Image src={item.partner.profile_icon} width={100} height={100} alt='salon' className={styles.checkoutContentPlaceSrc} />
+                                        <Image
+                                          src={item.partner.profile_icon}
+                                          width={100}
+                                          height={100}
+                                          alt="salon"
+                                          className={styles.checkoutContentPlaceSrc}
+                                          onClick={() => handleModalProfileImageShow(item.partner)}
+                                          style={{ cursor: 'pointer' }}
+                                        />
                                       ) : (
-                                        <div className={styles.checkoutContentPlaceImageHandler}>
+                                        <div
+                                          className={styles.checkoutContentPlaceImageHandler}
+                                          onClick={() => handleModalProfileImageShow(item.partner)}
+                                          style={{ cursor: 'pointer' }}
+                                        >
                                           <span>{item.partner.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
                                         </div>
                                       )}
@@ -502,9 +527,22 @@ const Page = () => {
                                   <div className={styles.myBookingsItemReviewContentHeader}>
                                     <div className={styles.myBookingsItemReviewContentHeaderImage}>
                                       {item.my_review !== null && item.my_review?.customer.profile_icon !== null ? (
-                                        <Image src={item.my_review?.customer.profile_icon} className={styles.myBookingsItemReviewContentHeaderImageSrc} width={100} height={100} placeholder='empty' alt='Salon One' />
+                                        <Image
+                                          src={item.my_review?.customer.profile_icon}
+                                          className={styles.myBookingsItemReviewContentHeaderImageSrc}
+                                          width={100}
+                                          height={100}
+                                          placeholder='empty'
+                                          alt='Customer Profile'
+                                          onClick={() => handleModalProfileImageShow(item.my_review.customer)}
+                                          style={{ cursor: 'pointer' }}
+                                        />
                                       ) : (
-                                        <div className={styles.myBookingsItemReviewContentHeaderImageHandler}>
+                                        <div
+                                          className={styles.myBookingsItemReviewContentHeaderImageHandler}
+                                          onClick={() => handleModalProfileImageShow(item.my_review?.customer)}
+                                          style={{ cursor: 'pointer' }}
+                                        >
                                           <span>{item.my_review?.customer.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
                                         </div>
                                       )}
@@ -930,6 +968,65 @@ const Page = () => {
         </div>
       </Modal>
       {/* End Of : Modal Dates  */}
+      {/* Start Of : Modal Profile Image  */}
+      <Modal
+        show={ModalProfileImage}
+        onHide={handleModalProfileImageClose}
+        animation={true}
+        centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalProfileImage}`}
+        contentClassName={`${styles.modalProfileImageContainer}`}
+      >
+        <div className={`${styles.modalWrapper} ${styles.modalProfileImageWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>Profile Photo</h4>
+            <button
+              className={styles.modalClose}
+              onClick={handleModalProfileImageClose}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentProfileImage}`}>
+              <div className={styles.modalProfileImageContent}>
+                {selectedProfileData?.profile_icon !== null ? (
+                  <div className={styles.modalProfileImageContainer}>
+                    <Image
+                      src={selectedProfileData?.profile_icon}
+                      width={300}
+                      height={300}
+                      alt="Profile"
+                      className={styles.modalProfileImageSrc}
+                    />
+                  </div>
+                ) : (
+                  <div className={styles.modalProfileImagePlaceholder}>
+                    <div className={styles.modalProfileImagePlaceholderIcon}>
+                      <span>{selectedProfileData?.fullname?.match(/\b(\w)/g)?.join('') ?? selectedProfileData?.company_name?.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                    </div>
+                  </div>
+                )}
+                <div className={styles.modalProfileImageInfo}>
+                  <h5 className={styles.modalProfileImageName}>
+                    {selectedProfileData?.fullname ?? selectedProfileData?.company_name ?? '-'}
+                  </h5>
+                  {selectedProfileData?.address && (
+                    <p className={styles.modalProfileImageAddress}>
+                      {selectedProfileData.address}
+                    </p>
+                  )}
+                  {selectedProfileData?.phone && (
+                    <p className={styles.modalProfileImagePhone}>
+                      {selectedProfileData.phone}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Profile Image  */}
     </>
   )
 }

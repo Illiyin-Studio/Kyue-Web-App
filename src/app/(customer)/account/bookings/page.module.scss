@@ -1289,7 +1289,7 @@
               cursor: not-allowed;
             }
           }
-        }        
+        }
       }
     }
   }
@@ -1297,7 +1297,7 @@
 .receipt{
   display: block;
   min-height: 100vh;
-  
+
 
   .receiptWrap{
     display: flex;
@@ -1411,7 +1411,7 @@
           .receiptBodyDetailHeaderBadgeValue{
             padding: toRem(4) toRem(8);
             border-radius: toRem(64);
-            
+
             font-size: $font-size-xs;
             font-weight: $font-weight-semibold;
             line-height: $line-height-133;
@@ -1507,7 +1507,7 @@
       @include flex(column, stretch);
       width: 100%;
       gap: toRem(12);
-      
+
       .receiptBodyTotalInner{
         display: flex;
         align-items: center;
@@ -1553,5 +1553,93 @@
     overflow: hidden;
     left: 0;
     z-index: -1;
+  }
+}
+
+.modalProfileImage {
+  max-width: toRem(500);
+  max-height: max-content;
+
+  .modalProfileImageWrapper {
+    @include flex(column, stretch);
+    gap: toRem(32);
+    padding: toRem(32) toRem(24);
+
+    .modalContentProfileImage {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+
+      .modalProfileImageContent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: toRem(24);
+        text-align: center;
+
+        .modalProfileImageContainer {
+          width: toRem(200);
+          height: toRem(200);
+          border-radius: toRem(16);
+          overflow: hidden;
+          background-color: $dark-10;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .modalProfileImageSrc {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+
+        .modalProfileImagePlaceholder {
+          width: toRem(200);
+          height: toRem(200);
+          border-radius: toRem(16);
+          background-color: $dark-40;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .modalProfileImagePlaceholderIcon {
+            span {
+              font-size: toRem(48);
+              font-weight: $font-weight-bold;
+              color: $white;
+            }
+          }
+        }
+
+        .modalProfileImageInfo {
+          display: flex;
+          flex-direction: column;
+          gap: toRem(8);
+          width: 100%;
+
+          .modalProfileImageName {
+            font-size: $font-size-xl;
+            font-weight: $font-weight-bold;
+            line-height: $line-height-120;
+            color: $dark;
+          }
+
+          .modalProfileImageAddress {
+            font-size: $font-size-base;
+            font-weight: $font-weight-normal;
+            line-height: $line-height-157;
+            color: $dark-50;
+          }
+
+          .modalProfileImagePhone {
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            line-height: $line-height-125;
+            color: $babyblue;
+          }
+        }
+      }
+    }
   }
 }
