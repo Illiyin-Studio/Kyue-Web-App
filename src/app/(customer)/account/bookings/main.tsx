@@ -436,7 +436,9 @@ const Page = () => {
                                         </div>
                                       )}
 
-                                      <p className={styles.checkoutContentPlaceName}>{item.partner.company_name ?? '-'}</p>
+                                      <Link href={`/salon/${item.partner.uuid}`} className={styles.checkoutContentPlaceName}>
+                                        {item.partner.company_name ?? '-'}
+                                      </Link>
                                       <span className={`${styles.checkoutContentStatus} ${item.status === 3 ? styles.completed : styles.canceled}`}>{item.status === 3 ? 'Completed' : 'Canceled'}</span>
                                     </div>
                                     <div className={styles.checkoutContentStaffDuration}>

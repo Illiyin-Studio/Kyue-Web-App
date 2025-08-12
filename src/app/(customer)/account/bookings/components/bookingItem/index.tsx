@@ -126,7 +126,9 @@ const BookingItem = ({ item, handleModalRescheduledShow, handleModalCancelShow, 
                     <span>{item.partner.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
                   </div>
                 )}
-                <p className={styles.checkoutContentPlaceName}>{item.partner.fullname ?? '-'}</p>
+                <Link href={`/salon/${item.partner.uuid}`} className={styles.checkoutContentPlaceName}>
+                  {item.partner.fullname ?? '-'}
+                </Link>
                 {item.status === 0 ? (
                   <span className={`${styles.checkoutContentStatus} ${styles.waiting}`}>Waiting Payment</span>
                 ) : (item.status === 1 ? (
@@ -262,7 +264,9 @@ const ReceiptComponent = ({ data, refComponent, handleModalProfileImageShow }: R
                   </div>
                 )}
                 {/* <Image src={data.partner.profile_icon} width={100} height={100} alt="salon" className={styles.receiptBodyDetailHeaderPlaceSrc} /> */}
-                <p className={styles.receiptBodyDetailHeaderPlaceName}>{data.partner.fullname ?? '-'}</p>
+                <Link href={`/salon/${data.partner.uuid}`} className={styles.receiptBodyDetailHeaderPlaceName}>
+                  {data.partner.fullname ?? '-'}
+                </Link>
               </div>
             </div>
             <div className={`${styles.receiptBodyDetailGroups}`}>

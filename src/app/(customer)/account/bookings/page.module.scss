@@ -223,6 +223,11 @@
               font-weight: $font-weight-semibold;
               line-height: $line-height-125;
               color: $dark;
+
+              &:hover {
+                color: $babyblue;
+                cursor: pointer;
+              }
             }
 
             .checkoutContentStatus {
@@ -1382,6 +1387,11 @@
             font-weight: $font-weight-semibold;
             line-height: $line-height-125;
             color: $dark;
+
+            &:hover {
+              color: $babyblue;
+              cursor: pointer;
+            }
           }
           .checkoutContentPlaceSrc {
             width: toRem(24);
