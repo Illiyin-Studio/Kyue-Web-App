@@ -27,6 +27,8 @@ import IllustrationEmptyDate from '@/assets/images/icons/icon-date-success.svg'
 import IconMorning from '@/assets/images/icons/icon-morning.svg'
 import IconAfternoon from '@/assets/images/icons/icon-afternoon.svg'
 import IconEvening from '@/assets/images/icons/icon-evening.svg'
+import IconChevronLeft from '@/assets/images/icons/CaretLeft.svg'
+import IconChevronRight from '@/assets/images/icons/CaretRight.svg'
 import { useSession } from 'next-auth/react'
 import { callAPI } from '@/lib/axiosHelper'
 import moment from 'moment'
@@ -109,6 +111,62 @@ const Page = () => {
     setIdBookingModal(selectedItemCancel?.id_booking)
     setModalRescheduled(true)
   }
+
+  // Review Image Preview
+  const [ModalImagePreview, setModalImagePreview] = useState(false)
+  const [selectedImages, setSelectedImages] = useState<string[]>([])
+  const [currentImageIndex, setCurrentImageIndex] = useState<number>(0)
+
+  const handleModalImagePreviewClose = () => {
+    setModalImagePreview(false)
+    setSelectedImages([])
+    setCurrentImageIndex(0)
+  }
+
+  const handleModalImagePreviewShow = (images: string[], selectedIndex: number = 0) => {
+    setSelectedImages(images)
+    setCurrentImageIndex(selectedIndex)
+    setModalImagePreview(true)
+  }
+
+  const handlePreviousImage = () => {
+    setCurrentImageIndex((prev) =>
+      prev === 0 ? selectedImages.length - 1 : prev - 1
+    )
+  }
+
+  const handleNextImage = () => {
+    setCurrentImageIndex((prev) =>
+      prev === selectedImages.length - 1 ? 0 : prev + 1
+    )
+  }
+
+  const handleImageClick = (index: number) => {
+    setCurrentImageIndex(index)
+  }
+
+  useEffect(() => {
+    const handleKeyPress = (event: KeyboardEvent) => {
+      if (ModalImagePreview) {
+        switch (event.key) {
+          case 'ArrowLeft':
+            handlePreviousImage()
+            break
+          case 'ArrowRight':
+            handleNextImage()
+            break
+          case 'Escape':
+            handleModalImagePreviewClose()
+            break
+        }
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyPress)
+    return () => {
+      document.removeEventListener('keydown', handleKeyPress)
+    }
+  }, [ModalImagePreview, selectedImages])
 
   const [ModalReview, setModalReview] = useState(false)
   const handleModalReviewClose = () => setModalReview(false)
@@ -567,17 +625,38 @@ const Page = () => {
                                   <div className={styles.myBookingsItemReviewContentBody}>{item.my_review?.comment ?? '-'}</div>
                                   <div className={styles.myBookingsItemReviewContentFilesWrapper}>
                                     <div className={styles.myBookingsItemReviewContentFilesGroup}>
-                                      {item.my_review?.review_asset.map((item: any, index: number) => {
-                                        if (item.asset_url.includes('png') || item.asset_url.includes('jpg') || item.asset_url.includes('jpeg') || item.asset_url.includes('svg'))
+                                      {item.my_review?.review_asset.map((assetItem: any, index: number) => {
+                                        if (assetItem.asset_url.includes('png') || assetItem.asset_url.includes('jpg') || assetItem.asset_url.includes('jpeg') || assetItem.asset_url.includes('svg'))
                                           return (
                                             <div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
-                                              <Image className={styles.myBookingsItemReviewContentFilesItemSrc} src={item.asset_url} placeholder='empty' alt={`asset-comment-${index}`} width={80} height={80} />
+                                              <Image
+                                                className={styles.myBookingsItemReviewContentFilesItemSrc}
+                                                src={assetItem.asset_url}
+                                                placeholder='empty'
+                                                alt={`asset-comment-${index}`}
+                                                width={80}
+                                                height={80}
+                                                onClick={() => {
+                                                  const imageUrls = item.my_review?.review_asset
+                                                    .filter((asset: any) =>
+                                                      asset.asset_url.includes('png') ||
+                                                      asset.asset_url.includes('jpg') ||
+                                                      asset.asset_url.includes('jpeg') ||
+                                                      asset.asset_url.includes('webp') ||
+                                                      asset.asset_url.includes('svg')
+                                                    )
+                                                    .map((asset: any) => asset.asset_url)
+                                                  const imageIndex = imageUrls.findIndex((url: string) => url === assetItem.asset_url)
+                                                  handleModalImagePreviewShow(imageUrls, imageIndex)
+                                                }}
+                                                style={{ cursor: 'pointer' }}
+                                              />
                                             </div>
                                           )
                                         else
                                           return (
                                             <div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
-                                              <video className={styles.myBookingsItemReviewContentFilesItemSrc} src={item.asset_url} autoPlay={true} loop={true} placeholder='empty' width={80} height={80} />
+                                              <video className={styles.myBookingsItemReviewContentFilesItemSrc} src={assetItem.asset_url} autoPlay={true} loop={true} placeholder='empty' width={80} height={80} />
                                             </div>
                                           )
                                       })}
@@ -1029,6 +1108,93 @@ const Page = () => {
         </div>
       </Modal>
       {/* End Of : Modal Profile Image  */}
+      {/* Start Of : Modal Image Preview with Carousel */}
+      <Modal
+        show={ModalImagePreview}
+        onHide={handleModalImagePreviewClose}
+        animation={true}
+        centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalImagePreview}`}
+        contentClassName={`${styles.modalImagePreviewContainer}`}
+      >
+        <div className={`${styles.modalWrapper} ${styles.modalImagePreviewWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>
+              Image Preview
+              {selectedImages.length > 1 && (
+                <span className={styles.modalImageCounter}>
+                  {currentImageIndex + 1} / {selectedImages.length}
+                </span>
+              )}
+            </h4>
+            <button
+              className={styles.modalClose}
+              onClick={handleModalImagePreviewClose}>
+              <IconXMark24x24 className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark24x24}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentImagePreview}`}>
+              <div className={styles.modalImagePreviewContent}>
+                {/* Main Image Display */}
+                <div className={styles.modalImagePreviewContainer}>
+                  {selectedImages.length > 0 && (
+                    <Image
+                      src={selectedImages[currentImageIndex]}
+                      width={500}
+                      height={500}
+                      alt={`Preview ${currentImageIndex + 1}`}
+                      className={styles.modalImagePreviewSrc}
+                    />
+                  )}
+
+                  {/* Navigation Arrows - Only show if more than 1 image */}
+                  {selectedImages.length > 1 && (
+                    <>
+                      <button
+                        className={`${styles.carouselNavButton} ${styles.carouselNavButtonPrev}`}
+                        onClick={handlePreviousImage}
+                      >
+                        <IconChevronLeft className={`svgr-icon ${styles.carouselNavIcon}`} />
+                      </button>
+                      <button
+                        className={`${styles.carouselNavButton} ${styles.carouselNavButtonNext}`}
+                        onClick={handleNextImage}
+                      >
+                        <IconChevronRight className={`svgr-icon ${styles.carouselNavIcon}`} />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {/* Thumbnail Navigation - Only show if more than 1 image */}
+                {selectedImages.length > 1 && (
+                  <div className={styles.modalImageThumbnails}>
+                    {selectedImages.map((imageUrl, index) => (
+                      <div
+                        key={index}
+                        className={`${styles.modalImageThumbnailItem} ${
+                          index === currentImageIndex ? styles.active : ''
+                        }`}
+                        onClick={() => handleImageClick(index)}
+                      >
+                        <Image
+                          src={imageUrl}
+                          width={60}
+                          height={60}
+                          alt={`Thumbnail ${index + 1}`}
+                          className={styles.modalImageThumbnailSrc}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of : Modal Image Preview with Carousel */}
     </>
   )
 }
