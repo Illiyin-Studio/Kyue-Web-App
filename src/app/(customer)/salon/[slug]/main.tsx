@@ -20,6 +20,8 @@ import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import IconStar20 from '@/assets/images/icons/icon-star-20.svg'
 import IconMapPin16 from '@/assets/images/icons/icon-map-pin-v2-16.svg'
 import bookingStaffOne from '@/assets/images/illustration/booking-staff-1.png'
+import IconChevronLeft from '@/assets/images/icons/CaretLeft.svg'
+import IconChevronRight from '@/assets/images/icons/CaretRight.svg'
 import { usePathname, useRouter } from 'next/navigation'
 import { callAPI } from '@/lib/axiosHelper'
 import moment from 'moment'
@@ -171,6 +173,58 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
   const [closedSpan, setClosedSpan] = useState<String>('')
   const [isMoreReview, setisMoreReview] = useState<Boolean>(false)
   const [isBookmarked, setisBookmarked] = useState<Boolean>(false)
+
+  // Review Image
+  const [ModalImagePreview, setModalImagePreview] = useState(false);
+  const [selectedImages, setSelectedImages] = useState<string[]>([]);
+  const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
+
+  const handleModalImagePreviewClose = () => {
+    setModalImagePreview(false);
+    setSelectedImages([]);
+    setCurrentImageIndex(0);
+  };
+
+  const handleModalImagePreviewShow = (images: string[], selectedIndex: number = 0) => {
+    setSelectedImages(images);
+    setCurrentImageIndex(selectedIndex);
+    setModalImagePreview(true);
+  };
+
+  const handlePreviousImage = () => {
+    setCurrentImageIndex((prev) => (prev === 0 ? selectedImages.length - 1 : prev - 1));
+  };
+
+  const handleNextImage = () => {
+    setCurrentImageIndex((prev) => (prev === selectedImages.length - 1 ? 0 : prev + 1));
+  };
+
+  const handleImageClick = (index: number) => {
+    setCurrentImageIndex(index);
+  };
+
+  useEffect(() => {
+    const handleKeyPress = (event: KeyboardEvent) => {
+      if (ModalImagePreview) {
+        switch (event.key) {
+          case 'ArrowLeft':
+            handlePreviousImage();
+            break;
+          case 'ArrowRight':
+            handleNextImage();
+            break;
+          case 'Escape':
+            handleModalImagePreviewClose();
+            break;
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyPress);
+    return () => {
+      document.removeEventListener('keydown', handleKeyPress);
+    };
+  }, [ModalImagePreview, selectedImages]);
 
   const handleSelectButtonClick = (itemName: string, price: number, duration: number, partnerCategory: number) => {
     const updatedItems = [...selectedItems]
@@ -418,9 +472,9 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                     </div>
                     <div className={styles.bookingDetailAbout}>
                       <p className={styles.bookingDetailAboutTitle}>About</p>
-                      {companyAbout ? 
+                      {companyAbout ?
                         <p className={styles.bookingDetailAboutDetail}>{companyAbout}</p>
-                        : 
+                        :
                         <p className={styles.bookingDetailAboutDetail}>There is no description about this Salon.</p>
                       }
                     </div>
@@ -520,6 +574,51 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                                   </div>
                                   <div className={styles.reviewDetail}>
                                     <p className={styles.reviewDetailText}>{item.comment}</p>
+                                  </div>
+                                  <div className={styles.bookingReviewContentFilesWrapper}>
+                                    <div className={styles.bookingReviewContentFilesGroup}>
+                                      {item.review_asset?.map((assetItem: any, index: number) => {
+                                        if (
+                                          assetItem.asset_url.includes('png') ||
+                                          assetItem.asset_url.includes('jpg') ||
+                                          assetItem.asset_url.includes('jpeg') ||
+                                          assetItem.asset_url.includes('svg')
+                                        ) {
+                                          return (
+                                            <div className={styles.bookingReviewContentFilesItem} key={index}>
+                                              <Image
+                                                className={styles.bookingReviewContentFilesItemSrc}
+                                                src={assetItem.asset_url}
+                                                placeholder='empty'
+                                                alt={`asset-comment-${index}`}
+                                                width={80}
+                                                height={80}
+                                                onClick={() => {
+                                                  const imageUrls = item.review_asset
+                                                    .filter((asset: any) =>
+                                                      asset.asset_url.includes('png') ||
+                                                      asset.asset_url.includes('jpg') ||
+                                                      asset.asset_url.includes('jpeg') ||
+                                                      asset.asset_url.includes('webp') ||
+                                                      asset.asset_url.includes('svg')
+                                                    )
+                                                    .map((asset: any) => asset.asset_url);
+                                                  const imageIndex = imageUrls.findIndex((url: string) => url === assetItem.asset_url);
+                                                  handleModalImagePreviewShow(imageUrls, imageIndex);
+                                                }}
+                                                style={{ cursor: 'pointer' }}
+                                              />
+                                            </div>
+                                          );
+                                        } else {
+                                          return (
+                                            <div className={styles.bookingReviewContentFilesItem} key={index}>
+                                              <video className={styles.bookingReviewContentFilesItemSrc} src={assetItem.asset_url} autoPlay={true} loop={true} placeholder='empty' width={80} height={80} />
+                                            </div>
+                                          );
+                                        }
+                                      })}
+                                    </div>
                                   </div>
                                 </div>
                               </div>
@@ -667,6 +766,78 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
         </div>
       </Modal>
       {/* End Of : Modal Slider  */}
+      {/* Start Of: Modal Image Review */}
+      <Modal
+        show={ModalImagePreview}
+        onHide={handleModalImagePreviewClose}
+        animation={true}
+        centered={true}
+        dialogClassName={`${styles.modalBootstrap} ${styles.modalImagePreview}`}
+        contentClassName={`${styles.modalImagePreviewContainer}`}
+      >
+        <div className={`${styles.modalWrapper} ${styles.modalImagePreviewWrapper}`}>
+          <div className={styles.modalHeader}>
+            <h4>
+              Image Preview
+              {selectedImages.length > 1 && (
+                <span className={styles.modalImageCounter}>
+                  {currentImageIndex + 1} / {selectedImages.length}
+                </span>
+              )}
+            </h4>
+            <button className={styles.modalClose} onClick={handleModalImagePreviewClose}>
+              <IconXMark className={`svgr-icon ${styles.modalCloseSrc} ${styles.IconXMark}`} />
+            </button>
+          </div>
+          <div className={styles.modalContent}>
+            <div className={`${styles.modalContentImagePreview}`}>
+              <div className={styles.modalImagePreviewContent}>
+                <div className={styles.modalImagePreviewContainer}>
+                  {selectedImages.length > 0 && (
+                    <Image
+                      src={selectedImages[currentImageIndex]}
+                      width={500}
+                      height={500}
+                      alt={`Preview ${currentImageIndex + 1}`}
+                      className={styles.modalImagePreviewSrc}
+                    />
+                  )}
+                  {selectedImages.length > 1 && (
+                    <>
+                      <button className={`${styles.carouselNavButton} ${styles.carouselNavButtonPrev}`} onClick={handlePreviousImage}>
+                        <IconChevronLeft className={`svgr-icon ${styles.carouselNavIcon}`} />
+                      </button>
+                      <button className={`${styles.carouselNavButton} ${styles.carouselNavButtonNext}`} onClick={handleNextImage}>
+                        <IconChevronRight className={`svgr-icon ${styles.carouselNavIcon}`} />
+                      </button>
+                    </>
+                  )}
+                </div>
+                {selectedImages.length > 1 && (
+                  <div className={styles.modalImageThumbnails}>
+                    {selectedImages.map((imageUrl, index) => (
+                      <div
+                        key={index}
+                        className={`${styles.modalImageThumbnailItem} ${index === currentImageIndex ? styles.active : ''}`}
+                        onClick={() => handleImageClick(index)}
+                      >
+                        <Image
+                          src={imageUrl}
+                          width={60}
+                          height={60}
+                          alt={`Thumbnail ${index + 1}`}
+                          className={styles.modalImageThumbnailSrc}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Modal>
+      {/* End Of: Modal Image Review */}
     </InnerLayout >
   )
 }

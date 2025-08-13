@@ -240,7 +240,7 @@
             height: 100%;
             display: flex;
             text-align: center;
-      
+
             span {
               margin: auto;
               color: white;
@@ -300,8 +300,8 @@
             justify-content: center;
             width: 100%;
             padding: toRem(8) toRem(16);
-            border-radius: toRem(8);  
-            
+            border-radius: toRem(8);
+
             &[aria-selected='true']{
               background-color: $dark;
             }
@@ -502,6 +502,42 @@
               width: 100%;
             }
           }
+
+          .bookingReviewContentFilesWrapper {
+            position: relative;
+            width: 100%;
+            overflow-x: auto;
+
+            .bookingReviewContentFilesGroup {
+              position: relative;
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              gap: toRem(16);
+              flex-wrap: wrap;
+            }
+
+            .bookingReviewContentFilesItem {
+              position: relative;
+              width: toRem(80);
+              height: toRem(80);
+              border-radius: toRem(12);
+              overflow: hidden;
+
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              cursor: pointer;
+
+              .bookingReviewContentFilesItemSrc {
+                width: toRem(80);
+                height: toRem(80);
+                border-radius: toRem(12);
+                object-fit: cover;
+              }
+            }
+          }
         }
       }
       .divider {
@@ -518,7 +554,7 @@
       align-items: center;
       justify-content: center;
 
-      
+
       .showMoreButton{
         text-align: center;
         background: transparent;
@@ -773,8 +809,8 @@
     gap: toRem(24);
     overflow-y: auto;
     overflow-x: hidden;
-    
-  
+
+
     scrollbar-color: $babyblue $white;
     scrollbar-width: thin;
     scroll-behavior: smooth;
@@ -828,6 +864,157 @@
             font-size: $font-size-base;
             font-weight: $font-weight-semibold;
             line-height: $line-height-125;
+          }
+        }
+      }
+    }
+  }
+}
+
+.modalImagePreview {
+  max-width: toRem(700);
+  max-height: 90vh;
+
+  .modalImagePreviewWrapper {
+    @include flex(column, stretch);
+    gap: toRem(32);
+    padding: toRem(32) toRem(24);
+
+    .modalHeader {
+      h4 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+
+        .modalImageCounter {
+          font-size: $font-size-base;
+          font-weight: $font-weight-normal;
+          color: $dark-50;
+          margin-left: toRem(16);
+        }
+      }
+    }
+
+    .modalContentImagePreview {
+      display: flex;
+      flex-direction: column;
+      gap: toRem(24);
+
+      .modalImagePreviewContent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: toRem(24);
+        text-align: center;
+
+        .modalImagePreviewContainer {
+          position: relative;
+          max-width: 100%;
+          max-height: 60vh;
+          border-radius: toRem(16);
+          overflow: hidden;
+          background-color: $dark-10;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .modalImagePreviewSrc {
+            max-width: 100%;
+            max-height: 60vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+          }
+
+          .carouselNavButton {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: toRem(40);
+            height: toRem(40);
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.7);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.2s ease;
+
+            &:hover {
+              background-color: rgba(0, 0, 0, 0.9);
+              transform: translateY(-50%) scale(1.1);
+            }
+
+            .carouselNavIcon {
+              width: toRem(20);
+              height: toRem(20);
+              color: $white;
+
+              path {
+                stroke: $white;
+              }
+            }
+
+            &.carouselNavButtonPrev {
+              left: toRem(16);
+            }
+
+            &.carouselNavButtonNext {
+              right: toRem(16);
+            }
+          }
+        }
+
+        .modalImageThumbnails {
+          display: flex;
+          gap: toRem(8);
+          padding: toRem(8);
+          max-width: 100%;
+          overflow-x: auto;
+          scrollbar-width: thin;
+          scrollbar-color: $babyblue $white;
+
+          &::-webkit-scrollbar {
+            height: 4px;
+          }
+
+          &::-webkit-scrollbar-track {
+            background-color: $white;
+          }
+
+          &::-webkit-scrollbar-thumb {
+            background-color: $babyblue;
+            border-radius: toRem(2);
+          }
+
+          .modalImageThumbnailItem {
+            flex-shrink: 0;
+            width: toRem(60);
+            height: toRem(60);
+            border-radius: toRem(8);
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+
+            &:hover {
+              border-color: $babyblue;
+              opacity: 0.8;
+            }
+
+            &.active {
+              border-color: $babyblue;
+              box-shadow: 0 0 0 2px rgba($babyblue, 0.3);
+            }
+
+            .modalImageThumbnailSrc {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+            }
           }
         }
       }
