@@ -83,10 +83,25 @@ const Page = () => {
     setCount(value.length)
   }
 
+  // function for reset modal state
+  const resetRescheduleModal = () => {
+    setText('')
+    setCount(0)
+    setSelectedDate(undefined)
+    setSelectedTime('')
+    setActiveDateTab('morning')
+    setItemReschedule(null)
+    setIdBookingModal(undefined)
+    setError('')
+  }
+
   //for modal pop up
   const [ModalRescheduled, setModalRescheduled] = useState(false)
   const [itemReschedule, setItemReschedule] = useState<any>(null)
-  const handleModalRescheduledClose = () => setModalRescheduled(false)
+  const handleModalRescheduledClose = () => {
+    setModalRescheduled(false)
+    resetRescheduleModal()
+  }
   const handleModalRescheduledShow = (item: any) => {
     setItemReschedule(item)
     setIdBookingModal(item.id_booking)
@@ -322,6 +337,12 @@ const Page = () => {
     e.preventDefault()
     setError('')
 
+    // Validation before submitting
+    if (!selectedDate || !selectedTime) {
+      setError('Please select both date and time')
+      return
+    }
+
     const date = moment(selectedDate).format('YYYY-MM-DD')
     const rescheduleDate = `${date} ${selectedTime}`
 
@@ -333,17 +354,31 @@ const Page = () => {
 
     setLoading(true)
 
-    const { status, data: result, ok, error } = await callAPI('/my-booking/reschedule', 'POST', payload, true)
-    await retrieveMyBookings()
+    try {
+      const { status, data: result, ok, error } = await callAPI('/my-booking/reschedule', 'POST', payload, true)
 
-    setLoading(false)
+      if (ok) {
 
-    if (ok) {
-      setModalRescheduled(false)
-      setText('')
-      setCount(0)
-      setSelectedDate(undefined)
-      setSelectedTime('')
+        // reset all state
+        setModalRescheduled(false)
+        setText('')
+        setCount(0)
+        setSelectedDate(undefined)
+        setSelectedTime('')
+        setActiveDateTab('morning') // Reset tab default
+        setItemReschedule(null) // Reset item
+        setIdBookingModal(undefined) // Reset booking ID
+
+        // Refresh data
+        await retrieveMyBookings()
+
+      } else {
+        setError(error || 'Failed to reschedule booking')
+      }
+    } catch (error) {
+      setError('An error occurred while rescheduling')
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -954,6 +989,13 @@ const Page = () => {
                   </div>
                 </div>
               </div>
+              {error && (
+                <div className={styles.errorMessage}>
+                  <p style={{ color: 'red', fontSize: '14px', marginBottom: '16px' }}>
+                    {error}
+                  </p>
+                </div>
+              )}
               <Button type='submit' disabled={loading} variant='dark' className={`${styles.rescheduleSubmit}`}>
                 {loading ? 'Loading...' : 'Save Changes'}
               </Button>
@@ -1038,10 +1080,16 @@ const Page = () => {
             <div className={styles.modalContentSubmit}>
               <Button
                 onClick={() => {
-                  handleModalDateClose()
+                  if (selectedDate && selectedTime) {
+                    handleModalDateClose()
+                  } else {
+                    setError('Please select both date and time')
+                  }
                 }}
                 variant='dark'
-                className={`${styles.modalContentSubmitButton}`}>
+                className={`${styles.modalContentSubmitButton}`}
+                disabled={!selectedDate || !selectedTime}
+              >
                 Save Change
               </Button>
             </div>
