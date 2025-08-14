@@ -23,6 +23,8 @@ import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import { ProviderSettings } from './type'
 import _countriesAndCities from '@/db/countries+cities.json'
 import { CountriesAndCities } from '../../../../../types/types'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { reverseGeocoding } from '@/lib/geocoding'
 import Script from 'next/script'
 const countriesAndCities = _countriesAndCities as CountriesAndCities[]
@@ -171,13 +173,15 @@ const Page = ({ session }: Props) => {
     if (ok1 && ok2) {
       //* Used to re-fetch user data (trigger fetch function in provider layout)
       update({})
+      toast.success("Business Settings Updated Successfully!");
     } else {
       setErrorSubmission(error || 'Unknown error')
+      toast.error(error);
     }
 
     setLoadingSubmission(false)
   }
-  
+
   // Initialize Google Maps Loader
   const loader = new Loader({
     apiKey,
@@ -237,10 +241,10 @@ const Page = ({ session }: Props) => {
         setValue('city', city_geo)
       }
 
-      
+
       const postcode_input = document.getElementById('postcode') as HTMLInputElement
 
-      
+
       postcode_input.value = postcode
       setValue('postcode', postcode)
     })
@@ -258,7 +262,7 @@ const Page = ({ session }: Props) => {
     });
     return labelMap;
   };
-  
+
   const countryLabelToCodeMap = createCountryLabelMap();
 
   useEffect(() => {
@@ -381,7 +385,7 @@ const Page = ({ session }: Props) => {
                         placeholder="Your Company Postcode"
                         autoComplete="off"
                       />
-                      
+
                     </div>
                     <div className={styles.formGroup}>
                       <label>Country</label>
@@ -453,6 +457,18 @@ const Page = ({ session }: Props) => {
           </>
         ))}
       </form>
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2000}
+        hideProgressBar={true}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </div>
   )
 }
