@@ -7,6 +7,8 @@ import FormCheckInput from 'react-bootstrap/FormCheckInput'
 import IconPencil from '@/assets/images/icons/icon-pencil.svg'
 import EditIcon from '@/assets/images/icons/Pencil.svg'
 import SaveIcon from '@/assets/images/icons/IconCheck.svg'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { Session } from 'next-auth'
 import { useUserContext } from '../../layout'
 import LoadingState from '../../components/loading'
@@ -92,6 +94,9 @@ const Page = ({ session }: Props) => {
 
     if (!ok) {
       setErrorSubmission(error || 'Unknown error')
+      toast.error("Failed to Update Business Hours!");
+    } else {
+      toast.success("Business Hours Updated Successfully!");
     }
 
     setLoadingSubmission(false)
@@ -166,10 +171,10 @@ const Page = ({ session }: Props) => {
                           <p>{day}</p>
                           {!!availabilites?.[day].isEditable ? (
                             <>
-                              <select 
+                              <select
                               onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], start: e.target.value } }))}
                               value={availabilites?.[day].start || ''}
-                              
+
                               >
                                 {timeOptions.map((option) => (
                                   <option key={option.value} value={option.value}>
@@ -178,7 +183,7 @@ const Page = ({ session }: Props) => {
                                 ))}
                               </select>
                               <div style={{ paddingLeft: 12, paddingRight: 12 }}> - </div>
-                              <select 
+                              <select
                               onChange={(e) => setAvailabilites(prevState => ({ ...prevState, [day]: { ...prevState?.[day], end: e.target.value } }))}
                               value={availabilites?.[day].end || ''}
                               >
@@ -217,6 +222,18 @@ const Page = ({ session }: Props) => {
           </>
         ))}
       </div>
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2000}
+        hideProgressBar={true}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </div>
   )
 }
