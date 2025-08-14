@@ -17,27 +17,32 @@ const Page = ({ session }: Props) => {
   const [error, setError] = useState<string>('');
   const [data, setData] = useState<NotificationItem[]>([]);
 
+  const fetchNotifications = async () => {
+    setError('')
+    setLoading(true)
+
+    const payload = {
+      id_partner: session.user.id
+    }
+
+    const { data: result, ok, error } = await callAPI('/partner-homepage/notification', 'POST', payload, true)
+
+    if (ok) {
+      setData(result || [])
+    } else {
+      setError(error || 'Failed to fetch notifications')
+    }
+
+    setLoading(false)
+  }
+
+  const handleActionSuccess = (id_booking: number) => {
+    // Remove item from data array
+    setData(prevData => prevData.filter(item => item.id_booking !== id_booking))
+  }
+
   useEffect(() => {
-    (async () => {
-      setError('')
-      setLoading(true)
-
-      // Prepare our payload
-      const payload = {
-        id_partner: session.user.id
-      }
-
-      // Let's hit the API
-      const { data: result, ok, error } = await callAPI('/partner-homepage/notification', 'POST', payload, true)
-
-      if (ok && result?.length) {
-        setData(result as NotificationItem[])
-      } else {
-        setError(error || 'Unknown error')
-      }
-
-      setLoading(false)
-    })()
+    fetchNotifications()
   }, [])
 
   return (
@@ -50,15 +55,18 @@ const Page = ({ session }: Props) => {
             <p className={`${styles.emptyContentSubtitle}`}>Please wait while we fetch your booking notifications, they'll be here shortly.</p>
           </div>
         </div>
-      ) : ((error) ? (
+      ) : error ? (
         <div className={`${styles.empty}`}>
           <IllustrationDateEmpty className={`svgr-icon ${styles.emptyIllustration}`} />
           <div className={`${styles.emptyContent}`}>
-            <h4 className={`${styles.emptyContentTitle}`}>You don't have notifications</h4>
-            <p className={`${styles.emptyContentSubtitle}`}>Have fun with the dashboard! Any updates will show up here</p>
+            <h4 className={`${styles.emptyContentTitle}`}>Error loading notifications</h4>
+            <p className={`${styles.emptyContentSubtitle}`}>{error}</p>
+            <button onClick={fetchNotifications} className={`${styles.emptyButton}`}>
+              Try Again
+            </button>
           </div>
         </div>
-      ) : (!data.length ? (
+      ) : data.length === 0 ? (
         <div className={`${styles.empty}`}>
           <IllustrationDateEmpty className={`svgr-icon ${styles.emptyIllustration}`} />
           <div className={`${styles.emptyContent}`}>
@@ -70,12 +78,13 @@ const Page = ({ session }: Props) => {
         <div className={`${styles.mainWrapper} ${styles.notifications}`}>
           {data.map((item, index) => (
             <NotificationListItem
-              key={`notification-item-${index}`}
+              key={`notification-item-${item.id_booking}`}
               item={item}
-              onError={(error) => setError(error)} />
+              onError={(error) => setError(error)}
+              onSuccess={() => handleActionSuccess(item.id_booking)} />
           ))}
         </div>
-      )))}
+      )}
     </div>
   )
 }

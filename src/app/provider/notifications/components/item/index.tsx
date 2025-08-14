@@ -12,9 +12,10 @@ import moment from 'moment'
 interface Props {
   item: NotificationItem
   onError: (error: string) => void
+  onSuccess: () => void
 }
 
-const NotificationListItem = ({ item, onError }: Props) => {
+const NotificationListItem = ({ item, onError, onSuccess }: Props) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [success, setSuccess] = useState<'confirm' | 'cancel' | null>(null)
 
