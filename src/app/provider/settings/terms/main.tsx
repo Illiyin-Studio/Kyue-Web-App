@@ -8,6 +8,8 @@ import { callAPI } from '@/lib/axiosHelper';
 import LoadingState from '../../components/loading';
 import ReactSlider from 'react-slider'
 import { TermsOfPaymentData } from './types';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 
 interface Props {
@@ -57,8 +59,10 @@ const Page = ({ session }: Props) => {
 
     if (ok) {
       setData(result)
+      toast.success("Terms Updated Successfully!");
     } else {
       setErrorSubmission(error || 'Unknown error')
+      toast.error("Failed to Update Terms!");
     }
 
     setLoadingSubmission(false)
@@ -222,6 +226,18 @@ const Page = ({ session }: Props) => {
           </>
         ))}
       </form>
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2000}
+        hideProgressBar={true}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </div>
   )
 }
