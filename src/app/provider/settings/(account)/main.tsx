@@ -11,6 +11,8 @@ import { ProviderAccount } from '../../types'
 import { callAPI } from '@/lib/axiosHelper'
 import { useForm } from 'react-hook-form'
 import LoadingState from '../../components/loading'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 type FormInputs = {
   [key: string]: {
@@ -139,8 +141,10 @@ const Page = ({ session }: Props) => {
       })
 
       setFormData(filteredFormData)
+      toast.success("Account Information Updated Successfully!");
     } else {
       setErrorSubmission(error || 'Unknown error')
+      toast.error("Failed to Update Account Information!");
     }
 
     setLoadingSubmission(false)
@@ -215,6 +219,18 @@ const Page = ({ session }: Props) => {
             </>
           ))}
         </div>
+        <ToastContainer
+          position="bottom-right"
+          autoClose={2000}
+          hideProgressBar={true}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+        />
       </div>
 
 
@@ -268,8 +284,10 @@ const ChangePasswordModal = ({ show, onHide, sessionID }: ChangePasswordModalPro
       setNewPassword('')
       setConfirmNewPassword('')
       onHide && onHide()
+      toast.success("Password Changed Successfully!");
     } else {
       setErrorSubmission(error || 'Unknown error')
+      toast.error("Failed to Change Password!");
     }
 
     setLoadingSubmission(false)
