@@ -30,8 +30,9 @@
           border-bottom: 1px solid $dark-20;
 
           &.notificationsItemBooking {
-            @include flex(row, flex-start, flex-start);
+            @include flex(row, center, flex-start);
             gap: toRem(24);
+
 
             .notificationsItemBookingProfile {
               @include flex(row, flex-start, flex-start);
@@ -74,16 +75,25 @@
                 height: toRem(12);
                 background-color: $red;
                 border-radius: 100%;
+                align-self: center;
               }
             }
 
             .notificationsItemBookingAction {
-              @include flex(row, center);
+              @include flex(row, center, center);
               gap: toRem(8);
 
               .notificationsItemBookingActionButton {
                 width: max-content;
                 padding: toRem(8) toRem(16);
+                font-size: $font-size-sm;
+                font-weight: $font-weight-normal;
+                border-radius: toRem(6);
+
+                &:disabled {
+                  opacity: 0.6;
+                  cursor: not-allowed;
+                }
               }
             }
           }
@@ -164,6 +174,22 @@
       margin: 0 auto;
       padding: toRem(14) toRem(32);
       width: max-content;
+    }
+  }
+}
+
+.notificationsHeader {
+  margin-bottom: toRem(16);
+
+  .deleteAllButton {
+    padding: toRem(8) toRem(16);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-normal;
+    border-radius: toRem(6);
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
   }
 }

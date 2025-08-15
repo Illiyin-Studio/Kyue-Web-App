@@ -7,6 +7,7 @@ import { Session } from "next-auth"
 import { NotificationItem } from "./types"
 import { callAPI } from "@/lib/axiosHelper"
 import NotificationListItem from "./components/item"
+import { Button } from "react-bootstrap"
 
 interface Props {
   session: Session
@@ -16,6 +17,7 @@ const Page = ({ session }: Props) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
   const [data, setData] = useState<NotificationItem[]>([]);
+  const [deleteAllLoading, setDeleteAllLoading] = useState<boolean>(false);
 
   const fetchNotifications = async () => {
     setError('')
@@ -39,6 +41,54 @@ const Page = ({ session }: Props) => {
   const handleActionSuccess = (id_booking: number) => {
     // Remove item from data array
     setData(prevData => prevData.filter(item => item.id_booking !== id_booking))
+  }
+
+  const handleDeleteNotification = async (id_booking: number) => {
+    const payload = {
+      id_booking
+    }
+
+    const { ok, error } = await callAPI('/partner-homepage/delete-notification', 'POST', payload, true)
+
+    if (ok) {
+      // Remove item from data array
+      setData(prevData => prevData.filter(item => item.id_booking !== id_booking))
+    } else {
+      setError(error || 'Failed to delete notification')
+    }
+  }
+
+  const handleDeleteAllNotifications = async () => {
+    setDeleteAllLoading(true)
+    setError('')
+
+    // Filter only notifications that can be deleted (status !== 1)
+    const deletableNotifications = data.filter(item => item.status !== 1)
+
+    if (deletableNotifications.length === 0) {
+      setError('No notifications available to delete')
+      setDeleteAllLoading(false)
+      return
+    }
+
+    // Get array of booking IDs that can be deleted
+    const deletableBookingIds = deletableNotifications.map(item => item.id_booking)
+
+    const payload = {
+      id_partner: session.user.id,
+      booking_ids: deletableBookingIds
+    }
+
+    const { ok, error } = await callAPI('/partner-homepage/delete-all-notifications', 'POST', payload, true)
+
+    if (ok) {
+      setData([])
+      setData(prevData => prevData.filter(item => !deletableBookingIds.includes(item.id_booking)))
+    } else {
+      setError(error || 'Failed to delete all notifications')
+    }
+
+    setDeleteAllLoading(false)
   }
 
   useEffect(() => {
@@ -76,12 +126,26 @@ const Page = ({ session }: Props) => {
         </div>
       ) : (
         <div className={`${styles.mainWrapper} ${styles.notifications}`}>
+          {/* Delete All Button */}
+          <div className={`${styles.notificationsHeader}`}>
+            <Button
+              disabled={deleteAllLoading || data.filter(item => item.status !== 1).length === 0}
+              onClick={handleDeleteAllNotifications}
+              type="button"
+              variant="outline-danger"
+              className={`${styles.deleteAllButton}`}
+            >
+              {deleteAllLoading ? 'Deleting...' : 'Delete All Notifications'}
+            </Button>
+          </div>
+
           {data.map((item, index) => (
             <NotificationListItem
               key={`notification-item-${item.id_booking}`}
               item={item}
               onError={(error) => setError(error)}
-              onSuccess={() => handleActionSuccess(item.id_booking)} />
+              onSuccess={() => handleActionSuccess(item.id_booking)}
+              onDelete={() => handleDeleteNotification(item.id_booking)} />
           ))}
         </div>
       )}

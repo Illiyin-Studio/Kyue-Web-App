@@ -13,10 +13,12 @@ interface Props {
   item: NotificationItem
   onError: (error: string) => void
   onSuccess: () => void
+  onDelete: () => void
 }
 
-const NotificationListItem = ({ item, onError, onSuccess }: Props) => {
+const NotificationListItem = ({ item, onError, onSuccess, onDelete }: Props) => {
   const [loading, setLoading] = useState<boolean>(false);
+  const [deleteLoading, setDeleteLoading] = useState<boolean>(false);
   const [success, setSuccess] = useState<'confirm' | 'cancel' | null>(null)
 
   const handleUpdateBookingStatus = async (notificationID: number, id_booking: number, status: 'confirm' | 'cancel') => {
@@ -46,6 +48,25 @@ const NotificationListItem = ({ item, onError, onSuccess }: Props) => {
     setLoading(false)
   }
 
+  const handleDeleteNotification = async () => {
+    setDeleteLoading(true)
+    onError('')
+
+    const payload = {
+      id_booking: item.id_booking
+    }
+
+    const { ok, error } = await callAPI('/partner-homepage/delete-notification', 'POST', payload, true)
+
+    if (ok) {
+      onDelete()
+    } else {
+      onError(error || 'Failed to delete notification')
+    }
+
+    setDeleteLoading(false)
+  }
+
   return (
     <div className={`${styles.notificationsItem} ${styles.notificationsItemBooking}`}>
       <div className={`${styles.notificationsItemBookingProfile}`}>
@@ -61,13 +82,36 @@ const NotificationListItem = ({ item, onError, onSuccess }: Props) => {
       <div className={`${styles.notificationsItemBookingAction}`}>
         {item?.status === 1 && (
           <Button
-            disabled={loading || !!success}
-            onClick={() => handleUpdateBookingStatus(item.notification, item.id_booking, 'confirm')} type="button" variant="success" className={`${styles.notificationsItemBookingActionButton} ${styles.notificationsItemBookingActionAccept}`}>{loading ? 'Please wait...' : (success ? 'Accepted' : 'Accept')}</Button>
+            disabled={loading || !!success || deleteLoading}
+            onClick={() => handleUpdateBookingStatus(item.notification, item.id_booking, 'confirm')}
+            type="button"
+            variant="success"
+            className={`${styles.notificationsItemBookingActionButton} ${styles.notificationsItemBookingActionAccept}`}
+          >
+            {loading ? 'Please wait...' : (success ? 'Accepted' : 'Accept')}
+          </Button>
         )}
         {item?.status === 0 && (
           <Button
-            disabled={loading || !!success}
-            onClick={() => handleUpdateBookingStatus(item.notification, item.id_booking, 'cancel')} type="button" variant="danger" className={`${styles.notificationsItemBookingActionButton} ${styles.notificationsItemBookingActionDecline}`}>{loading ? 'Please wait...' : (success ? 'Declined' : 'Decline')}</Button>
+            disabled={loading || !!success || deleteLoading}
+            onClick={() => handleUpdateBookingStatus(item.notification, item.id_booking, 'cancel')}
+            type="button"
+            variant="danger"
+            className={`${styles.notificationsItemBookingActionButton} ${styles.notificationsItemBookingActionDecline}`}
+          >
+            {loading ? 'Please wait...' : (success ? 'Declined' : 'Decline')}
+          </Button>
+        )}
+        {item?.status !== 1 && (
+          <Button
+            disabled={loading || deleteLoading}
+            onClick={handleDeleteNotification}
+            type="button"
+            variant="danger"
+            className={`${styles.notificationsItemBookingActionButton} ${styles.notificationsItemBookingActionDecline}`}
+          >
+            {deleteLoading ? 'Deleting...' : 'Delete Notification'}
+          </Button>
         )}
       </div>
     </div>
