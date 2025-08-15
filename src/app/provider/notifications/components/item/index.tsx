@@ -8,11 +8,12 @@ import Image from 'next/image'
 import defaultProfileImage from '@/assets/images/default-profile.jpg'
 import { Button } from 'react-bootstrap'
 import moment from 'moment'
+import { toast } from 'react-toastify';
 
 interface Props {
   item: NotificationItem
   onError: (error: string) => void
-  onSuccess: () => void
+  onSuccess: (action: 'confirm' | 'cancel') => void
   onDelete: () => void
 }
 
@@ -39,9 +40,11 @@ const NotificationListItem = ({ item, onError, onSuccess, onDelete }: Props) => 
     // You just need the 'ok' indicator to detect is it success or not
     if (ok) {
       setSuccess(status)
+      toast.error(error || 'Unknown error');
     } else {
       // Set our error state
       onError(error || 'Unknown error')
+      toast.error(error || 'Unknown error');
     }
 
     // Disable our loading indicator
@@ -62,6 +65,7 @@ const NotificationListItem = ({ item, onError, onSuccess, onDelete }: Props) => 
       onDelete()
     } else {
       onError(error || 'Failed to delete notification')
+      toast.error(error || 'Failed to delete notification');
     }
 
     setDeleteLoading(false)

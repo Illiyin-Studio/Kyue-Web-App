@@ -8,6 +8,8 @@ import { NotificationItem } from "./types"
 import { callAPI } from "@/lib/axiosHelper"
 import NotificationListItem from "./components/item"
 import { Button } from "react-bootstrap"
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 interface Props {
   session: Session
@@ -38,9 +40,16 @@ const Page = ({ session }: Props) => {
     setLoading(false)
   }
 
-  const handleActionSuccess = (id_booking: number) => {
+  const handleActionSuccess = (id_booking: number, action: 'confirm' | 'cancel') => {
     // Remove item from data array
     setData(prevData => prevData.filter(item => item.id_booking !== id_booking))
+
+    // Show success toast
+    if (action === 'confirm') {
+      toast.success('Booking accepted successfully!');
+    } else {
+      toast.success('Booking declined successfully!');
+    }
   }
 
   const handleDeleteNotification = async (id_booking: number) => {
@@ -53,8 +62,10 @@ const Page = ({ session }: Props) => {
     if (ok) {
       // Remove item from data array
       setData(prevData => prevData.filter(item => item.id_booking !== id_booking))
+      toast.success('Notification deleted successfully!');
     } else {
       setError(error || 'Failed to delete notification')
+      toast.error(error || 'Failed to delete notification');
     }
   }
 
@@ -84,8 +95,10 @@ const Page = ({ session }: Props) => {
     if (ok) {
       setData([])
       setData(prevData => prevData.filter(item => !deletableBookingIds.includes(item.id_booking)))
+      toast.success(`${deletableNotifications.length} notifications deleted successfully!`);
     } else {
       setError(error || 'Failed to delete all notifications')
+      toast.error(error || 'Failed to delete all notifications');
     }
 
     setDeleteAllLoading(false)
@@ -144,11 +157,23 @@ const Page = ({ session }: Props) => {
               key={`notification-item-${item.id_booking}`}
               item={item}
               onError={(error) => setError(error)}
-              onSuccess={() => handleActionSuccess(item.id_booking)}
+              onSuccess={(action) => handleActionSuccess(item.id_booking, action)}
               onDelete={() => handleDeleteNotification(item.id_booking)} />
           ))}
         </div>
       )}
+      <ToastContainer
+          position="bottom-right"
+          autoClose={2000}
+          hideProgressBar={true}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+        />
     </div>
   )
 }
