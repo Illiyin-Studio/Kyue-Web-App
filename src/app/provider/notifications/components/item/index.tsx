@@ -40,7 +40,7 @@ const NotificationListItem = ({ item, onError, onSuccess, onDelete }: Props) => 
     // You just need the 'ok' indicator to detect is it success or not
     if (ok) {
       setSuccess(status)
-      toast.error(error || 'Unknown error');
+      onSuccess(status)
     } else {
       // Set our error state
       onError(error || 'Unknown error')
