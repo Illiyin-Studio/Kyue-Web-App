@@ -20,7 +20,6 @@ interface Props {
 const NotificationListItem = ({ item, onError, onSuccess, onDelete }: Props) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [deleteLoading, setDeleteLoading] = useState<boolean>(false);
-  const [success, setSuccess] = useState<'confirm' | 'cancel' | null>(null)
 
   const handleUpdateBookingStatus = async (notificationID: number, id_booking: number, status: 'confirm' | 'cancel') => {
     // Reset the error message
@@ -39,7 +38,6 @@ const NotificationListItem = ({ item, onError, onSuccess, onDelete }: Props) => 
 
     // You just need the 'ok' indicator to detect is it success or not
     if (ok) {
-      setSuccess(status)
       onSuccess(status)
     } else {
       // Set our error state
@@ -86,24 +84,24 @@ const NotificationListItem = ({ item, onError, onSuccess, onDelete }: Props) => 
       <div className={`${styles.notificationsItemBookingAction}`}>
         {item?.status === 1 && (
           <Button
-            disabled={loading || !!success || deleteLoading}
+            disabled={loading || deleteLoading}
             onClick={() => handleUpdateBookingStatus(item.notification, item.id_booking, 'confirm')}
             type="button"
             variant="success"
             className={`${styles.notificationsItemBookingActionButton} ${styles.notificationsItemBookingActionAccept}`}
           >
-            {loading ? 'Please wait...' : (success ? 'Accepted' : 'Accept')}
+            {loading ? 'Please wait...' : 'Accept'}
           </Button>
         )}
         {item?.status === 0 && (
           <Button
-            disabled={loading || !!success || deleteLoading}
+            disabled={loading || deleteLoading}
             onClick={() => handleUpdateBookingStatus(item.notification, item.id_booking, 'cancel')}
             type="button"
             variant="danger"
             className={`${styles.notificationsItemBookingActionButton} ${styles.notificationsItemBookingActionDecline}`}
           >
-            {loading ? 'Please wait...' : (success ? 'Declined' : 'Decline')}
+            {loading ? 'Please wait...' : 'Decline'}
           </Button>
         )}
         {item?.status !== 1 && (

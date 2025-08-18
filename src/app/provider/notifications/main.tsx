@@ -41,8 +41,18 @@ const Page = ({ session }: Props) => {
   }
 
   const handleActionSuccess = (id_booking: number, action: 'confirm' | 'cancel') => {
-    // Remove item from data array
-    setData(prevData => prevData.filter(item => item.id_booking !== id_booking))
+    setData(prevData => {
+      if (action === 'cancel') {
+        return prevData.filter(item => item.id_booking !== id_booking);
+      } else {
+        return prevData.map(item => {
+          if (item.id_booking === id_booking) {
+            return { ...item, status: 2 };
+          }
+          return item;
+        });
+      }
+    });
 
     // Show success toast
     if (action === 'confirm') {
