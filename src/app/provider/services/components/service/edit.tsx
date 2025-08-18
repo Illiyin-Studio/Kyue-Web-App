@@ -11,6 +11,7 @@ import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import IconCheck from '@/assets/images/icons/IconCheck.svg'
 import CaretDown from '@/assets/images/icons/CaretDown.svg'
 import defaultProfileImage from '@/assets/images/default-profile.jpg'
+import { toast } from 'react-toastify';
 
 
 interface Props {
@@ -71,8 +72,12 @@ const EditServiceModal = ({ show, onHide, staffs, selectedEditService, loading, 
     const ok = await triggerOnSubmit({ ...data, id_staff: selectedStaffs.map(({ id_staff }) => id_staff), id_partner_service: selectedEditService.id_partner_service })
 
     if (ok) {
+      toast.success('Service updated successfully!');
       reset()
       setSelectedStaffs([])
+      onHide()
+    } else {
+      toast.error('Failed to update service');
     }
   }
 
@@ -90,8 +95,12 @@ const EditServiceModal = ({ show, onHide, staffs, selectedEditService, loading, 
       const ok = await triggerOnSubmit({ id_partner_service: selectedEditService.id_partner_service, soft_delete: 1 })
 
       if (ok) {
+        toast.success('Service deleted successfully!');
         reset()
         setSelectedStaffs([])
+        onHide()
+      } else {
+        toast.error('Failed to delete service');
       }
     }
   }

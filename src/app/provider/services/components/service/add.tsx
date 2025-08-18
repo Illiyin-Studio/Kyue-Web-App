@@ -6,6 +6,7 @@ import { Button, Form, InputGroup, Modal } from 'react-bootstrap'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { StaffListItem, StaffListItemOfCategory } from '../../types'
 import Image from 'next/image'
+import { toast } from 'react-toastify';
 
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import IconCheck from '@/assets/images/icons/IconCheck.svg'
@@ -70,8 +71,12 @@ const AddServiceModal = ({ show, onHide, staffs, loading, triggerOnSubmit }: Pro
     const ok = await triggerOnSubmit({ ...data, id_staff: selectedStaffs.map(({ id_staff }) => id_staff) })
 
     if (ok) {
+      toast.success('Service added successfully!');
       reset()
       setSelectedStaffs([])
+      onHide()
+    } else {
+      toast.error('Failed to add service');
     }
   }
 

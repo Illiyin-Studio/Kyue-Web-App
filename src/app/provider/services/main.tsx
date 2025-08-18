@@ -19,6 +19,8 @@ import AddServiceModal from "./components/service/add"
 import AddCategoryModal from "./components/category/add"
 import EditCategoryModal from "./components/category/edit"
 import EditServiceModal from "./components/service/edit"
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 
 interface Props {
@@ -130,9 +132,11 @@ const Page = ({ session, categories, staffs }: Props) => {
     const { ok, error } = await callAPI('/partner-service/store-category', 'POST', payload, true)
 
     if (ok) {
+      toast.success('Category saved successfully!');
       await getData()
     } else {
       setError(error || 'Unkown error')
+      toast.error(error || 'Failed to save category');
     }
 
     setLoading(false)
@@ -156,9 +160,11 @@ const Page = ({ session, categories, staffs }: Props) => {
     const { ok, error } = await callAPI('/partner-service/store-service', 'POST', payload, true)
 
     if (ok) {
+      toast.success('Service saved successfully!');
       await getData()
     } else {
       setError(error || 'Unkown error')
+      toast.error(error || 'Failed to save service');
     }
 
     setLoading(false)
@@ -328,6 +334,19 @@ const Page = ({ session, categories, staffs }: Props) => {
         />
       )}
       {/* End Of : Modal Edit Service */}
+
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2000}
+        hideProgressBar={true}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </>
   )
 }

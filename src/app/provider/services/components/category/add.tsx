@@ -5,6 +5,7 @@ import styles from '../../page.module.scss'
 import { Button, Modal } from 'react-bootstrap'
 import { AllCategoryListItem } from '../../types'
 import Image from 'next/image'
+import { toast } from 'react-toastify';
 
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import IconCheck from '@/assets/images/icons/IconCheck.svg'
@@ -79,6 +80,13 @@ const AddCategoryModal = ({ show, onHide, options, loading, triggerOnSubmit }: P
       id_category: selectedCategory.id_category,
       color: selectedCategoryColor.replace('#', '')
     })
+
+    if (ok) {
+      toast.success('Category added successfully!');
+      onHide()
+    } else {
+      toast.error('Failed to add category');
+    }
   }
 
   useEffect(() => {

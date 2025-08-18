@@ -4,6 +4,7 @@ import React, { MouseEventHandler, useEffect, useRef, useState } from 'react'
 import styles from '../../page.module.scss'
 import { Button, Modal } from 'react-bootstrap'
 import { CategoryListItem } from '../../types'
+import { toast } from 'react-toastify';
 
 import IconXMark from '@/assets/images/icons/icon-x-mark.svg'
 import IconCheck from '@/assets/images/icons/IconCheck.svg'
@@ -79,6 +80,13 @@ const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loadin
       id_partner_category: selectedCategory,
       color: selectedCategoryColor.replace('#', '')
     })
+
+    if (ok) {
+      toast.success('Category updated successfully!');
+      onHide()
+    } else {
+      toast.error('Failed to update category');
+    }
   }
 
   const handleDeleteCategory = async () => {
@@ -87,6 +95,13 @@ const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loadin
         id_partner_category: selectedCategory,
         soft_delete: 1
       })
+
+      if (ok) {
+        toast.success('Category deleted successfully!');
+        onHide()
+      } else {
+        toast.error('Failed to delete category');
+      }
     }
   }
 
