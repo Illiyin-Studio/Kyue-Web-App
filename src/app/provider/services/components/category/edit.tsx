@@ -19,10 +19,11 @@ interface Props {
   options: CategoryListItem[]
   loading: boolean
   triggerOnSubmit: (payload: { [key: string]: any }) => Promise<boolean>
+  onDeleteRequest: (id: number | null) => void
 }
 
 
-const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loading, triggerOnSubmit }: Props) => {
+const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loading, triggerOnSubmit, onDeleteRequest }: Props) => {
   const categoryColors = [
     '#66C1EE',
     '#FF9589',
@@ -37,7 +38,6 @@ const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loadin
     '#76C9F2',
     '#5DB37E',
   ];
-
 
   //for modal dropdown select category
   const [isDropdownSpecializationVisible, setDropdownSpecializationVisible] = useState(false);
@@ -90,19 +90,7 @@ const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loadin
   }
 
   const handleDeleteCategory = async () => {
-    if (window.confirm('Deleting this category will immediately remove it from your website. Are you sure?')) {
-      const ok = await triggerOnSubmit({
-        id_partner_category: selectedCategory,
-        soft_delete: 1
-      })
-
-      if (ok) {
-        toast.success('Category deleted successfully!');
-        onHide()
-      } else {
-        toast.error('Failed to delete category');
-      }
-    }
+    onDeleteRequest(selectedCategory);
   }
 
   useEffect(() => {
@@ -120,6 +108,13 @@ const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loadin
       setSelectedCategoryColor(categoryColors[0])
     }
   }, [selectedEditCategory])
+
+  // Open the dropdown automatically when the modal is shown
+  useEffect(() => {
+    if (show) {
+      setDropdownSpecializationVisible(true);
+    }
+  }, [show]);
 
   return (
     <>
@@ -156,7 +151,10 @@ const EditCategoryModal = ({ show, onHide, selectedEditCategory, options, loadin
                             value={category.id_partner_category}
                             className={styles.selectCategorySelectDropdownInput}
                             checked={selectedCategory === category.id_partner_category}
-                            onChange={() => setSelectedCategory(category.id_partner_category)}
+                            onChange={() => {
+                              setSelectedCategory(category.id_partner_category);
+                              setDropdownSpecializationVisible(false); // Close dropdown after selection
+                            }}
                           />
                           <label htmlFor={`edit-category-option-${category.id_partner_category}`} className={styles.selectCategorySelectDropdownLabel}>
                             <span className={styles.selectCategorySelectDropdownBox}>

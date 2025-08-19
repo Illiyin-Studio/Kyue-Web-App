@@ -21,6 +21,7 @@ import EditCategoryModal from "./components/category/edit"
 import EditServiceModal from "./components/service/edit"
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import DeleteCategoryModal from "./components/category/delete"
 
 
 interface Props {
@@ -38,6 +39,9 @@ const Page = ({ session, categories, staffs }: Props) => {
   const [editServiceCategoryID, setEditServiceCategoryID] = useState<number | null>(null)
   const [editServiceStaffs, setEditServiceStaffs] = useState<StaffListItemOfCategory[]>([])
   const [selectedEditService, setSelectedEditService] = useState<ServiceListItemOfCategory | null>(null) // id_partner_category
+
+  const [ModalDeleteCategory, setModalDeleteCategory] = useState(false);
+  const [selectedDeleteCategory, setSelectedDeleteCategory] = useState<number | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -83,6 +87,14 @@ const Page = ({ session, categories, staffs }: Props) => {
     setModalEditCategory(true)
   };
 
+  // for modal delete popup category
+  const handleModalDeleteCategoryShow = (id: number | null) => {
+    setSelectedDeleteCategory(id);
+    setModalDeleteCategory(true);
+  };
+
+  const handleModalDeleteCategoryClose = () => setModalDeleteCategory(false);
+
   //for modal pop up add service
   const [ModalAddService, setModalAddService] = useState(false);
   const handleModalAddServiceClose = () => setModalAddService(false);
@@ -99,7 +111,6 @@ const Page = ({ session, categories, staffs }: Props) => {
     setEditServiceCategoryID(id_partner_category)
     setModalEditService(true)
   };
-
 
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string>('')
@@ -132,11 +143,9 @@ const Page = ({ session, categories, staffs }: Props) => {
     const { ok, error } = await callAPI('/partner-service/store-category', 'POST', payload, true)
 
     if (ok) {
-      toast.success('Category saved successfully!');
       await getData()
     } else {
       setError(error || 'Unkown error')
-      toast.error(error || 'Failed to save category');
     }
 
     setLoading(false)
@@ -307,8 +316,26 @@ const Page = ({ session, categories, staffs }: Props) => {
         selectedEditCategory={selectedEditCategory}
         loading={loading}
         triggerOnSubmit={handleAddOrEditCategory}
+        onDeleteRequest={(id) => {
+          handleModalEditCategoryClose();
+          handleModalDeleteCategoryShow(id);
+        }}
       />
       {/* End Of : Modal Edit Category */}
+
+      {/* Start Of : Modal Delete Category */}
+      <DeleteCategoryModal
+        show={ModalDeleteCategory}
+        onHide={handleModalDeleteCategoryClose}
+        onCancel={() => {
+          handleModalDeleteCategoryClose();
+          handleModalEditCategoryShow(selectedDeleteCategory || 0);
+        }}
+        selectedCategory={selectedDeleteCategory}
+        loading={loading}
+        triggerOnSubmit={handleAddOrEditCategory}
+      />
+      {/* End Of : Modal Delete Category */}
 
       {/* Start Of : Modal Add New Service */}
       {addServiceCategoryID && (

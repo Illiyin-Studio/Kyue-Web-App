@@ -276,6 +276,8 @@
     }
   }
 
+
+
   .modalContent {
     display: flex;
     flex-direction: column;
@@ -308,6 +310,30 @@
 
       .modalContentSubmitButton {
         width: 100%;
+      }
+    }
+  }
+
+    &.modalDeleteCategory {
+    max-width: toRem(406);
+    max-height: max-content;
+
+    .modalDeleteCategoryWrapper {
+      @include flex(column, stretch);
+      gap: toRem(24);
+      padding: toRem(32) toRem(24);
+
+      .modalContentDeleteCategory {
+        @include flex(column, stretch);
+        gap: toRem(24);
+
+        .deleteCategoryMessage {
+          font-size: $font-size-base;
+          font-weight: $font-weight-normal;
+          line-height: $line-height-150;
+          color: $dark;
+          text-align: center;
+        }
       }
     }
   }
