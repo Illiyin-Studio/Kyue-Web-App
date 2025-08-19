@@ -7,6 +7,7 @@ import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import Script from "next/script"
 import { useReactToPrint } from 'react-to-print'
+import { toast } from 'react-toastify';
 
 import styles from './page.module.scss'
 import './mollieComponent.css'
@@ -94,6 +95,43 @@ const Page = ({ data }: Props) => {
   const [mollieCreditEntered, setMollieCreditEntered] = useState<boolean>(false)
   const [mollieMethodEntered, setMollieMethodEntered] = useState<boolean>(false)
 
+  // for discount code
+  const [discountCode, setDiscountCode] = useState<string>('');
+  const [appliedDiscount, setAppliedDiscount] = useState<number>(0);
+  const [discountError, setDiscountError] = useState<string | null>(null);
+  const [showDiscountModal, setShowDiscountModal] = useState<boolean>(false);
+  const [discountModalMessage, setDiscountModalMessage] = useState<string>('');
+
+  const handleApplyDiscount = async () => {
+    if (!discountCode) return;
+    setDiscountError(null);
+    setLoading(true);
+
+    const payload = {
+      id_booking: data.id_booking,
+      discount_code: discountCode,
+    };
+
+    const { status, data: discountData, ok, error } = await callAPI('/booking/apply-discount', 'POST', payload, true);
+
+    setLoading(false);
+
+    let message = '';
+    if (ok && discountData?.discount_amount) {
+      setAppliedDiscount(discountData.discount_amount);
+      message = 'Discount applied successfully!';
+      toast.success(message);
+    } else {
+      setAppliedDiscount(0);
+      message = error || 'Failed to apply discount';
+      setDiscountError(message);
+      toast.error(message);
+    }
+
+    setDiscountModalMessage(message);
+    setShowDiscountModal(true);
+  };
+
   useEffect(() => {
     if (mollieCreditEntered && mollieInitialized) {
       const initMollie = (window as any)?.initMollie
@@ -145,6 +183,7 @@ const Page = ({ data }: Props) => {
       const paymentPayload = {
         id_booking: data.id_booking,
         payment_type: selectedPaymentMethod,
+        discount_code: appliedDiscount > 0 ? discountCode : null,
       }
       const { status: paymentStatus, data: paymentData, ok, error } = await callAPI(`/booking/request-payment`, 'POST', paymentPayload, true)
       if (ok) {
@@ -239,10 +278,10 @@ const Page = ({ data }: Props) => {
 
   const splitFullName = (fullName:string) => {
     const nameParts = fullName.trim().split(' ');
-  
+
     let firstName = '';
     let lastName = '';
-  
+
     if (nameParts.length === 1) {
       firstName = nameParts[0];
     } else if (nameParts.length === 2) {
@@ -252,7 +291,7 @@ const Page = ({ data }: Props) => {
       firstName = nameParts[0];
       lastName = nameParts[nameParts.length - 1];
     }
-  
+
     return { firstName, lastName };
   };
 
@@ -426,23 +465,39 @@ const Page = ({ data }: Props) => {
                       </div>
                       <div className={styles.checkoutDivider}>
                       </div>
-                      <form action="#" className={styles.checkoutDiscount}>
+                      <form onSubmit={(e) => { e.preventDefault(); handleApplyDiscount(); }} className={styles.checkoutDiscount}>
                         <IconDiscount className={`svgr-icon ${styles.IconDiscount}`} />
-                        <input className={styles.checkoutDiscountText} type="text" name="place" id="place" placeholder='Discount Code' autoComplete="off" />
-                        <Button variant="dark" className={`${styles.checkoutDiscountButton}`}>Apply</Button>
+                        <input
+                          className={styles.checkoutDiscountText}
+                          type="text"
+                          name="discountCode"
+                          id="discountCode"
+                          placeholder='Discount Code'
+                          autoComplete="off"
+                          value={discountCode}
+                          onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
+                        />
+                        <Button variant="dark" type="submit" disabled={loading} className={`${styles.checkoutDiscountButton}`}>{loading ? 'Applying...' : 'Apply'}</Button>
                       </form>
+                      {discountError && <p className="text-danger">{discountError}</p>}
                       <div className={styles.checkoutTotal}>
                         <div className={styles.checkoutTotalItem}>
                           <p className={styles.checkoutTotalItemTitle}>Subtotal</p>
                           <p className={styles.checkoutTotalItemValue}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
                         </div>
+                        {appliedDiscount > 0 && (
+                          <div className={styles.checkoutTotalItem}>
+                            <p className={styles.checkoutTotalItemTitle}>Discount</p>
+                            <p className={styles.checkoutTotalItemValue}>-£{appliedDiscount.toFixed(2)}</p>
+                          </div>
+                        )}
                         <div className={styles.checkoutTotalItem}>
                           <p className={styles.checkoutTotalItemTitle}>Tax</p>
-                          <p className={styles.checkoutTotalItemValue}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
+                          <p className={styles.checkoutTotalItemValue}>£{((data.total_payment - appliedDiscount) - data.total_booking).toFixed(2) ?? '0.00'}</p>
                         </div>
                         <div className={`${styles.checkoutTotalItem} ${styles.checkoutTotalItemFinal}`}>
                           <p className={styles.checkoutTotalItemTitle}>Total</p>
-                          <p className={styles.checkoutTotalItemValue}>£{data.total_payment.toFixed(2) ?? '0.00'}</p>
+                          <p className={styles.checkoutTotalItemValue}>£{(data.total_payment - appliedDiscount).toFixed(2) ?? '0.00'}</p>
                         </div>
                       </div>
                     </div>
@@ -572,13 +627,19 @@ const Page = ({ data }: Props) => {
                 <p className={`${styles.receiptBodyTotalDetail}`}>Subtotal</p>
                 <p className={`${styles.receiptBodyTotalDetail}`}>£{data.total_booking.toFixed(2) ?? '0.00'}</p>
               </div>
+              {appliedDiscount > 0 && (
+                <div className={`${styles.receiptBodyTotalInner}`}>
+                  <p className={`${styles.receiptBodyTotalDetail}`}>Discount</p>
+                  <p className={`${styles.receiptBodyTotalDetail}`}>-£{appliedDiscount.toFixed(2)}</p>
+                </div>
+              )}
               <div className={`${styles.receiptBodyTotalInner}`}>
                 <p className={`${styles.receiptBodyTotalDetail}`}>Tax</p>
-                <p className={`${styles.receiptBodyTotalDetail}`}>£{(data.total_payment - data.total_booking).toFixed(2) ?? '0.00'}</p>
+                <p className={`${styles.receiptBodyTotalDetail}`}>£{((data.total_payment - appliedDiscount) - data.total_booking).toFixed(2) ?? '0.00'}</p>
               </div>
               <div className={`${styles.receiptBodyTotalInner}`}>
                 <p className={`${styles.receiptBodyTotalName}`}>Total</p>
-                <p className={`${styles.receiptBodyTotalValue}`}>£{data.total_payment.toFixed(2) ?? '0.00'}</p>
+                <p className={`${styles.receiptBodyTotalValue}`}>£{(data.total_payment - appliedDiscount).toFixed(2) ?? '0.00'}</p>
               </div>
             </div>
           </div>
