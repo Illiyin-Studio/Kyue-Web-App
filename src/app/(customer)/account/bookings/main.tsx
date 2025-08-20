@@ -6,6 +6,8 @@ import { Button, Container, Row, Col, Tab, Tabs, Nav, Badge, Modal } from 'react
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import 'react-datepicker/dist/react-datepicker.css'
+import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
 
 import { Calendar } from 'react-date-range'
 import 'react-date-range/dist/styles.css' // main style file
@@ -276,12 +278,50 @@ const Page = () => {
   const [error, setError] = useState<string>('')
   const { data: session, status } = useSession()
 
-  useEffect(() => {
-    if (status === 'authenticated') setIsLoggedIn(true)
-    else router.replace('/')
+  // lazy and skeleton loading
+  const [bookingsLoading, setBookingsLoading] = useState(false);
 
-    retrieveMyBookings()
-  }, [session])
+  useEffect(() => {
+    if (status === 'authenticated') {
+      setIsLoggedIn(true);
+      const fetchBookings = async () => {
+        setBookingsLoading(true);
+        await retrieveMyBookings();
+        setBookingsLoading(false);
+      };
+      fetchBookings();
+    } else {
+      router.replace('/');
+    }
+  }, [session]);
+
+  const BookingItemSkeleton = () => {
+    return (
+      <div className={styles.myBookingsItem}>
+        <div className={styles.myBookingsItemHeader}>
+          <div className={styles.myBookingsItemHeaderLeft}>
+            <Skeleton width={250} height={24} borderRadius="0.25rem" style={{ marginTop: '24px', marginLeft: '24px' }} />
+            <Skeleton width={150} height={20} borderRadius="0.25rem" style={{  marginLeft: '24px' }} />
+          </div>
+        </div>
+        <div className={styles.myBookingsItemContent}>
+          <div className={styles.myBookingsItemContentLeft}>
+            <div className={styles.checkoutContent}>
+              <div className={styles.checkoutContentPlace}>
+                <Skeleton width={825} height={96} borderRadius="0.25rem" style={{  marginLeft: '24px', marginTop: '48px' }}/>
+              </div>
+            </div>
+            <div className={styles.checkoutServices}>
+              <div className={styles.checkoutServicesItem}>
+                <Skeleton width={150} height={16} borderRadius="0.25rem" style={{  marginLeft: '24px', marginTop: '20px' }}/>
+                <Skeleton width={120} height={16} borderRadius="0.25rem" style={{  marginLeft: '24px' }}/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   const retrieveMyBookings = async () => {
     const payload = {
@@ -428,294 +468,310 @@ const Page = () => {
             <Col>
               <Tab.Content className={styles.myBookingsTabContent}>
                 <Tab.Pane className={`${styles.myBookingsTabPane} ${activeTab === 'upcoming' ? styles.active : ''}`} eventKey='upcoming'>
-                  {!upcomingEmpty && (
-                    <div className={styles.myBookingsGroups}>
-                      {myBookings?.upcoming.length > 0 &&
-                        myBookings?.upcoming.map((item: any, index: number) => {
-                          return (
-                            <BookingItem
-                              item={item}
-                              handleModalCancelShow={(item) => {
-                                handleModalCancelShow(item)
-                              }}
-                              handleModalRescheduledShow={(item) => {
-                                handleModalRescheduledShow(item)
-                              }}
-                              handleModalProfileImageShow={(partnerData) => {
-                                handleModalProfileImageShow(partnerData)
-                              }}
-                              key={index}
-                            />
-                          )
-                        })}
-                    </div>
-                  )}
+                  {bookingsLoading ? (
+                    <>
+                      <BookingItemSkeleton />
+                    </>
+                  ) : (
+                    <>
+                      {!upcomingEmpty && (
+                        <div className={styles.myBookingsGroups}>
+                          {myBookings?.upcoming.length > 0 &&
+                            myBookings?.upcoming.map((item: any, index: number) => {
+                              return (
+                                <BookingItem
+                                  item={item}
+                                  handleModalCancelShow={(item) => {
+                                    handleModalCancelShow(item)
+                                  }}
+                                  handleModalRescheduledShow={(item) => {
+                                    handleModalRescheduledShow(item)
+                                  }}
+                                  handleModalProfileImageShow={(partnerData) => {
+                                    handleModalProfileImageShow(partnerData)
+                                  }}
+                                  key={index}
+                                />
+                              )
+                            })}
+                        </div>
+                      )}
 
-                  {upcomingEmpty && (
-                    <div className={styles.EmptyWrapper}>
-                      <IllustrationEmptyDate className={`svgr-icon ${styles.EmptyWrapperSrc} ${styles.IllustrationEmptyDate}`} />
-                      <div className={styles.emptyWrapperContent}>
-                        <h4 className={styles.emptyWrapperContentTitle}>You don't have any upcoming bookings</h4>
-                        <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
-                      </div>
-                      <Button href='/search' variant='dark' className={styles.emptyWrapperButton}>
-                        Search Service
-                      </Button>
-                    </div>
+                      {upcomingEmpty && (
+                        <div className={styles.EmptyWrapper}>
+                          <IllustrationEmptyDate className={`svgr-icon ${styles.EmptyWrapperSrc} ${styles.IllustrationEmptyDate}`} />
+                          <div className={styles.emptyWrapperContent}>
+                            <h4 className={styles.emptyWrapperContentTitle}>You don't have any upcoming bookings</h4>
+                            <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
+                          </div>
+                          <Button href='/search' variant='dark' className={styles.emptyWrapperButton}>
+                            Search Service
+                          </Button>
+                        </div>
+                      )}
+                    </>
                   )}
                 </Tab.Pane>
                 <Tab.Pane className={`${styles.myBookingsTabPane} ${activeTab === 'previous' ? styles.active : ''}`} eventKey='previous'>
-                  {!previousEmpty && (
-                    <div className={styles.myBookingsGroups}>
-                      {myBookings?.previous.length > 0 &&
-                        myBookings?.previous.map((item: any, index: number) => {
-                          let datetimeCalendar: any = moment(item.datetime).calendar()
-                          const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
-                          let mergedCalendar
+                  {bookingsLoading ? (
+                    <>
+                      <BookingItemSkeleton />
+                    </>
+                  ) : (
+                    <>
+                      {!previousEmpty && (
+                        <div className={styles.myBookingsGroups}>
+                          {myBookings?.previous.length > 0 &&
+                            myBookings?.previous.map((item: any, index: number) => {
+                              let datetimeCalendar: any = moment(item.datetime).calendar()
+                              const duration = moment.duration(moment(item.end_datetime).diff(item.datetime)).asMinutes()
+                              let mergedCalendar
 
-                          if (datetimeCalendar.includes(' at ')) {
-                            datetimeCalendar = datetimeCalendar.split(' at ')
-                            let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
-                            mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
-                          } else {
-                            let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
-                            let timeCalendar = moment(item.datetime).format('HH:mm')
-                            mergedCalendar = `${dateCalendar} at ${timeCalendar}`
-                          }
+                              if (datetimeCalendar.includes(' at ')) {
+                                datetimeCalendar = datetimeCalendar.split(' at ')
+                                let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                                mergedCalendar = `${datetimeCalendar[0] ?? '-'}, ${dateCalendar} at ${datetimeCalendar[1] ?? '-'}`
+                              } else {
+                                let dateCalendar = moment(item.datetime).format('DD MMM YYYY')
+                                let timeCalendar = moment(item.datetime).format('HH:mm')
+                                mergedCalendar = `${dateCalendar} at ${timeCalendar}`
+                              }
 
-                          return (
-                            <div className={styles.myBookingsItem} key={index}>
-                              <div className={styles.myBookingsItemHeader}>
-                                <div className={styles.myBookingsItemHeaderLeft}>
-                                  <div className={styles.myBookingsItemHeaderDate}>
-                                    <p className={styles.myBookingsItemHeaderDateValue}>{mergedCalendar ?? '-'}</p>
-                                  </div>
-                                  <div className={styles.myBookingsItemHeaderBookingRef}>
-                                    <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
-                                    <p className={styles.myBookingsItemHeaderBookingRefValue}>#{item.booking_code}</p>
-                                  </div>
-                                </div>
-                                {/* <div className={styles.myBookingsItemHeaderRight}>
-                                  <Link href='#' className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReport}`} onClick={handleModalDevelopedShow}>
-                                    <IconWarning className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconWarning}`} />
-                                  </Link>
-                                  <Link href='#' className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkDelete}`}>
-                                    <IconTrash className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconTrash}`} />
-                                  </Link>
-                                </div> */}
-                              </div>
-                              <div className={styles.myBookingsItemDivider}></div>
-                              <div className={styles.myBookingsItemContent}>
-                                <div className={styles.myBookingsItemContentLeft}>
-                                  <div className={styles.checkoutContent}>
-                                    <div className={styles.checkoutContentPlace}>
-                                      {item.partner.profile_icon !== null ? (
-                                        <Image
-                                          src={item.partner.profile_icon}
-                                          width={100}
-                                          height={100}
-                                          alt="salon"
-                                          className={styles.checkoutContentPlaceSrc}
-                                          onClick={() => handleModalProfileImageShow(item.partner)}
-                                          style={{ cursor: 'pointer' }}
-                                        />
-                                      ) : (
-                                        <div
-                                          className={styles.checkoutContentPlaceImageHandler}
-                                          onClick={() => handleModalProfileImageShow(item.partner)}
-                                          style={{ cursor: 'pointer' }}
-                                        >
-                                          <span>{item.partner.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
-                                        </div>
-                                      )}
-
-                                      <Link href={`/salon/${item.partner.uuid}`} className={styles.checkoutContentPlaceName}>
-                                        {item.partner.company_name ?? '-'}
+                              return (
+                                <div className={styles.myBookingsItem} key={index}>
+                                  <div className={styles.myBookingsItemHeader}>
+                                    <div className={styles.myBookingsItemHeaderLeft}>
+                                      <div className={styles.myBookingsItemHeaderDate}>
+                                        <p className={styles.myBookingsItemHeaderDateValue}>{mergedCalendar ?? '-'}</p>
+                                      </div>
+                                      <div className={styles.myBookingsItemHeaderBookingRef}>
+                                        <p className={styles.myBookingsItemHeaderBookingRefLabel}>Booking Ref:</p>
+                                        <p className={styles.myBookingsItemHeaderBookingRefValue}>#{item.booking_code}</p>
+                                      </div>
+                                    </div>
+                                    {/* <div className={styles.myBookingsItemHeaderRight}>
+                                      <Link href='#' className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkReport}`} onClick={handleModalDevelopedShow}>
+                                        <IconWarning className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconWarning}`} />
                                       </Link>
-                                      <span className={`${styles.checkoutContentStatus} ${item.status === 3 ? styles.completed : styles.canceled}`}>{item.status === 3 ? 'Completed' : 'Canceled'}</span>
-                                    </div>
-                                    <div className={styles.checkoutContentStaffDuration}>
-                                      <div className={styles.checkoutContentItem}>
-                                        <p className={styles.checkoutContentItemTitle}>Specialist</p>
-                                        <p className={styles.checkoutContentItemValue}>{item.staff.name ?? '-'}</p>
-                                      </div>
-                                      <div className={styles.checkoutContentItem}>
-                                        <p className={styles.checkoutContentItemTitle}>Total Duration</p>
-                                        <p className={styles.checkoutContentItemValue}>{durationFormatter(duration)}</p>
-                                      </div>
-                                    </div>
+                                      <Link href='#' className={`${styles.myBookingsItemHeaderLink} ${styles.myBookingsItemHeaderLinkDelete}`}>
+                                        <IconTrash className={`svgr-icon ${styles.myBookingsItemHeaderRightSrc} ${styles.IconTrash}`} />
+                                      </Link>
+                                    </div> */}
                                   </div>
-                                  <div className={styles.checkoutServices}>
-                                    {item.booking_service.map((item_service: any, index_service: number) => (
-                                      <div className={styles.checkoutServicesItem} key={index_service}>
-                                        <div className={styles.checkoutServicesItemName}>
-                                          <p className={styles.checkoutServicesItemTitle}>{item_service.name_service}</p>
-                                          <p className={styles.checkoutServicesItemDuration}>
-                                            {item_service.range_time} <span className={styles.divider}></span> {durationFormatter(item_service.duration)}
-                                          </p>
-                                        </div>
-                                        <div className={styles.checkoutServicesItemPrice}>
-                                          <p className={styles.checkoutServicesItemPriceValue}>£{item_service.price.toFixed(2)}</p>
-                                        </div>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                                <div className={styles.myBookingsItemDivider}></div>
-                                <div className={styles.myBookingsItemContentTotal}>
-                                  <div className={styles.myBookingsItemContentTotalContent}>
-                                    <div className={styles.myBookingsItemContentTotalContentHeader}>
-                                      <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
-                                      <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£{item.total_payment.toFixed(2)}</p>
-                                    </div>
-                                    {item.status === 4 && (
-                                      <>
-                                        <Link href={item.payment_type == null ? `/salon/${item.partner.uuid}/book/checkout/${item.uuid}` : '#'} className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
-                                          {item.payment_type === 2 ? (
-                                            <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
+                                  <div className={styles.myBookingsItemDivider}></div>
+                                  <div className={styles.myBookingsItemContent}>
+                                    <div className={styles.myBookingsItemContentLeft}>
+                                      <div className={styles.checkoutContent}>
+                                        <div className={styles.checkoutContentPlace}>
+                                          {item.partner.profile_icon !== null ? (
+                                            <Image
+                                              src={item.partner.profile_icon}
+                                              width={100}
+                                              height={100}
+                                              alt="salon"
+                                              className={styles.checkoutContentPlaceSrc}
+                                              onClick={() => handleModalProfileImageShow(item.partner)}
+                                              style={{ cursor: 'pointer' }}
+                                            />
                                           ) : (
-                                            <IconMoney className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
+                                            <div
+                                              className={styles.checkoutContentPlaceImageHandler}
+                                              onClick={() => handleModalProfileImageShow(item.partner)}
+                                              style={{ cursor: 'pointer' }}
+                                            >
+                                              <span>{item.partner.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                                            </div>
                                           )}
-                                          <p>
-                                            {item.payment_type === 1
-                                              ? 'Paid with Credit Card'
-                                              : item.payment_type === 2
-                                                ? 'Paid with Apple Pay'
-                                                : item.payment_type === 3
-                                                  ? 'Paid with Google Pay'
-                                                  : item.payment_type === 4
-                                                    ? 'Pay in Cash'
-                                                    : 'Please select payment'}
-                                          </p>
-                                        </Link>
-                                        <Link href='#' className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
-                                          <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
-                                          <p>Get PDF Invoice</p>
-                                        </Link>
-                                      </>
-                                    )}
-                                  </div>
-                                  <div className={styles.myBookingsItemContentTotalFooter}>
-                                    <Link href={`/salon/${item.partner.uuid}/book`} className={styles.myBookingsItemContentTotalFooter}>
-                                      <Button type='button' variant='dark'>
-                                        Book Again
-                                      </Button>
-                                    </Link>
-                                    {item.my_review === null && item.status !== 4 && (
-                                      <Button
-                                        type='button'
-                                        variant='link'
-                                        className={styles.myBookingsItemContentTotalFooterReview}
-                                        onClick={(e) => {
-                                          e.preventDefault()
-                                          handleModalReviewShow(item.partner, item.id_booking)
-                                        }}>
-                                        Leave a Review
-                                      </Button>
-                                    )}
-                                  </div>
-                                </div>
-                              </div>
-                              <div className={`${styles.myBookingsItemReview} ${item.my_review !== null ? '' : 'd-none'}`}>
-                                <p className={styles.myBookingsItemReviewTitle}>Your Review</p>
-                                <div className={styles.myBookingsItemReviewContent}>
-                                  <div className={styles.myBookingsItemReviewContentHeader}>
-                                    <div className={styles.myBookingsItemReviewContentHeaderImage}>
-                                      {item.my_review !== null && item.my_review?.customer.profile_icon !== null ? (
-                                        <Image
-                                          src={item.my_review?.customer.profile_icon}
-                                          className={styles.myBookingsItemReviewContentHeaderImageSrc}
-                                          width={100}
-                                          height={100}
-                                          placeholder='empty'
-                                          alt='Customer Profile'
-                                          onClick={() => handleModalProfileImageShow(item.my_review.customer)}
-                                          style={{ cursor: 'pointer' }}
-                                        />
-                                      ) : (
-                                        <div
-                                          className={styles.myBookingsItemReviewContentHeaderImageHandler}
-                                          onClick={() => handleModalProfileImageShow(item.my_review?.customer)}
-                                          style={{ cursor: 'pointer' }}
-                                        >
-                                          <span>{item.my_review?.customer.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+
+                                          <Link href={`/salon/${item.partner.uuid}`} className={styles.checkoutContentPlaceName}>
+                                            {item.partner.company_name ?? '-'}
+                                          </Link>
+                                          <span className={`${styles.checkoutContentStatus} ${item.status === 3 ? styles.completed : styles.canceled}`}>{item.status === 3 ? 'Completed' : 'Canceled'}</span>
                                         </div>
-                                      )}
+                                        <div className={styles.checkoutContentStaffDuration}>
+                                          <div className={styles.checkoutContentItem}>
+                                            <p className={styles.checkoutContentItemTitle}>Specialist</p>
+                                            <p className={styles.checkoutContentItemValue}>{item.staff.name ?? '-'}</p>
+                                          </div>
+                                          <div className={styles.checkoutContentItem}>
+                                            <p className={styles.checkoutContentItemTitle}>Total Duration</p>
+                                            <p className={styles.checkoutContentItemValue}>{durationFormatter(duration)}</p>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div className={styles.checkoutServices}>
+                                        {item.booking_service.map((item_service: any, index_service: number) => (
+                                          <div className={styles.checkoutServicesItem} key={index_service}>
+                                            <div className={styles.checkoutServicesItemName}>
+                                              <p className={styles.checkoutServicesItemTitle}>{item_service.name_service}</p>
+                                              <p className={styles.checkoutServicesItemDuration}>
+                                                {item_service.range_time} <span className={styles.divider}></span> {durationFormatter(item_service.duration)}
+                                              </p>
+                                            </div>
+                                            <div className={styles.checkoutServicesItemPrice}>
+                                              <p className={styles.checkoutServicesItemPriceValue}>£{item_service.price.toFixed(2)}</p>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
                                     </div>
-                                    <div className={styles.myBookingsItemReviewContentHeaderProfileWrapper}>
-                                      <p className={styles.myBookingsItemReviewContentHeaderProfileName}>{item.my_review?.customer.fullname ?? '-'}</p>
-                                      <div className={styles.myBookingsItemReviewContentHeaderProfileRating}>
-                                        <div className={styles.bookingRating}>
-                                          {new Array(5).fill(0).map((value, index) => {
-                                            if (index + 1 <= item.my_review?.star_rating) return <IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
-                                            else return <IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar} ${styles.disabled}`} />
+                                    <div className={styles.myBookingsItemDivider}></div>
+                                    <div className={styles.myBookingsItemContentTotal}>
+                                      <div className={styles.myBookingsItemContentTotalContent}>
+                                        <div className={styles.myBookingsItemContentTotalContentHeader}>
+                                          <p className={styles.myBookingsItemContentTotalContentHeaderTitle}>Total</p>
+                                          <p className={styles.myBookingsItemContentTotalContentHeaderValue}>£{item.total_payment.toFixed(2)}</p>
+                                        </div>
+                                        {item.status === 4 && (
+                                          <>
+                                            <Link href={item.payment_type == null ? `/salon/${item.partner.uuid}/book/checkout/${item.uuid}` : '#'} className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonPaid}`}>
+                                              {item.payment_type === 2 ? (
+                                                <IconApplePay className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
+                                              ) : (
+                                                <IconMoney className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconApplePay}`} />
+                                              )}
+                                              <p>
+                                                {item.payment_type === 1
+                                                  ? 'Paid with Credit Card'
+                                                  : item.payment_type === 2
+                                                    ? 'Paid with Apple Pay'
+                                                    : item.payment_type === 3
+                                                      ? 'Paid with Google Pay'
+                                                      : item.payment_type === 4
+                                                        ? 'Pay in Cash'
+                                                        : 'Please select payment'}
+                                              </p>
+                                            </Link>
+                                            <Link href='#' className={`${styles.myBookingsItemContentTotalButton} ${styles.myBookingsItemContentTotalButtonInvoice}`}>
+                                              <IconDownload className={`svgr-icon ${styles.myBookingsItemContentTotalButtonIcon} ${styles.IconDownload}`} />
+                                              <p>Get PDF Invoice</p>
+                                            </Link>
+                                          </>
+                                        )}
+                                      </div>
+                                      <div className={styles.myBookingsItemContentTotalFooter}>
+                                        <Link href={`/salon/${item.partner.uuid}/book`} className={styles.myBookingsItemContentTotalFooter}>
+                                          <Button type='button' variant='dark'>
+                                            Book Again
+                                          </Button>
+                                        </Link>
+                                        {item.my_review === null && item.status !== 4 && (
+                                          <Button
+                                            type='button'
+                                            variant='link'
+                                            className={styles.myBookingsItemContentTotalFooterReview}
+                                            onClick={(e) => {
+                                              e.preventDefault()
+                                              handleModalReviewShow(item.partner, item.id_booking)
+                                            }}>
+                                            Leave a Review
+                                          </Button>
+                                        )}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div className={`${styles.myBookingsItemReview} ${item.my_review !== null ? '' : 'd-none'}`}>
+                                    <p className={styles.myBookingsItemReviewTitle}>Your Review</p>
+                                    <div className={styles.myBookingsItemReviewContent}>
+                                      <div className={styles.myBookingsItemReviewContentHeader}>
+                                        <div className={styles.myBookingsItemReviewContentHeaderImage}>
+                                          {item.my_review !== null && item.my_review?.customer.profile_icon !== null ? (
+                                            <Image
+                                              src={item.my_review?.customer.profile_icon}
+                                              className={styles.myBookingsItemReviewContentHeaderImageSrc}
+                                              width={100}
+                                              height={100}
+                                              placeholder='empty'
+                                              alt='Customer Profile'
+                                              onClick={() => handleModalProfileImageShow(item.my_review.customer)}
+                                              style={{ cursor: 'pointer' }}
+                                            />
+                                          ) : (
+                                            <div
+                                              className={styles.myBookingsItemReviewContentHeaderImageHandler}
+                                              onClick={() => handleModalProfileImageShow(item.my_review?.customer)}
+                                              style={{ cursor: 'pointer' }}
+                                            >
+                                              <span>{item.my_review?.customer.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
+                                            </div>
+                                          )}
+                                        </div>
+                                        <div className={styles.myBookingsItemReviewContentHeaderProfileWrapper}>
+                                          <p className={styles.myBookingsItemReviewContentHeaderProfileName}>{item.my_review?.customer.fullname ?? '-'}</p>
+                                          <div className={styles.myBookingsItemReviewContentHeaderProfileRating}>
+                                            <div className={styles.bookingRating}>
+                                              {new Array(5).fill(0).map((value, index) => {
+                                                if (index + 1 <= item.my_review?.star_rating) return <IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar}`} />
+                                                else return <IconStar key={index} className={`svgr-icon ${styles.myBookingsItemReviewContentHeaderProfileRatingSrc} ${styles.IconStar} ${styles.disabled}`} />
+                                              })}
+                                            </div>
+                                            <div className={styles.divider}></div>
+                                            <p className={styles.ratingDates}>{moment(item.my_review?.created_at).format('MMM DD, YYYY')}</p>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <div className={styles.divider}></div>
+                                      <div className={styles.myBookingsItemReviewContentBody}>{item.my_review?.comment ?? '-'}</div>
+                                      <div className={styles.myBookingsItemReviewContentFilesWrapper}>
+                                        <div className={styles.myBookingsItemReviewContentFilesGroup}>
+                                          {item.my_review?.review_asset.map((assetItem: any, index: number) => {
+                                            if (assetItem.asset_url.includes('png') || assetItem.asset_url.includes('jpg') || assetItem.asset_url.includes('jpeg') || assetItem.asset_url.includes('svg'))
+                                              return (
+                                                <div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
+                                                  <Image
+                                                    className={styles.myBookingsItemReviewContentFilesItemSrc}
+                                                    src={assetItem.asset_url}
+                                                    placeholder='empty'
+                                                    alt={`asset-comment-${index}`}
+                                                    width={80}
+                                                    height={80}
+                                                    onClick={() => {
+                                                      const imageUrls = item.my_review?.review_asset
+                                                        .filter((asset: any) =>
+                                                          asset.asset_url.includes('png') ||
+                                                          asset.asset_url.includes('jpg') ||
+                                                          asset.asset_url.includes('jpeg') ||
+                                                          asset.asset_url.includes('webp') ||
+                                                          asset.asset_url.includes('svg')
+                                                        )
+                                                        .map((asset: any) => asset.asset_url)
+                                                      const imageIndex = imageUrls.findIndex((url: string) => url === assetItem.asset_url)
+                                                      handleModalImagePreviewShow(imageUrls, imageIndex)
+                                                    }}
+                                                    style={{ cursor: 'pointer' }}
+                                                  />
+                                                </div>
+                                              )
+                                            else
+                                              return (
+                                                <div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
+                                                  <video className={styles.myBookingsItemReviewContentFilesItemSrc} src={assetItem.asset_url} autoPlay={true} loop={true} placeholder='empty' width={80} height={80} />
+                                                </div>
+                                              )
                                           })}
                                         </div>
-                                        <div className={styles.divider}></div>
-                                        <p className={styles.ratingDates}>{moment(item.my_review?.created_at).format('MMM DD, YYYY')}</p>
                                       </div>
                                     </div>
                                   </div>
-                                  <div className={styles.divider}></div>
-                                  <div className={styles.myBookingsItemReviewContentBody}>{item.my_review?.comment ?? '-'}</div>
-                                  <div className={styles.myBookingsItemReviewContentFilesWrapper}>
-                                    <div className={styles.myBookingsItemReviewContentFilesGroup}>
-                                      {item.my_review?.review_asset.map((assetItem: any, index: number) => {
-                                        if (assetItem.asset_url.includes('png') || assetItem.asset_url.includes('jpg') || assetItem.asset_url.includes('jpeg') || assetItem.asset_url.includes('svg'))
-                                          return (
-                                            <div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
-                                              <Image
-                                                className={styles.myBookingsItemReviewContentFilesItemSrc}
-                                                src={assetItem.asset_url}
-                                                placeholder='empty'
-                                                alt={`asset-comment-${index}`}
-                                                width={80}
-                                                height={80}
-                                                onClick={() => {
-                                                  const imageUrls = item.my_review?.review_asset
-                                                    .filter((asset: any) =>
-                                                      asset.asset_url.includes('png') ||
-                                                      asset.asset_url.includes('jpg') ||
-                                                      asset.asset_url.includes('jpeg') ||
-                                                      asset.asset_url.includes('webp') ||
-                                                      asset.asset_url.includes('svg')
-                                                    )
-                                                    .map((asset: any) => asset.asset_url)
-                                                  const imageIndex = imageUrls.findIndex((url: string) => url === assetItem.asset_url)
-                                                  handleModalImagePreviewShow(imageUrls, imageIndex)
-                                                }}
-                                                style={{ cursor: 'pointer' }}
-                                              />
-                                            </div>
-                                          )
-                                        else
-                                          return (
-                                            <div className={styles.myBookingsItemReviewContentFilesItem} key={index}>
-                                              <video className={styles.myBookingsItemReviewContentFilesItemSrc} src={assetItem.asset_url} autoPlay={true} loop={true} placeholder='empty' width={80} height={80} />
-                                            </div>
-                                          )
-                                      })}
-                                    </div>
-                                  </div>
                                 </div>
-                              </div>
-                            </div>
-                          )
-                        })}
-                    </div>
-                  )}
+                              )
+                            })}
+                        </div>
+                      )}
 
-                  {previousEmpty && (
-                    <div className={styles.EmptyWrapper}>
-                      <IllustrationEmptyDate className={`svgr-icon ${styles.EmptyWrapperSrc} ${styles.IllustrationEmptyDate}`} />
-                      <div className={styles.emptyWrapperContent}>
-                        <h4 className={styles.emptyWrapperContentTitle}>You don’t have any previous bookings</h4>
-                        <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
-                      </div>
-                      <Button href='/search' variant='dark' className={styles.emptyWrapperButton}>
-                        Search Service
-                      </Button>
-                    </div>
+                      {previousEmpty && (
+                        <div className={styles.EmptyWrapper}>
+                          <IllustrationEmptyDate className={`svgr-icon ${styles.EmptyWrapperSrc} ${styles.IllustrationEmptyDate}`} />
+                          <div className={styles.emptyWrapperContent}>
+                            <h4 className={styles.emptyWrapperContentTitle}>You don’t have any previous bookings</h4>
+                            <p className={styles.emptyWrapperContentSubtitle}>Have fun making some! Any booking you make will show up here</p>
+                          </div>
+                          <Button href='/search' variant='dark' className={styles.emptyWrapperButton}>
+                            Search Service
+                          </Button>
+                        </div>
+                      )}
+                    </>
                   )}
                 </Tab.Pane>
               </Tab.Content>
@@ -798,7 +854,7 @@ const Page = () => {
             <div className={`${styles.modalContentReview}`}>
               <div className={styles.modalContentReviewContent}>
                 {dataPartnerModalReview?.profile_icon !== null ? (
-                  <Image src={dataPartnerModalReview?.profile_icon} width={100} height={100} alt='salon' className={styles.checkoutContentPlaceSrc} />
+                  <Image src={dataPartnerModalReview?.profile_icon} width={100} height={100} alt='salon' className={styles.checkoutContentPlaceSrc} loading="lazy"/>
                 ) : (
                   <div className={styles.modalContentReviewContentImageHandler}>
                     <span>{dataPartnerModalReview.fullname.match(/\b(\w)/g)?.join('') ?? 'A'}</span>
@@ -904,6 +960,7 @@ const Page = () => {
                         width={100}
                         height={100}
                         className={styles.rescheduleContentPlaceSrc}
+                        loading='lazy'
                       />
                     ) : (
                       <div className={styles.rescheduleContentPlaceImageHandler}>
@@ -1126,6 +1183,7 @@ const Page = () => {
                       height={300}
                       alt="Profile"
                       className={styles.modalProfileImageSrc}
+                      loading='lazy'
                     />
                   </div>
                 ) : (
@@ -1193,6 +1251,7 @@ const Page = () => {
                       height={500}
                       alt={`Preview ${currentImageIndex + 1}`}
                       className={styles.modalImagePreviewSrc}
+                      loading='lazy'
                     />
                   )}
 
@@ -1232,6 +1291,7 @@ const Page = () => {
                           height={60}
                           alt={`Thumbnail ${index + 1}`}
                           className={styles.modalImageThumbnailSrc}
+                          loading='lazy'
                         />
                       </div>
                     ))}
