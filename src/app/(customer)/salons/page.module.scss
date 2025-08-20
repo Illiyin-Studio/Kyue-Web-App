@@ -13,14 +13,14 @@
       }
     }
   }
-  
+
   //salons section
   .salons{
     position: relative;
     padding: calc(toRem(32) + toRem(98)) 0 toRem(64);
     z-index: 1;
     width: toRem(562);
-    
+
     display: flex;
     flex-direction: column;
     gap: toRem(24);
@@ -30,7 +30,7 @@
       gap: toRem(24);
       max-width: toRem(624);
       margin: 0 auto;
-  
+
       &.listView{
         max-width: unset;
         margin: unset;
@@ -45,7 +45,7 @@
       gap: toRem(16);
       max-height: toRem(602);
       overflow-y: auto;
-      
+
       scrollbar-color: $babyblue $white;
       scrollbar-width: thin;
       &::-webkit-scrollbar {
@@ -60,7 +60,7 @@
         background-color: $babyblue;
         border: 2px solid $white;
       }
-      
+
       .salonsItem{
         width: 100% !important;
         min-height: toRem(190);
@@ -99,7 +99,7 @@
             letter-spacing: -0.02em;
             color: $dark-50;
           }
-  
+
           a {
             color: $dark;
           }
@@ -159,8 +159,8 @@
           }
         }
       }
-  
-      
+
+
       &.listView{
         width: 100%;
         max-height: unset;
@@ -186,3 +186,47 @@
       }
     }
   }
+
+.skeleton {
+  background-color: $dark-10;
+  border-radius: toRem(4);
+  animation: pulse 1.5s ease-in-out infinite;
+
+  &.salonsItemThumbnails {
+    width: 100%;
+    height: toRem(210);
+  }
+
+  &h4 {
+    width: toRem(200);
+    height: toRem(24);
+  }
+
+  &p {
+    width: toRem(150);
+    height: toRem(16);
+  }
+
+  .salonsItemRating &,
+  .salonsItemLocation & {
+    width: toRem(40);
+    height: toRem(16);
+  }
+
+  &.salonsItemLinks {
+    width: toRem(100);
+    height: toRem(16);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
