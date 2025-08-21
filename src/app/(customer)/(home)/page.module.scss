@@ -1021,3 +1021,51 @@
   }
 }
 
+.skeleton {
+  background-color: $dark-10;
+  border-radius: toRem(4);
+  animation: pulse 1.5s ease-in-out infinite;
+
+  &.popularSlideItemImg,
+  &.recentViewItemImg {
+    width: 100%;
+    height: toRem(210);
+    border-radius: toRem(12);
+  }
+
+  &.skeletonCircle {
+    width: toRem(100);
+    height: toRem(100);
+    border-radius: 50%;
+  }
+
+  &h4 {
+    width: toRem(150);
+    height: toRem(20);
+  }
+
+  &p {
+    width: toRem(200);
+    height: toRem(16);
+  }
+
+  .slideItemRating &,
+  .slideItemLocation &,
+  .ItemRating &,
+  .ItemLocation & {
+    width: toRem(40);
+    height: toRem(16);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}

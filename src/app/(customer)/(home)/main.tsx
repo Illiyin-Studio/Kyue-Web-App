@@ -228,6 +228,78 @@ const Page = ({ geocodingAPIKey }: Props) => {
       },
     ],
   };
+
+  const SkeletonPopularItem = () => {
+    return (
+      <div className={styles.popularSlideItem}>
+        <div className={`${styles.popularSlideItemImg} ${styles.skeleton}`}></div>
+        <div className={styles.slideItemContent}>
+          <h4 className={styles.skeleton}></h4>
+          <p className={styles.skeleton}></p>
+        </div>
+        <div className={styles.slideItemRatingLocation}>
+          <div className={styles.slideItemRating}>
+            <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+            <p className={styles.skeleton}></p>
+          </div>
+          <span></span>
+          <div className={styles.slideItemLocation}>
+            <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+            <p className={styles.skeleton}></p>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const SkeletonTopRatedItem = () => {
+    return (
+      <div className={styles.topRatedSlideItem}>
+        <div className={`${styles.skeleton} ${styles.skeletonCircle}`}></div>
+        <div className={styles.slideItemWrapper}>
+          <div className={styles.slideItemContent}>
+            <h4 className={styles.skeleton}></h4>
+            <p className={styles.skeleton}></p>
+          </div>
+          <div className={styles.slideItemRatingLocation}>
+            <div className={styles.slideItemRating}>
+              <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
+              <p className={styles.skeleton}></p>
+            </div>
+            <span></span>
+            <div className={styles.slideItemLocation}>
+              <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
+              <p className={styles.skeleton}></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const SkeletonRecentViewItem = () => {
+    return (
+      <div className={styles.recentViewItem}>
+        <div className={`${styles.recentViewItemImg} ${styles.skeleton}`}></div>
+        <div className={styles.ItemContent}>
+          <h4 className={styles.skeleton}></h4>
+          <p className={styles.skeleton}></p>
+        </div>
+        <div className={styles.ItemRatingLocation}>
+          <div className={styles.ItemRating}>
+            <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+            <p className={styles.skeleton}></p>
+          </div>
+          <span></span>
+          <div className={styles.ItemLocation}>
+            <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+            <p className={styles.skeleton}></p>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <InnerLayout isAdmin={false} isLoggedIn={isLoggedIn}>
       {/* -- Start Of : Section Hero  -- */}
@@ -298,16 +370,9 @@ const Page = ({ geocodingAPIKey }: Props) => {
               <div className={`${'slickHomepage'} ${styles.popularSlideWrapper}`}>
                 <Slider {...sliderPopular}>
                   {isPopularLoading ? (
-                    Array.from({ length: 8 }).map((_, index) => (
+                    Array.from({ length: popularNearYou?.length || 8 }, (_, index) => (
                       <div key={index}>
-                        <div className={styles.popularSlideItem}>
-                          <Skeleton height={210} />
-                          <div className={styles.slideItemContent}>
-                            <Skeleton width={150} height={20} />
-                            <Skeleton width={200} height={16} />
-                            <Skeleton width={200} height={20} style={{ marginTop: '8px' }}/>
-                          </div>
-                        </div>
+                        <SkeletonPopularItem />
                       </div>
                     ))
                   ) : (
@@ -355,50 +420,35 @@ const Page = ({ geocodingAPIKey }: Props) => {
               <div className={`${'slickHomepage'} ${styles.topRatedSlideWrapper}`}>
                 <Slider {...sliderTopRated}>
                   {isTopRatedLoading ? (
-                    <div className={`${'slickHomepage'} ${styles.topRatedSlideWrapper}`}>
-                      <Slider {...sliderTopRated}>
-                        {Array.from({ length: 6 }).map((_, index) => (
-                          <div className={styles.topRatedSlideItem} key={index}>
-                            <Skeleton circle width={100} height={100} />
-                            <div className={styles.slideItemWrapper}>
-                              <div className={styles.slideItemContent}>
-                                <Skeleton width={150} height={20} />
-                                <Skeleton width={200} height={16} />
-                                <Skeleton width={200} height={20} style={{ marginTop: '8px' }}/>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </Slider>
-                    </div>
+                    Array.from({ length: topRated?.length || 6 }, (_, index) => (
+                      <div key={index}>
+                        <SkeletonTopRatedItem />
+                      </div>
+                    ))
                   ) : (
                     topRated &&
-                    <div className={`${'slickHomepage'} ${styles.topRatedSlideWrapper}`}>
-                      <Slider {...sliderTopRated}>
-                        {topRated.map((item: any, index: number) => (
-                          <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.topRatedSlideItem} key={index}>
-                            <Image src={item.profile_icon ?? salonOne} loading="lazy" alt='' width={100} height={100} />
-                            <div className={styles.slideItemWrapper}>
-                              <div className={styles.slideItemContent}>
-                                <h4>{item.company_name}</h4>
-                                <p>{item.address}</p>
-                              </div>
-                              <div className={styles.slideItemRatingLocation}>
-                                <div className={styles.slideItemRating}>
-                                  <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
-                                  <p>{item.star_rating}</p>
-                                </div>
-                                <span></span>
-                                <div className={styles.slideItemLocation}>
-                                  <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
-                                  <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
-                                </div>
-                              </div>
+                    topRated.map((item: any, index: number) => (
+                      <Link onClick={() => saveRecentlyViewed(item.id_partner)} href={`/salon/${item.uuid}`} className={styles.topRatedSlideItem} key={index}>
+                        <Image src={item.profile_icon ?? salonOne} loading="lazy" alt='' width={100} height={100} />
+                        <div className={styles.slideItemWrapper}>
+                          <div className={styles.slideItemContent}>
+                            <h4>{item.company_name}</h4>
+                            <p>{item.address}</p>
+                          </div>
+                          <div className={styles.slideItemRatingLocation}>
+                            <div className={styles.slideItemRating}>
+                              <IconStar16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar16}`} />
+                              <p>{item.star_rating}</p>
                             </div>
-                          </Link>
-                        ))}
-                      </Slider>
-                    </div>
+                            <span></span>
+                            <div className={styles.slideItemLocation}>
+                              <IconMapPin16 className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin16}`} />
+                              <p>{item.distance ? item.distance.toFixed(2) : 0} miles</p>
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    ))
                   )}
                 </Slider>
               </div>
@@ -418,15 +468,8 @@ const Page = ({ geocodingAPIKey }: Props) => {
               </div>
               <div className={styles.recentViewWrapper}>
                 {isRecentlyViewedLoading ? (
-                  Array.from({ length: 4 }).map((_, index) => (
-                    <div className={styles.recentViewItem} key={index}>
-                      <Skeleton height={210} />
-                      <div className={styles.ItemContent}>
-                        <Skeleton width={150} height={20} />
-                        <Skeleton width={200} height={16} />
-                        <Skeleton width={200} height={20} style={{ marginTop: '8px' }}/>
-                      </div>
-                    </div>
+                  Array.from({ length: recentlyViewed?.length || 4 }, (_, index) => (
+                    <SkeletonRecentViewItem key={index} />
                   ))
                 ) : (
                   <>
