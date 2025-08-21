@@ -187,3 +187,47 @@
     }
   }
 }
+
+.skeleton {
+  background-color: $dark-10;
+  border-radius: toRem(4);
+  animation: pulse 1.5s ease-in-out infinite;
+
+  &.salonsItemThumbnails {
+    width: 100%;
+    height: toRem(210);
+  }
+
+  &h4 {
+    width: toRem(200);
+    height: toRem(24);
+  }
+
+  &p {
+    width: toRem(150);
+    height: toRem(16);
+  }
+
+  .salonsItemRating &,
+  .salonsItemLocation & {
+    width: toRem(40);
+    height: toRem(16);
+  }
+
+  &.salonsItemLinks {
+    width: toRem(100);
+    height: toRem(16);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}

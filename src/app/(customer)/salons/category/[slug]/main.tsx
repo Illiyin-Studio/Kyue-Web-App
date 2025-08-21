@@ -21,19 +21,31 @@ interface Props {
 
 const Page = ({ data: { id_category, uuid } }: Props) => {
   const [salonData, setSalonData] = useState<any>(null);
-  const [salonLoading, setSalonLoading] = useState<boolean>(false);
+  const [salonLoading, setSalonLoading] = useState<boolean>(true);
   const [salonOk, setSalonOk] = useState<boolean>(false);
   const [location, setLocation] = useState<any>(null);
   const [dataFetched, setDataFetched] = useState<boolean>(false);
 
   useEffect(() => {
-    let getLocationStorage: any = localStorage.getItem('location');
-    let locationStorage = JSON.parse(getLocationStorage);
-    if (JSON.stringify(locationStorage) === JSON.stringify(location)) {
-      return; // No need to update location
+    const getLocationStorage = localStorage.getItem('location');
+    if (getLocationStorage) {
+      const locationStorage = JSON.parse(getLocationStorage);
+      if (JSON.stringify(locationStorage) !== JSON.stringify(location)) {
+        setLocation(locationStorage);
+      }
+    } else if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          const { latitude, longitude } = coords;
+          const newLocation = { latitude, longitude };
+          setLocation(newLocation);
+          localStorage.setItem('location', JSON.stringify(newLocation));
+        },
+        (error) => {
+          console.error('Geolocation error:', error);
+        }
+      );
     }
-
-    locationStorage && setLocation(locationStorage);
   }, [location]);
 
   const payload = useMemo(
@@ -47,22 +59,19 @@ const Page = ({ data: { id_category, uuid } }: Props) => {
   );
 
   useEffect(() => {
-    if (!location || !id_category || !uuid || dataFetched) {
-      return; // No need to fetch data
+    if (!id_category || !uuid || dataFetched || (!location && !localStorage.getItem('location'))) {
+      return;
     }
     const fetchSalonData = async () => {
-      console.log(payload);
       setSalonLoading(true);
       try {
         const { data, ok, error } = await callAPI('/homepage/salon-list-v2', 'POST', payload);
         if (ok) {
-          // console.log('API response data:', data);
           setSalonOk(true);
-          // Check if the data is an array and has elements
           if (Array.isArray(data) && data.length > 0) {
-            setSalonData(data[0]); // Set the first element as salonData
+            setSalonData(data[0]);
           } else {
-            setSalonData(data); // Set the data as is
+            setSalonData(data);
           }
         } else {
           console.error('Error fetching salon data:', error);
@@ -71,14 +80,39 @@ const Page = ({ data: { id_category, uuid } }: Props) => {
         console.error('An error occurred during the API call:', error);
       }
       setSalonLoading(false);
-      setDataFetched(true); // Update the state to indicate data has been fetched
+      setDataFetched(true);
     };
     fetchSalonData();
-    // console.log('call api');
   }, [id_category, location, payload, dataFetched, uuid]);
 
   console.log('salon ok?', salonOk);
   console.log('salonData :', salonData);
+
+  const SkeletonSalonItem = () => {
+    return (
+      <div className={styles.salonsItem}>
+        <div className={`${styles.salonsItemThumbnails} ${styles.skeleton}`}></div>
+        <div className={styles.salonsItemWrapper}>
+          <div className={styles.salonsItemContent}>
+            <h4 className={styles.skeleton}></h4>
+            <p className={styles.skeleton}></p>
+          </div>
+          <div className={styles.salonsItemRatingLocation}>
+            <div className={styles.salonsItemRating}>
+              <IconStar className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar}`} />
+              <p className={styles.skeleton}></p>
+            </div>
+            <span></span>
+            <div className={styles.salonsItemLocation}>
+              <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
+              <p className={styles.skeleton}></p>
+            </div>
+          </div>
+          <p className={`${styles.salonsItemLinks} ${styles.skeleton}`}></p>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <InnerLayout isAdmin={true} isLoggedIn={false} hideFooter={true}>
@@ -89,13 +123,26 @@ const Page = ({ data: { id_category, uuid } }: Props) => {
           <Row className={styles.mainRow}>
             <Col xs={12} className={styles.mainContentCol}>
               {salonLoading ? (
-                <p>Loading...</p>
+                <div className={`${styles.salons} ${styles.listView}`}>
+                  <div className={`${styles.salonsMain} ${styles.listView}`}>
+                    {Array.from({ length: salonData?.salon?.length || 4 }, (_, index) => (
+                      <SkeletonSalonItem key={index} />
+                    ))}
+                  </div>
+                </div>
               ) : salonData?.salon ? (
                 <div className={`${styles.salons} ${styles.listView}`}>
                   <div className={`${styles.salonsMain} ${styles.listView}`}>
                     {salonData.salon.map((partner: any, index: number) => (
                       <div key={index} className={styles.salonsItem}>
-                        <Image className={styles.salonsItemThumbnails} src={partner.profile_icon ?? salonPlaceholder} priority={true} alt='Salon Image' width={150} height={150} />
+                        <Image
+                          className={styles.salonsItemThumbnails}
+                          src={partner.profile_icon ?? salonPlaceholder}
+                          alt="Salon Image"
+                          width={150}
+                          height={150}
+                          loading="lazy"
+                        />
                         <div className={styles.salonsItemWrapper}>
                           <div className={styles.salonsItemContent}>
                             <h4>
@@ -118,9 +165,23 @@ const Page = ({ data: { id_category, uuid } }: Props) => {
                           </div>
                           <Link href={`/salon/${partner.uuid}`} className={styles.salonsItemLinks}>
                             View Details
-                            <svg width={20} height={20} viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'>
-                              <path className={styles.salonsItemPathIcon} d='M3.125 10H16.875' stroke='#162238' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round' />
-                              <path className={styles.salonsItemPathIcon} d='M11.25 4.375L16.875 10L11.25 15.625' stroke='#162238' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round' />
+                            <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                className={styles.salonsItemPathIcon}
+                                d="M3.125 10H16.875"
+                                stroke="#162238"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                              <path
+                                className={styles.salonsItemPathIcon}
+                                d="M11.25 4.375L16.875 10L11.25 15.625"
+                                stroke="#162238"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
                             </svg>
                           </Link>
                         </div>
