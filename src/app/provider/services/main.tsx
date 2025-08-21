@@ -15,14 +15,15 @@ import { Session } from "next-auth"
 import LoadingState from "../components/loading"
 import { AllCategoryListItem, CategoryListItem, ServiceListItemOfCategory, StaffListItem, StaffListItemOfCategory } from "./types"
 import { callAPI } from "@/lib/axiosHelper"
-import AddServiceModal from "./components/service/add"
-import AddCategoryModal from "./components/category/add"
-import EditCategoryModal from "./components/category/edit"
-import EditServiceModal from "./components/service/edit"
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import DeleteCategoryModal from "./components/category/delete"
 
+import ServiceSkeleton from "./components/ServiceSkeleton";
+const AddCategoryModal = React.lazy(() => import("./components/category/add"));
+const EditCategoryModal = React.lazy(() => import("./components/category/edit"));
+const DeleteCategoryModal = React.lazy(() => import("./components/category/delete"));
+const AddServiceModal = React.lazy(() => import("./components/service/add"));
+const EditServiceModal = React.lazy(() => import("./components/service/edit"));
 
 interface Props {
   session: Session
@@ -42,6 +43,15 @@ const Page = ({ session, categories, staffs }: Props) => {
 
   const [ModalDeleteCategory, setModalDeleteCategory] = useState(false);
   const [selectedDeleteCategory, setSelectedDeleteCategory] = useState<number | null>(null);
+
+  const [skeletonCount, setSkeletonCount] = useState(3);
+
+  useEffect(() => {
+    const lastCount = localStorage.getItem('lastCategoryCount');
+    if (lastCount) {
+      setSkeletonCount(parseInt(lastCount, 10));
+    }
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -124,6 +134,7 @@ const Page = ({ session, categories, staffs }: Props) => {
 
     if (ok) {
       setData(data)
+      localStorage.setItem('lastCategoryCount', data.length.toString());
     } else {
       setError(error || 'Unkown error')
     }
@@ -207,7 +218,22 @@ const Page = ({ session, categories, staffs }: Props) => {
       <section className={`${styles.main} ${styles.mainServiceProvider}`}>
         <div className={`${styles.mainWrapper} ${styles.service}`}>
           {loading ? (
-            <LoadingState />
+            <>
+              <div className={`${styles.serviceHeader}`}>
+                <div className={`${styles.serviceHeaderLeft}`}>
+                  <p className={styles.serviceHeaderTitle}>Your Services</p>
+                  <p className={styles.serviceHeaderSubitle}>Loading...</p>
+                </div>
+                <div className={`${styles.serviceHeaderRight}`}>
+                  <Button variant="dark" disabled className={`${styles.serviceHeaderRightButton} ${styles.button}`}>Add Category </Button>
+                </div>
+              </div>
+              <div className={`${styles.serviceWrapper}`}>
+                {Array.from({ length: skeletonCount }).map((_, index) => (
+                  <ServiceSkeleton key={index} />
+                ))}
+              </div>
+            </>
           ) : (error ? (
             <LoadingState
               title="Oops, we hit a snag!"
