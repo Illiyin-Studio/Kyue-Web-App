@@ -524,7 +524,7 @@ const Page = ({ googleMapsAPIKey }: Props) => {
                               <div className={styles.venueGroups}>
                                 {searchResult.partner.map(({ uuid, company_name, address, profile_icon }, index) => (
                                   <Link key={`search-partner-${index}`} href={`/salon/${uuid}`} className={styles.venueItems}>
-                                    <Image className={styles.venueItemsImage} src={profile_icon || defaultProfileImage} priority={false} placeholder='empty' alt={company_name} width={100} height={100} />
+                                    <Image className={styles.venueItemsImage} src={profile_icon || defaultProfileImage} priority={false} placeholder='empty' alt={company_name} width={42} height={42} />
                                     <div className={styles.venueItemsContent}>
                                       <p className={styles.venueNames}>{company_name}</p>
                                       {!!address && (
