@@ -12,13 +12,9 @@ import { usePathname, useRouter } from 'next/navigation';
 import reactStringReplace from 'react-string-replace';
 import { reverseGeocoding } from '@/lib/geocoding';
 
-interface Props {
-  geocodingAPIKey: string
-}
-
 const cities = getCities();
 
-const SearchForm = ({ geocodingAPIKey }: Props) => {
+const SearchForm = () => {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -195,7 +191,6 @@ const SearchForm = ({ geocodingAPIKey }: Props) => {
       const response: any = await reverseGeocoding({
         lat: latLong.latitude,
         lng: latLong.longitude,
-        key: geocodingAPIKey
       })
 
       let resultCity = ''

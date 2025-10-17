@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 }
 
 const Page = () => {
-  return <Main googleMapsAPIKey={process.env.GOOGLE_MAPS_API_KEY || ''} geocodingAPIKey={process.env.GEOCODING_API_KEY || ''} />
+  return <Main googleMapsAPIKey={process.env.GOOGLE_MAPS_API_KEY || '' }/>
 }
 
 export default Page

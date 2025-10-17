@@ -62,7 +62,7 @@ interface Props {
   geocodingAPIKey: string;
 }
 
-const Page = ({ geocodingAPIKey }: Props) => {
+const Page = () => {
   const router = useRouter();
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
@@ -316,7 +316,7 @@ const Page = ({ geocodingAPIKey }: Props) => {
                 <Image className={styles.heroTitlePattern} src={titlePattern} priority={false} loading="lazy" placeholder='empty' alt='' width={488} height={14.97} />
               </h1>
               <p className={styles.heroDesc}>Find and book appointments for beauty, wellness & fitness services.</p>
-              <SearchForm geocodingAPIKey={geocodingAPIKey} />
+              <SearchForm />
             </Col>
             <Col xs={12} className={styles.heroFeatureCol}>
               {isCategoriesLoading ? (

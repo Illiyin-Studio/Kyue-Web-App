@@ -27,7 +27,6 @@ import reactStringReplace from "react-string-replace"
 
 interface Props {
   googleMapsAPIKey: string
-  geocodingAPIKey: string
 }
 
 interface SearchHistory {
@@ -41,7 +40,7 @@ const cities = getCities()
 const sortItems = ['Recommend', 'Top Rate', 'Highest Price', 'Lowest Price', 'Newest']
 
 
-const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
+const Page = ({ googleMapsAPIKey }: Props) => {
   const { data: session, status } = useSession()
   const router = useRouter()
   const pathname = usePathname()
@@ -347,7 +346,6 @@ const Page = ({ googleMapsAPIKey, geocodingAPIKey }: Props) => {
       const response: any = await reverseGeocoding({
         lat: latLong.latitude,
         lng: latLong.longitude,
-        key: geocodingAPIKey
       })
 
       let resultCity = ''

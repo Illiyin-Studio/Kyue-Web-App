@@ -30,7 +30,6 @@ countriesAndCities.map(({ id: countryID, name: country, cities }) => {
 const apiKey = 'AIzaSyCqlnPLQo8_imU9G8nPfl_FsQr5KGf6KEU'
 
 interface Props {
-  geocodingAPIKey: string
   email: string
   data: {
     company_name: string
@@ -49,7 +48,7 @@ type Inputs = {
   city: string
 }
 
-const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
+const Step1 = ({ email, data, onDataChange }: Props) => {
   const [countryCode, setCountryCode] = useState<string>('GB')
   const [showCityDropdown, setShowCityDropdown] = useState<boolean>(false)
   const [cityID, setCityID] = useState<string | null>(null)
@@ -207,7 +206,6 @@ const Step1 = ({ geocodingAPIKey, email, data, onDataChange }: Props) => {
       const response: any = await reverseGeocoding({
         lat: latLong.latitude,
         lng: latLong.longitude,
-        key: geocodingAPIKey
       })
 
       let resultCity = ''

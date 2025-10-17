@@ -15,7 +15,6 @@ import { signIn } from 'next-auth/react'
 interface Props {
   token: string,
   email: string,
-  geocodingAPIKey: string
 }
 
 interface FormData {
@@ -31,7 +30,7 @@ interface FormData {
   longitude?: string
 }
 
-const Page = ({ email, token, geocodingAPIKey }: Props) => {
+const Page = ({ email, token }: Props) => {
   const router = useRouter()
 
   // Our form states
@@ -91,7 +90,6 @@ const Page = ({ email, token, geocodingAPIKey }: Props) => {
 
               {currentStep === 1 && (
                 <Step1
-                  geocodingAPIKey={geocodingAPIKey}
                   email={email}
                   data={{
                     company_name: formData.company_name || '',
