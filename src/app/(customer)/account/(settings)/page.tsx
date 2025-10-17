@@ -28,7 +28,7 @@ type passwords = {
 
 const Page = () => {
 
-  //for modal name pop up 
+  //for modal name pop up
   const [ModalName, setModalName] = useState(false);
   const handleModalNameClose = () => {
     if (!hasError) {
@@ -37,7 +37,7 @@ const Page = () => {
   };
   const handleModalNameShow = () => setModalName(true);
 
-  //for modal email pop up 
+  //for modal email pop up
   const [ModalEmail, setModalEmail] = useState(false);
   const handleModalEmailClose = () => {
     if (!hasError) {
@@ -46,17 +46,17 @@ const Page = () => {
   }
   const handleModalEmailShow = () => setModalEmail(true);
 
-  //for modal phone pop up 
+  //for modal phone pop up
   const [ModalPhone, setModalPhone] = useState(false);
   const handleModalPhoneClose = () => setModalPhone(false);
   const handleModalPhoneShow = () => setModalPhone(true);
 
-  //for modal birth pop up 
+  //for modal birth pop up
   const [ModalBirth, setModalBirth] = useState(false);
   const handleModalBirthClose = () => setModalBirth(false);
   const handleModalBirthShow = () => setModalBirth(true);
 
-  //for modal password pop up 
+  //for modal password pop up
   const [ModalPassword, setModalPassword] = useState(false);
   const handleModalPasswordClose = () => setModalPassword(false);
   const handleModalPasswordShow = () => setModalPassword(true);
@@ -173,7 +173,16 @@ let onChangeConfirmPass = (event: React.ChangeEvent<HTMLInputElement>) => {
     })
 
     if (!hasError) {
-      const { ok, error } = await callAPI('/customer/store', 'POST', formData, true);
+      const payload = {
+            id_customer: formData.id_customer,
+            fullname: formData.fullname,
+            email: formData.email,
+            phone: formData.phone,
+            birth: formData.birth,
+            soft_delete: formData.soft_delete,
+      };
+      console.log('Payload yang dikirim:', payload);
+      const { ok, error } = await callAPI('/customer/store', 'POST', payload, true);
       if (ok) {
         console.log('success');
       } else {
@@ -195,7 +204,7 @@ let onChangeConfirmPass = (event: React.ChangeEvent<HTMLInputElement>) => {
       current_password: data.current_password,
       new_password: data.new_password
     }
-    
+
     if(data.new_password == data.confirm_new_password){
       const { ok, error } = await callAPI('/customer/change-password', 'POST', payload, true);
 
