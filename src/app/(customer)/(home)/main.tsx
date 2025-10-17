@@ -126,17 +126,6 @@ const Page = () => {
       lng: loc.longitude,
       limit: 8,
     };
-<<<<<<< HEAD
-    const { status, data: result, ok, error } = await callAPI('/homepage/popular-near-you', 'POST', payload);
-    if (ok && result) {
-      console.log('Popular near you data:', result);
-      setPopularNearYou(result);
-    } else {
-      console.error('Error fetching popular near you:', error);
-      setPopularNearYou([]);
-    }
-    setIsPopularLoading(false);
-=======
 
     const { status, data: result, ok, error } = await callAPI('/homepage/popular-near-you', 'POST', payload);
 
@@ -148,7 +137,6 @@ const Page = () => {
     setPopularNearYou([]);
     }
 
->>>>>>> origin/fix/ui-homepage-popular-near-you-card
   };
 
   const retrieveTopRated = async (loc: any) => {
@@ -205,11 +193,7 @@ const Page = () => {
 
   const sliderPopular: Settings = {
     arrows: true,
-<<<<<<< HEAD
-    infinite: isPopularLoading ? true : (popularNearYou && popularNearYou.length >= 4),
-=======
     infinite: popularNearYou && popularNearYou.length >= 4,
->>>>>>> origin/fix/ui-homepage-popular-near-you-card
     lazyLoad: 'ondemand',
     speed: 500,
     nextArrow: <NextArrow />,
