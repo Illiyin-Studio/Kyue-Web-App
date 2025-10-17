@@ -520,7 +520,7 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                   </div>
                 </div>
                 <div className={styles.bookingStaff}>
-                  <p className={styles.bookingStaffTitle}>Choose a Professtional</p>
+                  <p className={styles.bookingStaffTitle}>Choose a Professional</p>
                   <div id="bookingStaffWrapper" className={styles.bookingStaffWrapper}>
                     <div className={styles.bookingStaffGroup}>
                       {staff.map((item: any, index: number) => {
