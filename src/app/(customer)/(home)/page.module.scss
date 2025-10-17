@@ -510,6 +510,7 @@
         border-radius: toRem(12);
         width: 100%;
         min-height: toRem(190);
+        overflow-x: scroll;
 
         .featureItem {
           display: flex;
