@@ -30,6 +30,7 @@ const SearchForm = () => {
 
   const handleFormLocationFocus = function () {
     setIsLocationVisible(true);
+    inputSearchRef.current?.focus();
   };
   const handleFormLocationBlur = function () {
     setIsLocationVisible(false);
@@ -126,7 +127,18 @@ const SearchForm = () => {
       setLoadingLocation(true);
 
       if (!location.trim()) setLocationResult([]);
-      else setLocationResult(cities.filter(({ city, country }) => (city.toLowerCase().includes(location.toLowerCase().trim()) || country.toLowerCase().includes(location.toLowerCase().trim())) && (country.toLowerCase().trim() === 'united kingdom')).filter((_, index) => index < 4));
+      // else setLocationResult(cities.filter(({ city, country }) => (city.toLowerCase().includes(location.toLowerCase().trim()) || country.toLowerCase().includes(location.toLowerCase().trim())) && (country.toLowerCase().trim() === 'united kingdom')).filter((_, index) => index < 4));
+      else {
+      const filtered = cities
+        .filter(
+          ({ city, country }) =>
+            (city.toLowerCase().includes(location.toLowerCase().trim()) ||
+              country.toLowerCase().includes(location.toLowerCase().trim())) &&
+            country.toLowerCase().trim() === "united kingdom"
+        )
+        .filter((_, index) => index < 4);
+      setLocationResult(filtered);
+    }
 
       setLoadingLocation(false);
     }, 500);
@@ -134,7 +146,8 @@ const SearchForm = () => {
     return () => clearTimeout(delayDebounceFn);
   }, [location]);
 
-  const handleRemoveRecentSearch = (value: string) => {
+  const handleRemoveRecentSearch = (value: string, event: React.MouseEvent) => {
+    event.stopPropagation();
     let oldRecentSearch: string[] = JSON.parse(localStorage.getItem('locationRecentSearch') || '[]');
 
     let newRecentSearch = oldRecentSearch.filter((search) => search !== value);
@@ -311,8 +324,8 @@ const SearchForm = () => {
               placeholder='Location'
               autoComplete='off'
             />
-            <svg className={styles.heroLocationIconArrow} width='12' height='12' onClick={handleFocusInput} viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'>
-              <path d='M9.75 4.5L6 8.25L2.25 4.5' stroke='#162238' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'></path>
+            <svg className={styles.heroLocationIconArrow} width='12' height='12' onClick={handleFormLocationFocus} viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'>
+              <path d={isLocationVisible ? "M2.25 7.5L6 3.75L9.75 7.5" : "M9.75 4.5L6 8.25L2.25 4.5"} stroke='#162238' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'></path>
             </svg>
           </div>
         </div>
@@ -437,7 +450,7 @@ const SearchForm = () => {
                     <path d='M13.7031 13.7031L17.5 17.5' stroke='#959EAE' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round' />
                   </svg>
                   <p className={styles.dropdownRecentSearchName}>{search}</p>
-                  <div onClick={() => handleRemoveRecentSearch(search)} className={styles.recentSearchDelete} style={{ cursor: 'pointer' }}>
+                  <div onClick={(event) => handleRemoveRecentSearch(search, event)} className={styles.recentSearchDelete} style={{ cursor: 'pointer' }}>
                     <svg width={16} height={16} viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'>
                       <path d='M12.5 3.5L3.5 12.5' stroke='#162238' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round' />
                       <path d='M12.5 12.5L3.5 3.5' stroke='#162238' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round' />
