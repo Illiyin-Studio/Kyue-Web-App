@@ -115,7 +115,7 @@ const Page = ({ session }: Props) => {
       const nextTab = tabs[currentIndex + 1];
       setActiveTab(nextTab.eventKey);
     }
-  };  
+  };
 
   const tabs = [
     { eventKey: 'manage_bookings', label: 'Manage Bookings', icon: <IconDate className={`svgr-icon ${styles.IconDate} ${styles.featuresMobileHeaderIcon}`} /> },
@@ -133,7 +133,7 @@ const Page = ({ session }: Props) => {
     '1': true,
     '2': true,
   });
-  
+
   const handleToggle = (eventKey: '0' | '1' | '2') => {
     setAccordionIconToggle((prevToggle) => ({
       ...prevToggle,
@@ -147,7 +147,7 @@ const Page = ({ session }: Props) => {
       <Container className={styles.headerContainer}>
         <Row className={styles.headerRow}>
           <Col xs={10} md={10} lg={6} className={styles.headerImageCol}>
-            <Link href="/provider" className={styles.headerImageWrapper}>
+            <Link href="/" className={styles.headerImageWrapper}>
               <Image src={logoKyue} priority={true} placeholder='empty' alt='Kyue Logo' width={110.67} height={48} />
             </Link>
             <span className={styles.divider}></span>
@@ -276,7 +276,7 @@ const Page = ({ session }: Props) => {
                       </>
                     )}
                   </React.Fragment>
-                ))}              
+                ))}
               </div>
               <div className={styles.featuresMobileHeaderRight}>
                 <button className={`${styles.featuresMobileNavButton} ${styles.featuresMobileNavButtonLeft}  ${activeTab === tabs[0].eventKey ? styles.disabled : ""}`} onClick={handlePrevTab}>
@@ -285,26 +285,26 @@ const Page = ({ session }: Props) => {
                 <button className={`${styles.featuresMobileNavButton} ${styles.featuresMobileNavButtonRight} ${activeTab === tabs[tabs.length - 1].eventKey ? styles.disabled : ""}`} onClick={handleNextTab}>
                   <IconCaretRight className={`svgr-icon ${styles.featuresMobileNavButtonIcon} ${styles.IconCaretRight}`} />
                 </button>
-              </div>              
+              </div>
             </div>
             <Tab.Container id="features" defaultActiveKey={activeTab} onSelect={handleTabChange}>
               <Nav variant="pills" className={`${styles.featuresNavHeader} ${"flex-column"}`}>
                 <Nav.Item className={`${styles.featuresNavHeaderItem} ${activeTab === "manage_bookings" ? styles.active : ""}`}>
                   <Nav.Link eventKey="manage_bookings" className={`${styles.featuresNavHeaderItemLink}`}>
                     <IconDate className={`svgr-icon ${styles.IconDate} ${styles.featuresNavHeaderItemLinkIcon}`} />
-                    Manage Bookings 
+                    Manage Bookings
                   </Nav.Link>
                 </Nav.Item>
                 <Nav.Item className={`${styles.featuresNavHeaderItem} ${activeTab === "organize_services" ? styles.active : ""}`}>
                   <Nav.Link eventKey="organize_services" className={`${styles.featuresNavHeaderItemLink}`}>
                     <IconRows className={`svgr-icon ${styles.IconRows} ${styles.featuresNavHeaderItemLinkIcon}`} />
-                    Organize Services 
+                    Organize Services
                   </Nav.Link>
                 </Nav.Item>
                 <Nav.Item className={`${styles.featuresNavHeaderItem} ${activeTab === "business_analytics" ? styles.active : ""}`}>
                   <Nav.Link eventKey="business_analytics" className={`${styles.featuresNavHeaderItemLink}`}>
                     <IconChartBar className={`svgr-icon ${styles.IconChartBar} ${styles.featuresNavHeaderItemLinkIcon}`} />
-                    Business Analytics 
+                    Business Analytics
                   </Nav.Link>
                 </Nav.Item>
                 <Nav.Item className={`${styles.featuresNavHeaderItem} ${activeTab === "receive_payments" ? styles.active : ""}`}>
@@ -327,21 +327,21 @@ const Page = ({ session }: Props) => {
                   <div className={styles.featuresPaneContent}>
                     <h2 className={styles.featuresPaneContentTitle}>Organise all of your services easily.</h2>
                     <p className={styles.featuresPaneContentSubitle}>Make adjustments to your services anytime and allow your customers to make bookings 24/7.</p>
-                  </div>                  
+                  </div>
                 </Tab.Pane>
                 <Tab.Pane className={`${styles.featuresPane} ${activeTab === "business_analytics" ? styles.active : ""}`} eventKey="business_analytics">
                   <Image className={styles.featuresIllustrationSrc} src={IllustrationServiceProviderFeaturesThree} priority={false} placeholder='empty' alt='' width={564} height={532} />
                   <div className={styles.featuresPaneContent}>
                     <h2 className={styles.featuresPaneContentTitle}>Get up to date analytic on your business.</h2>
                     <p className={styles.featuresPaneContentSubitle}>See upcoming bookings, cashflow summaries + more...</p>
-                  </div>                  
+                  </div>
                 </Tab.Pane>
                 <Tab.Pane className={`${styles.featuresPane} ${activeTab === "receive_payments" ? styles.active : ""}`} eventKey="receive_payments">
                   <Image className={styles.featuresIllustrationSrc} src={IllustrationServiceProviderFeaturesFour} priority={false} placeholder='empty' alt='' width={564} height={532} />
                   <div className={styles.featuresPaneContent}>
                     <h2 className={styles.featuresPaneContentTitle}>Accept payments for your bookings</h2>
                     <p className={styles.featuresPaneContentSubitle}>Securely process customer payments for a seamless checkout experience</p>
-                  </div>          
+                  </div>
                 </Tab.Pane>
               </Tab.Content>
             </Tab.Container>
@@ -395,7 +395,7 @@ const Page = ({ session }: Props) => {
         </Row>
       </Container>
     </section>
-    <section className={styles.marketplace}>      
+    <section className={styles.marketplace}>
       <div className={styles.marketplaceIllustration}>
         <Image className={styles.marketplaceIllustrationSrc} src={BrowserSearchMapsIllustration} priority={true} placeholder='empty' alt='Hero Illustration' width={705} height={432} />
       </div>
@@ -404,22 +404,22 @@ const Page = ({ session }: Props) => {
           <Col xs={12} className={styles.marketplaceCol}>
             <div className={styles.marketplaceContent}>
               <p className={styles.marketplaceContentTitle}>MARKETPLACE</p>
-              <h2 className={styles.marketplaceContentSubtitle}>Expand Your Reach 
+              <h2 className={styles.marketplaceContentSubtitle}>Expand Your Reach
 & Find New Clients</h2>
-              <p className={styles.marketplaceContentDesc}>List your business on our marketplace to attract new customers.</p>     
-              <div className={styles.marketplaceContentGroups}>           
+              <p className={styles.marketplaceContentDesc}>List your business on our marketplace to attract new customers.</p>
+              <div className={styles.marketplaceContentGroups}>
                 <div className={styles.marketplaceContentItem}>
                   <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
                   <p>You keep 100% of the profits</p>
-                </div>                
+                </div>
                 <div className={styles.marketplaceContentItem}>
                   <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
                   <p>Get booked while you sleep</p>
-                </div>                
+                </div>
                 <div className={styles.marketplaceContentItem}>
                   <IconCheck className={`svgr-icon ${styles.IconCheck}`} />
                   <p>Build trust with verified customer reviews</p>
-                </div>                
+                </div>
               </div>
             </div>
           </Col>
@@ -472,7 +472,7 @@ const Page = ({ session }: Props) => {
             </div>
             <Accordion className={styles.faqAccordion} defaultActiveKey={['0','1','2']} alwaysOpen>
               <Accordion.Item className={styles.faqAccordionItem} eventKey="0">
-                <Accordion.Header className={styles.faqAccordionItemHeader} onClick={() => handleToggle('0')}>Is Kyue  FREE to use?                
+                <Accordion.Header className={styles.faqAccordionItemHeader} onClick={() => handleToggle('0')}>Is Kyue  FREE to use?
                 {accordionIconToggle['0'] ? (
                   <IconMinus className={`svgr-icon ${styles.faqAccordionItemHeaderIcon} ${styles.IconMinus}`} />
                 ) : (
@@ -484,7 +484,7 @@ const Page = ({ session }: Props) => {
                 </Accordion.Body>
               </Accordion.Item>
               <Accordion.Item className={styles.faqAccordionItem} eventKey="1" onClick={() => handleToggle('1')}>
-                <Accordion.Header className={styles.faqAccordionItemHeader}>Are you an app?                           
+                <Accordion.Header className={styles.faqAccordionItemHeader}>Are you an app?
                 {accordionIconToggle['1'] ? (
                   <IconMinus className={`svgr-icon ${styles.faqAccordionItemHeaderIcon} ${styles.IconMinus}`} />
                 ) : (
@@ -496,7 +496,7 @@ const Page = ({ session }: Props) => {
                 </Accordion.Body>
               </Accordion.Item>
               <Accordion.Item className={styles.faqAccordionItem} eventKey="2" onClick={() => handleToggle('2')}>
-                <Accordion.Header className={styles.faqAccordionItemHeader}>Can I move my data from my old                       
+                <Accordion.Header className={styles.faqAccordionItemHeader}>Can I move my data from my old
                 {accordionIconToggle['2'] ? (
                   <IconMinus className={`svgr-icon ${styles.faqAccordionItemHeaderIcon} ${styles.IconMinus}`} />
                 ) : (
@@ -522,8 +522,8 @@ const Page = ({ session }: Props) => {
                 <h2 className={styles.ctaTitle}>Everything your business needs, all in one place.</h2>
                 <Button href="/provider/signup" variant="dark" className={styles.ctaButton}>Get Started</Button>
                 <IconArrowCta className={`svgr-icon ${styles.ctaContentIcon} ${styles.IconArrowCta}`} />
-              </div>     
-              <Image className={styles.ctaIllustrationSrc} src={IllustrationCta} priority={false} placeholder='empty' alt='' width={626} height={367} />         
+              </div>
+              <Image className={styles.ctaIllustrationSrc} src={IllustrationCta} priority={false} placeholder='empty' alt='' width={626} height={367} />
             </div>
           </Col>
         </Row>
@@ -540,16 +540,16 @@ const Page = ({ session }: Props) => {
               </div>
               <div className={styles.footerSocialMedia}>
                 <Link href="#" className={styles.socmedItem}>
-                  <SocmedFB className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedFB}`} />    
+                  <SocmedFB className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedFB}`} />
                 </Link>
                 <Link href="#" className={styles.socmedItem}>
-                  <SocmedLinkedin className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedLinkedin}`} />        
+                  <SocmedLinkedin className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedLinkedin}`} />
                 </Link>
                 <Link href="#" className={styles.socmedItem}>
-                  <SocmedIG className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedIG}`} />          
+                  <SocmedIG className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedIG}`} />
                 </Link>
                 <Link href="#" className={styles.socmedItem}>
-                  <SocmedTwitter className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedTwitter}`} />            
+                  <SocmedTwitter className={`svgr-icon ${styles.socmedItemSrc} ${styles.SocmedTwitter}`} />
                 </Link>
               </div>
             </div>
