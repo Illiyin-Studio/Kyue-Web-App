@@ -144,8 +144,15 @@ const Page = () => {
       lng: loc.longitude,
       limit: 6,
     };
+
     const { status, data: result, ok, error } = await callAPI('/homepage/top-rated', 'POST', payload);
-    result && setTopRated(result);
+
+    if (result && Array.isArray(result)) {
+      setTopRated(result);
+    } else {
+      setTopRated([]);
+    }
+
     setIsTopRatedLoading(false);
   };
 
