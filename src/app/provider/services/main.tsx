@@ -63,8 +63,8 @@ const Page = ({ session, categories, staffs }: Props) => {
       if (ok) {
         setAddServiceStaffs((data?.length ? data : []) as StaffListItemOfCategory[])
       } else {
-        setAddServiceStaffs([])
-        setError(error || 'Unkown error')
+        console.error('Error fetching staffs:', error);
+      setAddServiceStaffs([]); // Hanya kosongkan daftar staf, jangan set error global
       }
     })()
   }, [addServiceCategoryID])
@@ -78,8 +78,8 @@ const Page = ({ session, categories, staffs }: Props) => {
       if (ok) {
         setEditServiceStaffs((data?.length ? data : []) as StaffListItemOfCategory[])
       } else {
-        setEditServiceStaffs([])
-        setError(error || 'Unkown error')
+        console.error('Error fetching staffs:', error);
+        setEditServiceStaffs([]);
       }
     })()
   }, [editServiceCategoryID])
@@ -143,6 +143,7 @@ const Page = ({ session, categories, staffs }: Props) => {
   }
 
   const handleAddOrEditCategory = async (data: { [key: string]: any }): Promise<boolean> => {
+    if (ModalAddCategory && !addServiceCategoryID) return false
     setError('')
     setLoading(true)
 
@@ -150,12 +151,14 @@ const Page = ({ session, categories, staffs }: Props) => {
       id_partner: session.user.id,
       ...data
     }
+    console.log('Payload to store-service:', payload);
 
     const { ok, error } = await callAPI('/partner-service/store-category', 'POST', payload, true)
 
     if (ok) {
       await getData()
     } else {
+      console.error('Error from store-service:', error);
       setError(error || 'Unkown error')
     }
 
