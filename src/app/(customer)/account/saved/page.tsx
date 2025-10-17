@@ -122,7 +122,7 @@ const Page = () => {
                     <span></span>
                     <div className={styles.slideItemLocation}>
                       <IconMapPin className={`svgr-icon ${styles.itemIconSrc} ${styles.IconMapPin}`} />
-                      <p>{parseFloat(data.distance).toFixed(1)} miles</p>
+                      <p>{isNaN(parseFloat(data.distance)) ? '0' : parseFloat(data.distance).toFixed(1)} miles</p>
                     </div>
                   </div>
                 </Link>
