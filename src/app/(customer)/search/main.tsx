@@ -544,7 +544,7 @@ const Page = ({ googleMapsAPIKey }: Props) => {
                       )}
                     </div>
                     <div ref={dropdownLocationRef} className={`${styles.searchFormDropdownLocation} ${(isLocationVisible && (!!locationResult.length || !!locationRecentSearch.length || !!latLong)) ? styles.active : styles.hidden}`}>
-                      {!!latLong && (
+                      {/* {!!latLong && (
                         <div onClick={handleClickCurrentLocation} className={styles.inputTextDropdownAutoCompleteHeader}>
                           {loadingCurrentLocation ? (
                             <div className={`${styles.searchLocationIcon} ${styles.searchFormLoader}`}>
@@ -559,7 +559,7 @@ const Page = ({ googleMapsAPIKey }: Props) => {
                           )}
                           <p className={styles.autoCompleteTitleBlue}>Current Location</p>
                         </div>
-                      )}
+                      )} */}
                       {!!locationResult.length && (
                         <div className={styles.inputTextDropdownAutoComplete}>
                           <p className={styles.autoCompleteTitle}>Location</p>
