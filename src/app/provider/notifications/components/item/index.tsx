@@ -72,9 +72,19 @@ const NotificationListItem = ({ item, onError, onSuccess, onDelete }: Props) => 
   return (
     <div className={`${styles.notificationsItem} ${styles.notificationsItemBooking}`}>
       <div className={`${styles.notificationsItemBookingProfile}`}>
-        <Image className={`${styles.notificationsItemBookingProfileSrc}`} src={item.customer.profile_icon || defaultProfileImage} width={300} height={300} priority={true} placeholder='empty' alt='' />
+        <Image
+          className={`${styles.notificationsItemBookingProfileSrc}`}
+          src={item.customer?.profile_icon || defaultProfileImage}
+          width={300}
+          height={300}
+          priority={true}
+          placeholder='empty'
+          alt=''
+        />
         <div className={styles.notificationsItemBookingProfileContent}>
-          <p><span>{item.customer.fullname}</span> has booking for {item.many_booking_service.map(({ one_partner_service }) => one_partner_service.name_service).join(item.many_booking_service.length === 2 ? ' and ' : ', ')}</p>
+          <p>
+            <span>{item.customer?.fullname}</span> has booking for {item.many_booking_service.map(({ one_partner_service }) => one_partner_service.name_service).join(item.many_booking_service.length === 2 ? ' and ' : ', ')}
+          </p>
           <span>{moment(item.formatted_datetime).format('MMM D, YYYY')}</span>
         </div>
         {item.notification !== 2 && (

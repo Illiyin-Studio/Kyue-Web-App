@@ -14,19 +14,16 @@ const nextConfig = {
         protocol: 'http',
         hostname: '127.0.0.1',
         port: '8000',
-        pathname: '/storage/categories/**',
+        pathname: '/storage/**',
       },
       {
         protocol: 'http',
-        hostname: '127.0.0.1',
+        hostname: 'localhost',
         port: '8000',
-        pathname: '/storage/customer_profile/**',
+        pathname: '/storage/**',          
       },
     ],
   },
-  // images: {
-  //   domains: ['localhost', 'api.kyue.app', 'staging-api.kyue.app'],
-  // },
   webpack: (config) => {
     config.module.rules.push({
       test: /\.svg$/i,
