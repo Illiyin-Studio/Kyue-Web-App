@@ -27,6 +27,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { reverseGeocoding } from '@/lib/geocoding'
 import Script from 'next/script'
+import { autocompleteAddress } from '@/lib/geocoding'
 const countriesAndCities = _countriesAndCities as CountriesAndCities[]
 const modifiedCities: { id: string, city: string, country: string }[] = []
 countriesAndCities.map(({ id: countryID, name: country, cities }) => {
@@ -34,9 +35,6 @@ countriesAndCities.map(({ id: countryID, name: country, cities }) => {
     modifiedCities.push({ id: `${countryID}-${cityID}`, city, country })
   })
 })
-
-// Define Google Places API key
-const apiKey = 'AIzaSyCqlnPLQo8_imU9G8nPfl_FsQr5KGf6KEU'
 
 type FormInputs = {
   company_name: string,
@@ -57,6 +55,8 @@ interface CountryLabelMap {
 
 const Page = ({ session }: Props) => {
   const { update } = useSession()
+  const [addressSuggestions, setAddressSuggestions] = useState<any[]>([])
+  const [showAddressSuggestions, setShowAddressSuggestions] = useState(false)
 
   const [countryCode, setCountryCode] = useState<string>('GB')
   const [showCityDropdown, setShowCityDropdown] = useState<boolean>(false)
@@ -72,7 +72,7 @@ const Page = ({ session }: Props) => {
 
   const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
   const [errorSubmission, setErrorSubmission] = useState<string>('')
-  const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<FormInputs>()
+  const { register, handleSubmit, watch, formState: { errors }, reset, setValue } = useForm<FormInputs>()
 
   const [profileImage, setProfileImage] = useState<string | null>(null)
   const profileImageFileChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -182,76 +182,6 @@ const Page = ({ session }: Props) => {
     setLoadingSubmission(false)
   }
 
-  // Initialize Google Maps Loader
-  const loader = new Loader({
-    apiKey,
-    version: 'weekly',
-    libraries: ['places']
-  })
-
-  // Load Google Maps Places library
-  loader.load().then(() => {
-    // Check if google.maps is available
-    if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
-      console.error('Google Maps API not loaded')
-      return
-    }
-
-    // Create autocomplete input field
-    const input = document.getElementById('autocomplete') as HTMLInputElement
-
-    // Initialize Google Places Autocomplete
-    const autocomplete = new google.maps.places.Autocomplete(input,{
-      types: ['geocode'],
-      componentRestrictions: { country: 'uk' }
-    })
-
-    // Listen for place selection event
-    autocomplete.addListener('place_changed', () => {
-      const place = autocomplete.getPlace()
-      // Retrieve latitude and longitude
-      const lat = place.geometry?.location?.lat()
-      const lng = place.geometry?.location?.lng()
-
-      // Handle the selected place data here
-      setLatitude(String(lat))
-      setLongitude(String(lng))
-
-      // Grab the city name from address components
-      let city_geo = ''
-      let postcode = ''
-      let country = ''
-      place.address_components?.forEach(component => {
-        if (component.types.includes('locality') || component.types.includes('administrative_area_level_2')) {
-          city_geo = component.long_name
-        }
-        if (component.types.includes('postal_code')) {
-          postcode = component.long_name
-        }
-        if (component.types.includes('country')) {
-          country = component.short_name
-          setCountryCode(country)
-        }
-      })
-
-      const city_option = modifiedCities.find(({ city }) => city.toLowerCase().trim() === city_geo.toLowerCase().trim())
-      if (city_option?.id) {
-        setCitiesOptions(city_option as any)
-        setCityID(city_option.id)
-        setValue('city', city_geo)
-      }
-
-
-      const postcode_input = document.getElementById('postcode') as HTMLInputElement
-
-
-      postcode_input.value = postcode
-      setValue('postcode', postcode)
-    })
-  }).catch(error => {
-    console.error('Error loading Google Maps API', error)
-  })
-
   const createCountryLabelMap = () => {
     const countries = getCountries();
     const labelMap: CountryLabelMap = {};
@@ -298,6 +228,40 @@ const Page = ({ session }: Props) => {
   const generateSlug = (name: string) => {
     return name.toLowerCase().replace(/ /g, '-').replace(/[^\w-&]+/g, '');
   };
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(async () => {
+      const addressValue = watch('address') 
+
+      if (addressValue && addressValue.length > 3) {
+        try {
+          const suggestions = await autocompleteAddress(addressValue, 5)
+          setAddressSuggestions(suggestions)
+          setShowAddressSuggestions(true)
+        } catch (error) {
+          console.error('Autocomplete error:', error)
+          setAddressSuggestions([])
+        }
+      } else {
+        setAddressSuggestions([])
+        setShowAddressSuggestions(false)
+      }
+    }, 800)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [watch('address')])
+
+  const handleSelectAddress = (suggestion: any) => {
+    setValue('address', suggestion.display_name)
+    setValue('city', suggestion.address.city || suggestion.address.town || '')
+    setValue('postcode', suggestion.address.postcode || '')
+
+    if (suggestion.address.country_code) {
+      setCountryCode(suggestion.address.country_code.toUpperCase())
+    }
+
+    setShowAddressSuggestions(false)
+  }
 
   return (
     <div className={styles.businessSettingsWrap}>
@@ -362,17 +326,53 @@ const Page = ({ session }: Props) => {
                         <p className={'fs-xs'}>Use only lowercase letters, numbers, and hyphens.</p>
                       </div>
                     </div>
-                    <div className={`${styles.formGroup} ${styles.expand}`}>
+                    <div className={styles.formGroup} style={{ position: 'relative' }}>
                       <label>Address</label>
                       <input
                         {...register('address')}
                         required
-                        id='autocomplete'
                         type="text"
                         className={`${errors.address && styles.error}`}
                         placeholder="Your Company Address"
                         autoComplete="off"
+                        onFocus={() => addressSuggestions.length > 0 && setShowAddressSuggestions(true)}
                       />
+
+                      {/* Dropdown suggestions */}
+                      {showAddressSuggestions && addressSuggestions.length > 0 && (
+                        <div style={{
+                          position: 'absolute',
+                          top: '100%',
+                          left: 0,
+                          right: 0,
+                          background: 'white',
+                          border: '1px solid #e0e0e0',
+                          borderRadius: '8px',
+                          marginTop: '4px',
+                          maxHeight: '300px',
+                          overflowY: 'auto',
+                          zIndex: 1000,
+                          boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+                        }}>
+                          {addressSuggestions.map((suggestion, index) => (
+                            <div
+                              key={`address-suggestion-${index}`}
+                              onClick={() => handleSelectAddress(suggestion)}
+                              style={{
+                                padding: '12px',
+                                cursor: 'pointer',
+                                borderBottom: index < addressSuggestions.length - 1 ? '1px solid #f0f0f0' : 'none'
+                              }}
+                              onMouseEnter={(e) => e.currentTarget.style.background = '#f5f5f5'}
+                              onMouseLeave={(e) => e.currentTarget.style.background = 'white'}
+                            >
+                              <p style={{ margin: 0, fontSize: '14px', color: '#162238' }}>
+                                {suggestion.display_name}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                     <div className={styles.formGroup}>
                       <label>Postcode</label>

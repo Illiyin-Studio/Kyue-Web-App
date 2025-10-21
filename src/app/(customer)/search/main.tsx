@@ -5,6 +5,7 @@ import InnerLayout from '../components/layout'
 import { Button, Container, Row, Col, Form, InputGroup } from 'react-bootstrap'
 import Image from 'next/image'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 
 import styles from './page.module.scss'
 import IconRows from '@/assets/images/icons/icon-rows.svg'
@@ -19,15 +20,32 @@ import { callAPI } from "@/lib/axiosHelper"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { City, getCities } from '@/db/countriesAndCities'
 import { SearchListResultItem, SearchResult } from "./types"
-import { GoogleMapsWrapper, Marker } from "./components/googleMaps"
+// import { GoogleMapsWrapper, Marker } from "./components/googleMaps"
 import { useSession } from "next-auth/react"
 import { reverseGeocoding } from "@/lib/geocoding"
 import reactStringReplace from "react-string-replace"
 
+const LeafletMap = dynamic(() => import('./components/leafletMap'), {
+  ssr: false,
+  loading: () => (
+    <div style={{
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: '#f5f5f5',
+      fontSize: '16px',
+      color: '#666'
+    }}>
+      Loading map...
+    </div>
+  )
+})
 
-interface Props {
-  googleMapsAPIKey: string
-}
+// interface Props {
+//   googleMapsAPIKey: string
+// }
 
 interface SearchHistory {
   id_history_search: number
@@ -39,8 +57,7 @@ interface SearchHistory {
 const cities = getCities()
 const sortItems = ['Recommend', 'Top Rate', 'Highest Price', 'Lowest Price', 'Newest']
 
-
-const Page = ({ googleMapsAPIKey }: Props) => {
+const Page = () => {
   const { data: session, status } = useSession()
   const router = useRouter()
   const pathname = usePathname()
@@ -766,20 +783,15 @@ const Page = ({ googleMapsAPIKey }: Props) => {
 
         {/* -- Start Of : Section Maps  -- */}
         {!!latLong && (
-          <div className={`${styles.maps} ${isMapVisible ? styles.active : styles.hidden}`}>
+          <div className={`${styles.maps} ${isMapVisible ? styles.active : styles.hidden}`} >
             <div className={styles.mapsIframe}>
-              <GoogleMapsWrapper
-                googleMapsAPIKey={googleMapsAPIKey}
+              <LeafletMap
+                key={`leaflet-${latLong.latitude}-${latLong.longitude}-${isMapVisible}`}
                 defaultCenter={{ lat: latLong?.latitude || 0, lng: latLong?.longitude || 0 }}
                 defaultZoom={12}
                 searchListResult={searchListResult.filter(({ latitude: lat, longitude: lng }) => lat && lng)}
-              >
-                <Marker
-                  icon={{
-                    url: '/images/icon/marker-circle-icon.svg'
-                  }}
-                  position={{ lat: latLong.latitude, lng: latLong.longitude }} />
-              </GoogleMapsWrapper>
+                userLocation={{ lat: latLong.latitude, lng: latLong.longitude }}
+              />
             </div>
           </div>
         )}
