@@ -1,0 +1,213 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.modal {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #E0E3EB;
+
+  h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #162238;
+  }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #162238;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: #f5f5f5;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.toolbar {
+  padding: 16px 24px;
+  border-bottom: 1px solid #E0E3EB;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.locationButton {
+  padding: 10px 16px;
+  background: #162238;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  align-self: flex-start;
+
+  &:hover:not(:disabled) {
+    background: #0f1829;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.instruction {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.mapContainer {
+  height: 400px;
+  width: 100%;
+  position: relative;
+  border-bottom: 1px solid #E0E3EB;
+
+  :global(.leaflet-container) {
+    height: 100%;
+    width: 100%;
+  }
+}
+
+.addressPreview {
+  padding: 20px 24px;
+  border-bottom: 1px solid #E0E3EB;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #162238;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E0E3EB;
+    border-radius: 8px;
+    font-size: 14px;
+    resize: vertical;
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: #162238;
+    }
+
+    &:disabled {
+      background-color: #f5f5f5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.coordinates {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.footer {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancelButton,
+.confirmButton {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.cancelButton {
+  background: white;
+  color: #162238;
+  border: 1px solid #E0E3EB;
+
+  &:hover:not(:disabled) {
+    background: #f5f5f5;
+  }
+}
+
+.confirmButton {
+  background: #162238;
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: #0f1829;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal {
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .mapContainer {
+    height: 300px;
+  }
+
+  .footer {
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+    }
+  }
+}

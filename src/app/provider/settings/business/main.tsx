@@ -28,6 +28,13 @@ import 'react-toastify/dist/ReactToastify.css';
 import { reverseGeocoding } from '@/lib/geocoding'
 import Script from 'next/script'
 import { autocompleteAddress } from '@/lib/geocoding'
+import dynamic from 'next/dynamic'
+
+const AddressMapPicker = dynamic(
+  () => import('./components/AddressMapPicker'),
+  { ssr: false }
+)
+
 const countriesAndCities = _countriesAndCities as CountriesAndCities[]
 const modifiedCities: { id: string, city: string, country: string }[] = []
 countriesAndCities.map(({ id: countryID, name: country, cities }) => {
@@ -37,13 +44,15 @@ countriesAndCities.map(({ id: countryID, name: country, cities }) => {
 })
 
 type FormInputs = {
-  company_name: string,
-  address: string,
-  postcode: string,
-  country: string,
-  city: string,
-  about: string,
-  slug: string,
+  company_name: string
+  address: string
+  postcode: string
+  country: string
+  city: string
+  about: string
+  slug: string
+  latitude?: string
+  longitude?: string
 }
 
 interface Props {
@@ -73,6 +82,8 @@ const Page = ({ session }: Props) => {
   const [loadingSubmission, setLoadingSubmission] = useState<boolean>(false)
   const [errorSubmission, setErrorSubmission] = useState<string>('')
   const { register, handleSubmit, watch, formState: { errors }, reset, setValue } = useForm<FormInputs>()
+
+  const [showMapPicker, setShowMapPicker] = useState(false)
 
   const [profileImage, setProfileImage] = useState<string | null>(null)
   const profileImageFileChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -152,12 +163,13 @@ const Page = ({ session }: Props) => {
     setErrorSubmission('')
     setLoadingSubmission(true)
 
-    // Prepare our payload
     const payload1 = {
       id_partner: session.user.id,
       ...((profileImage && profileImage !== data?.profile_icon) ? { profile_icon: profileImage || null } : {}),
       ...formData,
-      country: countryLabels[countryCode as LabelKey] || ''
+      country: countryLabels[countryCode as LabelKey] || '',
+      latitude,
+      longitude
     }
     const payload2 = {
       id_partner: session.user.id,
@@ -195,19 +207,37 @@ const Page = ({ session }: Props) => {
 
   const countryLabelToCodeMap = createCountryLabelMap();
 
-  useEffect(() => {
+useEffect(() => {
     if (!data) return
 
     setValue('company_name', data.company_name || '')
-    setValue('address', data.address || '')
     setValue('postcode', data.postcode || '')
     setValue('about', data.about || '')
     setValue('slug', data.slug || '')
-    setCountryCode(countryLabelToCodeMap[data.country] || '')
+    setValue('city', data.city || '')
+    setCountryCode(countryLabelToCodeMap[data.country] || 'GB')
     setProfileImage(data.profile_icon || null)
     setPartnerImages(data.partner_images?.length ? data.partner_images.map(({ icon }) => icon) : [])
-    console.log('data.about', data.about, data.slug);
-  }, [data])
+
+    // Load coordinates if available and perform reverse geocoding
+    if (data.latitude && data.longitude) {
+      setLatitude(data.latitude.toString())
+      setLongitude(data.longitude.toString())
+
+      // Get fresh address from coordinates
+      reverseGeocoding(data.latitude, data.longitude).then((locationData) => {
+        if (locationData && locationData.address) {
+          setValue('address', locationData.address)
+        } else {
+          // Fallback to stored address if reverse geocoding fails
+          setValue('address', data.address || '')
+        }
+      })
+    } else {
+      // No coordinates, use stored address
+      setValue('address', data.address || '')
+    }
+  }, [data, reverseGeocoding])
 
   useEffect(() => {
     fetchSettingsData()
@@ -231,7 +261,7 @@ const Page = ({ session }: Props) => {
 
   useEffect(() => {
     const delayDebounceFn = setTimeout(async () => {
-      const addressValue = watch('address') 
+      const addressValue = watch('address')
 
       if (addressValue && addressValue.length > 3) {
         try {
@@ -260,7 +290,35 @@ const Page = ({ session }: Props) => {
       setCountryCode(suggestion.address.country_code.toUpperCase())
     }
 
+    // Add coordinates
+    if (suggestion.lat && suggestion.lon) {
+      setLatitude(suggestion.lat)
+      setLongitude(suggestion.lon)
+    }
+
     setShowAddressSuggestions(false)
+  }
+
+  const handleOpenMapPicker = () => {
+    setShowMapPicker(true)
+  }
+
+  const handleMapLocationSelect = (locationData: {
+    address: string
+    latitude: number
+    longitude: number
+    city: string
+    postcode: string
+    countryCode: string
+  }) => {
+    setValue('address', locationData.address)
+    setValue('city', locationData.city)
+    setValue('postcode', locationData.postcode)
+    setCountryCode(locationData.countryCode)
+    setLatitude(locationData.latitude.toString())
+    setLongitude(locationData.longitude.toString())
+
+    toast.success('Location selected successfully!')
   }
 
   return (
@@ -328,17 +386,28 @@ const Page = ({ session }: Props) => {
                     </div>
                     <div className={styles.formGroup} style={{ position: 'relative' }}>
                       <label>Address</label>
-                      <input
-                        {...register('address')}
-                        required
-                        type="text"
-                        className={`${errors.address && styles.error}`}
-                        placeholder="Your Company Address"
-                        autoComplete="off"
-                        onFocus={() => addressSuggestions.length > 0 && setShowAddressSuggestions(true)}
-                      />
+                      <div style={{ position: 'relative' }}>
+                        <input
+                          {...register('address')}
+                          required
+                          type="text"
+                          className={`${errors.address && styles.error}`}
+                          placeholder="Your Company Address"
+                          autoComplete="off"
+                          onFocus={() => addressSuggestions.length > 0 && setShowAddressSuggestions(true)}
+                          style={{ paddingRight: '120px' }} // Increased padding to fit the button properly
+                        />
+                        <button
+                          type="button"
+                          onClick={handleOpenMapPicker}
+                          className={styles.mapPickerButton}
+                          title="Select location on map"
+                        >
+                          Pick on Map
+                        </button>
+                      </div>
 
-                      {/* Dropdown suggestions */}
+                      {/* Address Suggestions Dropdown */}
                       {showAddressSuggestions && addressSuggestions.length > 0 && (
                         <div style={{
                           position: 'absolute',
@@ -373,6 +442,18 @@ const Page = ({ session }: Props) => {
                           ))}
                         </div>
                       )}
+                    </div>
+
+                    {/* Add City field after Address */}
+                    <div className={styles.formGroup}>
+                      <label>City</label>
+                      <input
+                        {...register('city')}
+                        type="text"
+                        className={`${errors.city && styles.error}`}
+                        placeholder="City"
+                        autoComplete="off"
+                      />
                     </div>
                     <div className={styles.formGroup}>
                       <label>Postcode</label>
@@ -456,6 +537,18 @@ const Page = ({ session }: Props) => {
             <Button disabled={loadingSubmission} variant="dark" className={`${styles.businessSettingsButtonBottom}`} type='submit'>{loadingSubmission ? 'Please wait...' : 'Save'}</Button>
           </>
         ))}
+
+        <AddressMapPicker
+          isOpen={showMapPicker}
+          onClose={() => setShowMapPicker(false)}
+          onSelectLocation={handleMapLocationSelect}
+          initialPosition={
+            latitude && longitude
+              ? { lat: parseFloat(latitude), lng: parseFloat(longitude) }
+              : { lat: -7.9666, lng: 112.6326 }
+          }
+          currentAddress={watch('address')}
+        />
       </form>
       <ToastContainer
         position="bottom-right"

@@ -43,7 +43,8 @@ async function waitForRateLimit() {
   lastRequestTime = Date.now()
 }
 
-export const reverseGeocoding = async ({ lat, lng }: ReverseGeocodingProps): Promise<any> => {
+// FIXED: Removed redundant parameters
+export const reverseGeocoding = async (lat: number, lng: number): Promise<any> => {
   return new Promise(async (resolve, reject) => {
     try {
       await waitForRateLimit()
