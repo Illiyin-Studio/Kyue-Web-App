@@ -722,292 +722,362 @@ const Page = ({ data: { uuid, id_partner } }: Props) => {
                       </Tabs>
                     </div>
                   </div>
-                  <div className={styles.bookingReview} id={"reviewSection"}>
-                    <p className={styles.bookingReviewTitle}>Reviews</p>
-                    <div className={styles.bookingReviewGroup}>
-                      {review.length != 0 &&
-                        review
-                          .filter((_, index) => index < 3)
-                          .map((item: any, index_item: number) => (
-                            <Fragment key={index_item}>
-                              <div className={styles.bookingReviewItem}>
-                                <div className={styles.reviewProfile}>
-                                  {item?.customer?.profile_icon != null ? (
-                                    <Image
-                                      className={styles.reviewProfileSrc}
-                                      src={item.customer.profile_icon}
-                                      alt=""
-                                      width={100}
-                                      height={100}
-                                    />
-                                  ) : (
-                                    <span className={styles.reviewProfileSrc}>
-                                      {item?.customer?.fullname
-                                        ?.match(/\b(\w)/g)
-                                        ?.join("") ?? "A"}
-                                    </span>
-                                  )}
-                                </div>
-                                <div className={styles.reviewContent}>
-                                  <div className={styles.reviewHeader}>
-                                    <div className={styles.reviewNameRating}>
-                                      <p className={styles.reviewName}>
-                                        {item?.customer?.fullname ??
-                                          "Anonymous"}
-                                      </p>
-                                      <div className={styles.reviewRating}>
-                                        {Array.from(
-                                          Array(
-                                            Math.floor(item?.star_rating ?? 0)
-                                          ).keys()
-                                        ).map(
-                                          (star: any, star_index: number) => (
-                                            <IconStarSM
-                                              key={star_index}
-                                              className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`}
-                                            />
-                                          )
-                                        )}
-                                        {Array.from(
-                                          Array(
-                                            5 -
-                                              Math.floor(item?.star_rating ?? 0)
-                                          ).keys()
-                                        ).map(
-                                          (star: any, star_index: number) => (
-                                            <IconStarSM
-                                              key={star_index}
-                                              className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`}
-                                            />
-                                          )
-                                        )}
-                                      </div>
-                                    </div>
-                                    <div className={styles.reviewDates}>
-                                      <p className={styles.reviewDatesText}>
-                                        {item?.comment_date ?? ""}
-                                      </p>
+                <div className={styles.bookingReview} id={"reviewSection"}>
+                  <p className={styles.bookingReviewTitle}>Reviews</p>
+                  <div className={styles.bookingReviewGroup}>
+                    {review.length != 0 &&
+                      review
+                        .filter((_, index) => index < 3)
+                        .map((item: any, index_item: number) => (
+                          <Fragment key={index_item}>
+                            <div className={styles.bookingReviewItem}>
+                              <div className={styles.reviewProfile}>
+                                {item?.customer?.profile_icon != null ? (
+                                  <Image
+                                    className={styles.reviewProfileSrc}
+                                    src={item.customer.profile_icon}
+                                    alt=""
+                                    width={100}
+                                    height={100}
+                                  />
+                                ) : (
+                                  <span className={styles.reviewProfileSrc}>
+                                    {item?.customer?.fullname
+                                      ?.match(/\b(\w)/g)
+                                      ?.join("") ?? "A"}
+                                  </span>
+                                )}
+                              </div>
+                              <div className={styles.reviewContent}>
+                                <div className={styles.reviewHeader}>
+                                  <div className={styles.reviewNameRating}>
+                                    <p className={styles.reviewName}>
+                                      {item?.customer?.fullname ?? "Anonymous"}
+                                    </p>
+                                    <div className={styles.reviewRating}>
+                                      {Array.from(
+                                        Array(Math.floor(item?.star_rating ?? 0)).keys()
+                                      ).map((star: any, star_index: number) => (
+                                        <IconStarSM
+                                          key={star_index}
+                                          className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`}
+                                        />
+                                      ))}
+                                      {Array.from(
+                                        Array(5 - Math.floor(item?.star_rating ?? 0)).keys()
+                                      ).map((star: any, star_index: number) => (
+                                        <IconStarSM
+                                          key={star_index}
+                                          className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`}
+                                        />
+                                      ))}
                                     </div>
                                   </div>
-                                  <div className={styles.reviewDetail}>
-                                    <p className={styles.reviewDetailText}>
-                                      {item?.comment ?? ""}
+                                  <div className={styles.reviewDates}>
+                                    <p className={styles.reviewDatesText}>
+                                      {item?.comment_date ?? ""}
                                     </p>
                                   </div>
-                                  <div
-                                    className={
-                                      styles.bookingReviewContentFilesWrapper
-                                    }
-                                  >
-                                    <div
-                                      className={
-                                        styles.bookingReviewContentFilesGroup
-                                      }
-                                    >
-                                      {item?.review_asset?.map(
-                                        (assetItem: any, index: number) => {
-                                          if (
-                                            assetItem?.asset_url?.includes(
-                                              "png"
-                                            ) ||
-                                            assetItem?.asset_url?.includes(
-                                              "jpg"
-                                            ) ||
-                                            assetItem?.asset_url?.includes(
-                                              "jpeg"
-                                            ) ||
-                                            assetItem?.asset_url?.includes(
-                                              "svg"
-                                            )
-                                          ) {
-                                            return (
-                                              <div
-                                                className={
-                                                  styles.bookingReviewContentFilesItem
-                                                }
-                                                key={index}
-                                              >
-                                                <Image
-                                                  className={
-                                                    styles.bookingReviewContentFilesItemSrc
-                                                  }
-                                                  src={assetItem.asset_url}
-                                                  placeholder="empty"
-                                                  alt={`asset-comment-${index}`}
-                                                  width={80}
-                                                  height={80}
-                                                  onClick={() => {
-                                                    const imageUrls =
-                                                      item.review_asset
-                                                        .filter(
-                                                          (asset: any) =>
-                                                            asset?.asset_url?.includes(
-                                                              "png"
-                                                            ) ||
-                                                            asset?.asset_url?.includes(
-                                                              "jpg"
-                                                            ) ||
-                                                            asset?.asset_url?.includes(
-                                                              "jpeg"
-                                                            ) ||
-                                                            asset?.asset_url?.includes(
-                                                              "webp"
-                                                            ) ||
-                                                            asset?.asset_url?.includes(
-                                                              "svg"
-                                                            )
-                                                        )
-                                                        .map(
-                                                          (asset: any) =>
-                                                            asset.asset_url
-                                                        );
-                                                    const imageIndex =
-                                                      imageUrls.findIndex(
-                                                        (url: string) =>
-                                                          url ===
-                                                          assetItem.asset_url
-                                                      );
-                                                    handleModalImagePreviewShow(
-                                                      imageUrls,
-                                                      imageIndex
-                                                    );
-                                                  }}
-                                                  style={{ cursor: "pointer" }}
-                                                />
-                                              </div>
-                                            );
-                                          } else if (assetItem?.asset_url) {
-                                            return (
-                                              <div
-                                                className={
-                                                  styles.bookingReviewContentFilesItem
-                                                }
-                                                key={index}
-                                              >
-                                                <video
-                                                  className={
-                                                    styles.bookingReviewContentFilesItemSrc
-                                                  }
-                                                  src={assetItem.asset_url}
-                                                  autoPlay={true}
-                                                  loop={true}
-                                                  placeholder="empty"
-                                                  width={80}
-                                                  height={80}
-                                                />
-                                              </div>
-                                            );
-                                          }
+                                </div>
+                                <div className={styles.reviewDetail}>
+                                  <p className={styles.reviewDetailText}>
+                                    {item?.comment ?? ""}
+                                  </p>
+                                </div>
+
+                                {item?.review_asset && item.review_asset.length > 0 && (
+                                  <div className={styles.bookingReviewContentFilesWrapper}>
+                                    <div className={styles.bookingReviewContentFilesGroup}>
+                                      {item.review_asset.map((assetItem: any, index: number) => {
+                                        if (!assetItem || !assetItem.asset_url) {
+                                          console.warn(`Review asset ${index} missing URL`, assetItem);
                                           return null;
                                         }
-                                      )}
+
+                                        const assetUrl = assetItem.asset_url;
+                                        const urlLower = assetUrl.toLowerCase();
+
+                                        // Check if image
+                                        const isImage = urlLower.includes('.png') ||
+                                                      urlLower.includes('.jpg') ||
+                                                      urlLower.includes('.jpeg') ||
+                                                      urlLower.includes('.webp') ||
+                                                      urlLower.includes('.svg') ||
+                                                      urlLower.includes('.gif');
+
+                                        // Check if video
+                                        const isVideo = urlLower.includes('.mp4') ||
+                                                      urlLower.includes('.webm') ||
+                                                      urlLower.includes('.mov') ||
+                                                      urlLower.includes('.avi');
+
+                                        if (isImage) {
+                                          return (
+                                            <div
+                                              className={styles.bookingReviewContentFilesItem}
+                                              key={index}
+                                            >
+                                              <Image
+                                                className={styles.bookingReviewContentFilesItemSrc}
+                                                src={assetUrl}
+                                                placeholder="empty"
+                                                alt={`Review image ${index + 1}`}
+                                                width={80}
+                                                height={80}
+                                                onClick={() => {
+                                                  const imageUrls = item.review_asset
+                                                    .filter((asset: any) => {
+                                                      if (!asset?.asset_url) return false;
+                                                      const url = asset.asset_url.toLowerCase();
+                                                      return url.includes('.png') ||
+                                                            url.includes('.jpg') ||
+                                                            url.includes('.jpeg') ||
+                                                            url.includes('.webp') ||
+                                                            url.includes('.svg') ||
+                                                            url.includes('.gif');
+                                                    })
+                                                    .map((asset: any) => asset.asset_url);
+
+                                                  const imageIndex = imageUrls.findIndex(
+                                                    (url: string) => url === assetUrl
+                                                  );
+
+                                                  if (imageIndex !== -1) {
+                                                    handleModalImagePreviewShow(imageUrls, imageIndex);
+                                                  }
+                                                }}
+                                                style={{ cursor: 'pointer' }}
+                                                onError={(e) => {
+                                                  console.error('Failed to load image:', assetUrl);
+                                                  e.currentTarget.style.display = 'none';
+                                                }}
+                                              />
+                                            </div>
+                                          );
+                                        } else if (isVideo) {
+                                          return (
+                                            <div
+                                              className={styles.bookingReviewContentFilesItem}
+                                              key={index}
+                                            >
+                                              <video
+                                                className={styles.bookingReviewContentFilesItemSrc}
+                                                src={assetUrl}
+                                                autoPlay={false}
+                                                loop={true}
+                                                muted={true}
+                                                playsInline={true}
+                                                controls
+                                                placeholder="empty"
+                                                width={80}
+                                                height={80}
+                                                onError={(e) => {
+                                                  console.error('Failed to load video:', assetUrl);
+                                                  e.currentTarget.style.display = 'none';
+                                                }}
+                                              />
+                                            </div>
+                                          );
+                                        } else {
+                                          console.warn('Unknown asset type:', assetUrl);
+                                          return null;
+                                        }
+                                      })}
                                     </div>
                                   </div>
-                                </div>
+                                )}
                               </div>
-                              <div className={styles.divider}></div>
-                            </Fragment>
-                          ))}
-                      {isMoreReview &&
-                        review.length > 3 &&
-                        review
-                          .filter((_, index) => index >= 3)
-                          .map((item: any, index_item: number) => (
-                            <Fragment key={index_item}>
-                              <div className={styles.bookingReviewItem}>
-                                <div className={styles.reviewProfile}>
-                                  {item?.customer?.profile_icon != null ? (
-                                    <Image
-                                      className={styles.reviewProfileSrc}
-                                      src={item.customer.profile_icon}
-                                      alt=""
-                                      width={100}
-                                      height={100}
-                                    />
-                                  ) : (
-                                    <span className={styles.reviewProfileSrc}>
-                                      {item?.customer?.fullname
-                                        ?.match(/\b(\w)/g)
-                                        ?.join("") ?? "A"}
-                                    </span>
-                                  )}
-                                </div>
-                                <div className={styles.reviewContent}>
-                                  <div className={styles.reviewHeader}>
-                                    <div className={styles.reviewNameRating}>
-                                      <p className={styles.reviewName}>
-                                        {item?.customer?.fullname ??
-                                          "Anonymous"}
-                                      </p>
-                                      <div className={styles.reviewRating}>
-                                        {Array.from(
-                                          Array(
-                                            Math.floor(item?.star_rating ?? 0)
-                                          ).keys()
-                                        ).map(
-                                          (star: any, star_index: number) => (
-                                            <IconStarSM
-                                              key={star_index}
-                                              className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`}
-                                            />
-                                          )
-                                        )}
-                                        {Array.from(
-                                          Array(
-                                            5 -
-                                              Math.floor(item?.star_rating ?? 0)
-                                          ).keys()
-                                        ).map(
-                                          (star: any, star_index: number) => (
-                                            <IconStarSM
-                                              key={star_index}
-                                              className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`}
-                                            />
-                                          )
-                                        )}
-                                      </div>
-                                    </div>
-                                    <div className={styles.reviewDates}>
-                                      <p className={styles.reviewDatesText}>
-                                        {item?.comment_date ?? ""}
-                                      </p>
+                            </div>
+                            <div className={styles.divider}></div>
+                          </Fragment>
+                        ))}
+
+                    {isMoreReview &&
+                      review.length > 3 &&
+                      review
+                        .filter((_, index) => index >= 3)
+                        .map((item: any, index_item: number) => (
+                          <Fragment key={index_item}>
+                            <div className={styles.bookingReviewItem}>
+                              <div className={styles.reviewProfile}>
+                                {item?.customer?.profile_icon != null ? (
+                                  <Image
+                                    className={styles.reviewProfileSrc}
+                                    src={item.customer.profile_icon}
+                                    alt=""
+                                    width={100}
+                                    height={100}
+                                  />
+                                ) : (
+                                  <span className={styles.reviewProfileSrc}>
+                                    {item?.customer?.fullname
+                                      ?.match(/\b(\w)/g)
+                                      ?.join("") ?? "A"}
+                                  </span>
+                                )}
+                              </div>
+                              <div className={styles.reviewContent}>
+                                <div className={styles.reviewHeader}>
+                                  <div className={styles.reviewNameRating}>
+                                    <p className={styles.reviewName}>
+                                      {item?.customer?.fullname ?? "Anonymous"}
+                                    </p>
+                                    <div className={styles.reviewRating}>
+                                      {Array.from(
+                                        Array(Math.floor(item?.star_rating ?? 0)).keys()
+                                      ).map((star: any, star_index: number) => (
+                                        <IconStarSM
+                                          key={star_index}
+                                          className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM} ${styles.active}`}
+                                        />
+                                      ))}
+                                      {Array.from(
+                                        Array(5 - Math.floor(item?.star_rating ?? 0)).keys()
+                                      ).map((star: any, star_index: number) => (
+                                        <IconStarSM
+                                          key={star_index}
+                                          className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStarSM}`}
+                                        />
+                                      ))}
                                     </div>
                                   </div>
-                                  <div className={styles.reviewDetail}>
-                                    <p className={styles.reviewDetailText}>
-                                      {item?.comment ?? ""}
+                                  <div className={styles.reviewDates}>
+                                    <p className={styles.reviewDatesText}>
+                                      {item?.comment_date ?? ""}
                                     </p>
                                   </div>
                                 </div>
+                                <div className={styles.reviewDetail}>
+                                  <p className={styles.reviewDetailText}>
+                                    {item?.comment ?? ""}
+                                  </p>
+                                </div>
+
+                                {item?.review_asset && item.review_asset.length > 0 && (
+                                  <div className={styles.bookingReviewContentFilesWrapper}>
+                                    <div className={styles.bookingReviewContentFilesGroup}>
+                                      {item.review_asset.map((assetItem: any, index: number) => {
+                                        if (!assetItem || !assetItem.asset_url) return null;
+
+                                        const assetUrl = assetItem.asset_url;
+                                        const urlLower = assetUrl.toLowerCase();
+
+                                        const isImage = urlLower.includes('.png') ||
+                                                      urlLower.includes('.jpg') ||
+                                                      urlLower.includes('.jpeg') ||
+                                                      urlLower.includes('.webp') ||
+                                                      urlLower.includes('.svg') ||
+                                                      urlLower.includes('.gif');
+
+                                        const isVideo = urlLower.includes('.mp4') ||
+                                                      urlLower.includes('.webm') ||
+                                                      urlLower.includes('.mov') ||
+                                                      urlLower.includes('.avi');
+
+                                        if (isImage) {
+                                          return (
+                                            <div
+                                              className={styles.bookingReviewContentFilesItem}
+                                              key={index}
+                                            >
+                                              <Image
+                                                className={styles.bookingReviewContentFilesItemSrc}
+                                                src={assetUrl}
+                                                placeholder="empty"
+                                                alt={`Review image ${index + 1}`}
+                                                width={80}
+                                                height={80}
+                                                onClick={() => {
+                                                  const imageUrls = item.review_asset
+                                                    .filter((asset: any) => {
+                                                      if (!asset?.asset_url) return false;
+                                                      const url = asset.asset_url.toLowerCase();
+                                                      return url.includes('.png') ||
+                                                            url.includes('.jpg') ||
+                                                            url.includes('.jpeg') ||
+                                                            url.includes('.webp') ||
+                                                            url.includes('.svg') ||
+                                                            url.includes('.gif');
+                                                    })
+                                                    .map((asset: any) => asset.asset_url);
+
+                                                  const imageIndex = imageUrls.findIndex(
+                                                    (url: string) => url === assetUrl
+                                                  );
+
+                                                  if (imageIndex !== -1) {
+                                                    handleModalImagePreviewShow(imageUrls, imageIndex);
+                                                  }
+                                                }}
+                                                style={{ cursor: 'pointer' }}
+                                                onError={(e) => {
+                                                  console.error('Failed to load image:', assetUrl);
+                                                  e.currentTarget.style.display = 'none';
+                                                }}
+                                              />
+                                            </div>
+                                          );
+                                        } else if (isVideo) {
+                                          return (
+                                            <div
+                                              className={styles.bookingReviewContentFilesItem}
+                                              key={index}
+                                            >
+                                              <video
+                                                className={styles.bookingReviewContentFilesItemSrc}
+                                                src={assetUrl}
+                                                autoPlay={false}
+                                                loop={true}
+                                                muted={true}
+                                                playsInline={true}
+                                                controls
+                                                placeholder="empty"
+                                                width={80}
+                                                height={80}
+                                                onError={(e) => {
+                                                  console.error('Failed to load video:', assetUrl);
+                                                  e.currentTarget.style.display = 'none';
+                                                }}
+                                              />
+                                            </div>
+                                          );
+                                        }
+                                        return null;
+                                      })}
+                                    </div>
+                                  </div>
+                                )}
                               </div>
-                              <div className={styles.divider}></div>
-                            </Fragment>
-                          ))}
-                      {review.length > 3 && (
-                        <div className={styles.showMore}>
-                          {isMoreReview && (
-                            <button
-                              type="button"
-                              onClick={() => setisMoreReview(false)}
-                              className={styles.showMoreButton}
-                            >
-                              Show Less
-                            </button>
-                          )}
-                          {!isMoreReview && (
-                            <button
-                              type="button"
-                              onClick={() => setisMoreReview(true)}
-                              className={styles.showMoreButton}
-                            >
-                              Show More
-                            </button>
-                          )}
-                        </div>
-                      )}
-                      {review.length == 0 && <p>There are no reviews yet.</p>}
-                    </div>
+                            </div>
+                            <div className={styles.divider}></div>
+                          </Fragment>
+                        ))}
+
+                    {review.length > 3 && (
+                      <div className={styles.showMore}>
+                        {isMoreReview && (
+                          <button
+                            type="button"
+                            onClick={() => setisMoreReview(false)}
+                            className={styles.showMoreButton}
+                          >
+                            Show Less
+                          </button>
+                        )}
+                        {!isMoreReview && (
+                          <button
+                            type="button"
+                            onClick={() => setisMoreReview(true)}
+                            className={styles.showMoreButton}
+                          >
+                            Show More
+                          </button>
+                        )}
+                      </div>
+                    )}
+                    {review.length == 0 && <p>There are no reviews yet.</p>}
                   </div>
+                </div>
                 </div>
                 <div className={styles.bookingSubs}>
                   <div className={styles.bookingHours}>
