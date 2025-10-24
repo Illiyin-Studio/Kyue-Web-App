@@ -282,47 +282,6 @@ const Page = ({ session }: Props) => {
                       <p className={styles.aboutDetail}>{selectedStaffData.description}</p>
                     </div>
                   )}
-
-                  {/* {!!selectedStaffData.review.length && ( */}
-                  {/* 
-                    //* Design changes, not implemented
-                    <div className={`${styles.staffDetailItem} ${styles.review}`}>
-                      <p className={styles.staffDetailItemTitle}>Reviews</p>
-                      <div className={styles.reviewGroup}>
-                        {selectedStaffData.review.map(({ star_rating, review_asset, comment }, index) => (showMoreReview || (!showMoreReview && index < 3)) && (
-                          <Fragment key={`staff-review-${index}`}>
-                            <div className={styles.reviewItem}>
-                              <div className={styles.reviewProfile}>
-                                <Image className={styles.reviewProfileSrc} src={defaultProfileImage} alt='Anonymous' />
-                              </div>
-                              <div className={styles.reviewContent}>
-                                <div className={styles.reviewHeader}>
-                                  <div className={styles.reviewNameRating}>
-                                    <p className={styles.reviewName}>Anonymous</p>
-                                    {star_rating && (
-                                      <div className={styles.reviewRating}>
-                                        {Array.from({ length: 5 }, (_, starIndex) => (
-                                          <IconStar key={`staff-review-${index}-${starIndex}`} className={`svgr-icon ${styles.itemIconSrc} ${styles.IconStar} ${starIndex < (star_rating || 0) ? styles.active : ''}`} />
-                                        ))}
-                                      </div>
-                                    )}
-                                  </div>
-                                  <div className={styles.reviewDates}>
-                                    <p className={styles.reviewDatesText}>2 days ago</p>
-                                  </div>
-                                </div>
-                                <div className={styles.reviewDetail}>
-                                  <p className={styles.reviewDetailText}>{comment}</p>
-                                </div>
-                              </div>
-                            </div>
-                            <div className={styles.divider}></div>
-                          </Fragment>
-                        ))}
-                        <Button type="button" onClick={() => setShowMoreReview(!showMoreReview)} variant="" className={styles.showMore}>{showMoreReview ? 'Show Less' : 'Show More'}</Button>
-                      </div>
-                    </div> */}
-                  {/* )} */}
                 </>
               ))}
             </div>
@@ -392,7 +351,7 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList, partnerAvaila
   const [error, setError] = useState<string>('')
   const { register, handleSubmit, formState: { errors }, reset } = useForm<NewStaffInputs>()
 
-  //for modal pop up specialization  
+  //for modal pop up specialization
   const [isDropdownSpecializationVisible, setDropdownSpecializationVisible] = useState(false);
   const specializationSelectRef = useRef<HTMLDivElement | null>(null);
 
@@ -465,7 +424,7 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList, partnerAvaila
     }
   }
 
-  // Form submit handler 
+  // Form submit handler
   const onSubmit: SubmitHandler<NewStaffInputs> = async (data) => {
     setError('')
 
@@ -479,7 +438,7 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList, partnerAvaila
       availability_start_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].start || null) : null),
       availability_end_time: Object.keys(availabilites).map((key) => availabilites[key].on ? (availabilites[key].end || null) : null),
       availability_status: Object.keys(availabilites).map((key) => availabilites[key].on ? 1 : 0),
-      specialization: selectedSpecializations.map(({ id_category }) => id_category)
+      specialization: selectedSpecializations.map(({ id_partner_category }) => id_partner_category)
     }
 
     setLoading(true)
@@ -536,17 +495,6 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList, partnerAvaila
                   </label>
                   <input onChange={profileImageFileChangeHandler} type="file" accept="image/*" name="addStaffProfileFormInput" id="addStaffProfileFormInput" className={`${styles.addStaffProfileFormInput}`} />
                 </div>
-                {/* 
-                  //* Just for delete picture button
-                  {!!profileImage && (
-                    <div className={styles.addStaffProfileForm}>
-                      <div className={`${styles.addStaffProfileFormLabel} ${styles.red}`}>
-                        <TrashIcon className={`svgr-icon ${styles.addStaffProfileFormLabelSrc} ${styles.Camera}`} />
-                        <span onClick={() => setProfileImage(null)}>Delete Picture</span>
-                      </div>
-                    </div>
-                  )}
-                 */}
               </div>
               <div className={styles.addStaffForm}>
                 <div className={styles.addStaffFormItem}>
@@ -584,16 +532,6 @@ const AddStaffModal = ({ show, onHide, sessionID, reloadStaffList, partnerAvaila
                     placeholder="Your Position"
                     autoComplete="off"
                   />
-                  {/* 
-                    //* Hardcoded select field, just for backup
-                    <select {...register('position')} defaultValue="" id="addStaffPosition" required className={`${styles.addStaffFormInput} ${styles.addStaffFormInputSelect} ${errors.position && styles.error}`}>
-                      <option value="" disabled>Your Position</option>
-                      <option value="Owner">Owner</option>
-                      <option value="Manager">Manager</option>
-                      <option value="Team Member">Team Member</option>
-                      <option value="Staff Member">Staff Member</option>
-                    </select>
-                   */}
                 </div>
                 <div className={`${styles.addStaffFormItem} ${styles.hourAvailability}`}>
                   <p className={styles.addStaffFormLabel}>Hour Availability</p>
@@ -738,7 +676,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
   const [error, setError] = useState<string>('')
   const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<NewStaffInputs>()
 
-  //for modal pop up specialization  
+  //for modal pop up specialization
   const [isDropdownSpecializationVisible, setDropdownSpecializationVisible] = useState(false);
   const specializationSelectRef = useRef<HTMLDivElement | null>(null);
 
@@ -811,7 +749,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
     }
   }
 
-  // Form submit handler 
+  // Form submit handler
   const onSubmit: SubmitHandler<NewStaffInputs> = async (data) => {
     setError('')
 
@@ -837,10 +775,6 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
     // You just need the 'ok' indicator to detect is it success or not
     if (ok) {
       onHide && onHide()
-      // reset()
-      // setProfileImage(null)
-      // setAvailabilites([])
-      // setSelectedSpecializations([])
       reloadStaffList()
     } else {
       // Set our error state
@@ -851,6 +785,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
   }
 
   useEffect(() => {
+    // Set form values
     setValue('name', staff.name || '')
     setValue('email', staff.email || '')
     setValue('position', staff.position || '')
@@ -858,6 +793,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
 
     setProfileImage(staff.profile_icon || null)
 
+    // Set availabilities
     const initialAvailabilites: Availabilities = {}
     weekdaysShort.map((day, index) => {
       const dayAvailability = staff.staff_availability.find(({ number_of_week }) => number_of_week === index)
@@ -871,22 +807,36 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
     })
     setAvailabilites(initialAvailabilites)
 
-    const initialSpecializations: PartnerCategory[] = staff.staff_specialization.map((specialization) => ({
-      id_partner_category: specialization.id_staff_specialization,
-      id_partner: Number(sessionID),
-      id_category: specialization.id_category,
-      color: specialization.color,
-      categories: {
-        id_category: specialization.id_category,
-        category: specialization.category,
-      }
-    }))
-    setSelectedSpecializations(initialSpecializations)
-  }, [staff])
+    if (categoriesData && categoriesData.length > 0) {
+      const initialSpecializations: PartnerCategory[] = staff.staff_specialization
+        .map((specialization) => {
+          const matchedCategory = categoriesData.find(
+            cat => cat.id_category === specialization.id_category
+          );
+          if (matchedCategory) {
+            return matchedCategory;
+          } else {
+            return {
+              id_partner_category: specialization.id_staff_specialization,
+              id_partner: Number(sessionID),
+              id_category: specialization.id_category,
+              color: specialization.color,
+              categories: {
+                id_category: specialization.id_category,
+                category: specialization.category,
+              }
+            };
+          }
+        })
+        .filter(item => item !== null) as PartnerCategory[];
+
+      setSelectedSpecializations(initialSpecializations)
+    }
+  }, [staff, categoriesData])
 
   return (
     <>
-      {/* Start Of : Modal Add New Staff */}
+      {/* Start Of : Modal Edit Staff */}
       <Modal show={show} onHide={onHide} animation={true} centered={true}
         dialogClassName={`${styles.modalBootstrap} ${styles.modalEditStaff}`}
         contentClassName={`${styles.modalEditStaffContainer}`}>
@@ -1017,7 +967,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
                     <div className={`${styles.specializationSelectDropdown} ${isDropdownSpecializationVisible ? '' : styles.none}`} onClick={handleDropdownClick}>
                       <div className={`${styles.specializationSelectDropdownGroups}`}>
                         {categoriesData.map((category, index) => (
-                          <div key={`add-staff-specialization-${index}`} className={`${styles.specializationSelectDropdownItems}`}>
+                          <div key={`edit-staff-specialization-${index}`} className={`${styles.specializationSelectDropdownItems}`}>
                             <input
                               type="checkbox"
                               name="specializationSelectDropdownInput"
@@ -1026,12 +976,22 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
                               className={styles.specializationSelectDropdownInput}
                               onChange={(e) => {
                                 if (e.target.checked) {
-                                  if (!(selectedSpecializations.findIndex(({ id_category }) => id_category === category.id_category) > -1)) setSelectedSpecializations(prevState => [...prevState, category])
+                                  if (!(selectedSpecializations.findIndex(
+                                    ({ id_category }) => id_category === category.id_category
+                                  ) > -1)) {
+                                    setSelectedSpecializations(prevState => [...prevState, category])
+                                  }
                                 } else {
-                                  setSelectedSpecializations(prevState => prevState.filter(({ id_category }) => id_category !== category.id_category))
+                                  setSelectedSpecializations(prevState =>
+                                    prevState.filter(({ id_category }) =>
+                                      id_category !== category.id_category
+                                    )
+                                  )
                                 }
                               }}
-                              checked={selectedSpecializations.findIndex(({ id_category }) => id_category === category.id_category) > -1}
+                              checked={selectedSpecializations.findIndex(
+                                ({ id_category }) => id_category === category.id_category
+                              ) > -1}
                             />
                             <label
                               htmlFor={`editStaffSpecialization${index}`}
@@ -1071,7 +1031,7 @@ const EditStaffModal = ({ show, onHide, staff, sessionID, reloadStaffList, partn
           </div>
         </div>
       </Modal>
-      {/* End Of : Modal Add New Staff */}
+      {/* End Of : Modal Edit Staff */}
     </>
   )
 }
